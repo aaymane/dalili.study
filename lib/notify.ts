@@ -2,9 +2,19 @@
 // database that the event really happened. Expo Push Service is free; tokens come from public.push_tokens
 // (supabase/migrations/20261024100000_notifications.sql in dalili-app).
 
+import { createHash } from 'crypto';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 
-export type NotifyEvent = 'booking_created' | 'booking_confirmed' | 'booking_declined' | 'booking_cancelled' | 'mentor_validated' | 'message_created' | 'call_started';
+export type NotifyEvent =
+  | 'booking_created'
+  | 'booking_confirmed'
+  | 'booking_declined'
+  | 'booking_cancelled'
+  | 'mentor_validated'
+  | 'message_created'
+  | 'call_started'
+  | 'post_liked'
+  | 'comment_created';
 
 export interface PushMessage {
   title: string;
@@ -242,5 +252,79 @@ export async function notifyMessage(messageId: string, callerId?: string): Promi
     body: messagePreview(msg),
     url: `/(app)/messages/${c.id}`,
     role: fromStudent ? 'mentor' : 'student',
+  });
+}
+
+// ── Community: a like or a comment on your post ─────────────────────────────────────────────────────────────
+// (supabase/migrations/20261109120000_alertes_communaute.sql in dalili-app). Only the post author is told, never
+// for their own like or comment, and only while they are still in the group. No role switch: the community
+// is the same for students and mentors.
+
+/** « Salma B. », or « Un membre du groupe » when the profile has no first name yet. */
+async function memberName(userId: string): Promise<string> {
+  const { data: p } = await supabaseAdmin.from('profiles').select('first_name, last_name').eq('id', userId).maybeSingle();
+  const f = p?.first_name?.trim();
+  if (!f) return 'Un membre du groupe';
+  const l = p?.last_name?.trim();
+  return l ? `${f} ${l[0].toUpperCase()}.` : f;
+}
+
+async function isMember(groupId: string, userId: string): Promise<boolean> {
+  const { count } = await supabaseAdmin
+    .from('group_members')
+    .select('*', { count: 'exact', head: true })
+    .eq('group_id', groupId)
+    .eq('user_id', userId);
+  return !!count;
+}
+
+type PostRow = { id: string; group_id: string; author_id: string; body: string | null; image_path: string | null };
+
+async function readPost(postId: string): Promise<PostRow | null> {
+  const { data } = await supabaseAdmin.from('posts').select('id, group_id, author_id, body, image_path').eq('id', postId).maybeSingle();
+  return (data as PostRow | null) ?? null;
+}
+
+/** « « Qui a fait sa CAF ? » », or « Ta photo » for a post that is only a photo. */
+const postPreview = (p: PostRow) => (p.body?.trim() ? `« ${preview(p.body.trim())} »` : 'Ta photo');
+const postUrl = (p: PostRow) => `/(app)/post/${p.id}?groupId=${p.group_id}`;
+
+/** A like has no id of its own: one stable id per (post, person), so unlike + like again never rings twice. */
+function likeSubject(postId: string, likerId: string): string {
+  const h = createHash('sha256').update(`like:${postId}:${likerId}`).digest('hex');
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20, 32)}`;
+}
+
+/** `likerId` is the caller (app route) or `by` from the database webhook. The like must still be there. */
+export async function notifyLike(postId: string, likerId: string): Promise<number> {
+  const { count } = await supabaseAdmin
+    .from('post_likes')
+    .select('*', { count: 'exact', head: true })
+    .eq('post_id', postId)
+    .eq('user_id', likerId);
+  if (!count) return 0;
+  const post = await readPost(postId);
+  if (!post || post.author_id === likerId) return 0;
+  if (!(await isMember(post.group_id, post.author_id))) return 0;
+  if (!(await once(likeSubject(postId, likerId), 'post_liked'))) return 0;
+  return pushTo(post.author_id, {
+    title: `${await memberName(likerId)} a aimé ta publication`,
+    body: postPreview(post),
+    url: postUrl(post),
+  });
+}
+
+/** `callerId` (app route) must be the comment's author; the webhook passes none. */
+export async function notifyComment(commentId: string, callerId?: string): Promise<number> {
+  const { data: c } = await supabaseAdmin.from('comments').select('id, post_id, author_id, body').eq('id', commentId).maybeSingle();
+  if (!c || (callerId !== undefined && callerId !== c.author_id)) return 0;
+  const post = await readPost(c.post_id);
+  if (!post || post.author_id === c.author_id) return 0;
+  if (!(await isMember(post.group_id, post.author_id))) return 0;
+  if (!(await once(c.id, 'comment_created'))) return 0;
+  return pushTo(post.author_id, {
+    title: `${await memberName(c.author_id)} a commenté ta publication`,
+    body: preview(c.body),
+    url: postUrl(post),
   });
 }
