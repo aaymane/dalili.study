@@ -7,7 +7,7 @@ import { notFound } from 'next/navigation';
 import { compileMDX } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
 import rehypeSlug from 'rehype-slug';
-import { getUniversity, getAllUniversitySlugs } from '@/lib/universities';
+import { getUniversity, getAllUniversitySlugs, UNIVERSITIES } from '@/lib/universities';
 import { extractFaqItems } from '@/lib/blog';
 import RelatedArticles from '@/components/blog/RelatedArticles';
 import { BLUR_DATA } from '@/lib/blur-data';
@@ -432,6 +432,23 @@ export default async function UniversityPage({ params }: { params: { slug: strin
           {uni.relatedArticles.length > 0 && (
             <RelatedArticles articles={uni.relatedArticles} />
           )}
+
+          {/* ── Autres universités (maillage entre fiches, HTML serveur) ── */}
+          <section aria-labelledby="autres-universites" style={{ marginTop: 48 }}>
+            <SectionLabel id="autres-universites">Autres universités pour étudiants étrangers</SectionLabel>
+            <ul style={{ listStyle: 'none', margin: '8px 0 0', padding: 0, display: 'flex', flexWrap: 'wrap', gap: '10px 22px' }}>
+              {Object.values(UNIVERSITIES)
+                .filter(u => u.slug !== uni.slug)
+                .sort((a, b) => a.name.localeCompare(b.name, 'fr'))
+                .map(u => (
+                  <li key={u.slug}>
+                    <Link href={`/universites/${u.slug}`} style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.86rem', color: 'rgba(255,255,255,0.82)', textDecoration: 'underline', textDecorationColor: `rgba(${ACCENT},0.35)`, textUnderlineOffset: 3 }}>
+                      {u.name} <span style={{ color: 'rgba(255,255,255,0.5)' }}>({u.city})</span>
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </section>
 
           {/* Back */}
           <div style={{ marginTop: 40 }}>
