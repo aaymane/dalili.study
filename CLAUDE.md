@@ -415,7 +415,9 @@ Documentation vivante : `docs/seo/` (lire `SEO-BACKLOG.md` et `SEO-CHANGELOG.md`
 `npm run dev` · `npm run build` · `npm run lint` · `npx tsc --noEmit` (pas de script dédié) · `npx tsx scripts/check-content.ts` (API de contenu, chiffres) · `npx tsx scripts/check-assistant.ts` (briques déterministes de l'assistant, voir l'en-tête pour les variables) · Playwright installé, aucune suite.
 
 ## Sources de vérité
-Chiffres réglementaires (montants, plafonds) : `lib/data/regulatory-figures.ts` — à mettre à jour et à citer plutôt que de recopier un montant dans un article. Clusters éditoriaux : `CLUSTER_MAP` dans `lib/blog.ts`. Pays : `lib/content/api.ts › buildCountries()`.
+Chiffres réglementaires (montants, plafonds) : `lib/data/regulatory-figures.ts` — à mettre à jour et à citer plutôt que de recopier un montant dans un article.
+Calendrier Campus France (dates limites par pays, rentrée 2027) : `lib/data/campus-france-calendar.ts` — alimente l'article calendrier, les encadrés des guides pays, les pages `/pays/*` et l'outil `/calendrier`. Les dates reprises en texte (FAQ) doivent être mises à jour en même temps.
+Règle : aucun montant ni date sans source officielle consultée et datée ; si la source officielle est muette ou inaccessible, écrire « non publié au JJ/MM/AAAA » plutôt qu'un chiffre. Clusters éditoriaux : `CLUSTER_MAP` dans `lib/blog.ts`. Pays : `lib/content/api.ts › buildCountries()`.
 
 ## Règles de déploiement
 Pas de `git push` ni de déploiement Vercel sans validation explicite. Branche dédiée par sprint (`seo/sprint-N-…`). Aucune modification des propriétés GA4 / Search Console sans validation.

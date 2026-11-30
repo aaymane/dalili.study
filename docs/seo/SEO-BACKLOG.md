@@ -1,6 +1,6 @@
 # Backlog SEO / GEO / Growth — Dalili
 
-Mis à jour : 30/11/2026. **Sprint 1 livré en production le 30/11/2026** ; sprint 2 en cours (CRO-001, SEO-005 compte bloqué, LNK-001 universités faits — non déployés) (SEO-001 à SEO-004, TRK-001, PERF-001, QA-001) — détail dans `SEO-CHANGELOG.md`. Priorités : **P0** corrections critiques · **P1** fort impact · **P2** développement stratégique · **P3** expérimentations.
+Mis à jour : 30/11/2026. **Sprint 1 livré en production le 30/11/2026** ; sprint 2 en production (CRO-001, SEO-005 compte bloqué, LNK-001 universités) ; sprint 3 Campus France fait (CNT-001, correctif /calendrier, chiffres bourses et frais corrigés) (SEO-001 à SEO-004, TRK-001, PERF-001, QA-001) — détail dans `SEO-CHANGELOG.md`. Priorités : **P0** corrections critiques · **P1** fort impact · **P2** développement stratégique · **P3** expérimentations.
 Notation : Impact / Effort / Confiance sur 5. Score = I × C × (6 − E). Preuves détaillées : `SEO-AUDIT-VALIDATION.md`.
 
 ## Top 15 — meilleur rapport impact / effort
@@ -79,5 +79,8 @@ Notation : Impact / Effort / Confiance sur 5. Score = I × C × (6 − E). Preuv
 | PRD-002 | Comparateur comptes bloqués / AVI (données sourcées, neutre) | P2 | S4+ |
 | PRD-003 | Calendrier Campus France par pays (refonte de `/calendrier` en pages pays) | P2 | S3 |
 | AUTH-001 | Programme partenaires (associations étudiantes, Instituts français, universités) | P2 | continu |
+| CNT-002b | Mise à jour post-clôture DAP (16/12/2026) + dates Côte d'Ivoire dès publication | P1 | S4 |
+| CNT-003 | Vérifier les montants « BGF » des guides Tunisie et Liban (700-800 €/mois, sans source officielle) | P1 | S4 |
+| CNT-004 | Arbitrer les chiffres en attente : TCF Maroc, frais Campus France Maroc (`PENDING_FIGURES`) | P1 | S4 |
 | INTL-001 | Pilote arabe sur 3 piliers (`/ar/`, hreflang) | P3 | S6+ |
 | AUTO-001 | Rapports automatisés Search Console API / GA4 Data API (accès en lecture, à valider) | P3 | S4 |

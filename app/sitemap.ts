@@ -49,6 +49,7 @@ const HIGH_PRIORITY_SLUGS = new Set([
   'etudier-medecine-france-depuis-maroc',
   'faculte-medecine-privee-france-prix',
   // Campus France & démarches
+  'campus-france-calendrier-2026-2027',
   'lettre-motivation-campus-france-exemple-2026',
   'delf-dalf-vs-tcf-etudiant-etranger-france',
   'parcoursup-etudiant-etranger-guide-2026',

@@ -74,6 +74,7 @@ export const CLUSTER_MAP: Record<string, string> = {
   // Cameroun cluster
   'etudier-en-france-depuis-cameroun':                  'cameroun',
   // Articles généraux visa-campus-france
+  'campus-france-calendrier-2026-2027':                 'visa-campus-france',
   'lettre-motivation-campus-france-exemple-2026':       'visa-campus-france',
   'delf-dalf-vs-tcf-etudiant-etranger-france':          'visa-campus-france',
   'parcoursup-etudiant-etranger-guide-2026':            'visa-campus-france',
