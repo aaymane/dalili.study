@@ -48,3 +48,9 @@ Chaque entrée : date · ID backlog · fichiers · URL concernées · état avan
 - `cta_click` vérifié en préproduction avec `destination=/simulateur` (correctif du filtre appliqué) ; aucune erreur console au chargement d'un article.
 - Title de la page compte bloqué inchangé.
 - Restent faiblement liées : 11 pages universités (2 liens entrants) → sprint 2 (LNK-001).
+
+### 2026-11-30 — Sprint 1 en production (PR #3 fusionnée, commit 2e8c8ae)
+- Déploiement Vercel production : succès.
+- `node scripts/seo-check.mjs --base https://dalili.study` : **133/133 pages conformes, 107/107 og:image valides** (avant : 1/133 et 97 en erreur), 0 orpheline, GTM absent.
+- Actions fondateur : GSC « Valider la correction » (5xx) + demande d'indexation de `/pays` ; GA4 : marquer les événements clés dès leur apparition (24-48 h).
+- Relecture KPI prévue le 28/12/2026 (J+28) : pages « Explorée, non indexée » (référence 34), indexation des villes et piliers pays, sessions Organic Social/Referral, premiers taux de conversion.
