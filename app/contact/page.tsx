@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { DEFAULT_OG_IMAGE } from '@/lib/seo';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dalili.study';
 
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/contact`,
     siteName: 'Dalili',
     type: 'website',
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

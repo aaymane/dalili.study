@@ -59,7 +59,9 @@ export default async function OgImage({ params }: { params: { slug: string } }) 
         {/* ── Subtle grid ── */}
         <div style={{
           position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
-          backgroundImage: 'linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px)',
+          // Direction explicite obligatoire : sans elle, le parseur CSS de Satori (next/og) lève
+          // « Missing comma before color stops » et la route répondait 500 sur tous les articles.
+          backgroundImage: 'linear-gradient(180deg, rgba(255,255,255,0.025) 1px, transparent 1px)',
           backgroundSize: '1px 72px',
           display: 'flex',
         }} />

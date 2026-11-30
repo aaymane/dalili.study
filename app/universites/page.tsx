@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { UNIVERSITIES } from '@/lib/universities';
 import SearchableUniversitesGrid from '@/components/universites/SearchableUniversitesGrid';
+import { DEFAULT_OG_IMAGE } from '@/lib/seo';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dalili.study';
 
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
     description: 'Guide complet des universités françaises : Bordeaux, Sorbonne, Lyon 1, Toulouse 3, Montpellier, Strasbourg, Aix-Marseille, Lille, Nantes, Nice, Rennes, Grenoble, Clermont, Dijon. Frais, logement, vie étudiante.',
     url: `${SITE_URL}/universites`,
     siteName: 'Dalili', type: 'website',
-    images: [{ url: `${SITE_URL}/og-image.jpg`, width: 1200, height: 630 }],
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

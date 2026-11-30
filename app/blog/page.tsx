@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { FileText } from 'lucide-react';
 import { getAllPosts, CLUSTER_DEFINITIONS } from '@/lib/blog';
 import SearchableBlogGrid from '@/components/blog/SearchableBlogGrid';
+import { DEFAULT_OG_IMAGE } from '@/lib/seo';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dalili.study';
 
@@ -18,14 +19,13 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/blog`,
     siteName: 'Dalili',
     type: 'website',
-    images: [{ url: `${SITE_URL}/og-image.jpg`, width: 1200, height: 630, alt: 'Dalili Blog — Guides étudiants internationaux en France' }],
+    images: [{ ...DEFAULT_OG_IMAGE, alt: 'Dalili Blog — Guides étudiants internationaux en France' }],
   },
   twitter: {
     card: 'summary_large_image',
-    site: '@dalilistudy',
     title: 'Guides pour étudiants internationaux en France | Dalili',
     description: 'Visa étudiant, logement, CAF, banque, OFII : guides pratiques pour les étudiants du Maghreb en France.',
-    images: [`${SITE_URL}/og-image.jpg`],
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 
@@ -114,7 +114,7 @@ export default function BlogPage() {
               Simulateur budget — combien ça coûte vraiment d&apos;étudier en France ?
             </p>
           </div>
-          <Link href="/simulateur" style={{
+          <Link href="/simulateur" data-cta="simulateur" data-cta-location="blog_index" style={{
             display: 'inline-flex', alignItems: 'center', gap: 8,
             padding: '10px 22px',
             background: 'linear-gradient(135deg,#014DF8,#4d8fff)',
@@ -146,7 +146,7 @@ export default function BlogPage() {
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, verticalAlign: 'middle' }}><FileText size={15} strokeWidth={2} color="#4d8fff" /> Checklist Complète Arrivée en France 2026 — PDF gratuit</span>
             </p>
           </div>
-          <Link href="/checklist" style={{
+          <Link href="/checklist" data-cta="checklist" data-cta-location="blog_index" style={{
             display: 'inline-flex', alignItems: 'center', gap: 8,
             padding: '10px 22px',
             background: '#014DF8',

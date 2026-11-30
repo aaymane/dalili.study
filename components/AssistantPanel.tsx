@@ -6,7 +6,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import type { Components } from 'react-markdown';
 import { Loader2, Send, ExternalLink, Sparkles, X } from 'lucide-react';
-import { trackAssistant } from '@/lib/assistant/track';
+import { track, trackAssistantQuestion } from '@/lib/analytics';
 
 interface SourceRef {
   title: string;
@@ -189,7 +189,7 @@ export default function AssistantPanel({ onClose }: { onClose: () => void }) {
 
   // The panel is mounted only when the widget opens (dynamic import in AssistantWidget).
   useEffect(() => {
-    trackAssistant('assistant_open', { channel: 'site' });
+    track('assistant_open', { channel: 'site' });
   }, []);
 
   async function ask(question: string) {
@@ -198,7 +198,8 @@ export default function AssistantPanel({ onClose }: { onClose: () => void }) {
 
     const history = buildHistory(messages);
     const followUp = history.length > 0;
-    trackAssistant('assistant_question', { channel: 'site', follow_up: followUp });
+    // Émis à l'envoi effectif (question non vide, pas de requête en cours) — jamais le texte.
+    trackAssistantQuestion('site', followUp);
     setInput('');
     setPending(true);
     setMessages(prev => [
@@ -208,7 +209,7 @@ export default function AssistantPanel({ onClose }: { onClose: () => void }) {
     ]);
 
     await streamAssistantResponse(trimmed, history, evt => {
-      if (evt.type === 'fallback') trackAssistant('assistant_fallback', { channel: 'site', follow_up: followUp });
+      if (evt.type === 'fallback') track('assistant_fallback', { channel: 'site', follow_up: followUp });
       setMessages(prev => {
         const next = [...prev];
         const last = next[next.length - 1];

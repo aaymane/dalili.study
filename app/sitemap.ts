@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next';
 import { getAllPosts } from '@/lib/blog';
 import { getAllUniversitySlugs } from '@/lib/universities';
 import { getAllCitySlugs } from '@/lib/cities';
+import { COUNTRY_PILLARS } from '@/lib/countries';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://dalili.study';
 
@@ -54,11 +55,13 @@ const HIGH_PRIORITY_SLUGS = new Set([
   'ofii-validation-visa-etudiant-france-guide',
 ]);
 
+// lastmod : uniquement quand une date éditoriale fiable existe (frontmatter des articles).
+// Les autres pages n'en déclarent pas : une date = « date du déploiement » est un signal faux
+// que Google apprend à ignorer pour tout le site.
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts    = getAllPosts();
   const uniSlugs = getAllUniversitySlugs();
   const citySlugs = getAllCitySlugs();
-  const now      = new Date();
 
   // ── Blog articles ────────────────────────────────────────────────
   const articles: MetadataRoute.Sitemap = posts.map(post => ({
@@ -71,7 +74,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // ── Université pages ─────────────────────────────────────────────
   const universites: MetadataRoute.Sitemap = uniSlugs.map(slug => ({
     url:             `${SITE_URL}/universites/${slug}`,
-    lastModified:    now,
     changeFrequency: 'monthly',
     priority:        0.85,
   }));
@@ -79,7 +81,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // ── Ville pages ──────────────────────────────────────────────────
   const villes: MetadataRoute.Sitemap = citySlugs.map(slug => ({
     url:             `${SITE_URL}/villes/${slug}`,
-    lastModified:    now,
     changeFrequency: 'monthly',
     priority:        0.85,
   }));
@@ -88,7 +89,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // ── Homepage — priorité maximale ─────────────────────────────
     {
       url:             `${SITE_URL}/`,
-      lastModified:    now,
       changeFrequency: 'weekly',
       priority:        1.0,
     },
@@ -96,7 +96,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // ── Index blog — haute fréquence (nouveau contenu chaque semaine) ──
     {
       url:             `${SITE_URL}/blog`,
-      lastModified:    posts[0]?.updatedDate ? new Date(posts[0].updatedDate) : posts[0] ? new Date(posts[0].date) : now,
+      lastModified:    posts[0]?.updatedDate ? new Date(posts[0].updatedDate) : posts[0] ? new Date(posts[0].date) : undefined,
       changeFrequency: 'weekly',
       priority:        0.95,
     },
@@ -104,59 +104,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // ── Index universités & villes ──────────────────────────────
     {
       url:             `${SITE_URL}/universites`,
-      lastModified:    now,
       changeFrequency: 'monthly',
       priority:        0.9,
     },
     {
       url:             `${SITE_URL}/villes`,
-      lastModified:    now,
       changeFrequency: 'monthly',
       priority:        0.9,
     },
 
-    // ── Pays — pages piliers par nationalité ────────────────────
+    // ── Pays — hub + piliers par nationalité (lib/countries.ts) ─
     {
-      url:             `${SITE_URL}/pays/etudier-en-france-depuis-le-maroc`,
-      lastModified:    now,
-      changeFrequency: 'monthly',
-      priority:        0.95,
-    },
-    {
-      url:             `${SITE_URL}/pays/etudier-en-france-depuis-algerie`,
-      lastModified:    now,
-      changeFrequency: 'monthly',
-      priority:        0.95,
-    },
-    {
-      url:             `${SITE_URL}/pays/etudier-en-france-depuis-senegal`,
-      lastModified:    now,
-      changeFrequency: 'monthly',
-      priority:        0.95,
-    },
-    {
-      url:             `${SITE_URL}/pays/etudier-en-france-depuis-tunisie`,
-      lastModified:    now,
+      url:             `${SITE_URL}/pays`,
       changeFrequency: 'monthly',
       priority:        0.9,
     },
-    {
-      url:             `${SITE_URL}/pays/etudier-en-france-depuis-cote-ivoire`,
-      lastModified:    now,
-      changeFrequency: 'monthly',
+    ...COUNTRY_PILLARS.filter(c => c.path.startsWith('/pays/')).map(c => ({
+      url:             `${SITE_URL}${c.path}`,
+      changeFrequency: 'monthly' as const,
       priority:        0.9,
-    },
-    {
-      url:             `${SITE_URL}/pays/etudier-en-france-depuis-cameroun`,
-      lastModified:    now,
-      changeFrequency: 'monthly',
-      priority:        0.9,
-    },
+    })),
 
     // ── Simulateur budget — outil interactif ────────────────────
     {
       url:             `${SITE_URL}/simulateur`,
-      lastModified:    now,
       changeFrequency: 'monthly',
       priority:        0.9,
     },
@@ -164,7 +135,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // ── Calendrier Campus France — outil interactif ─────────────
     {
       url:             `${SITE_URL}/calendrier`,
-      lastModified:    now,
       changeFrequency: 'monthly',
       priority:        0.9,
     },
@@ -172,7 +142,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // ── Comparateur villes — outil interactif ───────────────────
     {
       url:             `${SITE_URL}/comparer`,
-      lastModified:    now,
       changeFrequency: 'monthly',
       priority:        0.9,
     },
@@ -180,7 +149,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // ── Checklist PDF — page conversion principale ───────────────
     {
       url:             `${SITE_URL}/checklist`,
-      lastModified:    now,
       changeFrequency: 'monthly',
       priority:        0.9,
     },
@@ -188,7 +156,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // ── Assistant IA — outil interactif ─────────────────────────
     {
       url:             `${SITE_URL}/assistant`,
-      lastModified:    now,
       changeFrequency: 'monthly',
       priority:        0.9,
     },
@@ -196,25 +163,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // ── Pages statiques ─────────────────────────────────────────
     {
       url:             `${SITE_URL}/a-propos`,
-      lastModified:    now,
       changeFrequency: 'monthly',
       priority:        0.8,
     },
     {
       url:             `${SITE_URL}/stats`,
-      lastModified:    now,
       changeFrequency: 'monthly',
       priority:        0.95,
     },
     {
       url:             `${SITE_URL}/partenaires`,
-      lastModified:    now,
       changeFrequency: 'monthly',
       priority:        0.5,
     },
     {
       url:             `${SITE_URL}/contact`,
-      lastModified:    now,
       changeFrequency: 'yearly',
       priority:        0.5,
     },
@@ -222,31 +185,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // ── Pages FAQ GEO ─────────────────────────────────────────
     {
       url:             `${SITE_URL}/faq/visa-etudiant-france`,
-      lastModified:    now,
       changeFrequency: 'monthly',
       priority:        0.95,
     },
     {
       url:             `${SITE_URL}/faq/logement-etudiant-france`,
-      lastModified:    now,
       changeFrequency: 'monthly',
       priority:        0.9,
     },
     {
       url:             `${SITE_URL}/faq/budget-etudiant-france`,
-      lastModified:    now,
       changeFrequency: 'monthly',
       priority:        0.9,
     },
     {
       url:             `${SITE_URL}/faq/campus-france`,
-      lastModified:    now,
       changeFrequency: 'monthly',
       priority:        0.95,
     },
     {
       url:             `${SITE_URL}/faq/arrivee-france-etudiant`,
-      lastModified:    now,
       changeFrequency: 'monthly',
       priority:        0.9,
     },

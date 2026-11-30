@@ -12,6 +12,7 @@ import ClusterLinks from '@/components/blog/ClusterLinks';
 import WaitlistCTA from '@/components/blog/WaitlistCTA';
 import KeyFacts from '@/components/blog/KeyFacts';
 import { notFound } from 'next/navigation';
+import { DEFAULT_OG_IMAGE, organizationRef } from '@/lib/seo';
 
 // Client-only components loaded dynamically
 const ReadingProgressBar = dynamic(() => import('@/components/blog/ReadingProgressBar'), { ssr: false });
@@ -46,7 +47,6 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       },
       twitter: {
         card: 'summary_large_image',
-        site: '@dalilistudy',
         title: fm.title,
         description: fm.description,
         images: [ogImageUrl],
@@ -103,14 +103,14 @@ export default async function ArticlePage({ params }: { params: { slug: string }
     description: fm.description,
     datePublished: fm.date,
     dateModified: fm.updatedDate ?? fm.date,
-    author: { '@type': 'Person', name: fm.author, url: siteUrl },
-    publisher: {
-      '@type': 'Organization',
-      name: 'Dalili',
-      logo: { '@type': 'ImageObject', url: `${siteUrl}/logo.png` },
-    },
+    // « Équipe Dalili » est une équipe, pas une personne : on référence l'entité Organization
+    // unique (lib/seo.ts). Un auteur nommé sera déclaré en Person quand le frontmatter le précisera.
+    author: /^(équipe )?dalili$/i.test(fm.author ?? '') || !fm.author
+      ? organizationRef
+      : { '@type': 'Person', name: fm.author },
+    publisher: organizationRef,
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${siteUrl}/blog/${params.slug}` },
-    image: fm.thumbnail ? `${siteUrl}${fm.thumbnail}` : `${siteUrl}/og-image.jpg`,
+    image: fm.thumbnail ? `${siteUrl}${fm.thumbnail}` : DEFAULT_OG_IMAGE.url,
   };
 
   const faqItems = extractFaqItems(mdxSource);

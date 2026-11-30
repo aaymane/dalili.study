@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import Link from 'next/link';
 import { PARTNER_KINDS, PARTNER_KIND_LABEL, PARTNER_LIMITS as L, isPartnerKind, partnerKindRgb, type PartnerKind } from '@/lib/partner-leads';
+import { track } from '@/lib/analytics';
 
 /** Sent by the « Pour qui » rows of the page: the form takes this type and the visitor lands on it. */
 export const PICK_KIND_EVENT = 'dalili:partner-kind';
@@ -99,6 +100,8 @@ export default function PartnerForm() {
       });
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (res.ok && json.ok) {
+        // Seul le type d'organisation (valeur d'une liste fermée) est transmis à GA4.
+        if (f.kind) track('partner_form_submit', { partner_kind: f.kind });
         setStatus('sent');
         return;
       }

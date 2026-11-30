@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import OpenAssistantButton from '@/components/OpenAssistantButton';
+import { DEFAULT_OG_IMAGE } from '@/lib/seo';
 
 const SITE_URL = 'https://dalili.study';
 
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/assistant`,
     siteName: 'Dalili',
     type: 'website',
-    images: [{ url: `${SITE_URL}/og-image.jpg`, width: 1200, height: 630 }],
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 
@@ -128,7 +129,7 @@ export default function AssistantPage() {
             {"Pose ta question sur le visa, le compte bloqué, la CAF, le TCF ou le logement — en français, en arabe ou en darija. L'assistant cherche dans nos guides vérifiés et te répond à partir de ce qu'il y trouve, avec les sources citées. Gratuit, sans inscription, disponible sur chaque page du site."}
           </p>
 
-          <OpenAssistantButton style={ctaButtonStyle}>
+          <OpenAssistantButton style={ctaButtonStyle} ctaLocation="assistant_hero">
             Ouvrir l&apos;assistant
           </OpenAssistantButton>
 
@@ -185,7 +186,7 @@ export default function AssistantPage() {
             <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 14, color: 'rgba(255,255,255,0.65)', lineHeight: 1.7, margin: '0 0 24px' }}>
               Gratuit, sans inscription, en français, arabe ou darija.
             </p>
-            <OpenAssistantButton style={ctaButtonStyle}>
+            <OpenAssistantButton style={ctaButtonStyle} ctaLocation="assistant_bottom">
               Ouvrir l&apos;assistant
             </OpenAssistantButton>
           </div>

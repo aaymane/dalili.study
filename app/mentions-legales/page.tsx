@@ -3,7 +3,10 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Mentions légales',
   description: 'Mentions légales de dalili.study',
-  robots: { index: false, follow: false },
+  // noindex volontaire, mais liens suivis (le footer global y est présent) ; canonical auto-référent
+  // (il héritait auparavant du canonical de l'accueil).
+  robots: { index: false, follow: true },
+  alternates: { canonical: '/mentions-legales' },
 };
 
 const styles = {

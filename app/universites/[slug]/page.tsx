@@ -12,6 +12,8 @@ import { extractFaqItems } from '@/lib/blog';
 import RelatedArticles from '@/components/blog/RelatedArticles';
 import { BLUR_DATA } from '@/lib/blur-data';
 import mdxComponents from '@/components/blog/MdxComponents';
+import { organizationRef } from '@/lib/seo';
+import { CITIES } from '@/lib/cities';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dalili.study';
 const ACCENT = '77,143,255';
@@ -126,6 +128,8 @@ function SectionLabel({ children, id }: { children: React.ReactNode; id?: string
 export default async function UniversityPage({ params }: { params: { slug: string } }) {
   const uni = getUniversity(params.slug);
   if (!uni) notFound();
+  // Guide de la ville de l'université (maillage université → ville, rendu côté serveur).
+  const cityGuide = Object.values(CITIES).find(c => c.name === uni.city) ?? null;
 
   // Load MDX long-form content if available
   const mdxPath = path.join(process.cwd(), 'content', 'universites', `${params.slug}.mdx`);
@@ -181,8 +185,8 @@ export default async function UniversityPage({ params }: { params: { slug: strin
     headline: `${uni.name} : guide complet étudiant étranger 2026`,
     description: UNI_SEO[params.slug]?.description ?? `Guide pour étudier à ${uni.name}`,
     image: `${SITE_URL}${uni.thumbnail}`,
-    author: { '@type': 'Organization', name: 'Dalili', url: SITE_URL },
-    publisher: { '@type': 'Organization', name: 'Dalili', url: SITE_URL },
+    author: organizationRef,
+    publisher: organizationRef,
     datePublished: '2026-01-01',
     dateModified: '2026-06-18',
     mainEntityOfPage: `${SITE_URL}/universites/${params.slug}`,
@@ -315,6 +319,14 @@ export default async function UniversityPage({ params }: { params: { slug: strin
           {/* ── Niveau de vie étudiant ── */}
           <section style={{ marginBottom: 56 }}>
             <SectionLabel id="niveau-de-vie">Niveau de vie étudiant à {uni.city}</SectionLabel>
+            {cityGuide && (
+              <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.875rem', color: 'rgba(255,255,255,0.85)', margin: '0 0 12px', lineHeight: 1.7 }}>
+                Logement, quartiers, transports et budget détaillé :{' '}
+                <Link href={`/villes/${cityGuide.slug}`} style={{ color: `rgb(${ACCENT})`, textDecoration: 'underline', textUnderlineOffset: 3 }}>
+                  guide pour étudier à {cityGuide.name}
+                </Link>
+              </p>
+            )}
             <div style={{ overflowX: 'auto', marginTop: 8 }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: 'var(--font-dm-sans)' }}>
                 <thead>

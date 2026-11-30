@@ -8,10 +8,12 @@ import { compileMDX } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
 import rehypeSlug from 'rehype-slug';
 import { getCity, getAllCitySlugs } from '@/lib/cities';
+import { existingPublicAsset } from '@/lib/public-assets';
 import { extractFaqItems } from '@/lib/blog';
 import RelatedArticles from '@/components/blog/RelatedArticles';
 import { BLUR_DATA } from '@/lib/blur-data';
 import mdxComponents from '@/components/blog/MdxComponents';
+import { DEFAULT_OG_IMAGE, organizationRef } from '@/lib/seo';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dalili.study';
 
@@ -109,7 +111,9 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       url: `${SITE_URL}/villes/${params.slug}`,
       siteName: 'Dalili',
       type: 'article',
-      images: [{ url: `${SITE_URL}${city.thumbnail}`, width: 1200, height: 675 }],
+      images: existingPublicAsset(city.thumbnail)
+        ? [{ url: `${SITE_URL}${city.thumbnail}`, width: 1200, height: 675 }]
+        : [DEFAULT_OG_IMAGE],
     },
   };
 }
@@ -125,6 +129,7 @@ function SectionLabel({ children, id }: { children: React.ReactNode; id?: string
 export default async function VillePage({ params }: { params: { slug: string } }) {
   const city = getCity(params.slug);
   if (!city) notFound();
+  const cover = existingPublicAsset(city.thumbnail);
 
   // Load MDX long-form content if it exists
   const mdxPath = path.join(process.cwd(), 'content', 'villes', `${params.slug}.mdx`);
@@ -171,9 +176,9 @@ export default async function VillePage({ params }: { params: { slug: string } }
     '@type': 'Article',
     headline: `Étudier à ${city.name} : guide complet étudiant étranger 2026`,
     description: CITY_SEO[params.slug]?.description ?? `Guide pour étudier à ${city.name}`,
-    image: `${SITE_URL}${city.thumbnail}`,
-    author: { '@type': 'Organization', name: 'Dalili', url: SITE_URL },
-    publisher: { '@type': 'Organization', name: 'Dalili', url: SITE_URL },
+    image: cover ? `${SITE_URL}${cover}` : DEFAULT_OG_IMAGE.url,
+    author: organizationRef,
+    publisher: organizationRef,
     datePublished: '2026-01-01',
     dateModified: '2026-06-18',
     mainEntityOfPage: `${SITE_URL}/villes/${params.slug}`,
@@ -227,7 +232,8 @@ export default async function VillePage({ params }: { params: { slug: string } }
 
             <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: '1.05rem', color: 'rgba(255,255,255,0.92)', lineHeight: 1.75, margin: '0 0 32px' }}>{city.tagline}</p>
 
-            {/* Cover thumbnail */}
+            {/* Cover thumbnail (masquée si la photo de la ville n'existe pas encore) */}
+            {cover && (
             <div style={{ position: 'relative', width: '100%', aspectRatio: '16/9', borderRadius: 16, overflow: 'hidden', border: '1px solid rgba(239,179,112,0.18)', boxShadow: '0 24px 80px rgba(0,0,0,0.55)' }}>
               <Image
                 src={city.thumbnail}
@@ -243,6 +249,7 @@ export default async function VillePage({ params }: { params: { slug: string } }
               />
               <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, transparent 60%, rgba(1,4,16,0.4) 100%)' }} />
             </div>
+            )}
           </div>
 
           {/* ── Sur cette page ── */}
@@ -463,7 +470,7 @@ export default async function VillePage({ params }: { params: { slug: string } }
                 Loyer, nourriture, transport, CAF — estimation personnalisée en 5 questions.
               </p>
             </div>
-            <Link href={`/simulateur`} style={{
+            <Link href={`/simulateur`} data-cta="simulateur" data-cta-location="ville" style={{
               display: 'inline-block', flexShrink: 0,
               padding: '13px 26px', borderRadius: 12,
               background: 'linear-gradient(135deg,#014DF8,#4d8fff)',

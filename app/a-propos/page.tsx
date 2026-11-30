@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import AboutJoinForm from '@/components/AboutJoinForm';
 import { getSiteStats } from '@/lib/data/site-stats';
+import { DEFAULT_OG_IMAGE } from '@/lib/seo';
 
 const SITE_URL = 'https://dalili.study';
 const { guidesCount, villesCount, paysNommesCount } = getSiteStats();
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/a-propos`,
     siteName: 'Dalili',
     type: 'website',
-    images: [{ url: `${SITE_URL}/og-image.jpg`, width: 1200, height: 630 }],
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 

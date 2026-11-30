@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import CalendrierOutil from '@/components/CalendrierOutil';
 import { PAYS_INFO, RENTREES } from '@/lib/calendrier-data';
+import { DEFAULT_OG_IMAGE, organizationRef } from '@/lib/seo';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dalili.study';
 const PAYS_COUNT = Object.keys(PAYS_INFO).length;
@@ -19,14 +20,13 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/calendrier`,
     siteName: 'Dalili',
     type: 'website',
-    images: [{ url: `${SITE_URL}/og-image.jpg`, width: 1200, height: 630, alt: 'Calendrier Campus France 2026 — Dalili' }],
+    images: [{ ...DEFAULT_OG_IMAGE, alt: 'Calendrier Campus France 2026 — Dalili' }],
   },
   twitter: {
     card: 'summary_large_image',
-    site: '@dalilistudy',
     title: 'Calendrier Campus France 2026 : quand faire quoi pour étudier en France ?',
     description: 'Génère ton planning personnalisé mois par mois pour préparer ton arrivée en France.',
-    images: [`${SITE_URL}/og-image.jpg`],
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 
@@ -49,7 +49,7 @@ const jsonLd = [
       'Outil interactif gratuit pour générer un calendrier personnalisé mois par mois pour préparer ton dossier Campus France et ton arrivée en France selon ton pays et ta rentrée.',
     url: `${SITE_URL}/calendrier`,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', availability: 'https://schema.org/InStock' },
-    author: { '@type': 'Organization', name: 'Dalili', url: SITE_URL },
+    author: organizationRef,
     dateModified: '2026-06-23',
     inLanguage: 'fr',
   },
@@ -164,7 +164,7 @@ export default function CalendrierPage() {
                 <div key={item.href} style={{ padding: 24, background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 16 }}>
                   <h3 style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.9rem', color: '#fff', margin: '0 0 8px' }}>{item.title}</h3>
                   <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.82rem', color: 'rgba(255,255,255,0.82)', margin: '0 0 16px', lineHeight: 1.6 }}>{item.desc}</p>
-                  <Link href={item.href} style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.65rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff', textDecoration: 'none' }}>
+                  <Link href={item.href} data-cta={item.href.replace(/^\//, '')} data-cta-location="calendrier_related" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.65rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff', textDecoration: 'none' }}>
                     {item.label}
                   </Link>
                 </div>

@@ -1,0 +1,83 @@
+# Backlog SEO / GEO / Growth — Dalili
+
+Mis à jour : 30/11/2026. Priorités : **P0** corrections critiques · **P1** fort impact · **P2** développement stratégique · **P3** expérimentations.
+Notation : Impact / Effort / Confiance sur 5. Score = I × C × (6 − E). Preuves détaillées : `SEO-AUDIT-VALIDATION.md`.
+
+## Top 15 — meilleur rapport impact / effort
+
+| Rang | ID | Action | P | I | E | C | Score | Sprint |
+|---|---|---|---|---|---|---|---|---|
+| 1 | SEO-001 | Corriger l'image OG des articles (dégradé Satori) + image OG par défaut + logo PNG | P0 | 4 | 1 | 5 | 100 | S1 |
+| 2 | TRK-001 | Événements de conversion GA4 (lead, activation, outils) via `lib/analytics.ts` | P0 | 5 | 2 | 5 | 100 | S1 |
+| 3 | SEO-002 | Entité unique : 1 Organization + 1 WebSite avec `@id`, références par `@id`, suppression SearchAction | P0 | 3 | 1 | 5 | 75 | S1 |
+| 4 | SEO-003 | Canonical : supprimer le canonical global hérité (pages légales) | P0 | 2 | 1 | 5 | 50 | S1 |
+| 5 | SEO-004 | Hub `/pays` + footer serveur avec liens de structure (pays, villes, universités, outils, FAQ) | P0 | 4 | 2 | 4 | 64 | S1 |
+| 6 | PERF-001 | Retirer le conteneur GTM vide (≈ 335 Ko JS) — *décision fondateur* | P1 | 3 | 1 | 4 | 60 | S1 (si validé) |
+| 7 | QA-001 | Script `scripts/seo-check.mjs` : statut, canonical, og:image, H1, JSON-LD, sitemap (local ou prod) | P1 | 3 | 2 | 5 | 60 | S1 |
+| 8 | CRO-001 | CTA contextuel vers l'assistant après l'intro des articles (composant MDX unique) + suivi `cta_click` | P1 | 5 | 2 | 4 | 80 | S2 (après 1-2 semaines de référence) |
+| 9 | SEO-005 | Titles/metas pilotés par le CTR : compte bloqué, Campus France SN/MA/TN/DZ (sous-intentions), carte vitale | P1 | 4 | 2 | 3 | 48 | S2 |
+| 10 | CNT-001 | Fraîcheur 2026-2027 : bourse Sénégal, calendrier Campus France, TCF 2027 (chiffres vérifiés sur sources officielles) | P1 | 4 | 3 | 4 | 48 | S2 |
+| 11 | LNK-001 | Maillage généré par les données : ville ↔ universités ↔ articles du cluster (via `lib/cities.ts`, `lib/universities.ts`) | P1 | 4 | 3 | 4 | 48 | S2-S3 |
+| 12 | PRD-001 | Réduire le taux de repli de l'assistant (≈ 40 %) : analyse des questions sans réponse → contenus/chunks manquants | P1 | 4 | 3 | 4 | 48 | S3 |
+| 13 | GEO-001 | Encadrés « réponse courte » (40-60 mots, chiffre + source + date) et tableaux HTML sur les 20 pages à trafic IA/AIO | P2 | 4 | 3 | 3 | 36 | S3 |
+| 14 | SEO-006 | Fusions ciblées + 301 sur cannibalisations **mesurées** (compte bloqué/Tunisie, médecine admission, CVEC) | P2 | 3 | 3 | 3 | 27 | S3-S4 |
+| 15 | LEG-001 | Consent Mode v2 + bandeau (CNIL) — *décision fondateur* | P1 | 3 | 2 | 4 | 48 | S2 |
+
+## Sprint 1 — détail des tâches (proposé, en attente de validation)
+
+### SEO-001 — Images de partage
+- **Problème** : articles → 500 ; autres pages → 404 (`/og-image.jpg` inexistant) ; `publisher.logo` → 404.
+- **Preuve** : `curl` prod 30/11 ; reproduction locale ; test isolé du correctif (PNG 25 Ko).
+- **URL** : 77 articles + ~20 pages. **Fichiers** : `app/blog/[slug]/opengraph-image.tsx` (1 ligne), `public/og-image.png` + `public/logo.png` (générés une fois à partir du logo SVG / du gabarit OG existant), constante `DEFAULT_OG_IMAGE` dans un nouveau `lib/seo.ts` qui remplace les 18 occurrences codées en dur.
+- **Risques** : faibles (aucune URL ne change). **Rollback** : revert du commit.
+- **Acceptation** : 100 % des og:image du sitemap en 200 `image/png` ; débogueur de partage Facebook/LinkedIn OK sur 3 URL ; GSC « Valider la correction » sur le motif 5xx.
+- **KPI** : erreurs 5xx GSC = 0 ; sessions Organic Social / Referral (WhatsApp, Facebook).
+
+### TRK-001 — Mesure des conversions
+- **Problème** : 0 événement clé ; inscriptions et outils invisibles dans GA4.
+- **Fichiers** : `lib/analytics.ts` (nouveau, absorbe `lib/assistant/track.ts`), 8 composants listés dans `ANALYTICS-TRACKING.md`.
+- **Dépendances** : déclaration des événements clés dans GA4 Admin (action fondateur ou autorisation explicite).
+- **Risques** : double comptage (évité : émission après succès serveur, un seul point d'émission) ; fuite de PII (évitée : paramètres typés sans champ libre).
+- **Tests** : DebugView, test négatif (erreur API), inspection réseau `collect`.
+- **KPI** : événements clés / semaine ; taux de conversion organique ; conversion par cluster.
+
+### SEO-002 — Entité et données structurées
+- **Fichiers** : `app/layout.tsx` (Organization enrichie : `@id`, logo PNG, `sameAs` **vérifiés uniquement**), `app/page.tsx` (suppression des doublons), `app/blog/[slug]/page.tsx`, `app/villes/[slug]/page.tsx`, `app/universites/[slug]/page.tsx`, outils (`author/publisher: { '@id': … }`).
+- **Acceptation** : Rich Results Test et validateur Schema.org sans erreur ; 1 seul nœud Organization/WebSite par page.
+
+### SEO-003 — Canonical
+- **Fichier** : `app/layout.tsx` (retirer `alternates.canonical` et `openGraph.url` globaux) ; vérifier que toutes les pages indexables déclarent le leur (c'est le cas au 30/11).
+- **Acceptation** : `seo-check` = 0 canonical non auto-référent sur les pages indexables.
+
+### SEO-004 — Hub `/pays` et liens de structure
+- **Fichiers** : `app/pays/page.tsx` (nouveau, Server Component, données de `lib/content/api.ts`), `components/Footer.jsx` (colonnes Pays / Villes & universités / Outils / Guides), `app/blog/layout.tsx` (supprimer le `Navbar` en double et le `ssr:false` du footer), `app/sitemap.ts` (+ `/pays`).
+- **Risques** : rendu visuel du footer (vérification mobile + desktop dans Chrome) ; hydratation.
+- **Acceptation** : `/pays` 200, indexable, dans le sitemap ; liens pays présents dans le HTML serveur des articles ; aucun doublon de navigation.
+- **KPI** : liens internes entrants des 6 piliers ; indexation `/pays/*`, `/villes` (GSC, 4-8 semaines).
+
+### PERF-001 — GTM vide (si validé)
+- **Fichier** : `app/layout.tsx` (retirer `<GoogleTagManager>` et l'iframe noscript).
+- **Acceptation** : plus de requête `gtm.js` ; GA4 toujours actif (Temps réel).
+
+### QA-001 — Contrôle SEO automatisé
+- **Fichier** : `scripts/seo-check.mjs` + script npm `seo:check`. Lit le sitemap d'une base URL, contrôle statut, canonical, og:image (HEAD), H1 unique, JSON-LD parsable, nombre d'Organization. Sortie non nulle en cas de régression.
+- **Suite** : intégration GitHub Actions sur les déploiements de préproduction Vercel (sprint 3).
+
+### Hygiène (inclus, risque nul)
+- Supprimer `public/robots.txt` et `public/sitemap.xml` (obsolètes, masqués par `app/`).
+- `app/sitemap.ts` : ne plus déclarer `lastModified: now` pour les pages sans date fiable.
+
+## Backlog P1-P3 (après sprint 1)
+| ID | Action | P | Sprint |
+|---|---|---|---|
+| CRO-002 | `/checklist` : bouton au-dessus de la ligne de flottaison sur mobile, mesure (11 % d'engagement) | P1 | S2 |
+| CNT-002 | Hub `/villes` : H1 descriptif, tableau comparatif coût/loyer/CROUS servi en HTML | P1 | S2 |
+| BUG-001 | Vérifier les parcours calendrier (0 lead depuis juillet) et comparateur (0 depuis juin) sur un environnement de test **sans écrire en production** | P1 | S2 |
+| GEO-002 | Auteurs réels + page À propos (méthode de vérification, fondateurs) | P2 | S3 |
+| GEO-003 | Benchmark IA mensuel (30 requêtes, navigation privée) + suivi des sources IA dans GA4 | P2 | S2 |
+| DATA-001 | `/stats` → baromètre trimestriel (questions agrégées par pays, coûts) | P2 | S4+ |
+| PRD-002 | Comparateur comptes bloqués / AVI (données sourcées, neutre) | P2 | S4+ |
+| PRD-003 | Calendrier Campus France par pays (refonte de `/calendrier` en pages pays) | P2 | S3 |
+| AUTH-001 | Programme partenaires (associations étudiantes, Instituts français, universités) | P2 | continu |
+| INTL-001 | Pilote arabe sur 3 piliers (`/ar/`, hreflang) | P3 | S6+ |
+| AUTO-001 | Rapports automatisés Search Console API / GA4 Data API (accès en lecture, à valider) | P3 | S4 |

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { REGULATORY_FIGURES, getTierAt, formatTierValue, describeAdjacentTier } from '@/lib/data/regulatory-figures';
+import { DEFAULT_OG_IMAGE, organizationRef } from '@/lib/seo';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dalili.study';
 
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/stats`,
     siteName: 'Dalili',
     type: 'website',
-    images: [{ url: `${SITE_URL}/og-image.jpg`, width: 1200, height: 630 }],
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 
@@ -32,7 +33,7 @@ const datasetSchema = {
   name: 'Statistiques études en France pour étudiants étrangers 2026',
   description: 'Données vérifiées sur le visa étudiant, le budget, le logement et les frais de scolarité pour les étudiants étrangers en France',
   url: `${SITE_URL}/stats`,
-  creator: { '@type': 'Organization', name: 'Dalili', url: SITE_URL },
+  creator: organizationRef,
   // Points at the site's own IP notice ("propriété exclusive de DALILI, toute
   // reproduction sans autorisation écrite est interdite") rather than a
   // Creative Commons grant — CC-BY would contradict that all-rights-reserved

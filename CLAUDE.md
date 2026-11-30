@@ -393,3 +393,35 @@ Prefer quality over quantity.
 Prefer maintainability over shortcuts.
 
 Always leave the codebase better than you found it.
+---
+
+# SEO / GEO / Growth — mémoire opérationnelle
+
+Documentation vivante : `docs/seo/` (lire `SEO-BACKLOG.md` et `SEO-CHANGELOG.md` avant toute tâche SEO).
+
+- `SEO-AUDIT-VALIDATION.md` — constats vérifiés et causes exactes dans le code
+- `SEO-BACKLOG.md` / `SEO-ROADMAP.md` — priorités P0-P3, sprints, paliers de croissance
+- `SEO-KEYWORD-MAPPING.md` — une intention = une URL (vérifier avant de créer une page)
+- `ANALYTICS-TRACKING.md` — plan de mesure GA4 (aucune donnée personnelle vers GA4)
+- `GEO-STRATEGY.md`, `CONTENT-STRATEGY.md`, `GROWTH-STRATEGY.md`, `SEO-CHANGELOG.md`
+
+## Données privées
+- Exports GSC / GA4 / Semrush, classeur d'audit et rapports : `/.seo-private/` (ignoré par Git). Ne jamais les déplacer dans le dépôt suivi ni les publier.
+- Python d'analyse : `/.seo-private/.venv/bin/python -I` (pandas, openpyxl).
+- Supabase de production (`dalili.web`) : lecture d'agrégats uniquement, jamais d'emails ni de contenu de question dans les documents.
+- Un seul projet Supabase applicatif existe (`dalili.web`) : `npm run dev` avec `.env.local` vise vraisemblablement la production (base + envoi d'emails Resend). Ne pas soumettre de formulaires en local sans environnement de test. Ne jamais lire `.env.local`.
+
+## Commandes réelles
+`npm run dev` · `npm run build` · `npm run lint` · `npx tsc --noEmit` (pas de script dédié) · `npx tsx scripts/check-content.ts` (API de contenu, chiffres) · `npx tsx scripts/check-assistant.ts` (briques déterministes de l'assistant, voir l'en-tête pour les variables) · Playwright installé, aucune suite.
+
+## Sources de vérité
+Chiffres réglementaires (montants, plafonds) : `lib/data/regulatory-figures.ts` — à mettre à jour et à citer plutôt que de recopier un montant dans un article. Clusters éditoriaux : `CLUSTER_MAP` dans `lib/blog.ts`. Pays : `lib/content/api.ts › buildCountries()`.
+
+## Règles de déploiement
+Pas de `git push` ni de déploiement Vercel sans validation explicite. Branche dédiée par sprint (`seo/sprint-N-…`). Aucune modification des propriétés GA4 / Search Console sans validation.
+
+## Identifiants techniques
+GA4 `G-95T08PB2MV` (propriété 544258092) · GTM `GTM-WTNNC952` (vide au 30/11/2026) · GSC `sc-domain:dalili.study`.
+
+## Graphify
+La CLI `graphify` n'est pas installée sur ce poste et `graphify-out/GRAPH_REPORT.md` date du 06/08/2026 (périmé). En attendant, exploration ciblée avec grep/find.
