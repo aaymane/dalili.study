@@ -3,8 +3,7 @@ import ClientHomePage from '@/components/ClientHomePage';
 import { FAQ_ITEMS } from '@/lib/faq-data';
 import { getAllPosts } from '@/lib/blog';
 import { getSiteStats } from '@/lib/data/site-stats';
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dalili.study';
+import { DEFAULT_OPEN_GRAPH } from '@/lib/seo';
 
 // Self-referencing canonical with trailing slash — GSC was reporting
 // "Duplicate, Google chose different canonical" partly because the root
@@ -14,6 +13,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/',
   },
+  openGraph: { ...DEFAULT_OPEN_GRAPH, url: '/' },
 };
 
 // Rendered server-side → appears in initial HTML → Google indexes it immediately
@@ -27,29 +27,9 @@ const faqSchema = {
   })),
 };
 
-const websiteSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'Dalili',
-  alternateName: 'Dalili Study',
-  url: SITE_URL,
-  description: 'Guide complet pour les étudiants internationaux en France — visa, logement, universités, villes.',
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: { '@type': 'EntryPoint', urlTemplate: `${SITE_URL}/blog?q={search_term_string}` },
-    'query-input': 'required name=search_term_string',
-  },
-};
-
-const orgSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'Dalili',
-  url: SITE_URL,
-  logo: `${SITE_URL}/icon.svg`,
-  description: 'Guide et plateforme pour les étudiants internationaux en France',
-  sameAs: [],
-};
+// WebSite et Organization sont déclarés une seule fois dans app/layout.tsx (lib/seo.ts).
+// L'ancienne SearchAction pointait vers /blog?q=, qui n'est pas géré (et Google a retiré
+// la « sitelinks search box » en 2024) : supprimée.
 
 export default function Home() {
   const { guidesCount, universitesCount, villesCount } = getSiteStats();
@@ -61,14 +41,6 @@ export default function Home() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

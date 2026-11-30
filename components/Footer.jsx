@@ -46,7 +46,8 @@ function MarqueeRow({ items, reverse = false, speed = 40 }) {
   );
 }
 
-export default function Footer() {
+// `children` : navigation rendue côté serveur (components/SiteFooter.tsx), insérée sous le bandeau.
+export default function Footer({ children }) {
   return (
     <footer style={{
       position: 'relative',
@@ -59,6 +60,8 @@ export default function Footer() {
         <MarqueeRow items={ROW1_ITEMS} reverse={false} speed={35} />
         <MarqueeRow items={ROW2_ITEMS} reverse={true}  speed={28} />
       </div>
+
+      {children}
 
       {/* Divider */}
       <div style={{

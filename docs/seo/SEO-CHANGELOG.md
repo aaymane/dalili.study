@@ -23,3 +23,14 @@ Chaque entrée : date · ID backlog · fichiers · URL concernées · état avan
 | og:image valides | ≈ 1 page (checklist) |
 | Événements clés GA4 | 0 |
 | Inscriptions (Supabase, nov.) | 15 |
+
+## 2026-11-30 — Sprint 1 (branche `seo/sprint-1-fondations`, non déployé)
+**Contrôle `node scripts/seo-check.mjs`** — prod avant : 1/133 pages conformes, 97 og:image en erreur (77×500, 20×404), 47 twitter:title hérités de l'accueil, 4 orphelines, 35 faiblement liées. Build local après : **133/133 conformes, 107/107 og:image valides, 0 orpheline** ; piliers pays et villes : de 0–2 à 132 liens entrants (HTML serveur). Titles/metas existants inchangés (sauf `/pays`, nouvelle page).
+- SEO-001 : dégradé Satori corrigé (`app/blog/[slug]/opengraph-image.tsx`) ; `public/og-image.png` + `public/logo.png` générés (`scripts/generate-brand-images.mjs`) ; constantes dans `lib/seo.ts` ; image Caen manquante → repli (`lib/public-assets.ts`).
+- SEO-002 : Organization/WebSite uniques avec `@id` ; auteur « Équipe Dalili » = Organization ; SearchAction et profils inexistants (facebook.com/dalili.guide, @dalilistudy) retirés.
+- SEO-003 : canonical/og:url globaux supprimés ; pages légales noindex,follow + canonical auto-référent ; twitter:* hérités de chaque openGraph.
+- SEO-004 : `/pays` (hub), `components/SiteFooter.tsx` (liens serveur), Navbar en double et footer `ssr:false` du blog retirés, lien pilier dans `ClusterLinks`, lien université → ville, sitemap sans lastmod fictif.
+- PERF-001 : GTM-WTNNC952 retiré du code (conteneur publié v1 vide : 0 balise/déclencheur/règle ; conteneur distant conservé).
+- TRK-001 : `lib/analytics.ts` + `components/AnalyticsListener.tsx` ; 7 des 10 événements testés dans Chrome (API simulées) : assistant_open/first_question/question/fallback, waitlist_signup, checklist_download, cta_click ; aucune PII dans les hits `g/collect`.
+- Tests : tsc OK, lint OK, build OK, seo-check OK, visuel desktop + mobile 390 px (article, /pays, footer, /villes, Caen).
+- **Risques / à faire** : 2ᵉ destination GA4 `G-PFWTW8EYTE` configurée dans la balise Google (hors code) — à identifier ; collecte auto des données utilisateur à vérifier ; consentement CNIL absent ; tests restants : simulateur, calendrier, comparateur, partenaires, DebugView ; universités à 2 liens entrants.

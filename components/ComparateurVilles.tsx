@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { CITIES } from '@/lib/cities';
 import { getScores, recommander, totalScore } from '@/lib/comparer-scores';
 import type { CityScores } from '@/lib/comparer-scores';
+import { track, trackToolStart } from '@/lib/analytics';
 
 // ── Config ───────────────────────────────────────────────────────────────
 
@@ -147,6 +148,7 @@ export default function ComparateurVilles({ initialSlugs = [] }: { initialSlugs?
   }, [selected]);
 
   function toggleCity(slug: string) {
+    trackToolStart('comparateur');
     setSelected(prev => {
       if (prev.includes(slug)) return prev.filter(s => s !== slug);
       if (prev.length >= 3) return prev;
@@ -157,6 +159,7 @@ export default function ComparateurVilles({ initialSlugs = [] }: { initialSlugs?
 
   function handleCompare() {
     if (selected.length < 2) return;
+    track('simulator_complete', { tool: 'comparateur' });
     start(() => setShowing(true));
     setTimeout(() => {
       document.getElementById('comparer-result')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -178,6 +181,7 @@ export default function ComparateurVilles({ initialSlugs = [] }: { initialSlugs?
       const data = await response.json();
       console.log('🔵 Réponse API comparer:', JSON.stringify(data));
       if (response.ok && data.ok) {
+        track('waitlist_signup', { source: 'comparateur' });
         setSent(true);
       } else {
         console.error('[Comparer] Erreur API:', data);
@@ -619,7 +623,7 @@ export default function ComparateurVilles({ initialSlugs = [] }: { initialSlugs?
                   Guide complet {recoCity.name}
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
                 </Link>
-                <Link href="/simulateur" style={{
+                <Link href="/simulateur" data-cta="simulateur" data-cta-location="comparateur_result" style={{
                   display: 'inline-flex', alignItems: 'center', gap: 7,
                   padding: '11px 22px',
                   background: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.7)',
@@ -630,7 +634,7 @@ export default function ComparateurVilles({ initialSlugs = [] }: { initialSlugs?
                 }}>
                   Calculer mon budget →
                 </Link>
-                <Link href="/calendrier" style={{
+                <Link href="/calendrier" data-cta="calendrier" data-cta-location="comparateur_result" style={{
                   display: 'inline-flex', alignItems: 'center', gap: 7,
                   padding: '11px 22px',
                   background: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.7)',

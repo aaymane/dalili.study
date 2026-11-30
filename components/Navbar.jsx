@@ -122,6 +122,8 @@ export default function Navbar() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexShrink: 0 }}>
           <Link
             href={CHECKLIST_LINK.href}
+            data-cta="checklist"
+            data-cta-location="nav"
             className="nav-checklist-desktop"
             style={{
               display: 'inline-flex', alignItems: 'center', gap: 6,
@@ -153,6 +155,8 @@ export default function Navbar() {
 
           <a
             href={ctaHref}
+            data-cta="waitlist"
+            data-cta-location="nav"
             className="nav-cta-desktop"
             style={{
               display: 'inline-flex', alignItems: 'center',
@@ -269,6 +273,8 @@ export default function Navbar() {
         {/* Checklist mobile link */}
         <Link
           href={CHECKLIST_LINK.href}
+          data-cta="checklist"
+          data-cta-location="nav_mobile"
           onClick={() => setIsOpen(false)}
           style={{
             fontFamily: 'var(--font-dm-sans)',
@@ -295,6 +301,8 @@ export default function Navbar() {
         }}>
           <a
             href={ctaHref}
+            data-cta="waitlist"
+            data-cta-location="nav_mobile"
             onClick={() => setIsOpen(false)}
             style={{
               display: 'block', textAlign: 'center',

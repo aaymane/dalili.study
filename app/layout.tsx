@@ -1,14 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import { Montserrat, Bebas_Neue, DM_Sans } from "next/font/google";
-import { GoogleTagManager, GoogleAnalytics } from "@next/third-parties/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import StarCanvas from "@/components/StarCanvas";
 import AssistantWidget from "@/components/AssistantWidget";
 import PublicOnly from "@/components/PublicOnly";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://dalili.study";
+import SiteFooter from "@/components/SiteFooter";
+import AnalyticsListener from "@/components/AnalyticsListener";
+import { SITE_URL, DEFAULT_OPEN_GRAPH, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -67,9 +68,6 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true },
   },
-  alternates: {
-    canonical: SITE_URL,
-  },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "6051ba04f9f38498",
   },
@@ -83,31 +81,13 @@ export const metadata: Metadata = {
     ],
     shortcut: '/favicon.ico',
   },
-  openGraph: {
-    title: "Dalili — Guide des étudiants internationaux en France",
-    description:
-      "L'application qui accompagne les étudiants internationaux à chaque étape de leur aventure en France.",
-    url: SITE_URL,
-    siteName: "Dalili",
-    locale: "fr_FR",
-    type: "website",
-    images: [
-      {
-        url: `${SITE_URL}/og-image.jpg`,
-        width: 1200,
-        height: 630,
-        alt: "Dalili — Guide des étudiants internationaux en France",
-      },
-    ],
-  },
+  // Valeurs par défaut : chaque page indexable déclare ses propres title/description/url/canonical.
+  // Pas d'og:url ni de canonical global (ils faisaient pointer les pages sans surcharge vers l'accueil).
+  openGraph: { ...DEFAULT_OPEN_GRAPH },
+  // Uniquement le type de carte : Next.js complète twitter:title/description/image à partir
+  // de l'openGraph de chaque page. (@dalilistudy n'existe pas : retiré.)
   twitter: {
     card: "summary_large_image",
-    site: "@dalilistudy",
-    creator: "@dalilistudy",
-    title: "Dalili — Guide des étudiants internationaux en France",
-    description:
-      "L'application qui accompagne les étudiants internationaux à chaque étape de leur aventure en France.",
-    images: [`${SITE_URL}/og-image.jpg`],
   },
 };
 
@@ -128,78 +108,32 @@ export default function RootLayout({
         <style dangerouslySetInnerHTML={{ __html: `*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:auto!important}body{background:#010510;color:#fff;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}` }} />
       </head>
       <body className="bg-[#010510] text-white antialiased overflow-x-hidden">
-        {/* Google Tag Manager (noscript) — must be the first thing in body */}
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-WTNNC952"
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          />
-        </noscript>
         {/* Skip to main content — screen readers & keyboard users */}
         <a href="#main-content" className="skip-link">
           Aller au contenu principal
         </a>
+        {/* Entité Dalili — déclarée une seule fois pour tout le site (lib/seo.ts) */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd()) }}
+        />
         {/* Fixed background — mounted once, shared across all pages, zero re-init cost */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            "name": "Dalili",
-            "alternateName": "Dalili Study",
-            "url": "https://dalili.study",
-            "potentialAction": {
-              "@type": "SearchAction",
-              "target": {
-                "@type": "EntryPoint",
-                "urlTemplate": "https://dalili.study/blog?q={search_term_string}"
-              },
-              "query-input": "required name=search_term_string"
-            }
-          }) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            "name": "Dalili",
-            "alternateName": "dalili.study",
-            "description": "Guide de référence pour les étudiants internationaux souhaitant étudier en France. Visa, Campus France, logement, CAF, banque — tout documenté sur sources officielles.",
-            "url": "https://dalili.study",
-            "logo": "https://dalili.study/images/logo-dalili.svg",
-            "foundingDate": "2025",
-            "areaServed": ["Maroc", "Algérie", "Tunisie", "Sénégal", "Côte d'Ivoire", "Cameroun"],
-            "knowsAbout": [
-              "Visa étudiant France",
-              "Campus France CEF",
-              "Logement étudiant CROUS France",
-              "CAF étudiant étranger",
-              "Compte bancaire étudiant France",
-              "TCF DELF préparation",
-              "OFII validation visa étudiant",
-              "Sécurité sociale étudiante France",
-              "Assistant IA multilingue français arabe darija"
-            ],
-            "sameAs": [
-              "https://www.facebook.com/dalili.guide",
-              "https://twitter.com/dalilistudy"
-            ]
-          }) }}
-        />
         <StarCanvas />
         <PublicOnly>
           <Navbar />
         </PublicOnly>
         {children}
         <PublicOnly>
+          <SiteFooter />
           <AssistantWidget />
         </PublicOnly>
+        <AnalyticsListener />
         <SpeedInsights />
       </body>
-      <GoogleTagManager gtmId="GTM-WTNNC952" />
       <GoogleAnalytics gaId="G-95T08PB2MV" />
     </html>
   );

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { CITY_SCORES } from '@/lib/comparer-scores';
+import { DEFAULT_OG_IMAGE, organizationRef } from '@/lib/seo';
 
 const ComparateurVilles = dynamic(() => import('@/components/ComparateurVilles'), { ssr: false });
 
@@ -20,14 +21,13 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/comparer`,
     siteName: 'Dalili',
     type: 'website',
-    images: [{ url: `${SITE_URL}/og-image.jpg`, width: 1200, height: 630, alt: 'Comparateur villes étudiantes France 2026 — Dalili' }],
+    images: [{ ...DEFAULT_OG_IMAGE, alt: 'Comparateur villes étudiantes France 2026 — Dalili' }],
   },
   twitter: {
     card: 'summary_large_image',
-    site: '@dalilistudy',
     title: 'Comparer les villes étudiantes en France 2026 | Dalili',
     description: `Compare ${VILLES_COUNT} villes françaises sur le budget, l'emploi, la communauté et la qualité de vie. Recommandation automatique.`,
-    images: [`${SITE_URL}/og-image.jpg`],
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 
@@ -50,7 +50,7 @@ const jsonLd = [
       'Outil interactif pour comparer 2 ou 3 villes étudiantes françaises selon le budget, les universités présentes, les opportunités d\'emploi, la qualité de vie, les transports et la communauté maghrébine et africaine.',
     url: `${SITE_URL}/comparer`,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', availability: 'https://schema.org/InStock' },
-    author: { '@type': 'Organization', name: 'Dalili', url: SITE_URL },
+    author: organizationRef,
     dateModified: '2026-06-23',
     inLanguage: 'fr',
   },
@@ -149,7 +149,7 @@ export default function ComparerPage() {
                 <div key={item.href} style={{ padding: 24, background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 16 }}>
                   <h3 style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.9rem', color: '#fff', margin: '0 0 8px' }}>{item.title}</h3>
                   <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.82rem', color: 'rgba(255,255,255,0.82)', margin: '0 0 16px', lineHeight: 1.6 }}>{item.desc}</p>
-                  <Link href={item.href} style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.65rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff', textDecoration: 'none' }}>
+                  <Link href={item.href} data-cta={item.href.replace(/^\//, '')} data-cta-location="comparer_related" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.65rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff', textDecoration: 'none' }}>
                     {item.label}
                   </Link>
                 </div>

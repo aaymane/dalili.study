@@ -3,7 +3,10 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Confidentialité',
   description: 'Politique de confidentialité de dalili.study — RGPD',
-  robots: { index: false, follow: false },
+  // noindex volontaire, mais liens suivis (le footer global y est présent) ; canonical auto-référent
+  // (il héritait auparavant du canonical de l'accueil).
+  robots: { index: false, follow: true },
+  alternates: { canonical: '/confidentialite' },
 };
 
 const styles = {

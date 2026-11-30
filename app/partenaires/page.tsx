@@ -7,6 +7,7 @@ import PartnerKinds from '@/components/partners/PartnerKinds';
 import { getSiteStats } from '@/lib/data/site-stats';
 
 import styles from './partenaires.module.css';
+import { DEFAULT_OG_IMAGE } from '@/lib/seo';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dalili.study';
 const PAGE_URL = `${SITE_URL}/partenaires`;
@@ -27,13 +28,13 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     siteName: 'Dalili',
     type: 'website',
-    images: [{ url: `${SITE_URL}/og-image.jpg`, width: 1200, height: 630 }],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${TITLE} | Dalili`,
     description: DESCRIPTION,
-    images: [`${SITE_URL}/og-image.jpg`],
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 

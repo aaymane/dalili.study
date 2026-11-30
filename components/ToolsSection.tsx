@@ -235,6 +235,8 @@ export default function ToolsSection() {
                 {/* CTA */}
                 <Link
                   href={tool.href}
+                  data-cta={tool.href.slice(1)}
+                  data-cta-location="home_tools"
                   style={{
                     display:      'inline-flex',
                     alignItems:   'center',

@@ -16,11 +16,22 @@ interface Props {
   children: React.ReactNode;
   className?: string;
   style?: React.CSSProperties;
+  /** Identifiant du CTA pour l'événement GA4 cta_click (cf. components/AnalyticsListener.tsx). */
+  ctaId?: string;
+  /** Emplacement du CTA (ex. « hero », « article_intro »). */
+  ctaLocation?: string;
 }
 
-export default function OpenAssistantButton({ children, className, style }: Props) {
+export default function OpenAssistantButton({ children, className, style, ctaId = 'open_assistant', ctaLocation }: Props) {
   return (
-    <button type="button" onClick={openAssistant} className={className} style={style}>
+    <button
+      type="button"
+      onClick={openAssistant}
+      className={className}
+      style={style}
+      data-cta={ctaId}
+      {...(ctaLocation ? { 'data-cta-location': ctaLocation } : {})}
+    >
       {children}
     </button>
   );

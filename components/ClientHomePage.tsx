@@ -61,7 +61,6 @@ const ToolsSection          = dynamic(() => import('./ToolsSection'));
 const FAQSection            = dynamic(() => import('./FAQSection'));
 const BlogPreviewSection    = dynamic(() => import('./BlogPreviewSection'));
 const EmailCapture          = dynamic(() => import('./EmailCapture'));
-const Footer          = dynamic(() => import('./Footer'));
 
 interface HomePageProps {
   guidesCount: number;
@@ -166,7 +165,7 @@ export default function ClientHomePage({ guidesCount, universitesCount, villesCo
           </div>
         </main>
 
-        <Footer />
+        {/* Footer : fourni par app/layout.tsx (SiteFooter, rendu côté serveur) */}
       </LenisProvider>
     </>
   );

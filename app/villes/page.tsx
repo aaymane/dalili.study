@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CITIES } from '@/lib/cities';
 import SearchableVillesGrid from '@/components/villes/SearchableVillesGrid';
+import { existingPublicAsset } from '@/lib/public-assets';
+import { DEFAULT_OG_IMAGE } from '@/lib/seo';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dalili.study';
 const VILLES_COUNT = Object.keys(CITIES).length;
@@ -14,7 +16,7 @@ export const metadata: Metadata = {
     title: `${VILLES_COUNT} villes universitaires en France pour étudiants étrangers | Dalili`,
     description: 'Paris, Lyon, Bordeaux, Toulouse, Nice, Rennes, Grenoble, Clermont-Ferrand, Dijon — comparez toutes les villes avant de choisir.',
     url: `${SITE_URL}/villes`, siteName: 'Dalili', type: 'website',
-    images: [{ url: `${SITE_URL}/og-image.jpg`, width: 1200, height: 630 }],
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 
@@ -30,7 +32,8 @@ const jsonLd = {
 const ACCENT = { rgb: '239,179,112', hex: '#EFB370' };
 
 export default function VillesPage() {
-  const cities = Object.values(CITIES);
+  // Vignette vidée si la photo n'existe pas dans /public (la carte affiche alors un fond neutre).
+  const cities = Object.values(CITIES).map(c => ({ ...c, thumbnail: existingPublicAsset(c.thumbnail) ?? '' }));
 
   return (
     <>

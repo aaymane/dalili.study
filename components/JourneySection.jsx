@@ -308,7 +308,7 @@ export default function JourneySection() {
               </motion.div>
 
               {/* ── Step card ── */}
-              <Link href={step.href} style={{ textDecoration: 'none', color: 'inherit', display: 'block', width: isMobile ? '100%' : 'calc(100% - 16px)', margin: isMobile ? 0 : '0 8px' }}>
+              <Link href={step.href} data-cta={step.href.replace(/^\//, '') || 'home'} data-cta-location="home_journey" style={{ textDecoration: 'none', color: 'inherit', display: 'block', width: isMobile ? '100%' : 'calc(100% - 16px)', margin: isMobile ? 0 : '0 8px' }}>
               <motion.div
                 whileHover={{
                   borderColor: `rgba(${step.accentRgb},0.65)`,

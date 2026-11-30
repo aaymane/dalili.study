@@ -8,6 +8,7 @@ import {
   type CalendrierStep,
   type Urgence,
 } from '@/lib/calendrier-data';
+import { track, trackToolStart } from '@/lib/analytics';
 
 // ── Professional SVG icons ────────────────────────────────────────────────
 
@@ -201,6 +202,8 @@ export default function CalendrierOutil() {
 
   function handleGenerate() {
     if (!canGenerate) return;
+    trackToolStart('calendrier');
+    track('simulator_complete', { tool: 'calendrier' });
     const generated = genererCalendrier(pays, rentree);
     start(() => setSteps(generated));
     setTimeout(() => {
@@ -223,6 +226,7 @@ export default function CalendrierOutil() {
       const data = await response.json();
       console.log('🔵 Réponse API calendrier:', JSON.stringify(data));
       if (response.ok && data.ok) {
+        track('waitlist_signup', { source: 'calendrier' });
         setSent(true);
       } else {
         console.error('[Calendrier] Erreur API:', data);
@@ -275,7 +279,7 @@ export default function CalendrierOutil() {
             {PAYS_LIST.map(p => (
               <button
                 key={p.slug}
-                onClick={() => setPays(p.slug)}
+                onClick={() => { trackToolStart('calendrier'); setPays(p.slug); }}
                 style={{
                   display:      'flex',
                   alignItems:   'center',
@@ -313,7 +317,7 @@ export default function CalendrierOutil() {
             {RENTREE_LIST.map(r => (
               <button
                 key={r.slug}
-                onClick={() => setRentree(r.slug)}
+                onClick={() => { trackToolStart('calendrier'); setRentree(r.slug); }}
                 style={{
                   padding:      '12px 20px',
                   background:    rentree === r.slug ? 'rgba(1,77,248,0.14)' : 'rgba(255,255,255,0.03)',

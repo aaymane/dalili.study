@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Plane, Home, ClipboardList, CreditCard, Banknote, BookOpen, MapPin } from 'lucide-react';
 import DownloadBtn from '@/components/checklist/DownloadBtn';
 import { REGULATORY_FIGURES, getTierAt, formatTierValue } from '@/lib/data/regulatory-figures';
+import { organizationRef } from '@/lib/seo';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dalili.study';
 const cvecNow = getTierAt(REGULATORY_FIGURES.cvec);
@@ -22,7 +23,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    site: '@dalilistudy',
     title: 'Checklist arrivée en France 2026 — PDF gratuit | Dalili',
     description:
       '32 démarches essentielles pour ton arrivée en France. Visa, CAF, Ameli, banque, logement. PDF gratuit.',
@@ -48,7 +48,7 @@ const jsonLd = [
       "Checklist PDF complète pour les étudiants internationaux arrivant en France. 32 démarches essentielles en 3 phases : avant le départ, à l'arrivée, dans les 3 premiers mois.",
     url: `${SITE_URL}/checklist`,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', availability: 'https://schema.org/InStock' },
-    author: { '@type': 'Organization', name: 'Dalili', url: SITE_URL },
+    author: organizationRef,
     dateModified: '2026-06-18',
     inLanguage: 'fr',
   },
@@ -274,7 +274,7 @@ export default function ChecklistPage() {
 
               {/* CTA */}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'center' }}>
-                <DownloadBtn />
+                <DownloadBtn location="checklist_hero" />
                 <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.7rem', color: 'rgba(255,255,255,0.92)' }}>
                   PDF · 3 pages A4 · Partage libre
                 </span>
@@ -379,7 +379,7 @@ export default function ChecklistPage() {
             <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: '0.86rem', color: 'rgba(255,255,255,0.90)', margin: '0 0 30px', maxWidth: 460, marginLeft: 'auto', marginRight: 'auto' }}>
               Partage ce PDF dans tes groupes WhatsApp, Facebook et Discord — aide les autres étudiants à ne rien oublier.
             </p>
-            <DownloadBtn label="Télécharger gratuitement" size="large" />
+            <DownloadBtn label="Télécharger gratuitement" size="large" location="checklist_bottom" />
           </div>
 
           {/* ── FAQ ── */}
@@ -420,7 +420,7 @@ export default function ChecklistPage() {
                   Loyer, CAF, nourriture, frais de scolarité — estimation en 5 questions.
                 </p>
               </div>
-              <Link href="/simulateur" style={{
+              <Link href="/simulateur" data-cta="simulateur" data-cta-location="checklist" style={{
                 display: 'inline-block', flexShrink: 0,
                 padding: '11px 22px', borderRadius: 10,
                 background: 'linear-gradient(135deg,#014DF8,#4d8fff)',

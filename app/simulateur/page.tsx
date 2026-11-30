@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import SimulateurBudget from '@/components/SimulateurBudget';
 import { CITIES } from '@/lib/cities';
+import { DEFAULT_OG_IMAGE, organizationRef } from '@/lib/seo';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dalili.study';
 const VILLES_COUNT = Object.keys(CITIES).length;
@@ -18,15 +19,14 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/simulateur`,
     siteName: 'Dalili',
     type: 'website',
-    images: [{ url: `${SITE_URL}/og-image.jpg`, width: 1200, height: 630, alt: 'Simulateur budget étudiant étranger France 2026 — Dalili' }],
+    images: [{ ...DEFAULT_OG_IMAGE, alt: 'Simulateur budget étudiant étranger France 2026 — Dalili' }],
   },
   twitter: {
     card: 'summary_large_image',
-    site: '@dalilistudy',
     title: 'Simulateur budget étudiant étranger France 2026 | Dalili',
     description:
       'Calcule ton budget mensuel réel pour étudier en France. Personnalisé selon ta ville, ton logement et ta situation. Gratuit.',
-    images: [`${SITE_URL}/og-image.jpg`],
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 
@@ -49,7 +49,7 @@ const jsonLd = [
       'Outil interactif gratuit pour estimer le budget mensuel d\'un étudiant étranger en France. Calcule le loyer, la nourriture, le transport et les aides CAF selon la ville choisie.',
     url: `${SITE_URL}/simulateur`,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', availability: 'https://schema.org/InStock' },
-    author: { '@type': 'Organization', name: 'Dalili', url: SITE_URL },
+    author: organizationRef,
     dateModified: '2026-06-22',
     inLanguage: 'fr',
   },

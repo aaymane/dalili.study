@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { track } from '@/lib/analytics';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -89,6 +90,7 @@ export default function EmailCapture() {
         body: JSON.stringify({ email: t }),
       });
       if (!res.ok) throw new Error();
+      track('waitlist_signup', { source: 'home' });
       setStatus('success');
     } catch {
       setStatus('idle');

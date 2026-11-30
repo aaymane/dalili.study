@@ -19,6 +19,7 @@ import {
   SAVINGS,
   mid,
 } from '@/lib/tools/budget';
+import { track, trackToolStart } from '@/lib/analytics';
 
 const compteBloqueNow      = getTierAt(REGULATORY_FIGURES.compteBloqueMensuel);
 const compteBloqueAdjacent = describeAdjacentTier(REGULATORY_FIGURES.compteBloqueMensuel);
@@ -116,7 +117,7 @@ export default function SimulateurBudget() {
   };
   const goNext  = () => {
     if (step < 5) { transition(() => setStep(s => s + 1)); scrollToTop(); }
-    else { transition(() => setStep(6)); scrollToTop(); }
+    else { track('simulator_complete', { tool: 'budget' }); transition(() => setStep(6)); scrollToTop(); }
   };
   const goBack  = () => { if (step > 0) transition(() => setStep(s => s - 1)); };
   const goReset = () => transition(() => {
@@ -124,7 +125,10 @@ export default function SimulateurBudget() {
     setAnswers({ ville: '', logement: '', niveau: '', paiement_frais: '', pays: '', bourse: '' });
     setEmail(''); setEmailSent(false); setSending(false);
   });
-  const select = (key: keyof Answers, val: string) => setAnswers(a => ({ ...a, [key]: val }));
+  const select = (key: keyof Answers, val: string) => {
+    trackToolStart('budget');
+    setAnswers(a => ({ ...a, [key]: val }));
+  };
 
   // ── Email submission ──────────────────────────────────────────────────
   const handleEmailSubmit = async (e: React.FormEvent) => {
@@ -156,6 +160,7 @@ export default function SimulateurBudget() {
       console.log('🔵 Réponse API simulateur:', JSON.stringify(data));
 
       if (response.ok && data.ok) {
+        track('waitlist_signup', { source: 'budget' });
         setEmailSent(true);
         transition(() => setStep(7));
       } else {
@@ -822,7 +827,7 @@ function ResultsPanel({
 
       {/* ── CTAs ── */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 12, marginBottom: 32 }}>
-        <Link href="/checklist" style={{ display: 'flex', flexDirection: 'column', gap: 4, padding: '18px 20px', borderRadius: 14, background: 'linear-gradient(135deg,#014DF8,#4d8fff)', textDecoration: 'none', boxShadow: '0 4px 24px rgba(1,77,248,0.3)' }}>
+        <Link href="/checklist" data-cta="checklist" data-cta-location="simulateur_result" style={{ display: 'flex', flexDirection: 'column', gap: 4, padding: '18px 20px', borderRadius: 14, background: 'linear-gradient(135deg,#014DF8,#4d8fff)', textDecoration: 'none', boxShadow: '0 4px 24px rgba(1,77,248,0.3)' }}>
           <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.78rem', color: '#fff' }}>📋 Ma checklist arrivée</span>
           <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.7rem', color: 'rgba(255,255,255,0.7)' }}>32 démarches essentielles — PDF gratuit</span>
         </Link>
