@@ -11,6 +11,8 @@ export interface PostMeta {
   ogImage?: string;
   thumbnail?: string;
   cluster?: string;
+  /** Sujet affiché dans le CTA vers l'assistant (ex. « le compte bloqué »). */
+  assistantTopic?: string;
 }
 
 export const CLUSTER_DEFINITIONS: Record<string, { label: string; description: string; color: string; accentRgb: string }> = {

@@ -54,3 +54,28 @@ Chaque entrée : date · ID backlog · fichiers · URL concernées · état avan
 - `node scripts/seo-check.mjs --base https://dalili.study` : **133/133 pages conformes, 107/107 og:image valides** (avant : 1/133 et 97 en erreur), 0 orpheline, GTM absent.
 - Actions fondateur : GSC « Valider la correction » (5xx) + demande d'indexation de `/pays` ; GA4 : marquer les événements clés dès leur apparition (24-48 h).
 - Relecture KPI prévue le 28/12/2026 (J+28) : pages « Explorée, non indexée » (référence 34), indexation des villes et piliers pays, sessions Organic Social/Referral, premiers taux de conversion.
+
+## 2026-11-30 — Sprint 2 (branche `seo/sprint-2-croissance`)
+
+### Actions dans les outils (faites)
+- GSC : « Valider la correction » lancée sur le motif *Erreur serveur (5xx)* ; indexation demandée pour `/pays`, `/villes`, `/villes/etudier-a-bordeaux` (Lyon et le pilier Tunisie étaient déjà indexés : les exports de l'audit étaient antérieurs) ; sitemap renvoyé.
+- GA4 : deux propriétés, toutes deux au fondateur — `G-95T08PB2MV` (compte « Aymane », propriété 544283467, chargée par le code) qui transmet tout à `G-PFWTW8EYTE` (compte « aymane », propriété 544258092, celle de l'audit). Pas de fuite vers un tiers.
+- GA4 (544283467) : collecte des données fournies par l'utilisateur active mais **collecte automatique désactivée** (aucun email récupéré automatiquement, confirmé par les tests réseau). Signaux Google **activés** : désactivation refusée par le garde-fou de Claude Code → à faire par le fondateur.
+- Événements clés : impossibles à marquer avant leur apparition dans « Événements récents » (~24 h).
+
+### SEO-005 — Page compte bloqué (`/blog/compte-bloque-visa-etudiant-france-guide`)
+- **Avant** : title/H1 « Compte bloqué étudiant France Tunisie : montant 2026 » ; meta « … montant 2026 (615 € puis 877,50 €) … » ; GSC 28 j : 77 clics (vs 143), 4,46 k impr. (vs 5,66 k), CTR 1,7 % (vs 2,5 %), position 4,2 (vs 3,9).
+- **Preuve (GSC 3 mois, 360 requêtes)** : Tunisie 515 impr. CTR 5,8 % ; Maroc 270 impr. **CTR 0,4 %** ; montant 302 impr. CTR 1,3 % ; générique 2 414 impr. CTR 3,4 % ; « compte bloqué » 447 impr. pos. 6,6, 0 clic. La meta mettait en avant un montant périmé depuis le 1er août.
+- **Après** : title/H1 « Compte bloqué étudiant France 2026 : montant, Maroc, Tunisie » ; meta « 877,50 €/mois depuis le 1er août 2026 (10 530 €/an) … Maroc et Tunisie … » ; introduction et encadré au présent (montant en vigueur en premier) ; liens vers les piliers Maroc et Tunisie et vers le simulateur ; `updatedDate` 2026-11-30. **H2 inchangés** (ancres affichées par Google), URL, FAQ, tableaux et contenus inchangés.
+- Montant revérifié le 30/11/2026 sur service-public.gouv.fr (F2231 : « ressources au moins égales à 877,5 € par mois », page vérifiée le 01/08/2026), cohérent avec `lib/data/regulatory-figures.ts`.
+- **Relecture le 28/12/2026** : CTR des segments Maroc / montant / générique en hausse ; segment Tunisie stable (≥ 5 %) ; sinon revenir au title précédent.
+
+### CRO-001 — CTA assistant dans les articles
+- `components/blog/AssistantCTA.tsx`, inséré automatiquement avant la première section des 77 articles (`app/blog/[slug]/page.tsx`), sujet optionnel via `assistantTopic` (frontmatter). Mesuré par `cta_click` (`cta_id=assistant`, `cta_location=article_intro`) puis `assistant_open` — vérifié dans Chrome.
+- KPI : `cta_click` → `assistant_first_question` par article/cluster.
+
+### LNK-001 — Universités
+- Section « Autres universités pour étudiants étrangers » sur chaque fiche (13 liens, HTML serveur) : 0 page faiblement liée (avant : 11 universités à 2 liens entrants).
+
+### Tests
+tsc OK · lint OK · build OK · `seo-check` local **133/133**, 107/107 og:image, 0 page faiblement liée · CTA présent dans 77/77 articles (HTML serveur) · rendu desktop + mobile 390 px sans débordement.
