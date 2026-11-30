@@ -34,3 +34,10 @@ Chaque entrée : date · ID backlog · fichiers · URL concernées · état avan
 - TRK-001 : `lib/analytics.ts` + `components/AnalyticsListener.tsx` ; 7 des 10 événements testés dans Chrome (API simulées) : assistant_open/first_question/question/fallback, waitlist_signup, checklist_download, cta_click ; aucune PII dans les hits `g/collect`.
 - Tests : tsc OK, lint OK, build OK, seo-check OK, visuel desktop + mobile 390 px (article, /pays, footer, /villes, Caen).
 - **Risques / à faire** : 2ᵉ destination GA4 `G-PFWTW8EYTE` configurée dans la balise Google (hors code) — à identifier ; collecte auto des données utilisateur à vérifier ; consentement CNIL absent ; tests restants : simulateur, calendrier, comparateur, partenaires, DebugView ; universités à 2 liens entrants.
+
+### 2026-11-30 — Correctif : build de préproduction Vercel
+- **Problème** : 1er build de préproduction (PR #3) en échec : « Failed to collect page data for /api/admin/waitlist ». Aucune préproduction n'avait jamais réussi (tout était poussé sur `main`).
+- **Cause** : `lib/supabase-admin.ts` créait le client avec `SUPABASE_SECRET_KEY` au chargement du module ; cette clé n'existe (volontairement) qu'en Production sur Vercel. Reproduit en local en vidant les secrets.
+- **Solution** : client créé à la première utilisation (Proxy, API inchangée) ; erreur explicite si la clé manque à l'exécution. Pas d'ajout de la clé secrète en Preview (accès complet à la base de production depuis chaque branche).
+- **Tests** : build avec environnement Preview simulé OK ; build complet OK ; lint OK ; test unitaire du client (from/select, rpc, storage, auth.admin, instance unique, erreur sans clé).
+- **Risque restant** : en préproduction, les routes qui écrivent en base (inscription, outils, assistant) répondent en erreur — attendu, la préproduction sert à valider le rendu et le SEO.
