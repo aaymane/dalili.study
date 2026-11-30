@@ -67,7 +67,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Existe-t-il des bourses pour les étudiants étrangers en France ?",
-    a: "Principales bourses disponibles : 1) Bourses du gouvernement français (BGF) via Campus France : exonération droits + allocation. 2) Bourses Eiffel (Excellences) : 1 181 €/mois en Master, 1 400 €/mois en Doctorat. 3) Bourses d'établissements. 4) Bourses des gouvernements d'origine. 5) Bourses ONG (IMF, Agence Française de Développement).",
+    a: "Principales bourses disponibles : 1) Bourses du gouvernement français (BGF) via Campus France : exonération droits + allocation. 2) Bourses Eiffel (Excellences) : 1 200 €/mois en Master, 2 000 €/mois en Doctorat. 3) Bourses d'établissements. 4) Bourses des gouvernements d'origine. 5) Bourses ONG (IMF, Agence Française de Développement).",
     source: "Campus France, bourses.campusfrance.org",
   },
   {

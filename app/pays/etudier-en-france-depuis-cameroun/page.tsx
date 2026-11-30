@@ -3,6 +3,7 @@ import Link from 'next/link';
 import RelatedArticles from '@/components/blog/RelatedArticles';
 import { MapPin, FileText } from 'lucide-react';
 import { DEFAULT_OG_IMAGE } from '@/lib/seo';
+import { CampusFranceDeadlines } from '@/components/blog/CampusFranceCalendar';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dalili.study';
 
@@ -101,6 +102,11 @@ export default function CamerounPage() {
               Le Cameroun est bilingue — deux systèmes de baccalauréat, deux bureaux Campus France (Yaoundé et Douala). La procédure CEF est obligatoire pour tous.
             </p>
           </div>
+
+          {/* Dates limites Campus France (lib/data/campus-france-calendar.ts) */}
+          <section style={{ marginBottom: 48 }}>
+            <CampusFranceDeadlines country="cameroun" />
+          </section>
 
           <section style={{ marginBottom: 48 }}>
             <div style={{ display: 'inline-flex', marginBottom: 16, padding: '4px 14px', border: '1px solid rgba(77,143,255,0.22)', borderRadius: 100, background: 'rgba(77,143,255,0.05)' }}>

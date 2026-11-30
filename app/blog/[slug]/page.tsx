@@ -12,6 +12,7 @@ import ClusterLinks from '@/components/blog/ClusterLinks';
 import WaitlistCTA from '@/components/blog/WaitlistCTA';
 import KeyFacts from '@/components/blog/KeyFacts';
 import AssistantCTA from '@/components/blog/AssistantCTA';
+import CampusFranceCalendar, { CampusFranceDeadlines } from '@/components/blog/CampusFranceCalendar';
 import { notFound } from 'next/navigation';
 import { DEFAULT_OG_IMAGE, organizationRef } from '@/lib/seo';
 
@@ -79,7 +80,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
   // making optional HTML attributes (children, id, href) appear required.
   // The runtime types are correct — cast to suppress the false TS error.
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const components = { ...mdxComponents, Callout, WaitlistCTA, KeyFacts, AssistantCTA } as any;
+  const components = { ...mdxComponents, Callout, WaitlistCTA, KeyFacts, AssistantCTA, CampusFranceCalendar, CampusFranceDeadlines } as any;
 
   // CTA contextuel vers l'assistant, inséré juste avant la première section (après l'introduction
   // et l'encadré « Points clés »), sauf si l'article le place lui-même.

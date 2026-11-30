@@ -163,6 +163,19 @@ export const REGULATORY_FIGURES = {
       },
     ],
   },
+  fraisCefTunisie: {
+    id: 'frais-cef-tunisie',
+    label: 'Frais de dossier de la procédure Campus France (Études en France) en Tunisie',
+    tiers: [
+      {
+        value: 400,
+        unit: 'TND',
+        validFrom: '2026-10-01',
+        source: 'https://www.tunisie.campusfrance.org/calendrier-des-procedures-20262027-documentation-campus-france',
+        sourceLabel: 'Campus France Tunisie — procédure rentrée 2027 (« frais de dossier (400 TND) »), relevé le 30/11/2026',
+      },
+    ],
+  },
   fraisConsulairesVisaLongSejour: {
     id: 'frais-consulaires-visa-long-sejour',
     label: 'Frais consulaires du visa long séjour études (hors frais du prestataire VFS/TLS)',
@@ -352,14 +365,5 @@ export const PENDING_FIGURES = {
       { value: 1900, unit: 'MAD', seenIn: 'corps des guides campusfrance-maroc (en ligne + 95 MAD en agence) et visa-maroc' },
     ],
     checkAt: 'https://www.maroc.campusfrance.org',
-  },
-  fraisCefTunisie: {
-    id: 'frais-cef-tunisie',
-    label: 'Frais de la procédure Campus France (Études en France) en Tunisie',
-    candidates: [
-      { value: 230, unit: 'TND', seenIn: 'guide campusfrance-tunisie-guide-complet-2026' },
-      { value: 400, unit: 'TND', seenIn: 'guide etudier-en-france-depuis-tunisie' },
-    ],
-    checkAt: 'https://www.tunisie.campusfrance.org',
   },
 } as const satisfies Record<string, PendingFigure>;

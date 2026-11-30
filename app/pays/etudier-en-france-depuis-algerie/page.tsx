@@ -3,6 +3,7 @@ import Link from 'next/link';
 import RelatedArticles from '@/components/blog/RelatedArticles';
 import { MapPin, FileText } from 'lucide-react';
 import { DEFAULT_OG_IMAGE } from '@/lib/seo';
+import { CampusFranceDeadlines } from '@/components/blog/CampusFranceCalendar';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dalili.study';
 
@@ -105,6 +106,11 @@ export default function AlgeriePage() {
           </div>
 
           {/* Accords 1968 — bloc spécifique */}
+          {/* Dates limites Campus France (lib/data/campus-france-calendar.ts) */}
+          <section style={{ marginBottom: 48 }}>
+            <CampusFranceDeadlines country="algerie" />
+          </section>
+
           <section style={{ marginBottom: 48 }}>
             <div style={{ padding: 24, background: 'rgba(77,143,255,0.06)', border: '1px solid rgba(77,143,255,0.2)', borderRadius: 16 }}>
               <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.65rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: '#4d8fff', marginBottom: 8 }}>Accords franco-algériens de 1968</p>

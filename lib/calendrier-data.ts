@@ -1,3 +1,5 @@
+import { CAMPAIGN_2027, formatDateFr, getCountryCampaign } from '@/lib/data/campus-france-calendar';
+
 const SITE = 'https://dalili.study';
 
 const MONTHS_FR = [
@@ -86,10 +88,11 @@ export const PAYS_INFO: Record<string, PaysInfo> = {
   },
 };
 
+// Rentrées proposées. Septembre 2026 est passée et la campagne Études en France de janvier 2027
+// est close : seules les rentrées encore atteignables sont proposées.
 export const RENTREES: Record<string, { label: string; month: number; year: number }> = {
-  'septembre-2026': { label: 'Septembre 2026', month: 8, year: 2026 },
-  'janvier-2027':   { label: 'Janvier 2027',   month: 0, year: 2027 },
   'septembre-2027': { label: 'Septembre 2027', month: 8, year: 2027 },
+  'septembre-2028': { label: 'Septembre 2028', month: 8, year: 2028 },
 };
 
 function monthLabel(base: { month: number; year: number }, offset: number): string {
@@ -106,7 +109,6 @@ export function genererCalendrier(pays: string, rentree: string): CalendrierStep
   if (!target) return [];
 
   const ml = (offset: number) => monthLabel(target, offset);
-  const isCEF = info.tcfRequired;
 
   const COMMUN_POST: CalendrierStep[] = [
     {
@@ -178,71 +180,83 @@ export function genererCalendrier(pays: string, rentree: string): CalendrierStep
     },
   ];
 
-  if (isCEF) {
-    return [
-      {
-        mois: ml(-8),
-        action: 'Préparer le TCF',
-        description: "Inscris-toi dans un centre agréé et commence la préparation. Score B2 minimum requis pour Campus France (certains programmes exigent C1).",
-        urgence: 'vert',
-        lien: { label: 'Guide TCF 2026 — préparation', url: `${SITE}/blog/comment-preparer-tcf-30-jours-etudiant-maroc` },
-      },
-      {
-        mois: ml(-7),
-        action: 'Passer le TCF',
-        description: "Les résultats arrivent en 2 à 4 semaines. Ton score doit être obtenu AVANT de soumettre ton dossier Campus France.",
-        urgence: 'vert',
-        lien: { label: 'Calendrier TCF 2026', url: `${SITE}/blog/calendrier-tcf-maroc-2026-dates-sessions` },
-      },
-      {
-        mois: ml(-6),
-        action: 'Ouvrir le dossier Campus France',
-        description: `Crée ton compte sur le site Campus France de ton pays. Saisis tes formations (jusqu'à 12 choix). Sois précis dans ton projet d'études.`,
-        urgence: 'orange',
-        lien: { label: 'Guide Campus France', url: info.cfLink },
-      },
-      {
-        mois: ml(-5),
-        action: 'Passer l\'entretien Campus France',
-        description: "Convocation dans les 2 à 6 semaines après soumission du dossier. Prépare ton projet d'études et professionnel avec précision.",
-        urgence: 'orange',
-        lien: { label: 'Guide entretien Campus France', url: info.cfLink },
-      },
-      {
-        mois: ml(-4),
-        action: 'Déposer le visa au consulat',
-        description: "Après l'avis favorable Campus France, prends rendez-vous au consulat. Compte 2 à 8 semaines pour obtenir le rendez-vous, puis 2 à 4 semaines de traitement, selon la saison.",
-        urgence: 'rouge',
-        lien: { label: 'Guide visa étudiant France', url: info.visaLink },
-      },
-      ...COMMUN_PRE_END,
-      ...COMMUN_POST,
-    ];
-  }
+  // ── Procédure « Études en France » : dates officielles ───────────────────────────────
+  // Rentrée de septembre Y : campagne d'octobre Y-1 à mai Y. Pour septembre 2027, dates relevées
+  // pays par pays (lib/data/campus-france-calendar.ts) ; sinon règle nationale, signalée comme
+  // indicative. (L'ancienne version plaçait l'ouverture du dossier 6 mois avant la rentrée,
+  // soit en mars, après toutes les dates limites.)
+  const campaign = target.month === 8 && target.year === 2027 ? getCountryCampaign(pays) : undefined;
+  const exact = Boolean(campaign?.published);
+  const yearShift = target.year - 2027;
+  const shift = (iso: string) => {
+    const [y, m, d] = iso.split('-');
+    return `${Number(y) + yearShift}-${m}-${d}`;
+  };
+  const monthOf = (iso: string) => {
+    const [y, m] = iso.split('-').map(Number);
+    return `${MONTHS_FR[m - 1]} ${y}`;
+  };
+  const N = CAMPAIGN_2027.national;
+  const indicatif = exact ? '' : ' (date indicative : vérifie le calendrier officiel du bureau Campus France de ton pays, publié chaque année vers septembre)';
+  const source = exact && campaign ? ` Source : ${campaign.sources[0].label}, relevé le ${formatDateFr(CAMPAIGN_2027.verifiedAt)}.` : '';
+  const dap = exact && campaign?.dapDeadline ? campaign.dapDeadline : shift(N.dapDeadline);
+  const other = exact ? campaign?.otherDeadline : undefined;
+  const interview = exact ? campaign?.interview : undefined;
+  const interviewNote = exact ? campaign?.notes?.find(n => n.startsWith('Entretien')) : undefined;
+  const calendrierLien = { label: 'Dates limites Campus France par pays', url: `${SITE}/blog/campus-france-calendrier-2026-2027` };
 
-  return [
+  const ETUDES_EN_FRANCE: CalendrierStep[] = [
+    ...(info.tcfRequired ? [{
+      mois: monthOf(shift('2026-09-01')),
+      action: 'Passer un test de français (TCF ou DELF)',
+      description: "Le résultat doit être disponible avant de soumettre ton dossier Campus France. Le niveau exigé dépend des formations visées : vérifie-le sur chaque fiche de formation.",
+      urgence: 'orange' as Urgence,
+      lien: { label: 'Préparer le TCF', url: `${SITE}/blog/comment-preparer-tcf-30-jours-etudiant-maroc` },
+    }] : []),
     {
-      mois: ml(-6),
-      action: 'Contacter Campus France',
-      description: "Prends contact avec le bureau Campus France de ton pays. Renseigne-toi sur les délais spécifiques à ta nationalité.",
+      mois: monthOf(shift(CAMPAIGN_2027.opening)),
+      action: 'Créer ton dossier Études en France',
+      description: `La plateforme Études en France ouvre le ${formatDateFr(shift(CAMPAIGN_2027.opening))}. Crée ton compte sur le site Campus France de ton pays, saisis ton parcours et tes choix de formations, et prépare ton projet d'études.`,
       urgence: 'orange',
       lien: { label: `Guide Campus France — ${info.label}`, url: info.cfLink },
     },
     {
-      mois: ml(-5),
-      action: 'Constituer le dossier Campus France',
-      description: "Rassemble : relevés de notes, diplômes, lettre de motivation, CV. Saisis tes vœux de formation (jusqu'à 12 choix).",
+      mois: monthOf(dap),
+      action: 'Soumettre ton dossier — Licence 1 (DAP)',
+      description: `Date limite : ${formatDateFr(dap)}${exact && campaign?.dapNote ? ` (${campaign.dapNote})` : ''}${indicatif}.${source}`,
+      urgence: 'rouge',
+      lien: calendrierLien,
+    },
+    ...(other ? [{
+      mois: monthOf(other),
+      action: 'Soumettre ton dossier — L2, L3, Master, écoles',
+      description: `Date limite : ${formatDateFr(other)}${campaign?.otherNote ? ` (${campaign.otherNote})` : ''}.${campaign ? ` Source : ${campaign.sources[campaign.otherSourceIndex ?? 0].label}, relevé le ${formatDateFr(CAMPAIGN_2027.verifiedAt)}.` : ''}`,
+      urgence: 'rouge' as Urgence,
+      lien: calendrierLien,
+    }] : []),
+    {
+      mois: interview ? monthOf(interview) : `Décembre ${target.year - 1} à mars ${target.year}`,
+      action: "Passer l'entretien Campus France",
+      description: interview
+        ? `Au plus tard le ${formatDateFr(interview)}. Au-delà, la candidature est considérée comme irrecevable.`
+        : `${interviewNote ?? "Campus France te convoque après la soumission du dossier : réponds vite à la convocation."}${indicatif}`,
       urgence: 'orange',
-      lien: { label: 'Guide Campus France', url: info.cfLink },
+      lien: { label: 'Préparer l’entretien Campus France', url: info.cfLink },
     },
     {
-      mois: ml(-4),
-      action: 'Déposer le visa au consulat',
-      description: `Délai de traitement pour ${info.label} : 4 à 8 semaines. Ne tarde pas — les délais consulaires varient et peuvent être plus longs.`,
-      urgence: 'rouge',
-      lien: { label: `Guide visa France — ${info.label}`, url: info.visaLink },
+      mois: monthOf(shift(N.institutionsAnswer)),
+      action: 'Recevoir les réponses des établissements',
+      description: `Les établissements répondent au plus tard le ${formatDateFr(shift(N.institutionsAnswer))}.`,
+      urgence: 'vert',
     },
-    ...COMMUN_PRE_END,
-    ...COMMUN_POST,
+    {
+      mois: monthOf(shift(N.studentChoice)),
+      action: 'Confirmer ton choix définitif',
+      description: `Au plus tard le ${formatDateFr(shift(N.studentChoice))} sur la plateforme. Sans réponse à cette date, la place est considérée comme refusée.`,
+      urgence: 'rouge',
+      lien: calendrierLien,
+    },
   ];
+
+  return [...ETUDES_EN_FRANCE, ...COMMUN_PRE_END, ...COMMUN_POST];
 }

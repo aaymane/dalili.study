@@ -9,22 +9,22 @@ const PAYS_COUNT = Object.keys(PAYS_INFO).length;
 const RENTREES_COUNT = Object.keys(RENTREES).length;
 
 export const metadata: Metadata = {
-  title: 'Calendrier Campus France 2026 : quand faire quoi pour étudier en France ?',
+  title: 'Calendrier Campus France 2027 : ton planning personnalisé par pays',
   description:
-    'Génère ton planning personnalisé gratuit : Campus France, visa, logement, OFII, CAF. Mois par mois selon ton pays et ta rentrée (sept. 2026 ou janv. 2027). Ne rate aucune deadline. 100% gratuit.',
+    'Génère ton planning gratuit pour la rentrée de septembre 2027 : dates limites Campus France de ton pays, entretien, choix définitif, visa, logement et arrivée, mois par mois.',
   alternates: { canonical: `${SITE_URL}/calendrier` },
   openGraph: {
-    title: 'Calendrier Campus France 2026 : quand faire quoi pour étudier en France ?',
+    title: 'Calendrier Campus France 2027 : ton planning personnalisé par pays',
     description:
       'Génère ton planning Campus France personnalisé par pays et par rentrée : visa, logement, OFII, CAF. Mois par mois, avec les liens vers chaque guide.',
     url: `${SITE_URL}/calendrier`,
     siteName: 'Dalili',
     type: 'website',
-    images: [{ ...DEFAULT_OG_IMAGE, alt: 'Calendrier Campus France 2026 — Dalili' }],
+    images: [{ ...DEFAULT_OG_IMAGE, alt: 'Calendrier Campus France 2027 — Dalili' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Calendrier Campus France 2026 : quand faire quoi pour étudier en France ?',
+    title: 'Calendrier Campus France 2027 : ton planning personnalisé par pays',
     description: 'Génère ton planning personnalisé mois par mois pour préparer ton arrivée en France.',
     images: [DEFAULT_OG_IMAGE.url],
   },
@@ -42,7 +42,7 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: 'Calendrier Campus France 2026 — Dalili',
+    name: 'Calendrier Campus France 2027 — Dalili',
     applicationCategory: 'EducationApplication',
     operatingSystem: 'All',
     description:
@@ -50,7 +50,7 @@ const jsonLd = [
     url: `${SITE_URL}/calendrier`,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', availability: 'https://schema.org/InStock' },
     author: organizationRef,
-    dateModified: '2026-06-23',
+    dateModified: '2026-11-30',
     inLanguage: 'fr',
   },
   {
@@ -62,7 +62,7 @@ const jsonLd = [
         name: 'Quand commencer les démarches Campus France ?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Pour une rentrée en septembre, les démarches Campus France pour les pays CEF (Maroc, Algérie, Tunisie) doivent commencer au moins 6 mois à l\'avance, en mars pour un départ en septembre. Le TCF doit être passé avant mars, soit dès janvier-février. Pour les autres pays (Sénégal, Côte d\'Ivoire, Cameroun), il faut compter au moins 5 à 6 mois à l\'avance.',
+          text: 'Dès le mois d\'octobre de l\'année qui précède la rentrée : la plateforme Études en France ouvre le 1er octobre. Pour la rentrée de septembre 2027, la Licence 1 (DAP) ferme le 15 décembre 2026 (le 11 décembre en Tunisie) ; les autres niveaux ferment entre le 15 décembre 2026 et le 1er février 2027 selon le pays. Le test de français doit être passé avant de soumettre le dossier. Dates relevées sur les sites officiels de Campus France le 30 novembre 2026.',
         },
       },
       {
@@ -127,8 +127,8 @@ export default function CalendrierPage() {
             <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: 'clamp(0.95rem,1.8vw,1.1rem)', color: 'rgba(255,255,255,0.55)', maxWidth: 520, margin: '0 auto 12px', lineHeight: 1.7 }}>
               Sélectionne ton pays et ta rentrée. On génère ton planning mois par mois avec exactement quoi faire et quand.
             </p>
-            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.78rem', color: 'rgba(255,255,255,0.3)', margin: 0 }}>
-              {PAYS_COUNT} pays · {RENTREES_COUNT} rentrées · Données officielles 2025-2026 · Gratuit
+            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.78rem', color: 'rgba(255,255,255,0.65)', margin: 0 }}>
+              {PAYS_COUNT} pays · {RENTREES_COUNT} rentrées · Dates officielles 2027 relevées le 30/11/2026 · Gratuit
             </p>
           </div>
 

@@ -86,9 +86,8 @@ const PAYS_LIST = [
 ];
 
 const RENTREE_LIST = [
-  { slug: 'septembre-2026', label: 'Septembre 2026', sub: 'Rentrée d\'automne' },
-  { slug: 'janvier-2027',   label: 'Janvier 2027',   sub: 'Rentrée d\'hiver' },
-  { slug: 'septembre-2027', label: 'Septembre 2027', sub: 'Rentrée d\'automne' },
+  { slug: 'septembre-2027', label: 'Septembre 2027', sub: 'Dates officielles 2027' },
+  { slug: 'septembre-2028', label: 'Septembre 2028', sub: 'Dates indicatives' },
 ];
 
 // ── StepCard ──────────────────────────────────────────────────────────────

@@ -79,3 +79,31 @@ Chaque entrée : date · ID backlog · fichiers · URL concernées · état avan
 
 ### Tests
 tsc OK · lint OK · build OK · `seo-check` local **133/133**, 107/107 og:image, 0 page faiblement liée · CTA présent dans 77/77 articles (HTML serveur) · rendu desktop + mobile 390 px sans débordement.
+
+## 2026-11-30 — Sprint 3 Campus France (branche `seo/sprint-3-campus-france`)
+
+### Sources officielles consultées le 30/11/2026
+campusfrance.org (procédure Études en France, MAJ 28/09/2026) · Campus France Maroc (calendrier, MAJ 12/11/2026) · Algérie (campagne 2027, MAJ 09/11/2026) · Tunisie (Licence 1, Masters, calendrier) · Sénégal (calendrier 2027-2028, MAJ 01/10/2026) · Cameroun (calendriers 2027-2028) · Liban (procédures, MAJ 30/09/2026) · Côte d'Ivoire (calendrier 2027 non publié) · bourses.franceausenegal.com (accueil, règlement, FAQ) · campusfrance.org/fr/eiffel (MAJ 02/10/2026) + réglementation Eiffel 2027 (PDF, MAJ septembre 2026) · service-public F2231. Inaccessibles : mesr.gouv.sn (compte suspendu), boursesetrangeres.campusen.sn (page vide) → aucun chiffre publié pour la bourse étrangère sénégalaise.
+
+### CNT-001 — Calendrier Campus France 2026-2027 (nouveau)
+- `lib/data/campus-france-calendar.ts` : source unique (dates par pays, sources, date de relevé).
+- `/blog/campus-france-calendrier-2026-2027` : tableau généré depuis la source unique, étapes, DAP / hors DAP, que faire après une date limite, FAQ (FAQPage), sources. Cible : « campus france date limite 2026 », « délai », « démarche campus france 2026 » (pos. 9-10 dans l'audit).
+- Encadré « Dates limites — rentrée de septembre 2027 » (`CampusFranceDeadlines`) ajouté aux 5 guides Campus France pays et aux 6 pages `/pays/*` (ajout seul, aucun texte existant modifié).
+
+### BUG — Outil `/calendrier`
+- **Avant** : étapes calculées à rebours (« Ouvrir le dossier Campus France » 6 mois avant la rentrée = **mars 2027**, après toutes les dates limites ; pays « non CEF » traités comme hors procédure). FAQ JSON-LD de la page : « en mars pour un départ en septembre ».
+- **Après** : étapes ancrées sur les dates officielles par pays (sept. 2027) ou sur la règle nationale signalée « indicative » ; rentrées proposées : sept. 2027 et sept. 2028 (les rentrées passées ou closes sont retirées) ; FAQ et métadonnées corrigées ; contraste du sous-titre relevé (0,3 → 0,65).
+
+### Chiffres corrigés (sources officielles)
+- **Bourses Sénégal** (`/blog/bourses-etudiants-senegalais-france-2026`, 2e page du site) : « BGF environ 700 €/mois » → Programme France-Sénégal **≈ 900 €/mois** (master, règlement officiel) + calendrier 2027 (15/12/2026 → 29/01/2027 12h GMT) ; « bourse de l'État sénégalais (CROUS-S) 250 000–350 000 FCFA/an » (sans source) → « aucun barème officiel publié au 30/11/2026 », demande sur boursesetrangeres.campusen.sn ; title/meta alignés sur « bourse étrangère sénégal 2026 2027 ». **Avant** : title « Bourses étudiants sénégalais en France : guide complet 2026 », 177 clics / 28 j.
+- **Eiffel** : « 1 181 €/mois master, ~1 400 € doctorat » → **1 200 € / 2 000 €** depuis janvier 2026 (réglementation 2027) dans les guides Sénégal, Tunisie, Liban et la FAQ budget.
+- **Frais Campus France Tunisie** : « 230 TND » → **400 TND** (page officielle) ; chiffre déplacé de `PENDING_FIGURES` vers `REGULATORY_FIGURES` (l'API de contenu de l'app renvoie désormais `verified`).
+
+### Tests
+tsc OK · lint OK · build OK · `seo-check` local **134/134** (nouvel article inclus), 108/108 og:image, 0 page faiblement liée · encadrés présents dans le HTML serveur des 11 pages · outil /calendrier testé (Maroc, Tunisie, Sénégal, Côte d'Ivoire, autre/2028, rentrée passée) et dans Chrome (mobile) · rendu desktop + mobile.
+
+### À relire
+- **16/12/2026** : mettre à jour l'article et l'encadré après la clôture DAP (passer en « clôturé », garder les dates hors DAP) ; revérifier un éventuel report.
+- **Côte d'Ivoire** : publier les dates dès parution.
+- **28/12/2026** : CTR de la page bourses Sénégal (title modifié) et impressions de l'article calendrier.
+- Montants « BGF » des autres pays (Tunisie, Liban : « 700 à 800 €/mois ») non vérifiés → backlog CNT-003.
