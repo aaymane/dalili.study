@@ -1,6 +1,6 @@
 # Backlog SEO / GEO / Growth — Dalili
 
-Mis à jour : 30/11/2026. Priorités : **P0** corrections critiques · **P1** fort impact · **P2** développement stratégique · **P3** expérimentations.
+Mis à jour : 30/11/2026. **Sprint 1 livré en production le 30/11/2026** (SEO-001 à SEO-004, TRK-001, PERF-001, QA-001) — détail dans `SEO-CHANGELOG.md`. Priorités : **P0** corrections critiques · **P1** fort impact · **P2** développement stratégique · **P3** expérimentations.
 Notation : Impact / Effort / Confiance sur 5. Score = I × C × (6 − E). Preuves détaillées : `SEO-AUDIT-VALIDATION.md`.
 
 ## Top 15 — meilleur rapport impact / effort
