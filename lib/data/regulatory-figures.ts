@@ -163,6 +163,32 @@ export const REGULATORY_FIGURES = {
       },
     ],
   },
+  fraisCefMaroc: {
+    id: 'frais-cef-maroc',
+    label: 'Frais de dossier de la procédure Campus France (Études en France) au Maroc',
+    tiers: [
+      {
+        value: 1900,
+        unit: 'MAD',
+        validFrom: '2026-10-01',
+        source: 'https://www.maroc.campusfrance.org/les-frais-de-dossier-de-campus-france',
+        sourceLabel: 'Campus France Maroc — « Les frais sont de 1900 Dhs », un paiement pour 10/2026-09/2027, relevé le 01/12/2026',
+      },
+    ],
+  },
+  tcfMaroc: {
+    id: 'tcf-maroc',
+    label: 'Prix du TCF Tout public (mobilité étudiante) — Institut français de Casablanca et de Rabat',
+    tiers: [
+      {
+        value: 1900,
+        unit: 'MAD',
+        validFrom: '2026-11-30',
+        source: 'https://if-maroc.org/casablanca/certifications/',
+        sourceLabel: 'Institut français du Maroc — pages certifications de Casablanca et de Rabat, relevé le 30/11/2026 (autres villes non vérifiées)',
+      },
+    ],
+  },
   fraisCefTunisie: {
     id: 'frais-cef-tunisie',
     label: 'Frais de dossier de la procédure Campus France (Études en France) en Tunisie',
@@ -347,23 +373,6 @@ export interface PendingFigure {
   checkAt: string;
 }
 
-export const PENDING_FIGURES = {
-  tcfMaroc: {
-    id: 'tcf-maroc',
-    label: 'Prix du TCF (pour les études en France) au Maroc',
-    candidates: [
-      { value: 350, unit: 'MAD', seenIn: 'guide tcf-maroc-2026-guide-complet (KeyFacts)' },
-      { value: 1900, unit: 'MAD', seenIn: 'sources externes signalées par l’équipe' },
-    ],
-    checkAt: 'https://www.if-maroc.org',
-  },
-  fraisCefMaroc: {
-    id: 'frais-cef-maroc',
-    label: 'Frais de la procédure Campus France (Études en France) au Maroc',
-    candidates: [
-      { value: 2200, unit: 'MAD', seenIn: 'KeyFacts des guides campusfrance-maroc et visa-maroc, FAQ visa' },
-      { value: 1900, unit: 'MAD', seenIn: 'corps des guides campusfrance-maroc (en ligne + 95 MAD en agence) et visa-maroc' },
-    ],
-    checkAt: 'https://www.maroc.campusfrance.org',
-  },
-} as const satisfies Record<string, PendingFigure>;
+// Vide au 01/12/2026 : les trois chiffres en attente (TCF Maroc, frais Campus France Maroc et Tunisie)
+// ont été confirmés sur les sources officielles et déplacés dans REGULATORY_FIGURES.
+export const PENDING_FIGURES: Record<string, PendingFigure> = {};

@@ -1,6 +1,8 @@
 import { ImageResponse } from 'next/og';
 
-export const runtime = 'edge';
+// Runtime Node (par défaut) : l'image n'a aucun paramètre, Next.js la génère une seule fois au build
+// et la sert en statique. En « edge », elle était recalculée à chaque requête et téléchargeait
+// les emojis depuis un CDN à chaque rendu (3,2 s mesurées, échecs de connexion intermittents).
 export const alt = 'Checklist arrivée en France 2026 — PDF gratuit | Dalili';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';

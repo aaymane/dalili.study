@@ -37,7 +37,19 @@ import { actionsFromSources } from '@/lib/assistant/actions';
 // Conservative on purpose — start by refusing borderline questions rather
 // than risking a stretched answer. Tune upward only after reviewing real
 // queries in assistant_queries (top_similarity column).
-export const RELEVANCE_THRESHOLD = 0.6;
+//
+// Garde-fou structurel (cf. lib/assistant/system-prompt.ts) : la valeur par défaut reste 0.6.
+// Revue des requêtes réelles du 01/12/2026 (docs/seo/SEO-CHANGELOG.md, sprint 4) : sur 63 replis,
+// 34 avaient une similarité entre 0.50 et 0.59, dont environ la moitié avec l'extrait exact
+// (ex. « Quel est le montant du compte bloqué en 2026 ? » → 0.567 sur la FAQ correspondante).
+// Le fondateur peut ajuster sans changer le code via ASSISTANT_RELEVANCE_THRESHOLD (Vercel,
+// redéploiement nécessaire), borné à [0.5, 0.75] pour ne jamais désactiver le garde-fou.
+const DEFAULT_RELEVANCE_THRESHOLD = 0.6;
+function relevanceThreshold(raw: string | undefined): number {
+  const v = raw ? Number(raw) : NaN;
+  return Number.isFinite(v) && v >= 0.5 && v <= 0.75 ? v : DEFAULT_RELEVANCE_THRESHOLD;
+}
+export const RELEVANCE_THRESHOLD = relevanceThreshold(process.env.ASSISTANT_RELEVANCE_THRESHOLD);
 const MATCH_COUNT = 6;
 // Wider net when a country filter will drop other countries' guides.
 const MATCH_COUNT_WITH_COUNTRY = 12;

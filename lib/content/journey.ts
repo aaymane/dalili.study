@@ -96,7 +96,7 @@ export const JOURNEY: JourneyStep[] = [
       TN: ['tcf-tunisie-centres-dates-2026'],
       SN: ['tcf-senegal-dakar-guide-2026'],
     },
-    figures: [{ kind: 'pending', id: 'tcfMaroc', label: 'Prix du TCF', countries: ['MA'] }],
+    figures: [{ kind: 'figure', id: 'tcfMaroc', label: 'Prix du TCF', countries: ['MA'] }],
     reviewed: true,
   },
   {
@@ -183,7 +183,7 @@ export const JOURNEY: JourneyStep[] = [
       CM: ['etudier-en-france-depuis-cameroun'],
     },
     figures: [
-      { kind: 'pending', id: 'fraisCefMaroc', label: 'Frais Campus France', countries: ['MA'] },
+      { kind: 'figure', id: 'fraisCefMaroc', label: 'Frais Campus France', countries: ['MA'] },
       { kind: 'figure', id: 'fraisCefTunisie', label: 'Frais Campus France', countries: ['TN'] },
     ],
     reviewed: true,

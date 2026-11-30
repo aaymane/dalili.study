@@ -1,0 +1,62 @@
+# Contrôle qualité de chaque pull request et de main : lint, TypeScript, build de production,
+# puis contrôle SEO de toutes les URL du sitemap (scripts/seo-check.mjs) sur le build démarré.
+# Aucun secret n'est nécessaire : le client Supabase admin est créé à la demande
+# (lib/supabase-admin.ts) et les valeurs publiques ci-dessous sont factices.
+name: Qualité
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Lint, types, build, contrôle SEO
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ci-placeholder
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Dépendances
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: TypeScript
+        run: npx tsc --noEmit
+
+      - name: Build de production
+        run: npm run build
+
+      - name: Contrôle SEO (toutes les URL du sitemap)
+        run: |
+          npx next start -p 3000 > next-start.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3000/ && break; sleep 1; done
+          npm run seo:check -- --base http://localhost:3000 --concurrency 4 --json seo-check.json
+
+      - name: Rapport SEO
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-check
+          path: |
+            seo-check.json
+            next-start.log
+          if-no-files-found: ignore
