@@ -39,7 +39,7 @@ const faqJsonLd = {
       name: 'Comment s\'inscrire à Campus France depuis l\'Algérie ?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Pour s\'inscrire à Campus France depuis l\'Algérie, rendez-vous sur algerie.campusfrance.org et créez votre dossier CEF en ligne. L\'entretien se déroule à Alger (25 chemin Sfindja) ou à Oran. Les frais de dossier sont d\'environ 85 €.',
+        text: 'Pour s\'inscrire à Campus France depuis l\'Algérie, créez votre dossier Études en France sur algerie.campusfrance.org. Pour la rentrée de septembre 2027, la date limite est le 15 décembre 2026 pour la Licence 1 et le 22 décembre 2026 pour les autres niveaux. Les frais se paient en ligne dans les 48 heures après la soumission : la page officielle de paiement indique 20 000 DZD (à vérifier au moment de payer). L\'entretien a lieu en présentiel dans l\'un des 5 Espaces Campus France (Alger, Oran, Constantine, Annaba, Tlemcen), au plus tard le 15 mars 2027.',
       },
     },
     {
@@ -127,8 +127,8 @@ export default function AlgeriePage() {
             </div>
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <tbody>
-                <Row label="Campus France Algérie (Alger)" value="25 chemin Sfindja, Alger — +213 21 92 19 07" />
-                <Row label="Campus France Oran" value="Villa Saïd, Bd Colonel Lotfi, Oran" />
+                <Row label="Espace Campus France d'Alger" value="1 rue de Tripoli, Hussein Dey, Alger" />
+                <Row label="Autres Espaces Campus France" value="Oran, Constantine, Annaba, Tlemcen (antennes de l'Institut français)" />
                 <Row label="Ambassade de France à Alger" value="25 chemin Abdelkader Gadouche, Hydra, Alger" />
                 <Row label="Consulat de France à Oran" value="8 rue Lotfi, Oran" />
                 <Row label="VFS Global (biométrie visa)" value="Alger, Oran, Constantine, Annaba, Sidi Bel Abbès, Tizi Ouzou, Ouargla" />
@@ -184,9 +184,9 @@ export default function AlgeriePage() {
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
               {[
-                { mois: 'Novembre', action: 'Créer compte Campus France Algérie, commencer le dossier CEF' },
-                { mois: 'Décembre–Janvier', action: 'Compléter le dossier, candidatures aux établissements français' },
-                { mois: 'Janvier–Février', action: 'Entretien Campus France (préparation essentielle), suivi des candidatures' },
+                { mois: 'Octobre–Novembre', action: 'Créer son compte Études en France sur algerie.campusfrance.org et compléter le dossier (plateforme ouverte le 1er octobre)' },
+                { mois: 'Décembre', action: 'Soumettre le dossier avant le 15 décembre (Licence 1) ou le 22 décembre (autres niveaux), puis payer les frais dans les 48 heures' },
+                { mois: 'Janvier–Mars', action: 'Entretien Campus France en présentiel, au plus tard le 15 mars (préparation essentielle), suivi des candidatures' },
                 { mois: 'Mars', action: 'Admission définitive, prendre le plus tôt possible un RDV VFS Global' },
                 { mois: 'Avril–Mai', action: 'RDV VFS Global (biométrie + dépôt dossier visa)' },
                 { mois: 'Mai–Juin', action: 'Instruction consulaire, obtention visa VLS-TS' },
