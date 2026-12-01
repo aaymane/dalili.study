@@ -65,7 +65,40 @@
   outline-offset: 2px;
 }
 
+/* ─── Polices (PERF-004, voir app/fonts.ts) ─────────────────────
+   Chaque police = son fichier latin, puis son fichier latin étendu, puis une
+   police de secours Arial aux métriques ajustées (mêmes valeurs que celles
+   générées par next/font/google) pour limiter le décalage si le fichier
+   n'est pas prêt à temps. */
+@font-face {
+  font-family: "Montserrat Fallback";
+  src: local("Arial");
+  ascent-override: 85.79%;
+  descent-override: 22.25%;
+  line-gap-override: 0.00%;
+  size-adjust: 112.83%;
+}
+@font-face {
+  font-family: "Bebas Neue Fallback";
+  src: local("Arial");
+  ascent-override: 117.32%;
+  descent-override: 39.11%;
+  line-gap-override: 0.00%;
+  size-adjust: 76.72%;
+}
+@font-face {
+  font-family: "DM Sans Fallback";
+  src: local("Arial");
+  ascent-override: 94.90%;
+  descent-override: 29.66%;
+  line-gap-override: 0.00%;
+  size-adjust: 104.53%;
+}
+
 html {
+  --font-montserrat: var(--font-montserrat-latin), var(--font-montserrat-latin-ext), "Montserrat Fallback";
+  --font-bebas: var(--font-bebas-latin), var(--font-bebas-latin-ext), "Bebas Neue Fallback";
+  --font-dm-sans: var(--font-dm-sans-latin), var(--font-dm-sans-latin-ext), "DM Sans Fallback";
   scroll-behavior: auto !important;
 }
 
