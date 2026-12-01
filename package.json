@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "next lint",
     "generate-embeddings": "node --env-file=.env.local scripts/generate-embeddings.mjs",
+    "embeddings:backup": "node --env-file=.env.local scripts/embeddings-backup.mjs",
     "seo:check": "node scripts/seo-check.mjs",
+    "test": "node --test scripts/*.test.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

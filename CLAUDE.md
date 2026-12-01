@@ -412,7 +412,7 @@ Documentation vivante : `docs/seo/` (lire `SEO-BACKLOG.md` et `SEO-CHANGELOG.md`
 - Un seul projet Supabase applicatif existe (`dalili.web`) : `npm run dev` avec `.env.local` vise vraisemblablement la production (base + envoi d'emails Resend). Ne pas soumettre de formulaires en local sans environnement de test. Ne jamais lire `.env.local`.
 
 ## Commandes réelles
-`npm run dev` · `npm run build` · `npm run lint` · `npx tsc --noEmit` (pas de script dédié) · `npx tsx scripts/check-content.ts` (API de contenu, chiffres) · `npx tsx scripts/check-assistant.ts` (briques déterministes de l'assistant, voir l'en-tête pour les variables) · Playwright installé, aucune suite.
+`npm run dev` · `npm run build` · `npm run lint` · `npm run typecheck` · `npm test` (tests des scripts de synchronisation) · `npm run seo:check -- --base <url>` (statut, canonical, og:image, H1, JSON-LD, maillage de toutes les URL du sitemap ; défaut http://localhost:3000) · `npx tsx scripts/check-content.ts` (API de contenu, chiffres) · `npx tsx scripts/check-assistant.ts` (briques déterministes de l'assistant, voir l'en-tête pour les variables) · Playwright installé, aucune suite.
 
 ## Sources de vérité
 Chiffres réglementaires (montants, plafonds) : `lib/data/regulatory-figures.ts` — à mettre à jour et à citer plutôt que de recopier un montant dans un article.
@@ -420,6 +420,8 @@ Calendrier Campus France (dates limites par pays, rentrée 2027) : `lib/data/cam
 Règle : aucun montant ni date sans source officielle consultée et datée ; si la source officielle est muette ou inaccessible, écrire « non publié au JJ/MM/AAAA » plutôt qu'un chiffre. Clusters éditoriaux : `CLUSTER_MAP` dans `lib/blog.ts`. Pays : `lib/content/api.ts › buildCountries()`.
 
 ## Règles de déploiement
+CI : `.github/workflows/quality.yml` (lint, typecheck, build sans secrets, `seo:check`) sur chaque PR et sur main.
+Après toute modification de `content/` fusionnée en production : resynchroniser la base de l'assistant, sinon il répond avec l'ancien contenu — `npm run generate-embeddings -- --dry-run` (lecture seule, plan titre par titre) puis `npm run generate-embeddings` (écrit dans `content_chunks` en production : à lancer par le fondateur ; sauvegarde automatique avant écriture dans `.seo-private/embeddings-backups/`). Supabase en plan Free : pas de sauvegarde restaurable côté Supabase → `npm run embeddings:backup -- export` (instantané, lecture seule) et `npm run embeddings:backup -- restore --from=<fichier>` (simulation ; `--apply` pour écrire). Seuil de l'assistant : 0,60 jusqu'au benchmark PRD-001b.
 Pas de `git push` ni de déploiement Vercel sans validation explicite. Branche dédiée par sprint (`seo/sprint-N-…`). Aucune modification des propriétés GA4 / Search Console sans validation.
 
 ## Identifiants techniques
