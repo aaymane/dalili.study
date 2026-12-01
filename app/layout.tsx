@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat, Bebas_Neue, DM_Sans } from "next/font/google";
+import { fontVariables } from "./fonts";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
@@ -10,30 +10,6 @@ import PublicOnly from "@/components/PublicOnly";
 import SiteFooter from "@/components/SiteFooter";
 import AnalyticsListener from "@/components/AnalyticsListener";
 import { SITE_URL, DEFAULT_OPEN_GRAPH, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  variable: "--font-montserrat",
-  weight: ["400", "600", "700", "900"],
-  display: "optional",
-  preload: true,
-});
-
-const bebasNeue = Bebas_Neue({
-  subsets: ["latin"],
-  variable: "--font-bebas",
-  weight: "400",
-  display: "optional",
-  preload: true,
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-dm-sans",
-  weight: ["300", "400", "500", "600"],
-  display: "optional",
-  preload: true,
-});
 
 export const viewport: Viewport = {
   themeColor: "#014DF8",
@@ -98,7 +74,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${montserrat.variable} ${bebasNeue.variable} ${dmSans.variable}`}
+      className={fontVariables}
     >
       <head>
         <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
