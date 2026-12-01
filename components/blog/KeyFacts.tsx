@@ -13,9 +13,12 @@ export default function KeyFacts({ f1, f2, f3, f4, f5, source }: KeyFactsProps) 
   const facts = [f1, f2, f3, f4, f5].filter(Boolean) as string[];
   if (facts.length === 0) return null;
 
+  // id stable : l'assistant (content_chunks, extrait « Points clés vérifiés ») cite /blog/<slug>#points-cles.
   return (
     <div
+      id="points-cles"
       style={{
+        scrollMarginTop: 96,
         background: 'rgba(1,77,248,0.06)',
         borderLeft: '3px solid #014DF8',
         borderRadius: '0 12px 12px 0',

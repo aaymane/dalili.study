@@ -27,13 +27,17 @@ import path from 'path';
 import crypto from 'crypto';
 import matter from 'gray-matter';
 import { createClient } from '@supabase/supabase-js';
-import { planPageSync, dedupeChunks, batches, supabaseHost } from './lib/embeddings-sync.mjs';
+import { planPageSync, dedupeChunks, batches, supabaseHost, expandCalendarComponents } from './lib/embeddings-sync.mjs';
 
 const CONTENT_DIR = path.join(process.cwd(), 'content');
+// Calendrier Campus France (source unique, partagée avec lib/data/campus-france-calendar.ts) : ses
+// composants sont remplacés par leur texte avant le découpage (sinon l'assistant ne voit pas les dates).
+const CALENDAR = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'lib', 'data', 'campus-france-calendar.json'), 'utf8'));
 const VOYAGE_EMBED_URL = 'https://api.voyageai.com/v1/embeddings';
 const VOYAGE_MODEL = 'voyage-4-lite';
 const EMBED_BATCH_SIZE = 16;
 const DRY_RUN = process.argv.includes('--dry-run');
+const VERBOSE = process.argv.includes('--verbose');
 const ONLY_ARG = process.argv.find(a => a.startsWith('--only='));
 const ONLY = ONLY_ARG ? new Set(ONLY_ARG.slice('--only='.length).split(',').map(s => s.trim()).filter(Boolean)) : null;
 const BACKUP_DIR_ARG = process.argv.find(a => a.startsWith('--backup-dir='));
@@ -198,21 +202,24 @@ function splitH2Sections(body) {
   return sections;
 }
 
-function chunkPost(source, slug, frontmatter, rawBody) {
+function chunkPost(source, slug, frontmatter, mdxBody) {
+  const rawBody = expandCalendarComponents(mdxBody, CALENDAR);
   const { withoutBlock, chunk: keyFactsChunk } = extractKeyFacts(rawBody);
   const cleaned = stripJsx(withoutBlock);
   const faqItems = extractFaqItems(rawBody);
   const sections = splitH2Sections(cleaned);
 
+  // Ancre de chaque extrait dans la page : section → id du H2 ; introduction (avant le premier H2) et
+  // FAQ → la page elle-même ; « Points clés » → id stable du composant KeyFacts (#points-cles).
   const raw = [];
-  if (keyFactsChunk) raw.push({ heading: keyFactsChunk.heading, content: keyFactsChunk.content, isFaq: false });
+  if (keyFactsChunk) raw.push({ heading: keyFactsChunk.heading, content: keyFactsChunk.content, isFaq: false, anchor: 'points-cles' });
 
   for (const s of sections) {
     const heading = s.heading ?? frontmatter.title;
     if (s.heading && /faq/i.test(s.heading)) continue; // handled via extractFaqItems below
     const content = s.lines.join('\n').trim().replace(/\n{3,}/g, '\n\n');
     if (content.length < 40) continue;
-    raw.push({ heading, content, isFaq: false });
+    raw.push({ heading, content, isFaq: false, anchor: s.heading ? source.anchor(s.heading) : null });
   }
 
   for (const item of faqItems) {
@@ -223,7 +230,7 @@ function chunkPost(source, slug, frontmatter, rawBody) {
     source_type: `${source.type}_${c.isFaq ? 'faq' : 'section'}`,
     slug,
     title: frontmatter.title,
-    url: c.isFaq ? `/${source.dir}/${slug}` : `/${source.dir}/${slug}#${source.anchor(c.heading)}`,
+    url: c.isFaq || !c.anchor ? `/${source.dir}/${slug}` : `/${source.dir}/${slug}#${c.anchor}`,
     category: frontmatter.category ?? source.category ?? null,
     cluster: frontmatter.cluster ?? null,
     heading: c.heading,
@@ -267,6 +274,7 @@ async function main() {
 
   const toEmbed = [];
   const toDelete = [];
+  const metaUpdates = [];
   const report = [];
   let unchanged = 0;
 
@@ -297,33 +305,39 @@ async function main() {
 
     const { data: existing, error } = await supabase
       .from('content_chunks')
-      .select('id, source_type, heading, content_hash')
+      .select('id, source_type, heading, content_hash, title, url, category, cluster, updated_date')
       .eq('slug', slug);
     if (error) throw error;
 
     const plan = planPageSync(chunks, existing);
     unchanged += plan.unchanged;
     toEmbed.push(...plan.updates, ...plan.inserts);
+    metaUpdates.push(...plan.metaUpdates);
     toDelete.push(...plan.deletes.map(d => ({ ...d, slug })));
-    if (plan.updates.length + plan.inserts.length + plan.deletes.length > 0) report.push({ slug, ...plan });
+    if (plan.updates.length + plan.inserts.length + plan.deletes.length + plan.metaUpdates.length > 0) report.push({ slug, ...plan });
   }
 
   const nUpdates = report.reduce((n, r) => n + r.updates.length, 0);
   const nInserts = report.reduce((n, r) => n + r.inserts.length, 0);
-  console.log(`${unchanged} chunks unchanged, ${toEmbed.length} to (re)embed (${nUpdates} updates, ${nInserts} inserts), ${toDelete.length} stale chunks to delete.`);
+  console.log(`${unchanged} chunks unchanged, ${toEmbed.length} to (re)embed (${nUpdates} updates, ${nInserts} inserts), ${toDelete.length} stale chunks to delete, ${metaUpdates.length} metadata-only updates (no embedding).`);
+  const fieldCounts = {};
+  for (const m of metaUpdates) for (const f of Object.keys(m.patch)) fieldCounts[f] = (fieldCounts[f] ?? 0) + 1;
+  if (metaUpdates.length) console.log(`  metadata fields: ${Object.entries(fieldCounts).map(([f, n]) => `${f} ×${n}`).join(', ')}`);
 
   if (DRY_RUN) {
     for (const r of report) {
-      console.log(`\n${r.slug}  (~${r.updates.length} +${r.inserts.length} -${r.deletes.length})`);
+      console.log(`\n${r.slug}  (~${r.updates.length} +${r.inserts.length} -${r.deletes.length} ≈${r.metaUpdates.length})`);
       for (const c of r.updates) console.log(`  ~ ${c.heading}`);
       for (const c of r.inserts) console.log(`  + ${c.heading}`);
       for (const d of r.deletes) console.log(`  - ${d.heading}`);
+      for (const m of r.metaUpdates.slice(0, VERBOSE ? Infinity : 3)) console.log(`  ≈ ${m.heading} — ${Object.entries(m.patch).map(([f, v]) => `${f}: ${v}`).join(' | ').slice(0, 160)}`);
+      if (!VERBOSE && r.metaUpdates.length > 3) console.log(`  ≈ … ${r.metaUpdates.length - 3} autres (--verbose)`);
     }
     console.log('\nDry run — nothing written.');
     return;
   }
 
-  if (toEmbed.length === 0 && toDelete.length === 0) {
+  if (toEmbed.length === 0 && toDelete.length === 0 && metaUpdates.length === 0) {
     console.log('Nothing to do.');
     return;
   }
@@ -333,7 +347,7 @@ async function main() {
   // about to be inserted: enough to put the table back exactly as it was, even after a crash
   // halfway through (see scripts/embeddings-backup.mjs restore).
   const insertIds = report.flatMap(r => r.inserts.map(c => c.id));
-  const priorIds = [...report.flatMap(r => r.updates.map(c => c.id)), ...toDelete.map(d => d.id)];
+  const priorIds = [...report.flatMap(r => r.updates.map(c => c.id)), ...toDelete.map(d => d.id), ...metaUpdates.map(m => m.id)];
   const priorRows = [];
   for (const ids of batches(priorIds, 100)) {
     const { data, error } = await supabase.from('content_chunks').select('*').in('id', ids);
@@ -352,7 +366,7 @@ async function main() {
     supabaseHost: supabaseHost(supabaseUrl),
     rows: priorRows,
     insertedIds: insertIds,
-    summary: report.map(r => ({ slug: r.slug, updated: r.updates.map(c => c.heading), inserted: r.inserts.map(c => c.heading), deleted: r.deletes.map(d => d.heading) })),
+    summary: report.map(r => ({ slug: r.slug, updated: r.updates.map(c => c.heading), inserted: r.inserts.map(c => c.heading), deleted: r.deletes.map(d => d.heading), metadata: r.metaUpdates.map(m => m.heading) })),
   }));
   console.log(`Backup written: ${path.relative(process.cwd(), backupFile)} (${priorRows.length} prior rows, ${insertIds.length} ids to insert).`);
 
@@ -382,6 +396,14 @@ async function main() {
     const { error } = await supabase.from('content_chunks').upsert(rows, { defaultToNull: false });
     if (error) throw error;
   }
+
+  // Metadata-only updates (title, url, category, cluster, updated_date): no embedding, by id.
+  for (const group of batches(metaUpdates, 8)) {
+    const results = await Promise.all(group.map(m => supabase.from('content_chunks').update({ ...m.patch, updated_at: now }).eq('id', m.id)));
+    const failed = results.find(r => r.error);
+    if (failed) throw failed.error;
+  }
+  if (metaUpdates.length) console.log(`Metadata updated on ${metaUpdates.length} chunks.`);
 
   // Delete only after the replacements are in, so a failed run never leaves
   // a page with missing sections.

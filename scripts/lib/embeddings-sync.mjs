@@ -13,6 +13,8 @@ import crypto from 'crypto';
  *  2. a remaining chunk reuses the unclaimed row with its identity (update), else is inserted
  *     with a client-generated id, so the inserted ids are known before anything is written;
  *  3. every unclaimed row is deleted.
+ * An unchanged row whose metadata (title, url, category, cluster, updated_date) differs from the page
+ * gets a metadata-only update (`metaUpdates`): no new embedding, the vector does not depend on them.
  * No row id is ever assigned to two chunks, and an update never changes a row's identity, so the
  * upserts cannot hit the unique index. Chunks must be unique per identity (see dedupeChunks).
  *
@@ -20,6 +22,21 @@ import crypto from 'crypto';
  * @param {Array<{id: string, source_type: string, heading: string, content_hash: string}>} existing
  * @param {() => string} [newId]
  */
+/** Métadonnées d'un extrait qui ne changent pas son vecteur (le vecteur ne dépend que du titre de section et du texte). */
+export const METADATA_FIELDS = ['title', 'url', 'category', 'cluster', 'updated_date'];
+
+const normalize = v => (v instanceof Date ? v.toISOString().slice(0, 10) : v ?? null);
+
+/** Champs de métadonnées qui diffèrent entre l'extrait calculé et la ligne en base (null si aucun). */
+export function metadataPatch(chunk, row) {
+  const patch = {};
+  for (const f of METADATA_FIELDS) {
+    if (!(f in row)) continue;
+    if (normalize(chunk[f]) !== normalize(row[f])) patch[f] = normalize(chunk[f]);
+  }
+  return Object.keys(patch).length ? patch : null;
+}
+
 export function planPageSync(chunks, existing, newId = () => crypto.randomUUID()) {
   const byKey = new Map();
   for (const row of existing) {
@@ -29,6 +46,7 @@ export function planPageSync(chunks, existing, newId = () => crypto.randomUUID()
   }
   const claimed = new Set();
   const pending = [];
+  const metaUpdates = [];
   let unchanged = 0;
 
   for (const chunk of chunks) {
@@ -36,6 +54,8 @@ export function planPageSync(chunks, existing, newId = () => crypto.randomUUID()
     if (same) {
       claimed.add(same.id);
       unchanged++;
+      const patch = metadataPatch(chunk, same);
+      if (patch) metaUpdates.push({ id: same.id, heading: chunk.heading, patch });
     } else {
       pending.push(chunk);
     }
@@ -54,7 +74,7 @@ export function planPageSync(chunks, existing, newId = () => crypto.randomUUID()
   }
 
   const deletes = existing.filter(r => !claimed.has(r.id));
-  return { unchanged, updates, inserts, deletes };
+  return { unchanged, updates, inserts, deletes, metaUpdates };
 }
 
 /** Identity of a chunk within its page, as enforced by idx_content_chunks_identity. */
@@ -114,3 +134,48 @@ export function batches(items, size) {
 export function supabaseHost(url) {
   return new URL(url).host;
 }
+
+// ── Calendrier Campus France rendu par des composants ───────────────────────
+
+const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+
+/** « 15 décembre 2026 » (même règle que lib/data/campus-france-calendar.ts › formatDateFr). */
+export function formatDateFr(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${d === 1 ? '1er' : d} ${MONTHS[m - 1]} ${y}`;
+}
+
+const stripSourcePrefix = label => label.replace(/^Campus France [^—]+— /, '');
+
+function countryLine(c, cal) {
+  if (!c.published) return `${c.label} : calendrier ${cal.rentreeLabel} non publié au ${formatDateFr(cal.verifiedAt)}.`;
+  const parts = [];
+  if (c.dapDeadline) parts.push(`Licence 1 (DAP) jusqu'au ${formatDateFr(c.dapDeadline)}${c.dapNote ? ` (${c.dapNote})` : ''}`);
+  if (c.otherDeadline) parts.push(`autres niveaux (L2, L3, Master, écoles) jusqu'au ${formatDateFr(c.otherDeadline)}${c.otherNote ? ` (${c.otherNote})` : ''}`);
+  if (c.interview) parts.push(`entretien Campus France au plus tard le ${formatDateFr(c.interview)}`);
+  if (c.fee) parts.push(`frais de dossier : ${c.fee}`);
+  const notes = c.notes?.length ? ` ${c.notes.join(' ')}` : '';
+  return `${c.label} : ${parts.join(' ; ')}.${notes} Source : ${c.sources.map(s => stripSourcePrefix(s.label)).join(', ')} (Campus France ${c.label}).`;
+}
+
+function nationalLine(cal) {
+  const n = cal.national;
+  return `Dans tous les pays de la procédure, la plateforme Études en France a ouvert le ${formatDateFr(cal.opening)} ; les établissements répondent au plus tard le ${formatDateFr(n.institutionsAnswer)} et l'étudiant confirme son choix définitif au plus tard le ${formatDateFr(n.studentChoice)} (sans réponse, la place est considérée comme refusée). Dates relevées sur les sites officiels de Campus France le ${formatDateFr(cal.verifiedAt)}.`;
+}
+
+/**
+ * Remplace <CampusFranceCalendar /> et <CampusFranceDeadlines country="…" /> par leur texte (mêmes
+ * données que l'affichage), pour que l'assistant connaisse les dates limites pays par pays : sans
+ * cela, les composants sont retirés avant le découpage et la base ne contient pas ces dates.
+ */
+export function expandCalendarComponents(body, cal) {
+  return body
+    .replace(/<CampusFranceCalendar\s*\/>/g, () =>
+      [`Dates limites Campus France pour la ${cal.rentreeLabel}, pays par pays :`, ...cal.countries.map(c => `- ${countryLine(c, cal)}`), '', nationalLine(cal)].join('\n'))
+    .replace(/<CampusFranceDeadlines\s+country="([^"]+)"\s*\/>/g, (whole, key) => {
+      const c = cal.countries.find(x => x.key === key);
+      if (!c) return whole;
+      return `Dates limites Campus France ${c.label} pour la ${cal.rentreeLabel} : ${countryLine(c, cal).replace(/^[^:]+: /, '')} Choix définitif au plus tard le ${formatDateFr(cal.national.studentChoice)}.`;
+    });
+}
+

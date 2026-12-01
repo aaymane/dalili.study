@@ -1,6 +1,6 @@
 # Écosystème Dalili : site + application
 
-> Analyse du 01/12/2026, en lecture seule, de l'application (`~/Desktop/dalili-app`, dernier commit du 16/11/2026) et du site. Sources : documents de l'app (`CLAUDE.md`, `docs/ETAT.md`, `ROADMAP.md`, `VISION.md`, `AUDIT.md`, `SUPABASE.md`), son code (`src/`, `supabase/migrations/`), le code du site et la base `dalili.web` (agrégats uniquement).
+> Analyse du 01/12/2026 (mise à jour au sprint 5 ; stratégie de lancement : `APP-LAUNCH-STRATEGY.md`), en lecture seule, de l'application (`~/Desktop/dalili-app`, dernier commit du 16/11/2026) et du site. Sources : documents de l'app (`CLAUDE.md`, `docs/ETAT.md`, `ROADMAP.md`, `VISION.md`, `AUDIT.md`, `SUPABASE.md`), son code (`src/`, `supabase/migrations/`), le code du site et la base `dalili.web` (agrégats uniquement).
 > Aucun fichier de l'app n'a été modifié. Ce document est la référence côté site ; la référence côté app reste `dalili-app/docs/VISION.md`, dont il reprend le principe sans le contredire.
 
 ## 1. Rôles
@@ -61,8 +61,8 @@ Principe commun (VISION de l'app, §1) : **une source, un cerveau, une base, deu
 
 ## 5. Incohérences et risques constatés
 
-### 5.1 Date de l'étape « Campus France » dans l'app : trop tardive (à corriger avant le lancement)
-`journey.ts` place l'étape `campus-france` à `offsetDays: -210` (« 6 à 8 mois avant »). Pour une arrivée au 01/09/2027, l'app affiche le **03/02/2027** et rappelle le 27/01 et le 02/02, alors que les dates officielles sont le **15/12/2026** pour la Licence 1 (11/12 en Tunisie) et entre le 15/12/2026 et le 01/02/2027 pour les autres niveaux (`lib/data/campus-france-calendar.ts`). L'outil `/calendrier` du site est juste depuis le sprint 3 ; le parcours de l'app ne l'est pas. Exposition actuelle quasi nulle (app non publiée, 3 profils). → **ECO-002**.
+### 5.1 Date de l'étape « Campus France » dans l'app — ✅ corrigée au sprint 5
+`journey.ts` place l'étape `campus-france` à `offsetDays: -210` (« 6 à 8 mois avant »). Pour une arrivée au 01/09/2027, l'app affiche le **03/02/2027** et rappelle le 27/01 et le 02/02, alors que les dates officielles sont le **15/12/2026** pour la Licence 1 (11/12 en Tunisie) et entre le 15/12/2026 et le 01/02/2027 pour les autres niveaux (`lib/data/campus-france-calendar.ts`). L'outil `/calendrier` du site est juste depuis le sprint 3 ; le parcours de l'app ne l'est pas. Exposition actuelle quasi nulle (app non publiée, 3 profils). → **ECO-002, fait au sprint 5** : étapes avant candidature recalées (bourses −350, TCF −340, école −325, documents −315, Campus France −300 jours) ; pour toute arrivée du 15/08 au 30/09/2027, l'étape tombe entre l'ouverture (01/10/2026) et la date limite la plus précoce (11/12/2026) ; champ ajouté `official` (dates par pays, `unpublished` pour la Côte d'Ivoire) ; invariant vérifié en CI (`scripts/check-content-contract.mjs`). Hors de cette fenêtre d'arrivée, la date reste indicative : l'app pourra lire `official` pour afficher la date exacte (proposition pour son équipe).
 
 ### 5.2 Instantané hors ligne de l'app du 20/10
 Il n'a ni le calendrier Campus France, ni les guides CVEC et « 17 ans », et garde les anciens chiffres (frais Campus France Maroc, TCF Maroc, montants de bourses). À refaire par l'app (`npm run content:snapshot`) après chaque lot de corrections du site. En ligne, l'app suit le site sans mise à jour : après la fusion du sprint 4, elle affiche « ≈ 1 900 MAD » sourcé au lieu de « À vérifier » (contrat inchangé, vérifié dans `displayFigure`).
@@ -102,7 +102,7 @@ Avant toute modification du site, vérifier la colonne de droite.
 | Migration Supabase | les deux | par le circuit de l'app (§5.6) |
 | Titres, metas, maillage, pages SEO, OG, analytics du site | aucun | — |
 
-Les sprints 1 à 4 ont été relus avec ces règles : aucun n'a modifié la forme d'un contrat. Le sprint 3 (Tunisie) et le sprint 4 (Maroc) ont fait passer des chiffres de `pending` à `verified`, ce que l'app gère.
+Depuis le sprint 5, la CI le vérifie : `npm run contract:check` contrôle la forme de chaque JSON lu par l'app (miroir de `dalili-app/src/data/content.ts`), les références (chiffres, guides, étapes, lexique), l'invariant des dates Campus France et l'absence de clé retirée (`scripts/contract/content-v1.baseline.json`, établie sur la production du 01/12/2026). Les sprints 1 à 4 ont été relus avec ces règles : aucun n'a modifié la forme d'un contrat. Le sprint 3 (Tunisie) et le sprint 4 (Maroc) ont fait passer des chiffres de `pending` à `verified`, ce que l'app gère.
 
 ## 7. Le parcours de l'écosystème et ses indicateurs
 

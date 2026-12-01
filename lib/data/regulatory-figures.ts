@@ -178,14 +178,14 @@ export const REGULATORY_FIGURES = {
   },
   tcfMaroc: {
     id: 'tcf-maroc',
-    label: 'Prix du TCF Tout public (mobilité étudiante) — Institut français de Casablanca et de Rabat',
+    label: 'Prix du TCF Tout public (mobilité étudiante) — Institut français du Maroc (Casablanca, Rabat, Marrakech, Fès)',
     tiers: [
       {
         value: 1900,
         unit: 'MAD',
         validFrom: '2026-11-30',
         source: 'https://if-maroc.org/casablanca/certifications/',
-        sourceLabel: 'Institut français du Maroc — pages certifications de Casablanca et de Rabat, relevé le 30/11/2026 (autres villes non vérifiées)',
+        sourceLabel: 'Institut français du Maroc — pages certifications de Casablanca, Rabat, Marrakech et Fès (« 1900 Dhs »), relevé le 01/12/2026 (autres villes non vérifiées)',
       },
     ],
   },
@@ -288,6 +288,20 @@ export const REGULATORY_FIGURES = {
       },
     ],
   },
+  gratificationStageHoraire: {
+    id: 'gratification-stage-horaire',
+    label: 'Gratification minimale d’un stagiaire, par heure de stage (stage de plus de 2 mois)',
+    tiers: [
+      {
+        value: 4.5,
+        unit: '€/h',
+        validFrom: '2026-01-01',
+        validUntil: '2027-01-01',
+        source: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F32131',
+        sourceLabel: 'Service-public.fr F32131, vérifié le 01/01/2026 : 15 % du plafond horaire de la sécurité sociale (30 € en 2026), relevé le 01/12/2026',
+      },
+    ],
+  },
 } as const satisfies Record<string, RegulatoryFigure>;
 
 export type RegulatoryFigureId = keyof typeof REGULATORY_FIGURES;
@@ -375,4 +389,11 @@ export interface PendingFigure {
 
 // Vide au 01/12/2026 : les trois chiffres en attente (TCF Maroc, frais Campus France Maroc et Tunisie)
 // ont été confirmés sur les sources officielles et déplacés dans REGULATORY_FIGURES.
-export const PENDING_FIGURES: Record<string, PendingFigure> = {};
+export const PENDING_FIGURES: Record<string, PendingFigure> = {
+  fraisCefAlgerie: {
+    id: 'frais-cef-algerie',
+    label: 'Frais de dossier de la procédure Campus France (Études en France) en Algérie',
+    candidates: [{ value: 20000, unit: 'DZD', seenIn: 'algerie.campusfrance.org, page de paiement mise à jour le 27/07/2025 (montant non confirmé pour la campagne 2027)' }],
+    checkAt: 'https://www.algerie.campusfrance.org/action-3-je-paie-mes-frais-de-dossier',
+  },
+};

@@ -184,3 +184,70 @@ Analyse en lecture seule de l'app (`~/Desktop/dalili-app`), aucun fichier de l'a
 
 **Dérive ancienne repérée** : le script ne compare que titre de section + texte ; quand le titre, la date, la catégorie ou le cluster d'une page changent, les extraits inchangés gardent les anciennes valeurs (47 pages) — le titre périmé est affiché comme source dans le site et l'app → PRD-005 (mise à jour des métadonnées sans recalcul des vecteurs, nouvelle écriture à autoriser).
 
+
+## 2026-12-01 — Sprint 5 Écosystème + GEO (branche `seo/sprint-5-ecosysteme`)
+
+### P0 — Parcours de l'app : dates Campus France (ECO-002)
+- **Avant** : étape `campus-france` à −210 jours de l'arrivée → 03/02/2027 pour une arrivée au 01/09/2027, après toutes les dates limites officielles ; TCF, école et documents placés *après* le dossier (−300, −270, −240).
+- **Après** (`lib/content/journey.ts`, `JOURNEY_VERSION` 2026-12-01) : bourses −350, TCF −340, école −325, documents −315, Campus France −300 jours ; fenêtres et textes alignés (« 9 à 10 mois avant », licence 1 close la première) ; `reviewed: false` sur les 5 étapes modifiées (relecture fondateur).
+- Garantie vérifiée : pour toute arrivée du 15/08 au 30/09/2027 (`CAMPAIGN_2027.arrivalWindow`), l'étape tombe entre l'ouverture (01/10/2026) et la date limite la plus précoce (11/12/2026, Licence 1 Tunisie) ; les rappels de l'app (7 jours avant, la veille) la précèdent donc toujours.
+- Champ ajouté `official` sur l'étape (`lib/content/api.ts › buildJourney`) : dates DAP / hors DAP / entretien / frais / sources par pays, `unpublished` sans date pour la Côte d'Ivoire, règles nationales, note « hors fenêtre : indicatif ». Contrat inchangé pour l'app actuelle (champ ignoré, vérifié dans `dalili-app/src/data/content.ts`).
+- Calendrier officiel déplacé dans `lib/data/campus-france-calendar.json` (source unique lue par le site, l'API et le script de l'assistant), typé par le module TS existant.
+
+### P0 — Contrat de l'API lue par l'app (ECO-001)
+- `scripts/check-content-contract.mjs` + `scripts/lib/content-contract.mjs` : formes des 7 JSON et des guides du parcours (miroir des types de l'app), références (chiffres, guides, étapes, lexique), invariant des dates Campus France, clés jamais retirées (`scripts/contract/content-v1.baseline.json`, établie sur la production du 01/12/2026 : 23 étapes, 15 chiffres, 78 guides, 52 guides du parcours, 15 villes, 7 pays, 29 termes, 14 villes du budget).
+- Production actuelle : formes conformes ; seuls écarts attendus (pas encore de `official`). CI : contrôle après le build (`npm run contract:check`) ; 9 tests unitaires (dont « l'ancien −210 est refusé »).
+
+### P0 — Entretiens et procédure en Tunisie (CNT-005)
+Vérifié sur les pages officielles Campus France Tunisie (Licence 1, Masters, calendrier, 01/12/2026) : candidature du 01/10 au 11/12/2026 (Licence 1) et au 18/12/2026 (masters), entretien en présentiel au plus tard le 15/03/2027 dans l'un des **3 Espaces (Tunis, Sousse, Sfax)**, 400 TND, 100 TND pour un rendez-vous manqué, 7 formations au plus.
+- `campusfrance-tunisie-guide-complet-2026` : retirés « entretiens janvier-mai / octobre-décembre pour janvier », « bureau unique à Tunis », « taux d'avis favorable 80-85 % », « délais réels » non sourcés, réponse Parcoursup fausse pour la Licence 1 ; encadré « Points clés » refait et daté ; tableau officiel des dates.
+- `etudier-en-france-depuis-tunisie` (page prioritaire) : retirés « Parcoursup pour la Licence 1 », calendrier « dossier en décembre-janvier, entretien mars-avril », « commence 6 mois avant », domaine `tn.campusfrance.org` (→ `tunisie.campusfrance.org`), « jusqu'à 12 établissements », « deux bureaux », frais « 230 ou 400 TND », « CEF = Campus France Obligatoire », chiffre « 25 000 étudiants » sans source.
+
+### P0 — Calendriers dans la base de l'assistant (PRD-006)
+`generate-embeddings` remplace `<CampusFranceCalendar />` et `<CampusFranceDeadlines country="…" />` par leur texte (mêmes données que l'affichage) : l'assistant voit les dates pays par pays (cas réel : date limite master Algérie non trouvée le 01/12).
+
+### P1 — Base de l'assistant : titres périmés et ancres (PRD-005)
+- Mise à jour des métadonnées des extraits inchangés (titre, URL, catégorie, cluster, date) **sans recalcul des vecteurs** ; sauvegardées et restaurables comme le reste.
+- Ancres : introduction → la page ; « Points clés » → `#points-cles` (identifiant ajouté au composant `KeyFacts`).
+- Tests : 21 (dont métadonnées, calendrier en texte).
+
+### P1 — Benchmark du seuil (PRD-001b, volet recherche)
+`scripts/assistant-benchmark.mjs` (lecture seule, aucun journal écrit) réutilise le vrai code (lexique, Voyage, `match_content_chunks`, classement par pays, prompt, validation des citations, coûts) ; 65 questions synthétiques (`scripts/benchmark/assistant-questions.json`) avec faits et pages attendus. `ANTHROPIC_API_KEY` absente de `.env.local` : volet génération non exécuté, 3 questions non françaises non mesurées.
+
+| Sur 62 questions | 0,60 | 0,55 | 0,55 + plein texte |
+|---|---|---|---|
+| Répond, contexte contenant la réponse | 45 | 47 | 46 |
+| Refus injustifié | 2 | 0 | 1 |
+| Répond sans la réponse dans le contexte | 5 | 6 | 5 |
+| Hors périmètre passant le seuil | 4 | 4 | 4 |
+| Taux de repli | 12,9 % | 8,1 % | 11,3 % |
+
+Seules 3 questions tombent entre 0,55 et 0,60 (formulations courtes) : V04 « tcf prix casa » (refus injustifié à 0,60), V11 (0,55 seul répondrait sans la réponse dans le contexte ; le plein texte l'évite), V12 « stage combien on est payé » (le plein texte le refuse à tort). Les sujets non couverts (CROUS Nancy, Gabon) et « immigrer au Canada » passent 0,60 : c'est la règle du prompt qui doit les refuser → à mesurer au volet génération. Latence de recherche médiane : 0,5 s. **Seuil inchangé (0,60).**
+
+### P1 — Six pages prioritaires + Algérie (GEO-001b, données GSC 3 mois, export de l'audit)
+| Page | Requêtes (impr., position) | Changements |
+|---|---|---|
+| médecine | « études de médecine en france » 2 431, pos 9, CTR 0,08 % | title « Études de médecine en France pour étrangers 2026-2027 : PASS, LAS, coût » (avant : « Médecine en France pour étrangers 2026 : PASS, taux de réussite et coût par fac ») ; réponse directe + Points clés (etudiant.gouv.fr 2026-2027) ; corrigé 2 902 € « en 1er et 2e cycle » → 3 950 € en 2e cycle ; retirés taux de passage 15-20 % / 17 % non sourcés ; durées sans « 6 ans pour le généraliste » |
+| calendrier TCF Maroc | « calendrier tcf maroc 2026 » 225, pos 6,8 | title « Calendrier TCF Maroc 2026-2027 : sessions, prix 1 900 MAD, inscription » ; « tu as encore du temps » (rentrée 2027) → date limite Campus France Maroc 15/12/2026 ; inscription « exclusivement en ligne » ; e-mail non vérifié retiré ; Points clés (prix vérifié dans 4 villes) |
+| étudier depuis la Tunisie | « études en france tunisie » 427, pos 9-10, 0 clic | title « Études en France depuis la Tunisie 2027 : Campus France, visa, budget » ; voir CNT-005 ; section compte bloqué → guide de référence |
+| Campus France Algérie | « campus france algérie » 1 213, pos 8 ; « campus france hydra » 170 | title « Campus France Algérie 2027 : dates limites, inscription et entretien » ; 5 Espaces (Alger 1 rue de Tripoli, Hussein Dey — pas Hydra) au lieu de 2 adresses fausses ; frais « ~85 € » → 20 000 DZD selon la page officielle (mise à jour 07/2025, à vérifier au paiement), paiement sous 48 h |
+| stage | « stage en france pour les étrangers » 57, pos 7 | plafond horaire 29,58 € → 30 € (4,50 €/h) ; seuil « 44 jours ouvrés » → plus de 2 mois ou 309e heure ; impôt sur le surplus (faux) ; temps partiel « 2,25 €/h » (faux) ; titres-restaurant selon L124-13 ; Points clés (service-public F16734, F32131) |
+| étudier depuis le Cameroun | « etude en france cameroun » 36, pos 9,6 | title « Études en France depuis le Cameroun 2027 : Campus France, dates, visa » ; « commence 5 à 6 mois avant » → calendrier officiel 2027 ; Points clés et encadré des dates |
+Relecture à J+28 (29/12/2026) : CTR et position de chaque page.
+
+### P1 — Fiabilité éditoriale
+- `scripts/check-claims.mjs` : 2 444 affirmations sensibles (montants, %, durées, statistiques), ~2 100 sans source à proximité ; 39 encadrés « Points clés », dont 30 sans date de relevé (→ CNT-006). Aucun chiffre des 39 encadrés ne contredit `regulatory-figures` ni le calendrier officiel.
+- Centralisé : `gratificationStageHoraire` (4,50 €/h, 2026) ; `tcfMaroc` étendu à Marrakech et Fès ; `fraisCefAlgerie` en « à vérifier » (20 000 DZD non confirmé pour 2027 → l'app affiche « À vérifier » avec le lien officiel).
+- Contradiction relevée : prestataire visa Tunisie (VFS Global vs TLScontact) → CNT-007.
+
+### P2 — Écosystème
+`APP-LAUNCH-STRATEGY.md` : conditions de lancement, liens profonds (fichiers `.well-known`), acquisition web → app, activation, fidélisation, ASO, mesure multiplateforme sans croisement d'identité. Aucune modification de `dalili-app`, aucune migration.
+
+### Tests (local, 01/12/2026)
+lint OK · typecheck OK · `npm test` 21/21 · build OK · `seo:check` sur le build : **134/134**, 200 × 134, 108/108 og:image, 0 page faiblement liée · `contract:check` sur le build : **contrat respecté** (23 étapes, 16 chiffres vérifiés, 53 guides du parcours, dates Campus France dans les fenêtres officielles).
+
+### À faire après fusion (fondateur)
+1. Vérification de la production (Claude), puis **dry-run final** de la synchronisation sur le code déployé : aperçu avant fusion = 69 extraits à recalculer (44 mises à jour, 25 ajouts), 18 suppressions, 789 mises à jour de métadonnées seules (titre ×281, URL ×106, date ×695) → 2 200 extraits. Écriture seulement après autorisation.
+2. Volet génération du benchmark : ajouter `ANTHROPIC_API_KEY` dans `.env.local` (ou lancer le script soi-même), après la synchronisation.
+3. Relire les 5 étapes du parcours marquées `reviewed: false` et la règle des dates (`ECOSYSTEM-WEB-APP.md` §5.1).
+4. Côté app (son dépôt) : refaire l'instantané hors ligne (`npm run content:snapshot`) après la fusion.
