@@ -422,6 +422,14 @@ Règle : aucun montant ni date sans source officielle consultée et datée ; si 
 ## Écosystème site + application mobile
 L'app Expo (`~/Desktop/dalili-app`, dépôt séparé, **ne jamais la modifier depuis ce projet**) lit le contenu du site (`/api/content/v1/*`), utilise son assistant (`/api/v1/assistant`), ses routes `app/api/v1/*`, `hooks`, `cron`, `admin`, et partage la base `dalili.web`. Avant de toucher un slug, `lib/content/*`, `lib/data/regulatory-figures.ts`, `lib/tools/budget.ts`, `lib/assistant/*` ou une route `api/v1` : règles d'impact dans `docs/seo/ECOSYSTEM-WEB-APP.md` §6 (contrats : ajout seulement, jamais de clé renommée ni supprimée). Migrations de la base partagée : par le circuit de l'app (`supabase/migrations/`, `npm run test:migrations`, sauvegarde, feu vert).
 
+## Git : commandes à fournir au fondateur (règle permanente, dalili-next et dalili-app)
+À la fin de chaque sprint ou de chaque modification importante **validée et testée** :
+1. Vérifier `git status`, la branche courante, les commits déjà faits et ce qui est déjà sur GitHub (`git log origin/<branche>..`) pour ne rien recommiter ni oublier.
+2. Vérifier qu'aucun fichier confidentiel ne part : `.env*`, `.seo-private/` (exports, sauvegardes), clés, jetons, emails personnels, `.claude/settings.local.json`.
+3. Donner **un seul bloc de code exécutable** dans le terminal VS Code : `git switch <branche>` si besoin, `git add` **fichier par fichier** (jamais `git add -A` ni `git add .`), `git commit -m` avec un message professionnel et descriptif en français, `git push` avec le **vrai nom de la branche** (`-u origin <branche>` si elle n'existe pas encore sur GitHub), puis `gh pr create` si une PR est nécessaire.
+4. Claude ne commite pas, ne pousse pas et ne fusionne pas lui-même : il attend la confirmation (« poussé », « fusionné ») puis vérifie GitHub, la CI et la production.
+Dans `dalili-app`, la règle n° 12 de son `CLAUDE.md` dit déjà la même chose ; ce projet ne modifie pas l'app.
+
 ## Règles de déploiement
 CI : `.github/workflows/quality.yml` (lint, typecheck, build sans secrets, `seo:check`) sur chaque PR et sur main.
 Après toute modification de `content/` fusionnée en production : resynchroniser la base de l'assistant, sinon il répond avec l'ancien contenu — `npm run generate-embeddings -- --dry-run` (lecture seule, plan titre par titre) puis `npm run generate-embeddings` (écrit dans `content_chunks` en production : à lancer par le fondateur ; sauvegarde automatique avant écriture dans `.seo-private/embeddings-backups/`). Supabase en plan Free : pas de sauvegarde restaurable côté Supabase → `npm run embeddings:backup -- export` (instantané, lecture seule) et `npm run embeddings:backup -- restore --from=<fichier>` (simulation ; `--apply` pour écrire). Seuil de l'assistant : 0,60 jusqu'au benchmark PRD-001b.
