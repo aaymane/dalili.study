@@ -419,13 +419,16 @@ Chiffres réglementaires (montants, plafonds) : `lib/data/regulatory-figures.ts`
 Calendrier Campus France (dates limites par pays, rentrée 2027) : `lib/data/campus-france-calendar.ts` — alimente l'article calendrier, les encadrés des guides pays, les pages `/pays/*` et l'outil `/calendrier`. Les dates reprises en texte (FAQ) doivent être mises à jour en même temps.
 Règle : aucun montant ni date sans source officielle consultée et datée ; si la source officielle est muette ou inaccessible, écrire « non publié au JJ/MM/AAAA » plutôt qu'un chiffre. Clusters éditoriaux : `CLUSTER_MAP` dans `lib/blog.ts`. Pays : `lib/content/api.ts › buildCountries()`.
 
+## Écosystème site + application mobile
+L'app Expo (`~/Desktop/dalili-app`, dépôt séparé, **ne jamais la modifier depuis ce projet**) lit le contenu du site (`/api/content/v1/*`), utilise son assistant (`/api/v1/assistant`), ses routes `app/api/v1/*`, `hooks`, `cron`, `admin`, et partage la base `dalili.web`. Avant de toucher un slug, `lib/content/*`, `lib/data/regulatory-figures.ts`, `lib/tools/budget.ts`, `lib/assistant/*` ou une route `api/v1` : règles d'impact dans `docs/seo/ECOSYSTEM-WEB-APP.md` §6 (contrats : ajout seulement, jamais de clé renommée ni supprimée). Migrations de la base partagée : par le circuit de l'app (`supabase/migrations/`, `npm run test:migrations`, sauvegarde, feu vert).
+
 ## Règles de déploiement
 CI : `.github/workflows/quality.yml` (lint, typecheck, build sans secrets, `seo:check`) sur chaque PR et sur main.
 Après toute modification de `content/` fusionnée en production : resynchroniser la base de l'assistant, sinon il répond avec l'ancien contenu — `npm run generate-embeddings -- --dry-run` (lecture seule, plan titre par titre) puis `npm run generate-embeddings` (écrit dans `content_chunks` en production : à lancer par le fondateur ; sauvegarde automatique avant écriture dans `.seo-private/embeddings-backups/`). Supabase en plan Free : pas de sauvegarde restaurable côté Supabase → `npm run embeddings:backup -- export` (instantané, lecture seule) et `npm run embeddings:backup -- restore --from=<fichier>` (simulation ; `--apply` pour écrire). Seuil de l'assistant : 0,60 jusqu'au benchmark PRD-001b.
 Pas de `git push` ni de déploiement Vercel sans validation explicite. Branche dédiée par sprint (`seo/sprint-N-…`). Aucune modification des propriétés GA4 / Search Console sans validation.
 
 ## Identifiants techniques
-GA4 `G-95T08PB2MV` (propriété 544258092) · GTM `GTM-WTNNC952` (vide au 30/11/2026) · GSC `sc-domain:dalili.study`.
+GA4 `G-95T08PB2MV` (propriété 544283467, chargée par le code ; sa balise transmet aussi à `G-PFWTW8EYTE`, propriété 544258092, celle de l'audit) · GTM `GTM-WTNNC952` (vide au 30/11/2026) · GSC `sc-domain:dalili.study`.
 
 ## Graphify
 La CLI `graphify` n'est pas installée sur ce poste et `graphify-out/GRAPH_REPORT.md` date du 06/08/2026 (périmé). En attendant, exploration ciblée avec grep/find.

@@ -153,3 +153,10 @@ Revue de `scripts/generate-embeddings.mjs` et de la base (`content_chunks`, lect
 
 ### Préparé pour le sprint 5 (GEO-001)
 Pages du top 20 sans encadré « Points clés » : médecine guide complet (218 clics, 6 sessions IA), calendrier TCF Maroc (91), étudier depuis la Tunisie (63, fusion prévue), Campus France Algérie (52), stage (43), étudier depuis le Cameroun (38, fusion prévue). Chaque encadré ne doit citer que des chiffres vérifiés.
+
+## 2026-12-01 — Écosystème site + application (branche `docs/ecosysteme-site-app`)
+Analyse en lecture seule de l'app (`~/Desktop/dalili-app`), aucun fichier de l'app modifié. Résultat : `ECOSYSTEM-WEB-APP.md`.
+- Le site est la source de contenu, le cerveau IA et le serveur de l'app ; base Supabase commune ; migrations de la base dans le dépôt de l'app.
+- Sprints 1 à 4 relus : aucun contrat cassé (sprint 3 Tunisie et sprint 4 Maroc : chiffres `pending` → `verified`, gérés par l'app ; dates de rentrée de `/calendrier` non exposées à l'app).
+- **Trouvé** : étape `campus-france` du parcours au 03/02/2027 pour une arrivée au 01/09/2027, après toutes les dates officielles (ECO-002, P0 avant le lancement de l'app) ; instantané hors ligne de l'app du 20/10 ; décision antérieure sur le seuil (`GUIDES-A-ECRIRE.md` §3.4) → recommandation « 0,55 global » retirée ; identifiant de propriété GA4 corrigé dans `CLAUDE.md`.
+- Sprints 5+ réorganisés (`SEO-ROADMAP.md`) ; nouveaux éléments ECO-001 à ECO-004 ; PRD-004 rattaché à `GUIDES-A-ECRIRE.md` ; SEO-006 soumis à la check-list app.

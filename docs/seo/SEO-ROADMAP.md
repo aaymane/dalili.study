@@ -3,16 +3,19 @@
 Point de départ (GSC, 28 j au 28/11/2026) : **849 clics, 84 k impressions, CTR 1,0 %, position 7,9**. 91 pages indexées / 52 non indexées.
 Référence produit (Supabase, 1/9–30/11) : 44 inscriptions, 75 questions assistant site.
 
-## Sprints hebdomadaires
+## Sprints
 
-| Sprint | Semaine | Thème | Contenu (IDs `SEO-BACKLOG.md`) | Sortie mesurable |
+Le site est le moteur d'acquisition (SEO, GEO) **et** la source de contenu, le cerveau IA et le serveur de l'application mobile (`ECOSYSTEM-WEB-APP.md`). Chaque sprint vérifie ses effets sur l'app (`ECOSYSTEM-WEB-APP.md` §6) ; aucun ne reconstruit une fonctionnalité de l'app.
+
+| Sprint | Statut | Thème | Contenu (IDs `SEO-BACKLOG.md`) | Sortie mesurable |
 |---|---|---|---|---|
-| S1 | 1-7 déc. | Fondations fiables | SEO-001, TRK-001, SEO-002, SEO-003, SEO-004, QA-001, hygiène, PERF-001 (si validé) | 0 og:image en erreur ; événements clés actifs ; `/pays` indexable |
-| S2 | 8-14 déc. | Conversion & CTR mesurés | CRO-001, CRO-002, SEO-005 (3 pages), LEG-001 (si validé), BUG-001, GEO-003 | référence de conversion ; test CTR sur 3 pages |
-| S3 | 15-21 déc. | Saison Campus France | CNT-001 (calendrier 2026-2027, bourse Sénégal), PRD-003, LNK-001 (villes ↔ universités) | pages saisonnières publiées avant le pic de janvier |
-| S4 | 5-11 janv. | Qualité assistant & GEO | PRD-001, GEO-001 (10 pages), QA-001 en CI | taux de repli < 25 % ; encadrés sur 10 pages |
-| S5 | 12-18 janv. | Architecture | SEO-006 (fusions mesurées + 301), CNT-002 (hub villes) | 0 lien interne vers 3xx ; requêtes cannibalisées résolues |
-| S6+ | févr. → | Autorité & produit | AUTH-001, DATA-001, PRD-002, INTL-001 (pilote) | domaines référents GSC ; citations IA |
+| S1 | ✅ en production (PR #3) | Fondations fiables | SEO-001 à 004, TRK-001, PERF-001, QA-001 | 0 og:image en erreur ; événements clés ; `/pays` |
+| S2 | ✅ en production (PR #5) | Conversion & CTR | CRO-001, SEO-005 (compte bloqué), LNK-001 | CTA assistant dans les articles ; CTR à J+28 |
+| S3 | ✅ en production (PR #6) | Saison Campus France | CNT-001, correctif `/calendrier`, chiffres sourcés | calendrier 2027 vérifié et indexé |
+| S4 | 🟡 PR #7 ouverte | Qualité assistant, CI | QA-001 en CI, CNT-003, CNT-004, PRD-001 (diagnostic, synchronisation sécurisée) | CI verte ; base de l'assistant synchronisée (autorisation) |
+| S5 | prêt | Fiabilité de l'écosystème + GEO | PRD-001b (benchmark du seuil, 3 variantes), **ECO-002** (dates officielles Campus France dans le parcours de l'app), **ECO-001** (test de contrat de l'API de contenu en CI), GEO-001b (Points clés, 6 pages), CNT-002b (16/12) | seuil décidé sur mesure ; aucune échéance du parcours après la date officielle ; contrat protégé par la CI |
+| S6 | — | Architecture sans casser l'app | SEO-006 (fusions + 301, avec la check-list app), PRD-004 (lexique, recherche hybride par le circuit de migration de l'app), CNT-002 (hub villes) | 0 lien vers 3xx ; aucun slug du parcours cassé |
+| S7+ | — | Passage site → app, autorité | ECO-003 (continuité M5 côté site), ECO-004 (mesure de bout en bout au lancement), AUTH-001, DATA-001, INTL-001 | installations depuis le site ; inscrits retrouvés dans l'app |
 
 Règle : une page qui génère déjà du trafic n'est modifiée qu'avec une raison mesurée, une capture de son état (title, meta, H1, position) dans `SEO-CHANGELOG.md` et une date de relecture à J+28.
 
@@ -30,5 +33,6 @@ Méthode : clics mensuels = impressions × CTR. Les impressions actuelles contie
 Ressources indicatives : paliers 1-2 = fondateurs + Claude Code (≈ 1 jour/semaine de contenu vérifié). Palier 3 = rédaction régulière avec relecture experte + relations presse. Palier 4 = équipe éditoriale et données dédiée.
 
 ## Revue
+- À chaque sprint : effets sur l'application (`ECOSYSTEM-WEB-APP.md` §6) et taux de refus de l'assistant par canal (site / app).
 - Hebdomadaire : onglet 19 de l'Excel (clics, impressions, CTR, position GSC 7 j ; sessions organiques et IA ; événements clés).
 - Mensuelle : benchmark IA (30 requêtes, navigation privée), pages indexées, domaines référents, mise à jour de ce document.
