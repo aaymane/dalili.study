@@ -57,5 +57,10 @@ export const BLUR_DATA: Record<string, string> = {
   "/images/blog/securite-sociale-css-etudiant-etranger.png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAEElEQVR42mNk+M9Qz0AEAAIqAR5e/UrDAAAAAElFTkSuQmCC",
   "/images/blog/ecole-privee-reconnue-etat.png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAEElEQVR42mNk+M9Qz0AEAAIqAR5e/UrDAAAAAElFTkSuQmCC",
   "/images/blog/arnaques-etudes-france-etranger.png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAEElEQVR42mNk+M9Qz0AEAAIqAR5e/UrDAAAAAElFTkSuQmCC",
-  "/images/blog/ecole-privee-vs-universite-publique.png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAEElEQVR42mNk+M9Qz0AEAAIqAR5e/UrDAAAAAElFTkSuQmCC"
+  "/images/blog/ecole-privee-vs-universite-publique.png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAEElEQVR42mNk+M9Qz0AEAAIqAR5e/UrDAAAAAElFTkSuQmCC",
+  "/images/blog/cvec-2026-2027-montant-paiement-exoneration.webp": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABQAgCdASoQAAkAA4BaJbACdAEQaHtunf6FgAAA/uxatkKr7B0CnkIXJj5hMf490vTkfk0rA3lSEsp7Yl1UejI8192LqWxezCSFjW3brD0WHSus6OtHt5RwuAeV+jLAAAA=",
+  "/images/blog/etudier-france-mineur-17-ans-visa-demarches.webp": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQAgCdASoQAAkAA4BaJbACdAYtzuO9ze8oAP7kam++dewF3OikVJnLZ6jxyCQ/ATbnVPcw11Nk/MTxjmyIkaCnQM3JG4btww8oMN+Ege9PXPyKtOTAObyJzTLp56CM2oSWqnnuQAA=",
+  "/images/blog/apostille-legalisation-traduction-documents-etudiant-etranger.webp": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAQCdASoQAAkAA4BaJbACdAEJ3ue204AA/uRqelqlQIeRs+uZjyfM3my34IUNjInOGlnQsn5dtqdrQJ3N6s2DMQObPxH3r0dA4Gda9ocIdY27Z4HgVnKRGM6Pi0cBeTgjmB924ZOgAA==",
+  "/images/blog/bourse-complete-partielle-etudier-france-etudiant-etranger.webp": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAACQAgCdASoQAAkAA4BaJbACdEf/i1vq0tvGSMsFAAD+6bB9oYcjn60XryDucwAzRqD6yEBgalanPttKAmj9TDhO1zumehJzN6zFbu9cp+x/4Xsod+ffWxWd9LNjiq+2pfCo+ip0xjQAAA==",
+  "/images/blog/villes-etudiantes-moins-cheres-france-2026.webp": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABQAgCdASoQAAkAA4BaJbACdAYulzGfA7/ZdAAA/uleOoIp0A6QV2TJmY+AIaNxkgwChK6vRuLqi6sNtUwyzGnu7gBbSuVulOAetFLACQxL8nSqCh9uIgpRDBYMfNDM/5wAUsAA"
 };
