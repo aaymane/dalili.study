@@ -300,4 +300,16 @@ lint OK · typecheck OK · `npm test` 21/21 · build OK · `seo:check` sur le bu
 
 **Après** : 2 200 extraits, 107 pages ; 0 vecteur manquant, 0 champ vide, 0 doublon ; 0 « Sfindja » dans toute la base, 0 « 85 € » dans les pages Algérie, 0 « 5 à 6 mois avant » ; « rue de Tripoli » dans 4 extraits ; section « Calendrier : quand commencer depuis la Côte d'Ivoire » présente ; 44 lignes touchées comme prévu. Nouveau dry-run : 0 changement. Restauration simulée : inverse exact (43 lignes réécrites, 1 réinsérée, 1 supprimée), rien écrit. Aucune question posée à l'assistant en production (journal `assistant_queries` intact).
 
-**Benchmark** (`scripts/assistant-benchmark.mjs`, 62 questions, lecture seule) : exécuté en mode recherche seule, `ANTHROPIC_API_KEY` n'étant pas trouvée dans `.env.local` (ni par `node --env-file` ni par le chargeur de Next.js ; fichier non lu). Résultats inchangés par la synchronisation : 0,60 → 48 réponses avec le bon contexte, 2 sans la réponse dans le contexte, repli 12,9 % ; 0,55 → 50 / 3 / 8,1 % ; 0,55 + plein texte → identique à 0,60. Seuil maintenu à 0,60. Détail : `.seo-private/benchmarks/assistant-2026-12-01.json`.
+**Benchmark** (`scripts/assistant-benchmark.mjs`, lecture seule, aucun écrit dans `assistant_queries`) :
+- Premier passage en recherche seule : `ANTHROPIC_API_KEY` absente (ligne de `.env.local` sans nom de variable ; nom ajouté par Claude à la demande du fondateur, sans lecture des valeurs). Résultats inchangés par la synchronisation : 0,60 → 48 réponses avec le bon contexte, 2 sans, repli 12,9 %.
+- **Passage complet, recherche + génération** (`claude-haiku-4-5`, 65 questions dont 3 non francophones, 0,24 $, latence médiane 5,4 s) :
+
+| Stratégie | Bonnes | Incorrectes ou incomplètes | Hors périmètre passées | Refus légitimes | Refus injustifiés | Repli |
+|---|---|---|---|---|---|---|
+| 0,60 (production) | 47 | 6 | 4 | 5 | 3 | 12,3 % |
+| 0,55 | 49 | 7 | 4 | 5 | 0 | 7,7 % |
+| 0,55 + plein texte | = 0,60 | | | | | |
+
+- Lecture des réponses : seules 3 questions changent entre 0,60 et 0,55, toutes des formulations familières (« tcf prix casa », « stage combien on est payé », compte bloqué « rdv ou formulaire ») : 2 bonnes réponses, 1 juste sur le fond mais classée incomplète (date du 1er août 2026 non citée). Les 4 questions hors périmètre passent le seuil dans les deux cas, mais le modèle répond « Je n'ai pas cette information » et renvoie aux sources officielles : aucune invention. Les montants « absents des extraits » sont des calculs justes (3 950 € + 105 € ; 877,50 € × 12). D08 (Côte d'Ivoire non publié) est juste, la correction automatique est trop stricte.
+- Causes de contenu trouvées : frais CEF Liban « environ 100 à 120 $ » sans source (CNT-011) ; délai de renouvellement du titre de séjour contradictoire entre trois guides (CNT-012).
+- **Recommandation** : passer à 0,55 (`ASSISTANT_RELEVANCE_THRESHOLD`, Vercel Production, site et app), abandonner la variante plein texte. Seuil maintenu à 0,60 jusqu'à la décision du fondateur. Détail : `.seo-private/benchmarks/assistant-2026-12-01.json`.
