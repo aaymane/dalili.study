@@ -251,3 +251,24 @@ lint OK · typecheck OK · `npm test` 21/21 · build OK · `seo:check` sur le bu
 2. Volet génération du benchmark : ajouter `ANTHROPIC_API_KEY` dans `.env.local` (ou lancer le script soi-même), après la synchronisation.
 3. Relire les 5 étapes du parcours marquées `reviewed: false` et la règle des dates (`ECOSYSTEM-WEB-APP.md` §5.1).
 4. Côté app (son dépôt) : refaire l'instantané hors ligne (`npm run content:snapshot`) après la fusion.
+
+## 2026-12-01 — Sprint 5 en production et synchronisation de l'assistant
+**Déploiement** : PR #9 fusionnée (`7c188bc`, 12h48 ; fusion lancée avant la fin de la CI, verte ensuite sur la PR et sur `main`) ; Vercel Production `7c188bc` ; `seo-check` production **134/134**, 200 × 134, 108/108 og:image, 0 page faiblement liée ; `contract:check` sur la production : **contrat respecté** ; `journey.json` version 2026-12-01 avec les nouveaux décalages et `official` (CI : non publié) ; `figures.json` : `fraisCefAlgerie` à vérifier, gratification 4,50 €/h ; 7 pages : `#points-cles` et nouveaux titres en ligne, aucune des erreurs retirées présente.
+
+**Synchronisation** (autorisée par le fondateur, 12h56 UTC) : instantané complet identique à la table (2 193 lignes, empreintes égales) ; dry-run final sur `main` déployé identique à l'aperçu ; sauvegarde avant écriture (851 lignes antérieures, 25 ids à insérer) ; 69 extraits recalculés (44 mises à jour, 25 ajouts), 18 suppressions, 789 mises à jour de métadonnées sans recalcul de vecteur.
+
+**Après** :
+- 2 200 extraits, 107 pages ; 858 lignes écrites, 25 insérées ; 0 vecteur invalide, 0 champ vide, 0 doublon ; **0 page à métadonnées divergentes** (47 avant) ; 0 ancre « points-clés-vérifiés » restante.
+- Idempotence : nouveau dry-run = 0 changement ; restauration simulée = inverse exact (→ 2 193).
+- Liens des sources : **1 222 URL distinctes, 107 pages en 200, 1 115/1 115 ancres présentes** (14 absentes avant).
+- Calendriers lisibles par l'assistant : encadrés pays et tableau en texte (Algérie 22/12/2026, Côte d'Ivoire « non publié »).
+- Assistant web (même moteur que l'app) : 6 questions, aucun repli, réponses justes et sourcées — master Algérie 22/12/2026 (non trouvé le matin), entretien Tunisie en présentiel à Tunis, Sousse ou Sfax avant le 15/03/2027, gratification 4,50 €/h, 2e cycle de médecine 3 950 €, Espace Campus France d'Alger à Hussein Dey, master Cameroun 01/02/2027. 6 lignes de test ajoutées au journal (12:58:19 → 12:58:46 UTC).
+- Benchmark (volet recherche, mêmes 62 questions) au seuil 0,60 : réponses avec le bon contexte **45 → 48**, réponses sans la réponse dans le contexte **5 → 2** (A02, A04, V05 : dates du calendrier) ; taux de repli inchangé (12,9 %) ; la confirmation plein texte se comporte désormais comme 0,60 sur ce jeu.
+- Erreurs restantes trouvées dans d'autres pages (la base reflète fidèlement le site) : adresse « 25 chemin Sfindja (Hydra) » (guide visa Algérie, témoignages), « commence 5 à 6 mois avant » (Côte d'Ivoire) → corrigées dans la branche `seo/sprint-5-suivi`, à synchroniser après fusion (nouvelle autorisation).
+
+## 2026-12-01 — Suivi sprint 5 (branche `seo/sprint-5-suivi`)
+- `visa-etudiant-france-algerie-2026` : « deux antennes, 25 chemin Sfindja, Hydra / Villa Saïd » → 5 Espaces Campus France, Alger au 1 rue de Tripoli, Hussein Dey ; « environ 85 € », délais non sourcés → dates officielles 2027, 20 000 DZD selon la page de paiement (à vérifier au paiement), entretien avant le 15/03/2027 ; encadré : 5 villes au lieu de 4.
+- `etudier-france-algerien-temoignage-conseils` : adresses des anciens bureaux retirées des témoignages.
+- `etudier-en-france-depuis-cote-ivoire` : « commence 5 à 6 mois avant » et délais non sourcés → calendrier 2027 non publié au 30/11/2026, règle nationale (Licence 1 au 15/12/2026), encadré des dates.
+- `visa-etudiant-france-algerie-2026` (reliquats) : encadré « 5 000 DZD (environ 35 €) » et tableau récapitulatif « ~85 € » → 20 000 DZD selon la page de paiement, à vérifier (`PENDING_FIGURES.fraisCefAlgerie`) ; un seul montant dans la page.
+- `/pays/etudier-en-france-depuis-algerie` : FAQ (JSON-LD) « 25 chemin Sfindja… environ 85 € », contacts « 25 chemin Sfindja / Villa Saïd » et calendrier « Décembre–Janvier : compléter le dossier » (après les dates limites) → dates limites 15/12 et 22/12/2026, entretien avant le 15/03/2027, 5 Espaces Campus France, Alger au 1 rue de Tripoli (Hussein Dey), 20 000 DZD à vérifier ; numéro de téléphone non vérifié retiré. Données : `lib/data/campus-france-calendar.json`.

@@ -68,7 +68,7 @@ Principe commun (VISION de l'app, §1) : **une source, un cerveau, une base, deu
 Il n'a ni le calendrier Campus France, ni les guides CVEC et « 17 ans », et garde les anciens chiffres (frais Campus France Maroc, TCF Maroc, montants de bourses). À refaire par l'app (`npm run content:snapshot`) après chaque lot de corrections du site. En ligne, l'app suit le site sans mise à jour : après la fusion du sprint 4, elle affiche « ≈ 1 900 MAD » sourcé au lieu de « À vérifier » (contrat inchangé, vérifié dans `displayFigure`).
 
 ### 5.3 Base de l'assistant : synchronisée le 01/12/2026
-82 extraits indexés, 8 supprimés, 2 193 au total, vérifications faites (`SEO-CHANGELOG.md`). Restent pour les deux vitrines : titres de source périmés sur 47 pages (PRD-005) et tableaux en composants invisibles pour l'assistant (PRD-006).
+82 extraits indexés, 8 supprimés, 2 193 au total, vérifications faites (`SEO-CHANGELOG.md`). Sprint 5 (synchronisé le 01/12, 2 200 extraits) : titres de source à jour (0 page divergente), 1 115/1 115 ancres valides, calendriers officiels lisibles par l'assistant des deux vitrines.
 
 ### 5.4 Politique de seuil : une décision existait déjà
 `docs/GUIDES-A-ECRIRE.md` §3.4 (19/10) : « ne pas abaisser le seuil globalement ; 0,55 seulement si le guide en tête est aussi trouvé par le plein texte ». Ma recommandation du sprint 4 (0,55 global) allait contre cette décision ; elle est retirée. Le seuil reste à 0,60 (décision du fondateur du 01/12) et le benchmark compare trois variantes (PRD-001b).
