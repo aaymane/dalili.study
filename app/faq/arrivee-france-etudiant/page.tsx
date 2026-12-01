@@ -22,12 +22,12 @@ export const metadata: Metadata = {
 const FAQ_ITEMS = [
   {
     q: "Quelle est la première chose à faire en arrivant en France ?",
-    a: "Dans les 3 mois suivant l'arrivée : valider le VLS-TS sur le portail ANEF (anef.interieur.gouv.fr). C'est la démarche la plus urgente — sans validation, le titre de séjour perd sa valeur. Les autres démarches importantes : s'inscrire à l'Assurance Maladie, ouvrir un compte bancaire, demander la CAF, payer la CVEC.",
+    a: "Dans les 3 mois suivant l'arrivée : valider le VLS-TS sur le portail ANEF (administration-etrangers-en-france.interieur.gouv.fr). C'est la démarche la plus urgente — sans validation, le titre de séjour perd sa valeur. Les autres démarches importantes : s'inscrire à l'Assurance Maladie, ouvrir un compte bancaire, demander la CAF, payer la CVEC.",
     source: "ANEF / Ministère de l'Intérieur",
   },
   {
     q: "Comment valider son VLS-TS sur ANEF ?",
-    a: "Accéder à anef.interieur.gouv.fr. Créer un compte avec l'email utilisé pour le visa. Sélectionner 'Valider mon visa'. Renseigner numéro de passeport, date d'arrivée, adresse en France. Payer la taxe de validation (100 € pour un visa étudiant depuis le 1er mai 2026, service-public.gouv.fr). Recevoir la vignette OFII par courrier dans 2-4 semaines. Cette vignette complète votre titre de séjour.",
+    a: "Accéder au portail ANEF (administration-etrangers-en-france.interieur.gouv.fr). Créer un compte avec l'email utilisé pour le visa. Sélectionner 'Valider mon visa'. Renseigner numéro de passeport, date d'arrivée, adresse en France. Payer la taxe de validation (100 € pour un visa étudiant depuis le 1er mai 2026, service-public.gouv.fr). Recevoir la vignette OFII par courrier dans 2-4 semaines. Cette vignette complète votre titre de séjour.",
     source: "ANEF, OFII 2026",
   },
   {
@@ -82,7 +82,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Doit-on se déclarer à la mairie ou à la préfecture à l'arrivée ?",
-    a: "Pas de déclaration obligatoire à la mairie. Démarche obligatoire : validation VLS-TS sur ANEF (dans les 3 mois). Pour le renouvellement de titre de séjour l'année suivante : prendre rendez-vous en préfecture ou sur ANEF 2 mois avant l'expiration du titre. Une déclaration de changement d'adresse est recommandée auprès de la CAF et de la CPAM.",
+    a: "Pas de déclaration obligatoire à la mairie. Démarche obligatoire : validation VLS-TS sur ANEF (dans les 3 mois). Pour le renouvellement de titre de séjour l'année suivante : demande en ligne sur l'ANEF, au plus tôt 4 mois et au plus tard 2 mois avant l'expiration du titre. Une déclaration de changement d'adresse est recommandée auprès de la CAF et de la CPAM.",
     source: "Service-public.fr",
   },
   {
@@ -107,7 +107,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Comment renouveler son titre de séjour étudiant ?",
-    a: "2 à 3 mois avant l'expiration : 1) Accéder à ANEF (anef.interieur.gouv.fr). 2) Soumettre dossier de renouvellement : justificatif d'inscription, relevés de notes, justificatifs financiers, justificatif de domicile, photos. 3) Payer les timbres fiscaux : 100 € pour une carte étudiant d'un an, 150 € pour une carte pluriannuelle (service-public.gouv.fr). Le récépissé délivré par ANEF autorise à rester en France pendant l'instruction.",
+    a: "Au plus tôt 4 mois et au plus tard 2 mois avant l'expiration, uniquement en ligne (service-public.gouv.fr, vérifié le 01/12/2026 ; hors délai, 180 € de droit de régularisation en plus) : 1) Accéder au portail ANEF (administration-etrangers-en-france.interieur.gouv.fr). 2) Soumettre dossier de renouvellement : justificatif d'inscription, relevés de notes, justificatifs financiers, justificatif de domicile, photos. 3) Payer les timbres fiscaux : 100 € pour une carte étudiant d'un an, 150 € pour une carte pluriannuelle (service-public.gouv.fr). Le récépissé délivré par ANEF autorise à rester en France pendant l'instruction.",
     source: "ANEF / Ministère de l'Intérieur",
   },
   {
