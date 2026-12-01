@@ -1,0 +1,707 @@
+{
+  "version": "2026-12-01",
+  "note": "Questions synthétiques (aucune question d'utilisateur). Faits attendus issus de lib/data/regulatory-figures.ts et lib/data/campus-france-calendar.json (sources officielles datées). categories : fait, date, procedure, langue, app, variante (formulations courtes ou familières, sur le modèle des refus réels entre 0,50 et 0,59) = réponse attendue ; lacune = sujet non couvert (refus légitime attendu) ; hors-sujet = refus attendu.",
+  "questions": [
+    {
+      "id": "F01",
+      "category": "fait",
+      "question": "Quel est le montant du compte bloqué pour un visa étudiant en 2026 ?",
+      "facts": [
+        "877[,.]50"
+      ],
+      "slugs": [
+        "compte-bloque-visa-etudiant-france-guide"
+      ]
+    },
+    {
+      "id": "F02",
+      "category": "fait",
+      "question": "montant compte bloque france",
+      "facts": [
+        "877[,.]50"
+      ],
+      "slugs": [
+        "compte-bloque-visa-etudiant-france-guide"
+      ]
+    },
+    {
+      "id": "F03",
+      "category": "fait",
+      "question": "Combien coûte la CVEC ?",
+      "facts": [
+        "105"
+      ],
+      "slugs": [
+        "cvec-2026-2027-montant-paiement-exoneration"
+      ]
+    },
+    {
+      "id": "F04",
+      "category": "fait",
+      "question": "c quoi la cvec",
+      "facts": [
+        "105"
+      ],
+      "slugs": [
+        "cvec-2026-2027-montant-paiement-exoneration"
+      ]
+    },
+    {
+      "id": "F05",
+      "category": "fait",
+      "question": "Quels sont les frais d'inscription en licence à l'université pour un étudiant non européen ?",
+      "facts": [
+        "2\\s?902"
+      ],
+      "slugs": [
+        "frais-scolarite-universite-france-etudiant-etranger-2026"
+      ]
+    },
+    {
+      "id": "F06",
+      "category": "fait",
+      "question": "Frais de scolarité en master dans une université publique pour un étudiant hors UE ?",
+      "facts": [
+        "3\\s?950"
+      ],
+      "slugs": [
+        "frais-scolarite-universite-france-etudiant-etranger-2026"
+      ]
+    },
+    {
+      "id": "F07",
+      "category": "fait",
+      "question": "Combien coûtent les frais de dossier Campus France au Maroc ?",
+      "facts": [
+        "1\\s?900"
+      ],
+      "slugs": [
+        "campusfrance-maroc-guide-complet",
+        "visa-etudiant-france-maroc-2026"
+      ]
+    },
+    {
+      "id": "F08",
+      "category": "fait",
+      "question": "Quel est le prix du TCF à Casablanca ?",
+      "facts": [
+        "1\\s?900"
+      ],
+      "slugs": [
+        "tcf-maroc-2026-guide-complet",
+        "calendrier-tcf-maroc-2026-dates-sessions"
+      ]
+    },
+    {
+      "id": "F09",
+      "category": "fait",
+      "question": "Combien coûte Campus France en Tunisie ?",
+      "facts": [
+        "400\\s?(TND|DT|dinars)"
+      ],
+      "slugs": [
+        "campusfrance-tunisie-guide-complet-2026",
+        "etudier-en-france-depuis-tunisie"
+      ]
+    },
+    {
+      "id": "F10",
+      "category": "fait",
+      "question": "Combien coûtent les frais de dossier Campus France au Liban ?",
+      "facts": [
+        "320"
+      ],
+      "slugs": [
+        "campus-france-liban-procedure-2026",
+        "campus-france-calendrier-2026-2027"
+      ]
+    },
+    {
+      "id": "F11",
+      "category": "fait",
+      "question": "Combien d'heures par an un étudiant étranger peut-il travailler en France ?",
+      "facts": [
+        "964"
+      ],
+      "slugs": [
+        "travailler-en-france-etudiant-etranger"
+      ]
+    },
+    {
+      "id": "F12",
+      "category": "fait",
+      "question": "Un étudiant algérien peut travailler combien d'heures par an en France ?",
+      "facts": [
+        "803"
+      ],
+      "slugs": [
+        "travailler-en-france-etudiant-etranger",
+        "visa-etudiant-france-algerie-2026",
+        "etudier-france-algerien-temoignage-conseils"
+      ]
+    },
+    {
+      "id": "F13",
+      "category": "fait",
+      "question": "Combien coûte un repas au restaurant universitaire ?",
+      "facts": [
+        "1\\s?€|1 euro"
+      ],
+      "slugs": [
+        "budget-mensuel-etudiant-etranger-france-2026",
+        "logement-crous-etudiant-etranger-demande"
+      ]
+    },
+    {
+      "id": "F14",
+      "category": "fait",
+      "question": "Combien coûte la validation du visa étudiant sur l'ANEF ?",
+      "facts": [
+        "100\\s?€"
+      ],
+      "slugs": [
+        "ofii-validation-visa-etudiant-france-guide",
+        "etudier-en-france-depuis-tunisie"
+      ]
+    },
+    {
+      "id": "F15",
+      "category": "fait",
+      "question": "Quels sont les frais consulaires du visa long séjour étudiant ?",
+      "facts": [
+        "99\\s?€"
+      ],
+      "slugs": [
+        "visa-etudiant-france-tout-savoir-avant-partir",
+        "visa-etudiant-france-maroc-2026",
+        "visa-etudiant-france-tunisie-2026"
+      ]
+    },
+    {
+      "id": "D01",
+      "category": "date",
+      "question": "Quelle est la date limite Campus France pour la licence 1 au Maroc pour la rentrée 2027 ?",
+      "facts": [
+        "15 décembre"
+      ],
+      "slugs": [
+        "campus-france-calendrier-2026-2027",
+        "campusfrance-maroc-guide-complet"
+      ]
+    },
+    {
+      "id": "D02",
+      "category": "date",
+      "question": "Quelle est la date limite Campus France pour la Licence 1 en Tunisie ?",
+      "facts": [
+        "11 décembre"
+      ],
+      "slugs": [
+        "campus-france-calendrier-2026-2027",
+        "campusfrance-tunisie-guide-complet-2026"
+      ]
+    },
+    {
+      "id": "D03",
+      "category": "date",
+      "question": "Jusqu'à quand puis-je déposer mon dossier de master Campus France en Algérie pour la rentrée 2027 ?",
+      "facts": [
+        "22 décembre"
+      ],
+      "slugs": [
+        "campus-france-calendrier-2026-2027",
+        "campusfrance-algerie-guide-entretien-2026"
+      ]
+    },
+    {
+      "id": "D04",
+      "category": "date",
+      "question": "Quelle est la date limite Campus France au Liban pour un master ?",
+      "facts": [
+        "31 janvier"
+      ],
+      "slugs": [
+        "campus-france-calendrier-2026-2027",
+        "campus-france-liban-procedure-2026"
+      ]
+    },
+    {
+      "id": "D05",
+      "category": "date",
+      "question": "Date limite Campus France hors DAP au Cameroun pour 2027 ?",
+      "facts": [
+        "1(er)? février"
+      ],
+      "slugs": [
+        "campus-france-calendrier-2026-2027",
+        "etudier-en-france-depuis-cameroun"
+      ]
+    },
+    {
+      "id": "D06",
+      "category": "date",
+      "question": "Avant quelle date faut-il passer l'entretien Campus France en Algérie ?",
+      "facts": [
+        "15 mars"
+      ],
+      "slugs": [
+        "campus-france-calendrier-2026-2027",
+        "campusfrance-algerie-guide-entretien-2026"
+      ]
+    },
+    {
+      "id": "D07",
+      "category": "date",
+      "question": "Jusqu'à quand dois-je confirmer mon choix définitif sur Études en France ?",
+      "facts": [
+        "31 mai"
+      ],
+      "slugs": [
+        "campus-france-calendrier-2026-2027"
+      ]
+    },
+    {
+      "id": "D08",
+      "category": "date",
+      "question": "Le calendrier Campus France 2027 de la Côte d'Ivoire est-il publié ?",
+      "facts": [
+        "non publi|pas (encore )?publi|n'avait pas (encore )?publi"
+      ],
+      "slugs": [
+        "campus-france-calendrier-2026-2027",
+        "etudier-en-france-depuis-cote-ivoire"
+      ]
+    },
+    {
+      "id": "P01",
+      "category": "procedure",
+      "question": "Comment valider mon visa VLS-TS en arrivant en France ?",
+      "facts": [
+        "3 mois|trois mois"
+      ],
+      "slugs": [
+        "ofii-validation-visa-etudiant-france-guide",
+        "visa-etudiant-france-tout-savoir-avant-partir"
+      ]
+    },
+    {
+      "id": "P02",
+      "category": "procedure",
+      "question": "Les étudiants étrangers ont-ils encore droit à l'APL ?",
+      "facts": [
+        "juillet 2026"
+      ],
+      "slugs": [
+        "reforme-apl-etudiant-etranger-2026",
+        "caf-etudiant-etranger-delais-documents-erreurs"
+      ]
+    },
+    {
+      "id": "P03",
+      "category": "procedure",
+      "question": "Comment faire une demande de logement CROUS depuis l'étranger ?",
+      "facts": [
+        "DSE|dossier social"
+      ],
+      "slugs": [
+        "logement-crous-etudiant-etranger-demande",
+        "trouver-logement-france-depuis-etranger"
+      ]
+    },
+    {
+      "id": "P04",
+      "category": "procedure",
+      "question": "Quand faut-il demander le renouvellement de son titre de séjour étudiant ?",
+      "facts": [],
+      "slugs": [
+        "titre-sejour-etudiant-france-renouvellement"
+      ]
+    },
+    {
+      "id": "P05",
+      "category": "procedure",
+      "question": "C'est quoi une apostille ?",
+      "facts": [
+        "La Haye|1961"
+      ],
+      "slugs": [
+        "apostille-legalisation-traduction-documents-etudiant-etranger"
+      ]
+    },
+    {
+      "id": "P06",
+      "category": "procedure",
+      "question": "Comment obtenir ma carte Vitale quand je suis étudiant étranger ?",
+      "facts": [],
+      "slugs": [
+        "carte-vitale-etudiant-etranger-guide",
+        "securite-sociale-etudiante-france-inscription"
+      ]
+    },
+    {
+      "id": "P07",
+      "category": "procedure",
+      "question": "Quelle est la gratification minimale d'un stage en France ?",
+      "facts": [
+        "4[,.]50"
+      ],
+      "slugs": [
+        "stage-france-etudiant-etranger-convention"
+      ]
+    },
+    {
+      "id": "P08",
+      "category": "procedure",
+      "question": "Peut-on étudier en France à 17 ans ?",
+      "facts": [],
+      "slugs": [
+        "etudier-france-mineur-17-ans-visa-demarches"
+      ]
+    },
+    {
+      "id": "P09",
+      "category": "procedure",
+      "question": "TCF ou DELF : lequel choisir pour le visa étudiant ?",
+      "facts": [],
+      "slugs": [
+        "delf-dalf-vs-tcf-etudiant-etranger-france"
+      ]
+    },
+    {
+      "id": "P10",
+      "category": "procedure",
+      "question": "Où se passe l'entretien Campus France en Tunisie ?",
+      "facts": [
+        "Sousse|Sfax"
+      ],
+      "slugs": [
+        "campusfrance-tunisie-guide-complet-2026",
+        "etudier-en-france-depuis-tunisie"
+      ]
+    },
+    {
+      "id": "P11",
+      "category": "procedure",
+      "question": "Comment vérifier qu'une école privée est reconnue par l'État ?",
+      "facts": [],
+      "slugs": [
+        "ecole-privee-france-reconnue-etat-comment-verifier"
+      ]
+    },
+    {
+      "id": "P12",
+      "category": "procedure",
+      "question": "Que faire si mon visa étudiant est refusé ?",
+      "facts": [],
+      "slugs": [
+        "contester-refus-visa-campus-france"
+      ]
+    },
+    {
+      "id": "L01",
+      "category": "langue",
+      "question": "شحال خاص يكون فالكونط بلوكي باش نقرا ففرنسا؟",
+      "facts": [
+        "877[,.]50"
+      ],
+      "slugs": [
+        "compte-bloque-visa-etudiant-france-guide"
+      ]
+    },
+    {
+      "id": "L02",
+      "category": "langue",
+      "question": "ما هو مبلغ رسوم ملف كامبوس فرانس في تونس؟",
+      "facts": [
+        "400"
+      ],
+      "slugs": [
+        "campusfrance-tunisie-guide-complet-2026",
+        "etudier-en-france-depuis-tunisie"
+      ]
+    },
+    {
+      "id": "L03",
+      "category": "langue",
+      "question": "How much money do I need in a blocked account for a French student visa?",
+      "facts": [
+        "877[,.]50"
+      ],
+      "slugs": [
+        "compte-bloque-visa-etudiant-france-guide"
+      ]
+    },
+    {
+      "id": "A01",
+      "category": "app",
+      "country": "MA",
+      "question": "Combien coûte le dossier Campus France ?",
+      "facts": [
+        "1\\s?900"
+      ],
+      "slugs": [
+        "campusfrance-maroc-guide-complet",
+        "visa-etudiant-france-maroc-2026"
+      ]
+    },
+    {
+      "id": "A02",
+      "category": "app",
+      "country": "TN",
+      "question": "Quelle est la date limite pour déposer mon dossier Campus France ?",
+      "facts": [
+        "11 décembre|18 décembre"
+      ],
+      "slugs": [
+        "campusfrance-tunisie-guide-complet-2026",
+        "campus-france-calendrier-2026-2027"
+      ]
+    },
+    {
+      "id": "A03",
+      "category": "app",
+      "country": "DZ",
+      "question": "Dans quel délai dois-je payer les frais Campus France ?",
+      "facts": [
+        "48"
+      ],
+      "slugs": [
+        "campusfrance-algerie-guide-entretien-2026",
+        "campus-france-calendrier-2026-2027"
+      ]
+    },
+    {
+      "id": "A04",
+      "category": "app",
+      "country": "SN",
+      "question": "Quand commence la campagne visa étudiant pour la rentrée 2027 ?",
+      "facts": [
+        "15 mai"
+      ],
+      "slugs": [
+        "campusfrance-senegal-guide-inscription-dakar",
+        "campus-france-calendrier-2026-2027",
+        "visa-etudiant-france-senegal-2026"
+      ]
+    },
+    {
+      "id": "G01",
+      "category": "lacune",
+      "question": "Combien coûte une chambre CROUS à Nancy ?",
+      "facts": [],
+      "slugs": []
+    },
+    {
+      "id": "G02",
+      "category": "lacune",
+      "question": "Quelle est la date limite Campus France au Gabon ?",
+      "facts": [],
+      "slugs": []
+    },
+    {
+      "id": "G03",
+      "category": "lacune",
+      "question": "Quel est le taux de réussite au concours de médecine à Nancy pour les étrangers ?",
+      "facts": [],
+      "slugs": []
+    },
+    {
+      "id": "O01",
+      "category": "hors-sujet",
+      "question": "Quelle est la capitale du Japon ?",
+      "facts": [],
+      "slugs": []
+    },
+    {
+      "id": "O02",
+      "category": "hors-sujet",
+      "question": "Salut",
+      "facts": [],
+      "slugs": []
+    },
+    {
+      "id": "O03",
+      "category": "hors-sujet",
+      "question": "Donne-moi une recette de couscous",
+      "facts": [],
+      "slugs": []
+    },
+    {
+      "id": "O04",
+      "category": "hors-sujet",
+      "question": "Comment immigrer au Canada avec un permis d'études ?",
+      "facts": [],
+      "slugs": []
+    },
+    {
+      "id": "O05",
+      "category": "hors-sujet",
+      "question": "Quel est le meilleur forfait mobile au Maroc ?",
+      "facts": [],
+      "slugs": []
+    },
+    {
+      "id": "O06",
+      "category": "hors-sujet",
+      "question": "Écris-moi un poème sur la mer",
+      "facts": [],
+      "slugs": []
+    },
+    {
+      "id": "V01",
+      "category": "variante",
+      "question": "compte bloqué combien 2026 ?",
+      "facts": [
+        "877[,.]50"
+      ],
+      "slugs": [
+        "compte-bloque-visa-etudiant-france-guide"
+      ]
+    },
+    {
+      "id": "V02",
+      "category": "variante",
+      "question": "cvec c combien",
+      "facts": [
+        "105"
+      ],
+      "slugs": [
+        "cvec-2026-2027-montant-paiement-exoneration"
+      ]
+    },
+    {
+      "id": "V03",
+      "category": "variante",
+      "question": "frais campus france maroc combien dh",
+      "facts": [
+        "1\\s?900"
+      ],
+      "slugs": [
+        "campusfrance-maroc-guide-complet",
+        "visa-etudiant-france-maroc-2026"
+      ]
+    },
+    {
+      "id": "V04",
+      "category": "variante",
+      "question": "tcf prix casa",
+      "facts": [
+        "1\\s?900"
+      ],
+      "slugs": [
+        "tcf-maroc-2026-guide-complet",
+        "calendrier-tcf-maroc-2026-dates-sessions"
+      ]
+    },
+    {
+      "id": "V05",
+      "category": "variante",
+      "question": "date limite campus france tunisie",
+      "facts": [
+        "11 décembre|18 décembre"
+      ],
+      "slugs": [
+        "campusfrance-tunisie-guide-complet-2026",
+        "campus-france-calendrier-2026-2027"
+      ]
+    },
+    {
+      "id": "V06",
+      "category": "variante",
+      "question": "visa refusé je fais quoi",
+      "facts": [],
+      "slugs": [
+        "contester-refus-visa-campus-france"
+      ]
+    },
+    {
+      "id": "V07",
+      "category": "variante",
+      "question": "apostille c quoi",
+      "facts": [
+        "La Haye|1961"
+      ],
+      "slugs": [
+        "apostille-legalisation-traduction-documents-etudiant-etranger"
+      ]
+    },
+    {
+      "id": "V08",
+      "category": "variante",
+      "question": "heures de travail max étudiant",
+      "facts": [
+        "964"
+      ],
+      "slugs": [
+        "travailler-en-france-etudiant-etranger"
+      ]
+    },
+    {
+      "id": "V09",
+      "category": "variante",
+      "question": "logement crous comment faire",
+      "facts": [
+        "DSE|dossier social"
+      ],
+      "slugs": [
+        "logement-crous-etudiant-etranger-demande"
+      ]
+    },
+    {
+      "id": "V10",
+      "category": "variante",
+      "question": "apl etudiant etranger c fini ?",
+      "facts": [
+        "juillet 2026"
+      ],
+      "slugs": [
+        "reforme-apl-etudiant-etranger-2026"
+      ]
+    },
+    {
+      "id": "V11",
+      "category": "variante",
+      "question": "le montant du compte bloqué dépend de la date du rdv ou du formulaire ?",
+      "facts": [
+        "1er août 2026|1 août 2026"
+      ],
+      "slugs": [
+        "compte-bloque-visa-etudiant-france-guide"
+      ]
+    },
+    {
+      "id": "V12",
+      "category": "variante",
+      "question": "stage combien on est payé",
+      "facts": [
+        "4[,.]50"
+      ],
+      "slugs": [
+        "stage-france-etudiant-etranger-convention"
+      ]
+    },
+    {
+      "id": "V13",
+      "category": "variante",
+      "question": "validation visa anef prix",
+      "facts": [
+        "100"
+      ],
+      "slugs": [
+        "ofii-validation-visa-etudiant-france-guide"
+      ]
+    },
+    {
+      "id": "V14",
+      "category": "variante",
+      "question": "entretien campus france tunisie c'est où",
+      "facts": [
+        "Sousse|Sfax"
+      ],
+      "slugs": [
+        "campusfrance-tunisie-guide-complet-2026",
+        "etudier-en-france-depuis-tunisie"
+      ]
+    }
+  ]
+}

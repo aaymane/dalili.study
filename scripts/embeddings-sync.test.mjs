@@ -81,3 +81,38 @@ test('batches', () => {
   assert.deepEqual(batches([1, 2, 3, 4, 5], 2), [[1, 2], [3, 4], [5]]);
   assert.deepEqual(batches([], 3), []);
 });
+
+// ── Métadonnées et calendrier (sprint 5) ──
+import fs from 'node:fs';
+import { metadataPatch, expandCalendarComponents } from './lib/embeddings-sync.mjs';
+
+test('métadonnées : un titre ou une ancre périmés donnent une mise à jour sans recalcul du vecteur', () => {
+  const plan = planPageSync(
+    [{ ...chunk('A', 'a1'), title: 'Nouveau titre', url: '/blog/x#points-cles', category: 'Visa', cluster: null, updated_date: '2026-12-01' }],
+    [{ ...row('1', 'A', 'a1'), title: 'Ancien titre', url: '/blog/x#points-clés-vérifiés', category: 'Visa', cluster: null, updated_date: '2026-07-24' }],
+    seq(),
+  );
+  assert.equal(plan.unchanged, 1);
+  assert.equal(plan.updates.length, 0);
+  assert.deepEqual(plan.metaUpdates, [{ id: '1', heading: 'A', patch: { title: 'Nouveau titre', url: '/blog/x#points-cles', updated_date: '2026-12-01' } }]);
+});
+
+test('métadonnées : rien à faire quand tout est à jour (dates Date ou texte)', () => {
+  assert.equal(metadataPatch({ title: 'T', updated_date: new Date('2026-12-01T00:00:00Z') }, { title: 'T', updated_date: '2026-12-01' }), null);
+});
+
+test('calendrier : les composants deviennent du texte avec les dates officielles', () => {
+  const cal = JSON.parse(fs.readFileSync(new URL('../lib/data/campus-france-calendar.json', import.meta.url), 'utf8'));
+  const box = expandCalendarComponents('Intro\n\n<CampusFranceDeadlines country="tunisie" />\n\n## Suite', cal);
+  assert.match(box, /Dates limites Campus France Tunisie/);
+  assert.match(box, /11 décembre 2026/);
+  assert.match(box, /18 décembre 2026/);
+  assert.match(box, /15 mars 2027/);
+  assert.match(box, /Sousse/);
+  assert.doesNotMatch(box, /<CampusFranceDeadlines/);
+  const table = expandCalendarComponents('<CampusFranceCalendar />', cal);
+  assert.match(table, /Algérie : Licence 1 \(DAP\) jusqu'au 15 décembre 2026[^\n]*autres niveaux[^\n]*22 décembre 2026/);
+  assert.match(table, /Côte d'Ivoire : calendrier rentrée de septembre 2027 non publié/);
+  assert.match(table, /31 mai 2027/);
+  assert.equal(expandCalendarComponents('<CampusFranceDeadlines country="inconnu" />', cal), '<CampusFranceDeadlines country="inconnu" />');
+});
