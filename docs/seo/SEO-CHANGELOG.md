@@ -153,3 +153,34 @@ Revue de `scripts/generate-embeddings.mjs` et de la base (`content_chunks`, lect
 
 ### Préparé pour le sprint 5 (GEO-001)
 Pages du top 20 sans encadré « Points clés » : médecine guide complet (218 clics, 6 sessions IA), calendrier TCF Maroc (91), étudier depuis la Tunisie (63, fusion prévue), Campus France Algérie (52), stage (43), étudier depuis le Cameroun (38, fusion prévue). Chaque encadré ne doit citer que des chiffres vérifiés.
+
+## 2026-12-01 — Écosystème site + application (branche `docs/ecosysteme-site-app`)
+Analyse en lecture seule de l'app (`~/Desktop/dalili-app`), aucun fichier de l'app modifié. Résultat : `ECOSYSTEM-WEB-APP.md`.
+- Le site est la source de contenu, le cerveau IA et le serveur de l'app ; base Supabase commune ; migrations de la base dans le dépôt de l'app.
+- Sprints 1 à 4 relus : aucun contrat cassé (sprint 3 Tunisie et sprint 4 Maroc : chiffres `pending` → `verified`, gérés par l'app ; dates de rentrée de `/calendrier` non exposées à l'app).
+- **Trouvé** : étape `campus-france` du parcours au 03/02/2027 pour une arrivée au 01/09/2027, après toutes les dates officielles (ECO-002, P0 avant le lancement de l'app) ; instantané hors ligne de l'app du 20/10 ; décision antérieure sur le seuil (`GUIDES-A-ECRIRE.md` §3.4) → recommandation « 0,55 global » retirée ; identifiant de propriété GA4 corrigé dans `CLAUDE.md`.
+- Sprints 5+ réorganisés (`SEO-ROADMAP.md`) ; nouveaux éléments ECO-001 à ECO-004 ; PRD-004 rattaché à `GUIDES-A-ECRIRE.md` ; SEO-006 soumis à la check-list app.
+
+## 2026-12-01 — Sprint 4 en production et synchronisation de l'assistant
+**Déploiement** : PR #7 fusionnée (commit `cac1c55`, 12h25) ; déploiement Vercel Production `cac1c55` (succès) ; CI « Qualité » verte sur `main` ; `main` local = GitHub = production. `seo-check` production : **134/134**, 200 × 134, 108/108 og:image, 0 page faiblement liée. API de contenu : `pending` vide, `fraisCefMaroc` et `tcfMaroc` = 1 900 MAD sourcés, `fraisCefTunisie` = 400 TND ; `journey.json` les référence en `figure` ; image OG `/checklist` 200 en 1,1 s.
+
+**Avant la synchronisation** (autorisée par le fondateur sous conditions) :
+- base cible : `aiyyvgdrtaxvtedcuxnn` (dalili.web), lue dans l'instantané pris avec la même configuration ;
+- instantané complet identique à la table à l'octet près : 2 165 lignes, empreintes md5 égales (ids + hash, vecteurs, textes), aucune écriture depuis le 01/11 ; SHA-256 dans `.seo-private/embeddings-backups/SHA256SUMS` ;
+- périmètre : dry-run sur `main` déployé **identique** au précédent (diff vide) ; scripts limités à `content_chunks` ; aucun déclencheur, clé étrangère, vue ni publication temps réel sur la table ; seule dépendance : `match_content_chunks` (lecture) ; aucune table de l'app (profils, documents, messages, rendez-vous…) touchée.
+
+**Synchronisation** (`npm run generate-embeddings`, 11h32 UTC) : sauvegarde écrite avant la première écriture (54 lignes antérieures, 36 ids à insérer), 6 lots Voyage, puis suppressions.
+
+**Après** :
+- 2 193 extraits (2 165 − 8 + 36), 107 pages ; 82 lignes écrites, 36 insérées ; 0 vecteur invalide, 0 champ vide, 0 doublon d'identité ni de contenu, URL cohérentes avec les pages ;
+- idempotence : nouveau dry-run = 0 changement ; restauration simulée = inverse exact (46 réécrites, 8 réinsérées, 36 supprimées → 2 165) ;
+- anciens chiffres absents de la base (2 200 MAD, 700-800 €, 230 TND, 1 181 €, 350/750/850 MAD, « coûts 2025-2026 ») ; présents : 1 900 MAD (9 extraits), 400 TND (8), 877,50 € (72), 15/12/2026 (11), 11/12/2026 (4) ;
+- références : 5 des 170 lignes du journal `assistant_queries` citent des extraits supprimés (historique, sans clé étrangère, sans effet) ;
+- sources : 13 pages en 200 ; 39 ancres sur 53 présentes ; 14 absentes (9 « Points clés », 5 introductions) → PRD-005 ;
+- assistant web (`/api/assistant`, même moteur que l'app) : 6 questions sans repli, 3,5 à 7,5 s ; compte bloqué 877,50 € (depuis le 01/08/2026), frais Campus France Maroc 1 900 MAD, TCF Maroc 1 900 MAD (Casablanca, Rabat), DAP Tunisie 11/12/2026, CVEC 105 € (refusée avant à 0,579) ; **défauts** : date limite master Algérie non trouvée (tableau en composant invisible pour l'assistant → PRD-006), « entretiens janvier-mai » repris du guide Tunisie (CNT-005), titre de source périmé (PRD-005) ;
+- assistant de l'app (`/api/v1/assistant`) : 401 sans session (protection active) ; même moteur `answerQuestion` ; non testé de bout en bout (compte réel nécessaire) ;
+- **12 lignes de test** ajoutées au journal `assistant_queries` (canal `site`, 11:35:42 → 11:36:50 UTC), à exclure des indicateurs ;
+- seuil inchangé : 0,60.
+
+**Dérive ancienne repérée** : le script ne compare que titre de section + texte ; quand le titre, la date, la catégorie ou le cluster d'une page changent, les extraits inchangés gardent les anciennes valeurs (47 pages) — le titre périmé est affiché comme source dans le site et l'app → PRD-005 (mise à jour des métadonnées sans recalcul des vecteurs, nouvelle écriture à autoriser).
+

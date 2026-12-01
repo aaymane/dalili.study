@@ -3,6 +3,14 @@
 ## Réalité du funnel (1/9 → 30/11/2026)
 ~5 200 sessions → 75 questions à l'assistant (site) → 44 inscriptions (dont 13 via le simulateur) → 1 lead partenaire. Le trafic existe ; **la transformation en usage est le goulot**, avant la quantité de trafic.
 
+## Un seul écosystème (01/12/2026)
+Le site est le **moteur d'acquisition** (SEO, GEO, outils, liste d'attente) ; l'application mobile, déjà construite (MVP complet dans le code, pré-lancement), est le **moteur d'accompagnement, de personnalisation et de fidélisation**. Une source de contenu (le site), un cerveau IA (le site), une base Supabase, deux vitrines : détail, dépendances et règles dans `ECOSYSTEM-WEB-APP.md`.
+Conséquences pour la croissance :
+- le goulot « transformation en usage » se traite **dans l'app** (parcours, rappels, mentor) ; le site ne recrée pas d'espace connecté ;
+- la liste d'attente (76 inscrits au 01/12 : web 49, simulateur 21, calendrier 4, comparateur 2) est le pont vers le lancement de l'app ;
+- chaque correction de contenu du site profite aux deux produits (pages, API de l'app, assistant) : la fiabilité des chiffres est un actif commun ;
+- l'assistant sert déjà les deux canaux (145 questions site, 25 app) : son taux de refus est un indicateur commun.
+
 ## Product-led SEO : évaluation des fonctionnalités
 
 | Fonctionnalité | Existe ? | Demande observée | Potentiel SEO/GEO | Conversion | Complexité | Verdict |
@@ -14,7 +22,7 @@
 | Checklist personnalisée | ✅ `/checklist` (PDF) | 65 sessions org., 11 % d'engagement | Faible | Moyen | S | CRO (bouton visible mobile) + mesure |
 | Comparateur comptes bloqués / AVI | ❌ | « compte bloqué » 447 impr. pos 6,6 ; concurrents commerciaux présents | Fort (commercial + GEO) | Leads partenaires | M (données neutres à maintenir) | P2 — après vérification des offres réelles |
 | Observatoire / baromètre | ⚠️ `/stats` (838 mots) | Requêtes statistiques (communauté sénégalaise 300+ impr.) | **Fort en GEO et backlinks** | Faible | M | P2 — dépend de TRK-001 et des agrégats assistant |
-| Tableau de bord des démarches | ⚠️ côté app (`step_progress`, coffre) | 3 profils, 52 étapes suivies | Nul (privé) | Rétention | — | Hors SEO ; à relier au site par CTA |
+| Tableau de bord des démarches | ✅ dans l'app (parcours, rappels, coffre, mentors) | 3 profils (pré-lancement) | Nul (privé) | Rétention | — | **Ne pas reconstruire sur le site** ; y conduire par des liens stores marqués au lancement (ECO-004) |
 | Simulateur de bourses / frais | ❌ | Requêtes bourses fortes (Sénégal, Tunisie) | Moyen | Moyen | M-L (règles par pays) | P3 |
 | Assistant lettre de motivation | ❌ | Lettre de motivation : absent SERP, page non indexée | Moyen | Fort | M | P3 (après contenu exemples) |
 | Moteur de formations / comparateur d'universités | ❌ (14 fiches) | Requêtes « université X frais étudiant étranger » | Fort à long terme | Moyen | L (données) | P3 — palier 10 k |
