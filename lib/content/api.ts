@@ -14,6 +14,7 @@ import {
 import { CAF_ELIGIBLE_BOURSE, CAF_ESTIMATE, CITIES as BUDGET_CITIES, FIXED_MONTHLY, SAVINGS, TUITION_ANNUAL, CVEC_ANNUAL, computeBudget, type Housing, type Situation } from '@/lib/tools/budget';
 import { GLOSSARY } from '@/lib/content/glossary';
 import { JOURNEY, JOURNEY_VERSION, SAFETY } from '@/lib/content/journey';
+import { CAMPAIGN_2027, getCountryCampaign } from '@/lib/data/campus-france-calendar';
 import { ALL_COUNTRIES, listGuides, type CountryCode } from '@/lib/content/guides';
 
 export const CONTENT_API_VERSION = 1;
@@ -40,8 +41,52 @@ export function buildManifest() {
   };
 }
 
+/**
+ * Dates officielles de la procédure « Études en France » pour l'étape `campus-france` du parcours,
+ * générées depuis la source unique lib/data/campus-france-calendar.ts. Champ ajouté (contrat
+ * inchangé pour les anciennes versions de l'app, qui l'ignorent). Un pays sans calendrier publié
+ * est marqué `unpublished`, sans aucune date.
+ */
+function campusFranceOfficial() {
+  const n = CAMPAIGN_2027.national;
+  const countries = Object.fromEntries(
+    ALL_COUNTRIES.map(code => {
+      const c = getCountryCampaign(COUNTRY_SLUG[code]);
+      if (!c?.published) {
+        return [code, { status: 'unpublished' as const, sourceUrl: c?.sources[0]?.url ?? n.source.url }];
+      }
+      return [
+        code,
+        {
+          status: 'official' as const,
+          dap: c.dapDeadline ?? null,
+          dapNote: c.dapNote ?? null,
+          other: c.otherDeadline ?? null,
+          otherNote: c.otherNote ?? null,
+          interview: c.interview ?? null,
+          fee: c.fee ?? null,
+          notes: c.notes ?? [],
+          sourceUrl: c.sources[0].url,
+          otherSourceUrl: c.sources[c.otherSourceIndex ?? 0].url,
+        },
+      ];
+    }),
+  );
+  return {
+    campaign: 'rentree-2027',
+    label: CAMPAIGN_2027.rentreeLabel,
+    verifiedAt: CAMPAIGN_2027.verifiedAt,
+    opening: CAMPAIGN_2027.opening,
+    arrivalWindow: CAMPAIGN_2027.arrivalWindow,
+    national: { dap: n.dapDeadline, institutionsAnswer: n.institutionsAnswer, studentChoice: n.studentChoice, sourceUrl: n.source.url },
+    countries,
+    note: "Pour une arrivée hors de arrivalWindow, la date du parcours (offsetDays) est indicative : seules ces dates officielles font foi.",
+  };
+}
+
 export function buildJourney() {
-  return { version: JOURNEY_VERSION, steps: JOURNEY, safety: SAFETY };
+  const steps = JOURNEY.map(step => (step.id === 'campus-france' ? { ...step, official: campusFranceOfficial() } : step));
+  return { version: JOURNEY_VERSION, steps, safety: SAFETY };
 }
 
 function figurePayload(f: RegulatoryFigure) {

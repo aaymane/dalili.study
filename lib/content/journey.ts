@@ -41,17 +41,22 @@ export interface JourneyStep {
   reviewed: boolean;
 }
 
-export const JOURNEY_VERSION = '2026-11-01';
+// 2026-12-01 : étapes avant candidature recalées sur le calendrier officiel Campus France
+// (lib/data/campus-france-calendar.ts) ; l'étape `campus-france` porte les dates officielles par pays
+// (champ `official`, ajouté par lib/content/api.ts › buildJourney). Invariants vérifiés en CI par
+// scripts/check-content-contract.mjs : aucune échéance de ces étapes après la date limite officielle
+// la plus précoce, pour toute arrivée dans la fenêtre de la rentrée (CAMPAIGN_2027.arrivalWindow).
+export const JOURNEY_VERSION = '2026-12-01';
 
 export const JOURNEY: JourneyStep[] = [
   {
     id: 'bourses',
     phase: 'before',
-    offsetDays: -330,
+    offsetDays: -350,
     icon: 'wallet',
     tags: ['BOURSES'],
     title: 'Regarde les bourses possibles',
-    window: '10 à 12 mois avant',
+    window: '11 à 12 mois avant',
     oneLiner: 'Une bourse peut payer tes frais de scolarité, ton loyer ou ton billet. Les dossiers se préparent tôt.',
     why: 'Les dates limites tombent souvent un an avant la rentrée. Après, c’est trop tard.',
     minutes: 15,
@@ -73,11 +78,11 @@ export const JOURNEY: JourneyStep[] = [
   {
     id: 'tcf',
     phase: 'before',
-    offsetDays: -300,
+    offsetDays: -340,
     icon: 'languages',
     tags: ['TCF'],
     title: 'Prouve ton niveau de français',
-    window: 'Avant la candidature',
+    window: '11 mois avant, avant ta candidature',
     oneLiner: "Le TCF est un test officiel de français. C'est ta preuve que tu peux suivre des cours en France.",
     why: "Campus France et la plupart des formations te le demandent. Sans lui, ton dossier n'avance pas.",
     minutes: 10,
@@ -97,16 +102,16 @@ export const JOURNEY: JourneyStep[] = [
       SN: ['tcf-senegal-dakar-guide-2026'],
     },
     figures: [{ kind: 'figure', id: 'tcfMaroc', label: 'Prix du TCF', countries: ['MA'] }],
-    reviewed: true,
+    reviewed: false,
   },
   {
     id: 'ecole',
     phase: 'before',
-    offsetDays: -270,
+    offsetDays: -325,
     icon: 'graduation',
     tags: ['ÉCOLE'],
     title: 'Choisis ta formation et ton école',
-    window: '8 à 10 mois avant',
+    window: '10 à 11 mois avant',
     oneLiner: "Choisis où et quoi étudier : université publique ou école privée reconnue par l'État.",
     why: 'Ton choix de formation décide de ta ville, de ton budget et de toutes les démarches qui suivent.',
     minutes: 20,
@@ -128,16 +133,16 @@ export const JOURNEY: JourneyStep[] = [
       { kind: 'figure', id: 'fraisScolariteLicence', label: 'Frais de scolarité en licence (université publique)' },
       { kind: 'figure', id: 'fraisScolariteMaster', label: 'Frais de scolarité en master (université publique)' },
     ],
-    reviewed: true,
+    reviewed: false,
   },
   {
     id: 'documents',
     phase: 'before',
-    offsetDays: -240,
+    offsetDays: -315,
     icon: 'file',
     tags: ['DOCUMENTS'],
     title: 'Prépare et traduis tes documents',
-    window: '8 mois avant',
+    window: '10 mois avant',
     oneLiner: 'Diplômes, relevés de notes, acte de naissance : certains doivent être traduits ou légalisés.',
     why: 'Une traduction ou une légalisation prend des semaines. Un document refusé bloque tout le dossier.',
     minutes: 10,
@@ -155,18 +160,18 @@ export const JOURNEY: JourneyStep[] = [
   {
     id: 'campus-france',
     phase: 'before',
-    offsetDays: -210,
+    offsetDays: -300,
     icon: 'file',
     tags: ['CAMPUS FRANCE'],
     title: 'Ton dossier officiel de candidature',
-    window: '6 à 8 mois avant',
+    window: '9 à 10 mois avant',
     oneLiner: "Campus France, c'est la plateforme officielle par laquelle passe ta candidature aux établissements français.",
-    why: 'Sans dossier Campus France validé, pas de visa étudiant. C’est la porte d’entrée de tout ton projet.',
+    why: 'Sans dossier Campus France validé, pas de visa étudiant. Pour une rentrée en septembre, la plateforme ouvre début octobre et ferme dès la mi-décembre pour la première année de licence : ne vise pas plus tard.',
     minutes: 20,
     brief: 'Ton dossier Campus France, c’est le cœur de ta candidature. {minutes} min aujourd’hui pour avancer.',
     howTo: [
       { title: 'Crée ton compte', detail: 'Sur la plateforme « Études en France » de ton pays.' },
-      { title: 'Remplis et paie le dossier', detail: 'Diplômes, relevés de notes, TCF, lettre de motivation.' },
+      { title: 'Remplis et paie le dossier', detail: 'Diplômes, relevés de notes, TCF, lettre de motivation. Avant la date limite de ton pays et de ton niveau : la licence 1 ferme la première.' },
       { title: "Passe l'entretien", detail: "Campus France te convoque pour un entretien. Prépare ton projet." },
     ],
     needs: ['Diplômes et relevés de notes', 'Attestation TCF', 'Lettre de motivation', 'CV'],
@@ -185,8 +190,9 @@ export const JOURNEY: JourneyStep[] = [
     figures: [
       { kind: 'figure', id: 'fraisCefMaroc', label: 'Frais Campus France', countries: ['MA'] },
       { kind: 'figure', id: 'fraisCefTunisie', label: 'Frais Campus France', countries: ['TN'] },
+      { kind: 'pending', id: 'fraisCefAlgerie', label: 'Frais Campus France', countries: ['DZ'] },
     ],
-    reviewed: true,
+    reviewed: false,
   },
   {
     id: 'ressources',

@@ -1,5 +1,6 @@
 # Contrôle qualité de chaque pull request et de main : lint, TypeScript, build de production,
-# puis contrôle SEO de toutes les URL du sitemap (scripts/seo-check.mjs) sur le build démarré.
+# puis contrôle SEO de toutes les URL du sitemap (scripts/seo-check.mjs) et du contrat de l'API de
+# contenu lue par l'application mobile (scripts/check-content-contract.mjs) sur le build démarré.
 # Aucun secret n'est nécessaire : le client Supabase admin est créé à la demande
 # (lib/supabase-admin.ts) et les valeurs publiques ci-dessous sont factices.
 name: Qualité
@@ -42,17 +43,18 @@ jobs:
       - name: TypeScript
         run: npm run typecheck
 
-      - name: Tests des scripts (synchronisation de l'assistant)
+      - name: Tests des scripts (synchronisation de l'assistant, contrat de l'API)
         run: npm test
 
       - name: Build de production
         run: npm run build
 
-      - name: Contrôle SEO (toutes les URL du sitemap)
+      - name: Contrôle SEO (toutes les URL du sitemap) et contrat de l'API lue par l'app mobile
         run: |
           npx next start -p 3000 > next-start.log 2>&1 &
           for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3000/ && break; sleep 1; done
           npm run seo:check -- --base http://localhost:3000 --concurrency 4 --json seo-check.json
+          npm run contract:check -- --base http://localhost:3000
 
       - name: Rapport SEO
         if: always()
