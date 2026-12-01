@@ -8,7 +8,7 @@
 // citations, coûts (lib/assistant/cost.ts). Seul le journal (logQuery) n'est pas appelé.
 //
 // Trois stratégies comparées sur les mêmes extraits :
-//   S1 : seuil 0,60 (production) ; S2 : seuil 0,55 ;
+//   S1 : seuil 0,60 (production jusqu'au 01/12/2026) ; S2 : seuil 0,55 (production depuis) ;
 //   S3 : 0,60, ou 0,55 si le guide en tête est aussi trouvé par la recherche plein texte Postgres
 //        (configuration « french », docs/GUIDES-A-ECRIRE.md §3.4).
 // Une seule génération par question (dès 0,55) : les stratégies ne diffèrent que par la décision.

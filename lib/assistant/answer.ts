@@ -38,13 +38,16 @@ import { actionsFromSources } from '@/lib/assistant/actions';
 // than risking a stretched answer. Tune upward only after reviewing real
 // queries in assistant_queries (top_similarity column).
 //
-// Garde-fou structurel (cf. lib/assistant/system-prompt.ts) : la valeur par défaut reste 0.6.
+// Garde-fou structurel (cf. lib/assistant/system-prompt.ts).
 // Revue des requêtes réelles du 01/12/2026 (docs/seo/SEO-CHANGELOG.md, sprint 4) : sur 63 replis,
 // 34 avaient une similarité entre 0.50 et 0.59, dont environ la moitié avec l'extrait exact
 // (ex. « Quel est le montant du compte bloqué en 2026 ? » → 0.567 sur la FAQ correspondante).
-// Le fondateur peut ajuster sans changer le code via ASSISTANT_RELEVANCE_THRESHOLD (Vercel,
-// redéploiement nécessaire), borné à [0.5, 0.75] pour ne jamais désactiver le garde-fou.
-const DEFAULT_RELEVANCE_THRESHOLD = 0.6;
+// 0.6 → 0.55 le 01/12/2026, validé par le fondateur après le benchmark PRD-001c (65 questions,
+// recherche + génération) : 49 bonnes réponses au lieu de 47, 0 refus injustifié au lieu de 3,
+// repli 7,7 % au lieu de 12,3 %, aucune invention (hors périmètre : le modèle dit qu'il ne sait pas).
+// ASSISTANT_RELEVANCE_THRESHOLD (Vercel, redéploiement nécessaire) remplace cette valeur, borné à
+// [0.5, 0.75] pour ne jamais désactiver le garde-fou. Vaut pour le site et pour l'app (/api/v1).
+const DEFAULT_RELEVANCE_THRESHOLD = 0.55;
 function relevanceThreshold(raw: string | undefined): number {
   const v = raw ? Number(raw) : NaN;
   return Number.isFinite(v) && v >= 0.5 && v <= 0.75 ? v : DEFAULT_RELEVANCE_THRESHOLD;

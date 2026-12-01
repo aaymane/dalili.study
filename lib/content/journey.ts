@@ -190,6 +190,7 @@ export const JOURNEY: JourneyStep[] = [
     figures: [
       { kind: 'figure', id: 'fraisCefMaroc', label: 'Frais Campus France', countries: ['MA'] },
       { kind: 'figure', id: 'fraisCefTunisie', label: 'Frais Campus France', countries: ['TN'] },
+      { kind: 'figure', id: 'fraisCefLiban', label: 'Frais Campus France', countries: ['LB'] },
       { kind: 'pending', id: 'fraisCefAlgerie', label: 'Frais Campus France', countries: ['DZ'] },
     ],
     reviewed: false,

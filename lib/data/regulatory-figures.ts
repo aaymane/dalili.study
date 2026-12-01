@@ -202,6 +202,19 @@ export const REGULATORY_FIGURES = {
       },
     ],
   },
+  fraisCefLiban: {
+    id: 'frais-cef-liban',
+    label: 'Frais de validation de dossier de la procédure Campus France (Études en France) au Liban',
+    tiers: [
+      {
+        value: 320,
+        unit: '€',
+        validFrom: '2026-10-01',
+        source: 'https://www.liban.campusfrance.org/poursuivre-ses-etudes-en-1ere-annee-universitaire-apres-un-bac-libanais-ou-dans-un-cycle-d',
+        sourceLabel: 'Campus France Liban — pages des procédures DAP et hors DAP, rentrée 2027/2028 (« Frais de validation de dossier : 320 euros »), relevé le 01/12/2026',
+      },
+    ],
+  },
   fraisConsulairesVisaLongSejour: {
     id: 'frais-consulaires-visa-long-sejour',
     label: 'Frais consulaires du visa long séjour études (hors frais du prestataire VFS/TLS)',

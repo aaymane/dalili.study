@@ -77,7 +77,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Peut-on renouveler son visa étudiant en restant en France ?",
-    a: "Oui. Après la première année avec VLS-TS, l'étudiant demande un titre de séjour 'étudiant' renouvelable annuellement en préfecture ou sur le portail ANEF. Conditions : inscription en cours valide, progression pédagogique, ressources suffisantes. Le renouvellement doit être demandé 2 mois avant l'expiration.",
+    a: "Oui. Après la première année avec VLS-TS, l'étudiant demande un titre de séjour 'étudiant' renouvelable, uniquement en ligne sur le portail ANEF. Conditions : inscription en cours valide, progression pédagogique, ressources suffisantes. La demande se fait au plus tôt 4 mois et au plus tard 2 mois avant l'expiration (service-public.gouv.fr, vérifié le 01/12/2026).",
     source: "Service-public.fr",
   },
   {
@@ -112,7 +112,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Que se passe-t-il si on arrive en France avant la validation ANEF ?",
-    a: "L'étudiant dispose de 3 mois après son arrivée pour valider son VLS-TS sur le portail ANEF (anef.interieur.gouv.fr). Passé ce délai, le VLS-TS perd sa valeur de titre de séjour et l'étudiant se retrouve en situation irrégulière. La validation est gratuite mais obligatoire.",
+    a: "L'étudiant dispose de 3 mois après son arrivée pour valider son VLS-TS sur le portail ANEF (administration-etrangers-en-france.interieur.gouv.fr). Passé ce délai, le VLS-TS perd sa valeur de titre de séjour et l'étudiant se retrouve en situation irrégulière. La validation est obligatoire et payante : taxe de 100 € pour un VLS-TS étudiant (service-public.gouv.fr, vérifié le 01/12/2026).",
     source: "ANEF / Ministère de l'Intérieur",
   },
   {
