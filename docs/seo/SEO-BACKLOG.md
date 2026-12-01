@@ -1,6 +1,6 @@
 # Backlog SEO / GEO / Growth — Dalili
 
-Mis à jour : 30/11/2026. **Sprint 1 livré en production le 30/11/2026** ; sprint 2 en production (CRO-001, SEO-005 compte bloqué, LNK-001 universités) ; sprint 3 Campus France fait (CNT-001, correctif /calendrier, chiffres bourses et frais corrigés) (SEO-001 à SEO-004, TRK-001, PERF-001, QA-001) — détail dans `SEO-CHANGELOG.md`. Priorités : **P0** corrections critiques · **P1** fort impact · **P2** développement stratégique · **P3** expérimentations.
+Mis à jour : 30/11/2026. **Sprint 1 livré en production le 30/11/2026** ; sprint 2 en production (CRO-001, SEO-005 compte bloqué, LNK-001 universités) ; sprint 3 Campus France en production ; sprint 4 fait (QA-001 en CI, CNT-003, CNT-004, diagnostic assistant PRD-001, synchronisation sécurisée avec sauvegarde/restauration) (SEO-001 à SEO-004, TRK-001, PERF-001, QA-001) — détail dans `SEO-CHANGELOG.md`. Priorités : **P0** corrections critiques · **P1** fort impact · **P2** développement stratégique · **P3** expérimentations.
 Notation : Impact / Effort / Confiance sur 5. Score = I × C × (6 − E). Preuves détaillées : `SEO-AUDIT-VALIDATION.md`.
 
 ## Top 15 — meilleur rapport impact / effort
@@ -18,7 +18,7 @@ Notation : Impact / Effort / Confiance sur 5. Score = I × C × (6 − E). Preuv
 | 9 | SEO-005 | Titles/metas pilotés par le CTR : compte bloqué, Campus France SN/MA/TN/DZ (sous-intentions), carte vitale | P1 | 4 | 2 | 3 | 48 | S2 |
 | 10 | CNT-001 | Fraîcheur 2026-2027 : bourse Sénégal, calendrier Campus France, TCF 2027 (chiffres vérifiés sur sources officielles) | P1 | 4 | 3 | 4 | 48 | S2 |
 | 11 | LNK-001 | Maillage généré par les données : ville ↔ universités ↔ articles du cluster (via `lib/cities.ts`, `lib/universities.ts`) | P1 | 4 | 3 | 4 | 48 | S2-S3 |
-| 12 | PRD-001 | Réduire le taux de repli de l'assistant (≈ 40 %) : analyse des questions sans réponse → contenus/chunks manquants | P1 | 4 | 3 | 4 | 48 | S3 |
+| 12 | PRD-001 | Réduire le taux de repli de l'assistant (44 %) : diagnostic fait, synchronisation sécurisée (sprint 4) → synchroniser, puis benchmark 0,55 / 0,60 (PRD-001b) avant toute décision ; **seuil maintenu à 0,60** | P1 | 4 | 1 | 5 | 100 | fondateur |
 | 13 | GEO-001 | Encadrés « réponse courte » (40-60 mots, chiffre + source + date) et tableaux HTML sur les 20 pages à trafic IA/AIO | P2 | 4 | 3 | 3 | 36 | S3 |
 | 14 | SEO-006 | Fusions ciblées + 301 sur cannibalisations **mesurées** (compte bloqué/Tunisie, médecine admission, CVEC) | P2 | 3 | 3 | 3 | 27 | S3-S4 |
 | 15 | LEG-001 | Consent Mode v2 + bandeau (CNIL) — *décision fondateur* | P1 | 3 | 2 | 4 | 48 | S2 |
@@ -80,7 +80,10 @@ Notation : Impact / Effort / Confiance sur 5. Score = I × C × (6 − E). Preuv
 | PRD-003 | Calendrier Campus France par pays (refonte de `/calendrier` en pages pays) | P2 | S3 |
 | AUTH-001 | Programme partenaires (associations étudiantes, Instituts français, universités) | P2 | continu |
 | CNT-002b | Mise à jour post-clôture DAP (16/12/2026) + dates Côte d'Ivoire dès publication | P1 | S4 |
-| CNT-003 | Vérifier les montants « BGF » des guides Tunisie et Liban (700-800 €/mois, sans source officielle) | P1 | S4 |
-| CNT-004 | Arbitrer les chiffres en attente : TCF Maroc, frais Campus France Maroc (`PENDING_FIGURES`) | P1 | S4 |
+| CNT-003 | Vérifier les montants « BGF » des guides Tunisie et Liban (700-800 €/mois, sans source officielle) — **fait (sprint 4)** | P1 | S4 |
+| CNT-004 | Arbitrer les chiffres en attente : TCF Maroc, frais Campus France Maroc (`PENDING_FIGURES`) — **fait (sprint 4)** | P1 | S4 |
 | INTL-001 | Pilote arabe sur 3 piliers (`/ar/`, hreflang) | P3 | S6+ |
 | AUTO-001 | Rapports automatisés Search Console API / GA4 Data API (accès en lecture, à valider) | P3 | S4 |
+| PRD-004 | Réponse directe aux questions de définition (« c'est quoi la CEF / une apostille ») depuis le glossaire relu | P2 | S5 |
+| GEO-001b | Encadrés « Points clés » sourcés sur les 6 pages du top 20 qui n'en ont pas (médecine en priorité) | P1 | S5 |
+| PRD-001b | Benchmark comparatif du seuil de l'assistant (0,55 vs 0,60) sur un jeu de questions écrit (sans questions d'utilisateurs), après synchronisation : taux de réponse, pertinence de la source citée, faux positifs | P1 | S5 |

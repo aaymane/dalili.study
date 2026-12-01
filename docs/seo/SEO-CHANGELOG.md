@@ -107,3 +107,49 @@ tsc OK · lint OK · build OK · `seo-check` local **134/134** (nouvel article i
 - **Côte d'Ivoire** : publier les dates dès parution.
 - **28/12/2026** : CTR de la page bourses Sénégal (title modifié) et impressions de l'article calendrier.
 - Montants « BGF » des autres pays (Tunisie, Liban : « 700 à 800 €/mois ») non vérifiés → backlog CNT-003.
+
+### 2026-11-30 — Sprint 3 en production (PR #6, commit 4cb0a7a)
+`seo-check` production : 134/134, 108/108 og:image, 0 page faiblement liée ; 11/11 encadrés ; anciens chiffres absents. GSC : indexation demandée pour `/blog/campus-france-calendrier-2026-2027` (inconnue de Google) et la page bourses Sénégal mise à jour.
+
+## 2026-12-01 — Sprint 4 Assistant & GEO (branche `seo/sprint-4-assistant-geo`)
+
+### Diagnostic de l'assistant (Supabase, lecture seule, agrégats)
+- 143 questions site, **63 replis (44 %)**. Repli = similarité du meilleur extrait < 0,6 (`RELEVANCE_THRESHOLD`).
+- Répartition des replis : 34 entre 0,50 et 0,59 ; 21 sous 0,50 (hors sujet, salutations, définitions courtes) ; 7 à 0,00, tous le 24/07/2026 (panne ponctuelle au lancement, jamais revue).
+- Dans la tranche 0,50-0,59, environ la moitié des replis avaient l'extrait exact : « Quel est le montant du compte bloqué en 2026 ? » (0,567, 1re suggestion de l'assistant !) → FAQ « Quel est le montant exact… » ; « C'est quoi la CVEC ? » (0,579) ; la même question en arabe (0,523). Quelques faux positifs (bourse Québec 0,594, formation gratuite Djibouti 0,556).
+- **Base de connaissances non synchronisée** (`generate-embeddings --dry-run`) : 76 extraits à (ré)indexer sur 11 pages, dont les corrections des sprints 2-3, le calendrier Campus France (14) et le guide « 17 ans » (15, jamais indexé). L'assistant répond donc encore avec les anciens chiffres. Synchronisation refusée par le garde-fou de Claude Code (écriture en production) → à lancer par le fondateur.
+
+### Changements
+- `ASSISTANT_RELEVANCE_THRESHOLD` (bornes 0,5-0,75, **défaut 0,6 inchangé**) : le seuil est un garde-fou structurel (« ne jamais inventer un chiffre ») qui ne doit pas être affaibli sans validation ; la décision (recommandation : 0,55, le modèle gardant la règle « réponds uniquement à partir des extraits ») revient au fondateur.
+- **Chiffres arbitrés et vérifiés** (`PENDING_FIGURES` vidé) :
+  - Frais Campus France Maroc : **1 900 MAD** (maroc.campusfrance.org, un paiement pour 10/2026-09/2027) — remplace « ≈ 1 900 à 2 200 MAD, en cours de vérification » (guides Campus France Maroc, visa Maroc, tableaux Tunisie et Côte d'Ivoire, FAQ visa).
+  - TCF Tout public au Maroc : **1 900 MAD** à l'Institut français de Casablanca et de Rabat — remplace « 750-850 MAD + 200-300 MAD » (guide TCF Maroc, calendrier TCF Maroc) ; autres villes non vérifiées, signalé.
+  - Bourses du gouvernement français Tunisie et Liban : « 700 à 800 €/mois » retiré (aucun montant publié sur les pages officielles consultées) → renvoi au catalogue Campus Bourses / Campus France Liban.
+- **Image OG `/checklist`** : runtime edge → génération statique au build (téléchargeait les emojis depuis un CDN à chaque requête : 3,2 s et échecs intermittents ; avertissement de build supprimé).
+- **CI** `.github/workflows/quality.yml` : lint, typecheck, build sans secrets, `seo:check` sur toutes les URL ; scripts `npm run seo:check` et `npm run typecheck`.
+
+### Tests
+tsc OK · lint OK · build OK · **simulation CI** (copie propre sans `.env.local`, valeurs publiques factices) : lint, typecheck, build, `seo:check` **134/134**, 108/108 og:image · seuil : parsing testé (défaut, bornes, valeurs invalides).
+**CI GitHub (PR #7, 1re exécution réelle)** : verte en 2 min 51 (lint, types, build, contrôle SEO de toutes les URL). Avertissement « Node.js 20 deprecated » sur `actions/*@v4` : sans effet (déjà exécutées sous Node 24) ; montée en v7 non faite sans vérification de compatibilité.
+Production avant fusion (sprint 3) : `seo-check` 134/134, 200×134, 108/108 og:image, 0 page faiblement liée.
+
+### Audit de la synchronisation de l'assistant (avant autorisation)
+Revue de `scripts/generate-embeddings.mjs` et de la base (`content_chunks`, lecture seule) :
+- Écritures : upsert des extraits modifiés (par id), insertion des nouveaux, **suppression des extraits disparus seulement après** l'écriture des remplacements. Aucune autre table touchée, aucun trigger ni clé étrangère sur `content_chunks`, aucune page orpheline en base (105 pages en base, toutes présentes dans `content/`).
+- **Impact sur l'application mobile** (`~/Desktop/dalili-app`, lecture seule) : même projet Supabase `dalili.web` ; l'app n'a pas d'assistant propre, elle appelle `dalili.study/api/v1/assistant` (même `lib/assistant/answer.ts`, même `content_chunks`, même seuil). La synchronisation met donc à jour les réponses du site **et** de l'app ; aucun schéma ni contrat d'API modifié.
+- **Bug corrigé — appariement par titre seul** : l'identité réelle d'un extrait est (page, type, titre) — index unique `idx_content_chunks_identity (slug, source_type, heading)`, absent de `pg_constraint`, repéré via la documentation de l'app puis vérifié en base. Le script appariait par titre seul : quand une section et une question FAQ portent le même titre (cas réel : « Que veut dire « apostillé » ? », page apostille), l'ancienne question FAQ restait en base indéfiniment, et une mise à jour pouvait réutiliser la ligne FAQ pour la section et heurter l'index unique en cours d'exécution. Appariement par (type, titre) dans `scripts/lib/embeddings-sync.mjs`, doublons d'identité sur une page écartés avec avertissement, testé.
+- **Bug corrigé — page jamais resynchronisée** : `Université Côte d'Azur` (nom entre guillemets doubles à cause de l'apostrophe) était ignorée par le script depuis le 27/09/2026 ; l'assistant citait encore la section « Frais d'inscription et coûts 2025-2026 ». 29/29 villes et universités sont maintenant lues.
+- Dry-run détaillé (titre par titre) : **2 111 extraits inchangés, 82 à (ré)indexer (46 mises à jour, 36 insertions), 8 suppressions** sur 15 pages ; 2 165 lignes aujourd'hui → 2 193 après. Écart avec le chiffre précédent (76) : contenus du sprint 4 + les deux bugs ci-dessus.
+- **Restauration** : le projet Supabase est en plan Free (pas de sauvegarde quotidienne ni de PITR — documentation Supabase). Ajouts : sauvegarde automatique avant la première écriture (version antérieure de chaque ligne modifiée ou supprimée + ids insérés, ids générés côté client), `npm run embeddings:backup -- export` (instantané complet, lecture seule) et `restore --from=<fichier>` (**simulation par défaut**, `--apply` pour écrire ; refuse un fichier pris sur un autre projet). Fichiers dans `.seo-private/embeddings-backups/` (ignoré par Git, contenu public uniquement).
+- Instantané complet pris le 01/12/2026 : 2 165 lignes, 105 pages, 2 165 ids uniques, vecteurs de 1 024 dimensions, 29,9 Mo ; restauration simulée : 2 165 lignes réécrites, 0 suppression (cohérent). L'écriture de la restauration n'a pas été exécutée (écriture en production).
+- Tests : `npm test` (9 tests : appariement, doublons, ids jamais réutilisés, plans de restauration), ajoutés à la CI.
+
+### Seuil de l'assistant
+**Maintenu à 0,60** (décision du fondateur, 01/12/2026) jusqu'au benchmark comparatif 0,55 / 0,60, à faire **après** la synchronisation (sinon on mesure une base périmée) → PRD-001b.
+
+### À faire (fondateur)
+1. Pousser la branche (commit documentation + sécurisation de la synchronisation), fusionner la PR #7.
+2. Autoriser la synchronisation : `npm run generate-embeddings` (sauvegarde automatique avant écriture ; annulation par `npm run embeddings:backup -- restore --from=<fichier> --apply`).
+
+### Préparé pour le sprint 5 (GEO-001)
+Pages du top 20 sans encadré « Points clés » : médecine guide complet (218 clics, 6 sessions IA), calendrier TCF Maroc (91), étudier depuis la Tunisie (63, fusion prévue), Campus France Algérie (52), stage (43), étudier depuis le Cameroun (38, fusion prévue). Chaque encadré ne doit citer que des chiffres vérifiés.

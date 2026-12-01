@@ -5,22 +5,29 @@
 // upserts. Safe to re-run — unchanged chunks are skipped via content_hash,
 // and chunks removed from a page are deleted.
 //
+// Before its first write, a real run saves the prior version of every row it will update or
+// delete, plus the ids it will insert, to .seo-private/embeddings-backups/ (git-ignored).
+// `node --env-file=.env.local scripts/embeddings-backup.mjs restore --from=<file>` undoes the run.
+//
 // Self-contained on purpose, not importing from lib/: lib/blog.ts re-exports
 // from './blog-client' without a file extension, which is valid under
 // TypeScript's bundler resolution (what Next.js uses) but fails under
 // Node's native ESM/TS resolution. Duplicating the small amount of parsing
 // logic here avoids that mismatch entirely.
 //
-// Usage: node --env-file=.env.local scripts/generate-embeddings.mjs [--dry-run] [--only=slug1,slug2]
-//   --dry-run  parse and diff against the table, print what would change, write nothing.
-//   --only     restrict the run (diff, embeds and deletions) to these page slugs;
-//              every other page's chunks are left untouched.
+// Usage: node --env-file=.env.local scripts/generate-embeddings.mjs [--dry-run] [--only=slug1,slug2] [--backup-dir=dir]
+//   --dry-run     parse and diff against the table, print every planned update / insert / delete,
+//                 write nothing (read-only on the database, no Voyage call).
+//   --only        restrict the run (diff, embeds and deletions) to these page slugs;
+//                 every other page's chunks are left untouched.
+//   --backup-dir  where the pre-write backup goes (default .seo-private/embeddings-backups).
 
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import matter from 'gray-matter';
 import { createClient } from '@supabase/supabase-js';
+import { planPageSync, dedupeChunks, batches, supabaseHost } from './lib/embeddings-sync.mjs';
 
 const CONTENT_DIR = path.join(process.cwd(), 'content');
 const VOYAGE_EMBED_URL = 'https://api.voyageai.com/v1/embeddings';
@@ -29,6 +36,10 @@ const EMBED_BATCH_SIZE = 16;
 const DRY_RUN = process.argv.includes('--dry-run');
 const ONLY_ARG = process.argv.find(a => a.startsWith('--only='));
 const ONLY = ONLY_ARG ? new Set(ONLY_ARG.slice('--only='.length).split(',').map(s => s.trim()).filter(Boolean)) : null;
+const BACKUP_DIR_ARG = process.argv.find(a => a.startsWith('--backup-dir='));
+const BACKUP_DIR = BACKUP_DIR_ARG
+  ? path.resolve(BACKUP_DIR_ARG.slice('--backup-dir='.length))
+  : path.join(process.cwd(), '.seo-private', 'embeddings-backups');
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_SECRET_KEY;
@@ -82,9 +93,10 @@ function githubSlug(text) {
 function readNames(libFile) {
   const src = fs.readFileSync(path.join(process.cwd(), 'lib', libFile), 'utf8');
   const names = new Map();
-  const re = /^  '([a-z0-9-]+)': \{\s*\n\s*slug: '[^']*',\s*\n\s*name: '((?:[^'\\]|\\.)*)'/gm;
+  // name is single-quoted, or double-quoted when it contains an apostrophe ("Université Côte d'Azur").
+  const re = /^  '([a-z0-9-]+)': \{\s*\n\s*slug: '[^']*',\s*\n\s*name: (?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")/gm;
   let m;
-  while ((m = re.exec(src)) !== null) names.set(m[1], m[2].replace(/\\'/g, "'"));
+  while ((m = re.exec(src)) !== null) names.set(m[1], (m[2] ?? m[3]).replace(/\\(['"])/g, '$1'));
   return names;
 }
 
@@ -253,8 +265,9 @@ async function main() {
     for (const filename of files) pages.push({ source, filename });
   }
 
-  let toEmbed = [];
-  let toDeleteIds = [];
+  const toEmbed = [];
+  const toDelete = [];
+  const report = [];
   let unchanged = 0;
 
   if (ONLY) {
@@ -267,7 +280,7 @@ async function main() {
   for (const { source, filename } of pages) {
     const slug = filename.replace(/\.mdx$/, '');
     if (ONLY && !ONLY.has(slug)) continue;
-    const raw =fs.readFileSync(path.join(CONTENT_DIR, source.dir, filename), 'utf8');
+    const raw = fs.readFileSync(path.join(CONTENT_DIR, source.dir, filename), 'utf8');
     const parsed = matter(raw);
     const frontmatter = source.frontmatterFor(parsed.data, slug);
     const body = parsed.content;
@@ -279,51 +292,79 @@ async function main() {
       continue;
     }
 
-    const chunks = chunkPost(source, slug, frontmatter, body);
+    const { kept: chunks, dropped } = dedupeChunks(chunkPost(source, slug, frontmatter, body));
+    for (const d of dropped) console.warn(`Duplicate ${d.source_type} "${d.heading}" in ${slug}: only the first one is indexed.`);
 
     const { data: existing, error } = await supabase
       .from('content_chunks')
-      .select('id, heading, content_hash')
+      .select('id, source_type, heading, content_hash')
       .eq('slug', slug);
     if (error) throw error;
 
-    const existingByHeading = new Map(existing.map(e => [e.heading, e]));
-    const newHeadings = new Set(chunks.map(c => c.heading));
-
-    for (const chunk of chunks) {
-      const prior = existingByHeading.get(chunk.heading);
-      if (prior && prior.content_hash === chunk.content_hash) {
-        unchanged++;
-        continue;
-      }
-      toEmbed.push({ ...chunk, _existingId: prior?.id ?? null });
-    }
-
-    for (const e of existing) {
-      if (!newHeadings.has(e.heading)) toDeleteIds.push(e.id);
-    }
+    const plan = planPageSync(chunks, existing);
+    unchanged += plan.unchanged;
+    toEmbed.push(...plan.updates, ...plan.inserts);
+    toDelete.push(...plan.deletes.map(d => ({ ...d, slug })));
+    if (plan.updates.length + plan.inserts.length + plan.deletes.length > 0) report.push({ slug, ...plan });
   }
 
-  console.log(`${unchanged} chunks unchanged, ${toEmbed.length} to (re)embed, ${toDeleteIds.length} stale chunks to delete.`);
+  const nUpdates = report.reduce((n, r) => n + r.updates.length, 0);
+  const nInserts = report.reduce((n, r) => n + r.inserts.length, 0);
+  console.log(`${unchanged} chunks unchanged, ${toEmbed.length} to (re)embed (${nUpdates} updates, ${nInserts} inserts), ${toDelete.length} stale chunks to delete.`);
 
   if (DRY_RUN) {
-    const bySlug = new Map();
-    for (const c of toEmbed) bySlug.set(c.slug, (bySlug.get(c.slug) ?? 0) + 1);
-    for (const [slug, n] of bySlug) console.log(`  ${String(n).padStart(3)}  ${slug}`);
-    for (const c of toEmbed.filter(c => c.source_type !== 'blog_section' && c.source_type !== 'blog_faq').slice(0, 6)) {
-      console.log(`  e.g. [${c.source_type}] ${c.title} → ${c.url}`);
+    for (const r of report) {
+      console.log(`\n${r.slug}  (~${r.updates.length} +${r.inserts.length} -${r.deletes.length})`);
+      for (const c of r.updates) console.log(`  ~ ${c.heading}`);
+      for (const c of r.inserts) console.log(`  + ${c.heading}`);
+      for (const d of r.deletes) console.log(`  - ${d.heading}`);
     }
-    console.log('Dry run — nothing written.');
+    console.log('\nDry run — nothing written.');
     return;
   }
 
-  for (let i = 0; i < toEmbed.length; i += EMBED_BATCH_SIZE) {
-    const batch = toEmbed.slice(i, i + EMBED_BATCH_SIZE);
-    console.log(`Embedding batch ${i / EMBED_BATCH_SIZE + 1}/${Math.ceil(toEmbed.length / EMBED_BATCH_SIZE)}...`);
+  if (toEmbed.length === 0 && toDelete.length === 0) {
+    console.log('Nothing to do.');
+    return;
+  }
+
+  // ── Backup before the first write ──
+  // Prior version (embedding included) of every row about to be updated or deleted, and the ids
+  // about to be inserted: enough to put the table back exactly as it was, even after a crash
+  // halfway through (see scripts/embeddings-backup.mjs restore).
+  const insertIds = report.flatMap(r => r.inserts.map(c => c.id));
+  const priorIds = [...report.flatMap(r => r.updates.map(c => c.id)), ...toDelete.map(d => d.id)];
+  const priorRows = [];
+  for (const ids of batches(priorIds, 100)) {
+    const { data, error } = await supabase.from('content_chunks').select('*').in('id', ids);
+    if (error) throw error;
+    priorRows.push(...data);
+  }
+  if (priorRows.length !== priorIds.length) {
+    throw new Error(`Backup incomplete: ${priorRows.length}/${priorIds.length} rows read. Nothing written.`);
+  }
+  fs.mkdirSync(BACKUP_DIR, { recursive: true });
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+  const backupFile = path.join(BACKUP_DIR, `content_chunks-sync-${stamp}.json`);
+  fs.writeFileSync(backupFile, JSON.stringify({
+    kind: 'sync',
+    createdAt: new Date().toISOString(),
+    supabaseHost: supabaseHost(supabaseUrl),
+    rows: priorRows,
+    insertedIds: insertIds,
+    summary: report.map(r => ({ slug: r.slug, updated: r.updates.map(c => c.heading), inserted: r.inserts.map(c => c.heading), deleted: r.deletes.map(d => d.heading) })),
+  }));
+  console.log(`Backup written: ${path.relative(process.cwd(), backupFile)} (${priorRows.length} prior rows, ${insertIds.length} ids to insert).`);
+
+  const now = new Date().toISOString();
+  const embedBatches = batches(toEmbed, EMBED_BATCH_SIZE);
+  for (const [i, batch] of embedBatches.entries()) {
+    console.log(`Embedding batch ${i + 1}/${embedBatches.length}...`);
     const embeddings = await embedDocuments(batch.map(c => `${c.heading}\n${c.content}`));
 
+    // Every row carries its id (inserts get a client-generated one, already in the backup).
     const rows = batch.map((c, j) => ({
-      ...(c._existingId ? { id: c._existingId } : {}),
+      id: c.id,
       source_type: c.source_type,
       slug: c.slug,
       title: c.title,
@@ -335,23 +376,21 @@ async function main() {
       updated_date: c.updated_date,
       content_hash: c.content_hash,
       embedding: embeddings[j],
+      updated_at: now,
     }));
 
-    // A batch can mix updates (id set) and inserts (no id). Without
-    // defaultToNull: false, PostgREST sends id = null for the inserts
-    // instead of letting the column default generate one.
     const { error } = await supabase.from('content_chunks').upsert(rows, { defaultToNull: false });
     if (error) throw error;
   }
 
   // Delete only after the replacements are in, so a failed run never leaves
   // a page with missing sections.
-  if (toDeleteIds.length > 0) {
-    const { error } = await supabase.from('content_chunks').delete().in('id', toDeleteIds);
+  for (const ids of batches(toDelete.map(d => d.id), 100)) {
+    const { error } = await supabase.from('content_chunks').delete().in('id', ids);
     if (error) throw error;
   }
 
-  console.log('Done.');
+  console.log(`Done. To undo: node --env-file=.env.local scripts/embeddings-backup.mjs restore --from=${path.relative(process.cwd(), backupFile)}`);
 }
 
 main().catch(err => {
