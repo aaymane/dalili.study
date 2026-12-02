@@ -70,7 +70,7 @@ export async function POST(request: NextRequest) {
     const recommandation = buildRecommandation(slugs, recoSlug);
 
     // ── Liste d'attente (origine conservée, DATA-003) ──
-    await recordWaitlistSignup(email, { source: 'comparateur', page: body.page, landing: body.landing, toolData: { villes: slugs.map(s => CITIES[s]?.name) } });
+    const waitlist = await recordWaitlistSignup(email, { source: 'comparateur', page: body.page, landing: body.landing, toolData: { villes: slugs.map(s => CITIES[s]?.name) } });
 
     // ── Send emails ──────────────────────────────────────────────────────
     const apiKey = process.env.RESEND_API_KEY;
@@ -114,7 +114,7 @@ export async function POST(request: NextRequest) {
     } catch (pdfErr: unknown) {
       const msg = pdfErr instanceof Error ? pdfErr.message : JSON.stringify(pdfErr);
       logError('comparer pdf failed', msg);
-      return NextResponse.json({ ok: false, error: `Erreur génération PDF: ${msg}` }, { status: 500 });
+      return NextResponse.json({ ok: false, error: 'Le PDF n’a pas pu être généré. Réessaie dans un instant.' }, { status: 500 });
     }
 
     // ── ÉTAPE 2 : Envoi emails via Resend ────────────────────────────────
@@ -177,10 +177,10 @@ export async function POST(request: NextRequest) {
     } catch (resendErr: unknown) {
       const msg = resendErr instanceof Error ? resendErr.message : JSON.stringify(resendErr);
       logError('comparer email failed', msg);
-      return NextResponse.json({ ok: false, error: `Erreur envoi email: ${msg}` }, { status: 500 });
+      return NextResponse.json({ ok: false, error: 'L’email n’a pas pu être envoyé. Réessaie dans un instant.' }, { status: 500 });
     }
 
-    return NextResponse.json({ ok: true, success: true });
+    return NextResponse.json({ ok: true, success: true, waitlist });
   } catch (err) {
     logError('comparer', err);
     return NextResponse.json({ ok: false, error: 'Erreur serveur.' }, { status: 500 });

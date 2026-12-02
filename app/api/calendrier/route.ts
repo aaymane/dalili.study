@@ -30,8 +30,12 @@ export async function POST(request: NextRequest) {
 
     const etapes = genererCalendrier(pays, rentree);
 
-    // ── Liste d'attente (origine conservée, DATA-003) ──
-    await recordWaitlistSignup(email, { source: 'calendrier', page: body.page, landing: body.landing, toolData: { pays: paysInfo.label, rentree: rentreeInfo.label } });
+    // ── Liste d'attente : seulement sur consentement explicite (case à cocher, CRO-003) ──
+    // Sans consentement, l'email sert uniquement à envoyer le PDF : il n'est pas enregistré.
+    const joinWaitlist = body.waitlist === true;
+    const waitlist = joinWaitlist
+      ? await recordWaitlistSignup(email, { source: 'calendrier', page: body.page, landing: body.landing, toolData: { pays: paysInfo.label, rentree: rentreeInfo.label } })
+      : 'not_requested';
 
     // ── Send emails ───────────────────────────────────────────────────
     const apiKey = process.env.RESEND_API_KEY;
@@ -55,7 +59,7 @@ export async function POST(request: NextRequest) {
     } catch (pdfErr: unknown) {
       const msg = pdfErr instanceof Error ? pdfErr.message : JSON.stringify(pdfErr);
       logError('calendrier pdf failed', msg);
-      return NextResponse.json({ ok: false, error: `Erreur génération PDF: ${msg}` }, { status: 500 });
+      return NextResponse.json({ ok: false, error: 'Le PDF n’a pas pu être généré. Réessaie dans un instant.' }, { status: 500 });
     }
 
     // ── ÉTAPE 2 : Envoi emails via Resend ────────────────────────────────
@@ -67,7 +71,7 @@ export async function POST(request: NextRequest) {
         resend.emails.send({
           from:    FROM,
           to:      ADMIN,
-          subject: `[Calendrier] ${email} · ${paysInfo.label} → ${rentreeInfo.label}`,
+          subject: `[Calendrier] ${joinWaitlist ? email : 'PDF seul'} · ${paysInfo.label} → ${rentreeInfo.label}`,
           html: `
             <div style="font-family:sans-serif;max-width:480px;background:#010510;color:#fff;border-radius:12px;border:1px solid rgba(1,77,248,0.3);overflow:hidden">
               <div style="background:linear-gradient(135deg,#014df8,#0a1628);padding:20px 24px">
@@ -76,7 +80,7 @@ export async function POST(request: NextRequest) {
               </div>
               <div style="padding:24px">
                 <table style="width:100%;border-collapse:collapse">
-                  <tr><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.4);font-size:12px;width:100px">Email</td><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:#4d8fff;font-size:13px;font-weight:600">${email}</td></tr>
+                  <tr><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.4);font-size:12px;width:100px">Email</td><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:#4d8fff;font-size:13px;font-weight:600">${joinWaitlist ? `${email} (liste d’attente)` : 'non conservé (PDF seul)'}</td></tr>
                   <tr><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.4);font-size:12px">Pays</td><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.8);font-size:13px">${paysInfo.emoji} ${paysInfo.label}</td></tr>
                   <tr><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.4);font-size:12px">Rentrée</td><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.8);font-size:13px">${rentreeInfo.label}</td></tr>
                   <tr><td style="padding:8px 0;color:rgba(255,255,255,0.4);font-size:12px">Date</td><td style="padding:8px 0;color:rgba(255,255,255,0.6);font-size:12px">${timestamp}</td></tr>
@@ -119,10 +123,11 @@ export async function POST(request: NextRequest) {
     } catch (resendErr: unknown) {
       const msg = resendErr instanceof Error ? resendErr.message : JSON.stringify(resendErr);
       logError('calendrier email failed', msg);
-      return NextResponse.json({ ok: false, error: `Erreur envoi email: ${msg}` }, { status: 500 });
+      return NextResponse.json({ ok: false, error: 'L’email n’a pas pu être envoyé. Réessaie dans un instant.' }, { status: 500 });
     }
 
-    return NextResponse.json({ ok: true, success: true });
+    // `waitlist` : 'new' | 'existing' | 'failed' | 'not_requested' — seul 'new' émet waitlist_signup.
+    return NextResponse.json({ ok: true, success: true, waitlist });
   } catch (err) {
     logError('calendrier', err);
     return NextResponse.json({ ok: false, error: 'Erreur serveur.' }, { status: 500 });

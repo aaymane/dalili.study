@@ -457,7 +457,7 @@ Conversions : `waitlist_signup` par page suivi depuis le 30/11/2026 (base 0) ; l
   - balise `G-95T08PB2MV` présente en production ;
   - événements de l'assistant reçus jusqu'au 30/11 (`assistant_open` 18, `assistant_question` 11, `assistant_fallback` 1) ;
   - colonne « Événements clés » à 0 : `waitlist_signup` n'est pas marqué comme événement clé (modification de la propriété, à valider) ;
-  - `cta_click` défini dans `lib/analytics.ts` mais émis nulle part.
+  - ~~`cta_click` défini dans `lib/analytics.ts` mais émis nulle part~~ : **constat erroné**, corrigé le 02/12. `cta_click` est émis par `components/AnalyticsListener.tsx` (attributs `data-cta`), et GA4 en a reçu 8 sur 28 jours.
   - Vérification des événements depuis le 30/11 dans l'interface GA4 : en attente (extension Chrome déconnectée).
 - **CNT-013** : pages « Contact & accès » de if-maroc.org relevées le 02/12/2026.
   - Erreurs sur les deux pages TCF Maroc : adresses de Casablanca, Fès et Tanger fausses ; les 2 téléphones donnés étaient faux (Casablanca, Rabat) ; liens vers `institutfrancais-maroc.com`, domaine qui ne répond plus ; Alliance française de Casablanca (site qui ne répond plus) retirée.
@@ -465,3 +465,56 @@ Conversions : `waitlist_signup` par page suivi depuis le 30/11/2026 (base 0) ; l
   - Pages : `tcf-maroc-2026-guide-complet`, `calendrier-tcf-maroc-2026-dates-sessions`.
   - **Groupe témoin du 06/01/2027** : `calendrier-tcf-maroc-2026-dates-sessions` en sort (corrigée le 02/12) ; restent `tcf-senegal-dakar-guide-2026`, `visa-etudiant-france-maroc-2026` et `delf-dalf-vs-tcf-etudiant-etranger-france`.
 - **Non testé en local** : l'écriture réelle dans `waitlist` (la base locale est celle de production). À valider après déploiement par une inscription de test du fondateur, avec son propre email, puis lecture de la ligne.
+
+## 2026-12-02 — Sprint 8, chantier 2 : conversions fiables, CRO-003, indexation des pages outils (branche `seo/sprint-8-chantier-2`)
+- **Production du chantier 1 vérifiée** (`b09cbe2`, CI au vert) : pages TCF Maroc corrigées en ligne (`dateModified` 02/12, plus aucun lien vers l'ancien domaine), `/api/test-email` répond 401 sans jeton.
+- **GA4 (Chrome, propriété 544283467)** :
+  - `waitlist_signup` marqué **événement clé** le 02/12/2026, sur autorisation du fondateur ;
+  - reçus sur 28 jours (4/11-1/12) : `cta_click` 8, `assistant_first_question` 3 (1,00 par utilisateur, donc aucun doublon), `checklist_download` 2, `simulator_start` 1, `simulator_complete` 1, `waitlist_signup` 1 ; `partner_form_submit` absent, car aucun lead partenaire depuis le 30/11 (base) ;
+  - **écart** : 1 `waitlist_signup` dans GA4 pour 0 nouvelle ligne `waitlist` depuis le 30/11 (agrégat). L'événement partait aussi pour un inscrit déjà présent : corrigé.
+- **Conversions fiables** :
+  - les routes d'inscription renvoient `waitlist: 'new' | 'existing' | 'failed'` (ajout au contrat ; l'app n'appelle pas ces routes, vérifié en lecture seule dans `dalili-app`) ;
+  - `waitlist_signup` n'est émis que pour un **nouvel** inscrit ;
+  - `/api/subscribe` renvoie 503 si l'enregistrement échoue, au lieu d'un succès sans inscription.
+- **Usage séparé des conversions** :
+  - nouveaux événements `email_form_view` et `tool_pdf_sent` ;
+  - `checklist_download` passe en `activation` ;
+  - `simulator_complete` compté une fois par résultat distinct ;
+  - `cta_click` reçoit un paramètre `cta_type` et suit automatiquement les liens d'article vers les outils.
+  - Détail : `ANALYTICS-TRACKING.md`.
+- **Inscriptions simultanées** : verrou optimiste sur `metadata.signups` (`applyWaitlistSignup`) ; une requête concurrente relit et refusionne, aucun historique n'est écrasé. Tests : 3 requêtes simultanées pour le même email, 2 premières inscriptions simultanées, ligne antérieure à DATA-003 (origine reprise, page d'entrée non inventée). Aucune migration.
+- **Journaux** : audit des `console.*` serveur. Il n'en reste que derrière `NODE_ENV === 'development'` (JSON-LD de l'article) et un `console.warn` sans donnée, tous deux retirés à la compilation.
+  - Daily : seul le code d'erreur est journalisé, plus le corps de la réponse.
+  - `/api/test-email` : jeton comparé en temps constant (`lib/admin-auth.ts`, comme `/api/admin/*`), dans un en-tête, jamais dans l'URL.
+  - Les routes d'outils ne renvoient plus le message d'erreur interne au navigateur.
+- **CRO-003 (calendrier)** :
+  - encart « Garde ce calendrier en PDF » au-dessus des étapes, et bloc complet après les étapes (état partagé) ; le calendrier reste consultable sans email ;
+  - case liste d'attente **non cochée par défaut** : sans elle, l'email n'est pas enregistré et la notification au fondateur ne le contient pas ;
+  - erreurs affichées dans la page (`role="alert"`) au lieu de `alert()` avec du JSON brut ;
+  - libellés accessibles, champ en 16 px (pas de zoom automatique sur iOS), boutons de 46 px ou plus, mobile en colonne, animation désactivée si l'utilisateur la refuse.
+  - Effet attendu : moins d'inscriptions issues du calendrier, puisqu'elles ne sont plus implicites, mais des inscriptions consenties. Pas de test A/B à ce volume.
+- **GRO-009 (Search Console, rapport Pages)** : 91 pages indexées, 52 non indexées.
+  - **34 explorées, non indexées** : 11 villes et le hub `/villes`, 4 universités, `/calendrier`, `/comparer`, 15 articles, `/contact`, `/?ref=producthunt`. Pour la plupart, dernière exploration entre juillet et octobre.
+  - **9 erreurs 5xx**, toutes sur `/blog/*/opengraph-image`.
+  - 1 doublon (`/faq/arrivee-france-etudiant`, exploré le 26/09 ; canonical présent aujourd'hui) et 1 redirection `http` vers `https` (normale).
+  - Lot 1 corrigé :
+    - `/calendrier` (137 mots, aucun H2) : tableau officiel des dates limites par pays (source unique `campus-france-calendar.json`), liens vers les 6 guides pays, FAQ **visible** ;
+    - `/comparer` (107 mots, outil rendu seulement côté client) : liste des villes avec liens vers chaque guide ville, FAQ visible. La réponse « ville la moins chère » est générée depuis `lib/cities.ts` : l'ancienne (« Clermont-Ferrand 500-800 € ») contredisait les données de l'outil ;
+    - le JSON-LD FAQPage de ces deux pages provient de la même source que le texte affiché (`faqPageJsonLd`, `components/ToolFaq.tsx`).
+  - **Images de partage** : toutes les images d'article étaient identiques (image générique), car `content/blog` est illisible dans la fonction serverless, et générées à la demande (2 à 3,5 s, 5xx intermittents). Elles sont désormais prégénérées au build (`generateStaticParams`), avec le vrai titre.
+- **Maillage vers les outils** : il y avait 4 liens d'article vers `/calendrier`, 4 vers `/simulateur` et 0 vers `/comparer` sur 78 articles. Nouvel encart serveur `ToolCTA` en fin d'article, choisi selon le cluster :
+  - calendrier pour Campus France, les pays, le visa et la médecine ;
+  - comparateur, puis simulateur, pour le logement et la vie étudiante ;
+  - simulateur pour la banque, les aides et l'emploi.
+  - Il n'apparaît pas si l'article lie déjà l'outil, ni sur les **20 pages en mesure jusqu'au 06/01/2027** (sprint 7 et groupe témoin).
+- **Assistant, TCF Tunisie** (« inscription en ligne » au lieu de « réservation en ligne ») :
+  - le contenu était juste ;
+  - la récupération aussi : 6 extraits, similarité maximale 0,709, dont « Réservation en ligne, inscription finalisée sur place » ;
+  - **erreur de génération** : le modèle a simplifié à partir de l'extrait de FAQ arrivé en tête, qui disait seulement « à l'inscription ».
+  - Correctif : cet extrait est rendu autonome (« finalises l'inscription et le paiement sur place : seule la réservation du créneau se fait en ligne »). Modèle et seuil inchangés.
+- **`tool_results`** : proposition d'architecture dans `TOOL-RESULTS-PROPOSAL.md`, alignée sur le jalon M5 de l'app (`claim_site_history()`). Aucune migration.
+- **CLAUDE.md** : règle permanente « aucune connaissance utile perdue lors des réécritures SEO ».
+- **GA4 en local** : la balise se chargeait aussi en `next dev` et `next start`. Les vérifications locales du 02/12 (calendrier Maroc → septembre 2027) ont envoyé quelques événements de test (`page_view`, `simulator_start`, `simulator_complete`, `email_form_view`, nom d'hôte `localhost`) à la propriété de production ; on peut les exclure en filtrant sur le nom d'hôte. GA4 n'est désormais chargé que dans les builds Vercel (`process.env.VERCEL`), aperçus compris.
+- **Contrôle visuel (Chrome, build local)** : encart au-dessus des étapes (bureau et 390 px) ; erreur affichée sous le seul formulaire envoyé. Une erreur d'hydratation venait des guillemets dans le CSS injecté (`[aria-invalid="true"]`, échappés par React) : corrigée. Encart outil vérifié dans un article (`data-cta` présents). Aucun formulaire envoyé.
+- **Image de partage** : « ≈ » (absent de la police intégrée, téléchargement d'une police en échec au build) est remplacé par « ~ » dans les extraits.
+- **Non testé** : l'écriture réelle en base (procédure d'inscription de test dans `ANALYTICS-TRACKING.md`) et l'indexation effective. Demandes d'indexation de `/calendrier` et `/comparer` à faire après le déploiement.

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useState, useTransition, type FormEvent } from 'react';
 import {
   PAYS_INFO,
   RENTREES,
@@ -8,7 +8,8 @@ import {
   type CalendrierStep,
   type Urgence,
 } from '@/lib/calendrier-data';
-import { track, trackToolStart } from '@/lib/analytics';
+import { track, trackToolStart, trackToolComplete, trackFormView, trackSignupIfNew } from '@/lib/analytics';
+import CalendrierPdfForm, { PDF_FORM_CSS, type PdfFormStatus } from '@/components/CalendrierPdfForm';
 import { signupContext } from '@/lib/signup-context';
 
 // ── Professional SVG icons ────────────────────────────────────────────────
@@ -185,6 +186,8 @@ function StepCard({ step, index }: { step: CalendrierStep; index: number }) {
   );
 }
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 // ── Main component ────────────────────────────────────────────────────────
 
 export default function CalendrierOutil() {
@@ -192,8 +195,12 @@ export default function CalendrierOutil() {
   const [rentree, setRentree] = useState('');
   const [steps,   setSteps]   = useState<CalendrierStep[] | null>(null);
   const [email,   setEmail]   = useState('');
-  const [sending, setSending] = useState(false);
-  const [sent,    setSent]    = useState(false);
+  const [status,  setStatus]  = useState<PdfFormStatus>('idle');
+  const [error,   setError]   = useState<string | null>(null);
+  // Formulaire qui a été envoyé : l'erreur n'est affichée (et annoncée) que sous celui-ci.
+  const [errorAt, setErrorAt] = useState<string | null>(null);
+  const [joinWaitlist,   setJoinWaitlist]   = useState(false);
+  const [waitlistResult, setWaitlistResult] = useState<string | null>(null);
   const [, start] = useTransition();
 
   const paysInfo    = pays    ? PAYS_INFO[pays]    : null;
@@ -203,7 +210,8 @@ export default function CalendrierOutil() {
   function handleGenerate() {
     if (!canGenerate) return;
     trackToolStart('calendrier');
-    track('simulator_complete', { tool: 'calendrier' });
+    trackToolComplete('calendrier', `${pays}:${rentree}`);
+    if (status !== 'sending') { setStatus('idle'); setError(null); }
     const generated = genererCalendrier(pays, rentree);
     start(() => setSteps(generated));
     setTimeout(() => {
@@ -211,32 +219,54 @@ export default function CalendrierOutil() {
     }, 100);
   }
 
-  async function handleEmailSubmit(e: React.FormEvent) {
+  async function handleEmailSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!email.includes('@') || sending) return;
-    setSending(true);
+    if (status === 'sending') return;
+    setErrorAt(e.currentTarget.dataset.variant ?? null);
+    const value = email.trim();
+    if (!EMAIL_PATTERN.test(value)) {
+      setError('Saisis une adresse email valide, par exemple prenom@gmail.com.');
+      setStatus('error');
+      return;
+    }
+    setStatus('sending');
+    setError(null);
     try {
-      const payload = { email, pays, rentree, ...signupContext() };
       const response = await fetch('/api/calendrier', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify(payload),
+        body:    JSON.stringify({ email: value, pays, rentree, waitlist: joinWaitlist, ...signupContext() }),
       });
-      const data = await response.json();
-      if (response.ok && data.ok) {
-        track('waitlist_signup', { source: 'calendrier' });
-        setSent(true);
-      } else {
-        console.error('[Calendrier] Erreur API:', data);
-        alert('Erreur envoi email: ' + JSON.stringify(data));
+      const data = (await response.json().catch(() => null)) as { ok?: boolean; waitlist?: string } | null;
+      if (response.ok && data?.ok) {
+        track('tool_pdf_sent', { tool: 'calendrier', waitlist_opt_in: joinWaitlist });
+        trackSignupIfNew('calendrier', data);
+        setWaitlistResult(data.waitlist ?? null);
+        setStatus('sent');
+        return;
       }
-    } catch (error) {
-      console.error('[Calendrier] Fetch error:', error);
-      alert('Erreur réseau: ' + error);
-    } finally {
-      setSending(false);
+      setError(response.status === 400
+        ? 'Cette adresse email ne semble pas valide. Vérifie-la et réessaie.'
+        : 'L’envoi n’a pas abouti. Réessaie dans un instant : ton calendrier reste affiché ci-dessous.');
+      setStatus('error');
+    } catch {
+      setError('Connexion impossible. Vérifie ta connexion internet et réessaie.');
+      setStatus('error');
     }
   }
+
+  const pdfForm = {
+    paysLabel: paysInfo?.label ?? '',
+    rentreeLabel: rentreeInfo?.label ?? '',
+    stepCount: steps?.length ?? 0,
+    email,
+    onEmailChange: (v: string) => { setEmail(v); if (status === 'error') { setStatus('idle'); setError(null); } },
+    joinWaitlist,
+    onJoinWaitlistChange: setJoinWaitlist,
+    status,
+    waitlistResult,
+    onSubmit: handleEmailSubmit,
+  };
 
   return (
     <>
@@ -248,10 +278,8 @@ export default function CalendrierOutil() {
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         @media (max-width: 640px) {
           .cal-generate-btn { width: 100% !important; justify-content: center !important; }
-          .cal-email-form { flex-direction: column !important; }
-          .cal-email-form input { width: 100% !important; min-width: 0 !important; }
-          .cal-email-form button { width: 100% !important; justify-content: center !important; }
         }
+        ${PDF_FORM_CSS}
       `}</style>
 
       {/* ── Question block ──────────────────────────────────────────── */}
@@ -414,74 +442,16 @@ export default function CalendrierOutil() {
             </p>
           </div>
 
+          {/* Encart PDF au-dessus des étapes (CRO-003) : facultatif, le calendrier reste lisible sans email */}
+          <CalendrierPdfForm variant="inline" {...pdfForm} error={errorAt === 'inline' ? error : null} onVisible={() => trackFormView('calendrier', 'above_steps')} />
+
           {/* Cards */}
           <div>
             {steps.map((step, i) => <StepCard key={`${step.mois}-${i}`} step={step} index={i} />)}
           </div>
 
-          {/* Email CTA */}
-          <div style={{
-            marginTop:   40,
-            padding:     'clamp(24px,4vw,40px)',
-            background:  'rgba(1,77,248,0.07)',
-            border:      '1px solid rgba(1,77,248,0.2)',
-            borderRadius: 16,
-            textAlign:   'center',
-          }}>
-            {!sent ? (
-              <>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, marginBottom: 8 }}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4d8fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                    <polyline points="22,6 12,13 2,6" />
-                  </svg>
-                  <p style={{ margin: 0, fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(1.2rem,2.5vw,1.7rem)', letterSpacing: '0.04em', color: '#ffffff' }}>
-                    Reçois ce calendrier en PDF
-                  </p>
-                </div>
-                <p style={{ margin: '0 0 24px', fontFamily: 'var(--font-dm-sans)', fontSize: '0.87rem', color: 'rgba(255,255,255,0.5)' }}>
-                  Ton planning {paysInfo?.label} → {rentreeInfo?.label} avec tous les liens cliquables
-                </p>
-                <form onSubmit={handleEmailSubmit} className="cal-email-form" style={{ display: 'flex', gap: 10, maxWidth: 440, margin: '0 auto', flexWrap: 'wrap' }}>
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={e => setEmail(e.target.value)}
-                    placeholder="ton@email.com"
-                    required
-                    style={{ flex: 1, minWidth: 200, padding: '13px 18px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 8, color: '#fff', fontFamily: 'var(--font-dm-sans)', fontSize: '0.9rem', outline: 'none' }}
-                  />
-                  <button
-                    type="submit"
-                    disabled={sending}
-                    style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '13px 22px', background: '#014DF8', border: 'none', borderRadius: 8, cursor: sending ? 'not-allowed' : 'pointer', opacity: sending ? 0.7 : 1 }}
-                  >
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                      <polyline points="7 10 12 15 17 10" />
-                      <line x1="12" y1="15" x2="12" y2="3" />
-                    </svg>
-                    <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.78rem', color: '#fff' }}>
-                      {sending ? 'Envoi…' : 'Envoyer le PDF'}
-                    </span>
-                  </button>
-                </form>
-              </>
-            ) : (
-              <div style={{ animation: 'fadeIn 0.4s ease' }}>
-                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#22C55E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block', margin: '0 auto 12px' }} aria-hidden="true">
-                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                  <polyline points="22 4 12 14.01 9 11.01" />
-                </svg>
-                <p style={{ margin: '0 0 8px', fontFamily: 'var(--font-bebas)', fontSize: 'clamp(1.2rem,2.5vw,1.6rem)', letterSpacing: '0.04em', color: '#ffffff' }}>
-                  PDF envoyé sur ta boîte
-                </p>
-                <p style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontSize: '0.85rem', color: 'rgba(255,255,255,0.5)' }}>
-                  Vérifie aussi tes spams. Pense à ajouter bonjour@dalili.study à tes contacts.
-                </p>
-              </div>
-            )}
-          </div>
+          {/* Bloc PDF après les étapes */}
+          <CalendrierPdfForm variant="full" {...pdfForm} error={errorAt === 'full' ? error : null} onVisible={() => trackFormView('calendrier', 'below_steps')} />
         </div>
       )}
     </>

@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { CITY_SCORES } from '@/lib/comparer-scores';
-import { DEFAULT_OG_IMAGE, organizationRef } from '@/lib/seo';
+import { CITIES } from '@/lib/cities';
+import { DEFAULT_OG_IMAGE, organizationRef, faqPageJsonLd, type FaqItem } from '@/lib/seo';
+import ToolFaq from '@/components/ToolFaq';
 
 const ComparateurVilles = dynamic(() => import('@/components/ComparateurVilles'), { ssr: false });
 
@@ -31,6 +33,33 @@ export const metadata: Metadata = {
   },
 };
 
+const CITY_LIST = Object.values(CITIES).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+const BY_BUDGET = [...CITY_LIST].sort((a, b) => a.monthlyBudgetMax - b.monthlyBudgetMax);
+const budget = (c: (typeof CITY_LIST)[number]) => `${c.name} (${c.monthlyBudgetMin}-${c.monthlyBudgetMax} €/mois)`;
+const PARIS = CITIES['etudier-a-paris'];
+
+const FAQ: FaqItem[] = [
+  {
+    question: 'Quelle est la ville universitaire la moins chère en France ?',
+    // Généré depuis lib/cities.ts : mêmes fourchettes que le comparateur et les guides villes.
+    answer:
+      `D’après les estimations du comparateur Dalili (budget mensuel d’un étudiant, du logement CROUS au studio, hors frais de scolarité), ` +
+      `les villes les moins chères sont ${BY_BUDGET.slice(0, 3).map(budget).join(', ')}. ` +
+      (PARIS ? `Paris est la plus chère : ${PARIS.monthlyBudgetMin}-${PARIS.monthlyBudgetMax} €/mois. ` : '') +
+      'Ce sont des estimations : vérifie les loyers CROUS et les tarifs de transport sur les sites officiels cités dans chaque guide ville.',
+  },
+  {
+    question: 'Quelle ville française a la plus grande communauté maghrébine pour les étudiants étrangers ?',
+    answer:
+      'Marseille possède la plus grande communauté maghrébine de France — pour un étudiant marocain, algérien ou tunisien, l\'intégration y est la plus naturelle. Toulouse (quartiers très accueillants), Paris (18e, 19e, 20e arrondissements) et Montpellier sont également de très bonnes options avec des communautés bien établies.',
+  },
+  {
+    question: 'Quelle ville choisir pour l\'ingénierie et les stages ?',
+    answer:
+      'Toulouse est la capitale mondiale de l\'aéronautique (Airbus, Thales, ATR, Safran). Grenoble est idéale pour la tech et l\'énergie (CEA, STMicroelectronics, Schneider Electric). Lyon offre un bassin d\'emploi très diversifié (pharma, banque, multinationales). Paris reste incontournable pour la finance et le conseil.',
+  },
+];
+
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -54,36 +83,7 @@ const jsonLd = [
     dateModified: '2026-06-23',
     inLanguage: 'fr',
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'Quelle est la ville universitaire la moins chère en France ?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Clermont-Ferrand est la ville universitaire la moins chère de France : il est possible de vivre avec 500-800 €/mois tout compris. Viennent ensuite Dijon (550-850 €/mois), Rennes, Nantes et Lille (600-950 €/mois). À titre de comparaison, Paris nécessite 1 000-1 900 €/mois.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Quelle ville française a la plus grande communauté maghrébine pour les étudiants étrangers ?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Marseille possède la plus grande communauté maghrébine de France — pour un étudiant marocain, algérien ou tunisien, l\'intégration y est la plus naturelle. Toulouse (quartiers très accueillants), Paris (18e, 19e, 20e arrondissements) et Montpellier sont également de très bonnes options avec des communautés bien établies.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Quelle ville choisir pour l\'ingénierie et les stages ?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Toulouse est la capitale mondiale de l\'aéronautique (Airbus, Thales, ATR, Safran). Grenoble est idéale pour la tech et l\'énergie (CEA, STMicroelectronics, Schneider Electric). Lyon offre un bassin d\'emploi très diversifié (pharma, banque, multinationales). Paris reste incontournable pour la finance et le conseil.',
-        },
-      },
-    ],
-  },
+  faqPageJsonLd(FAQ),
 ];
 
 export default function ComparerPage() {
@@ -137,6 +137,28 @@ export default function ComparerPage() {
 
           {/* Tool */}
           <ComparateurVilles />
+
+          {/* Contenu rendu côté serveur (le comparateur est chargé côté client) : GRO-009, 02/12/2026 */}
+          <section aria-labelledby="villes-comparees" style={{ marginTop: 72 }}>
+            <h2 id="villes-comparees" style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(1.6rem,3vw,2.2rem)', letterSpacing: '0.04em', color: '#fff', margin: '0 0 14px' }}>
+              Les {CITY_LIST.length} villes étudiantes du comparateur
+            </h2>
+            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.92rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.75)', margin: '0 0 20px' }}>
+              Chaque ville a son guide complet : coût de la vie, logement CROUS et quartiers, transports, universités, avantages et inconvénients.
+            </p>
+            <ul style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(220px,1fr))', gap: 12, listStyle: 'none', padding: 0, margin: 0 }}>
+              {CITY_LIST.map(city => (
+                <li key={city.slug}>
+                  <Link href={`/villes/${city.slug}`} data-cta="guide_ville" data-cta-location="comparer_villes" style={{ display: 'block', height: '100%', padding: '14px 16px', background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 12, textDecoration: 'none' }}>
+                    <span style={{ display: 'block', fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.88rem', color: '#fff' }}>Étudier à {city.name}</span>
+                    <span style={{ display: 'block', marginTop: 4, fontFamily: 'var(--font-dm-sans)', fontSize: '0.8rem', lineHeight: 1.5, color: 'rgba(255,255,255,0.65)' }}>{city.tagline}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <ToolFaq id="faq-comparer" title="Questions fréquentes sur les villes étudiantes" items={FAQ} />
 
           {/* Cross-links */}
           <div style={{ marginTop: 80, paddingTop: 48, borderTop: '1px solid rgba(255,255,255,0.06)' }}>

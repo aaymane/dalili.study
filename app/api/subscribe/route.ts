@@ -20,7 +20,10 @@ export async function POST(request: NextRequest) {
 
     // ── Save to Supabase ─────────────────────────────────────────────────────
     // Origine conservée pour un inscrit existant (DATA-003)
-    await recordWaitlistSignup(email, { source, page: body.page, landing: body.landing });
+    const waitlist = await recordWaitlistSignup(email, { source, page: body.page, landing: body.landing });
+    if (waitlist === 'failed') {
+      return NextResponse.json({ ok: false, error: "Inscription impossible pour le moment. Réessaie dans un instant." }, { status: 503 });
+    }
 
     const apiKey = process.env.RESEND_API_KEY;
     if (!apiKey) {
@@ -88,7 +91,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ ok: false, error: "Erreur envoi email." }, { status: 500 });
     }
 
-    return NextResponse.json({ ok: true });
+    // `waitlist` : 'new' (conversion) ou 'existing' (déjà inscrit) — seul 'new' émet waitlist_signup côté client.
+    return NextResponse.json({ ok: true, waitlist });
   } catch (err) {
     logError("subscribe", err);
     return NextResponse.json({ ok: false, error: "Erreur serveur." }, { status: 500 });

@@ -11,7 +11,11 @@
 
 import { sendGAEvent } from '@next/third-parties/google';
 
-/** Étape du tunnel : permet de distinguer micro-conversions, activations, leads et conversions commerciales. */
+/**
+ * Étape du tunnel. Seuls `lead` (waitlist_signup) et `commercial` (partner_form_submit) sont de vraies
+ * conversions, marquées « événements clés » dans GA4 ; `micro` et `activation` mesurent l'usage des outils
+ * et de l'assistant (docs/seo/ANALYTICS-TRACKING.md).
+ */
 export type FunnelStage = 'micro' | 'activation' | 'lead' | 'commercial' | 'quality';
 
 export type AssistantChannel = 'site' | 'app';
@@ -19,10 +23,12 @@ export type AssistantChannel = 'site' | 'app';
 export type ToolId = 'budget' | 'calendrier' | 'comparateur';
 /** Origine d'une inscription à la liste d'attente (correspond aux formulaires du site). */
 export type SignupSource = 'home' | 'blog_cta' | 'about' | ToolId;
+/** Nature du produit visé par un CTA, pour séparer outils, assistant, liste d'attente et contenus. */
+export type CtaType = 'tool' | 'assistant' | 'waitlist' | 'checklist' | 'content' | 'external';
 
 interface EventParams {
   /** Clic sur un appel à l'action vers un produit Dalili (assistant, outil, checklist). */
-  cta_click: { cta_id: string; cta_location: string; destination?: string };
+  cta_click: { cta_id: string; cta_location: string; cta_type: CtaType; destination?: string };
   /** Panneau de l'assistant ouvert. */
   assistant_open: { channel: AssistantChannel };
   /** 1re question réellement envoyée dans la session (activation produit). */
@@ -35,9 +41,13 @@ interface EventParams {
   simulator_start: { tool: ToolId };
   /** Résultat de l'outil affiché. */
   simulator_complete: { tool: ToolId };
+  /** Formulaire email d'un outil visible à l'écran (une fois par outil et par chargement de page). */
+  email_form_view: { tool: ToolId; form_location: string };
+  /** PDF d'un outil envoyé par email (usage) ; `waitlist_opt_in` : case liste d'attente cochée. */
+  tool_pdf_sent: { tool: ToolId; waitlist_opt_in: boolean };
   /** Téléchargement de la checklist PDF lancé. */
   checklist_download: { cta_location: string };
-  /** Inscription confirmée par le serveur (lead). */
+  /** NOUVEL inscrit confirmé par le serveur (réponse `waitlist: 'new'`) : conversion, événement clé. */
   waitlist_signup: { source: SignupSource };
   /** Formulaire partenaire accepté par le serveur (conversion commerciale). */
   partner_form_submit: { partner_kind: string };
@@ -52,7 +62,9 @@ export const FUNNEL_STAGE: Record<AnalyticsEvent, FunnelStage> = {
   assistant_first_question: 'activation',
   assistant_question: 'activation',
   simulator_complete: 'activation',
-  checklist_download: 'lead',
+  email_form_view: 'micro',
+  tool_pdf_sent: 'activation',
+  checklist_download: 'activation',
   waitlist_signup: 'lead',
   partner_form_submit: 'commercial',
   assistant_fallback: 'quality',
@@ -96,6 +108,31 @@ export function trackAssistantQuestion(channel: AssistantChannel, followUp: bool
 // ── Outils ─────────────────────────────────────────────────────────────────
 
 const started = new Set<ToolId>();
+
+const completed = new Set<string>();
+const formsSeen = new Set<ToolId>();
+
+/** simulator_complete, une fois par outil et par résultat distinct (`key`) dans le chargement de page. */
+export function trackToolComplete(tool: ToolId, key: string): void {
+  const id = `${tool}:${key}`;
+  if (completed.has(id)) return;
+  completed.add(id);
+  track('simulator_complete', { tool });
+}
+
+/** email_form_view, une seule fois par outil et par chargement de page, même si plusieurs formulaires sont vus. */
+export function trackFormView(tool: ToolId, formLocation: string): void {
+  if (formsSeen.has(tool)) return;
+  formsSeen.add(tool);
+  track('email_form_view', { tool, form_location: formLocation });
+}
+
+/** Réponse des routes d'inscription : seul un nouvel inscrit compte comme conversion. */
+export function trackSignupIfNew(source: SignupSource, response: unknown): void {
+  if (response && typeof response === 'object' && (response as { waitlist?: unknown }).waitlist === 'new') {
+    track('waitlist_signup', { source });
+  }
+}
 
 /** simulator_start, une seule fois par outil et par chargement de page. */
 export function trackToolStart(tool: ToolId): void {

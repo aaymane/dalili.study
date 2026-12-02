@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { CITIES } from '@/lib/cities';
 import { getScores, recommander, totalScore } from '@/lib/comparer-scores';
 import type { CityScores } from '@/lib/comparer-scores';
-import { track, trackToolStart } from '@/lib/analytics';
+import { track, trackToolStart, trackSignupIfNew, trackToolComplete } from '@/lib/analytics';
 import { signupContext } from '@/lib/signup-context';
 
 // ── Config ───────────────────────────────────────────────────────────────
@@ -160,7 +160,7 @@ export default function ComparateurVilles({ initialSlugs = [] }: { initialSlugs?
 
   function handleCompare() {
     if (selected.length < 2) return;
-    track('simulator_complete', { tool: 'comparateur' });
+    trackToolComplete('comparateur', [...selected].sort().join(','));
     start(() => setShowing(true));
     setTimeout(() => {
       document.getElementById('comparer-result')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -180,7 +180,8 @@ export default function ComparateurVilles({ initialSlugs = [] }: { initialSlugs?
       });
       const data = await response.json();
       if (response.ok && data.ok) {
-        track('waitlist_signup', { source: 'comparateur' });
+        track('tool_pdf_sent', { tool: 'comparateur', waitlist_opt_in: true });
+        trackSignupIfNew('comparateur', data);
         setSent(true);
       } else {
         console.error('[Comparer] Erreur API:', data);

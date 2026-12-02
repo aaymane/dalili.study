@@ -81,3 +81,21 @@ export function websiteJsonLd() {
     publisher: organizationRef,
   };
 }
+
+/** Question-réponse affichée sur la page ET reprise dans le JSON-LD FAQPage (jamais l'un sans l'autre). */
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export function faqPageJsonLd(items: readonly FaqItem[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map(item => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  };
+}

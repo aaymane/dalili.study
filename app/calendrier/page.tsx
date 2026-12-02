@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import CalendrierOutil from '@/components/CalendrierOutil';
+import CampusFranceCalendar from '@/components/blog/CampusFranceCalendar';
 import { PAYS_INFO, RENTREES } from '@/lib/calendrier-data';
-import { DEFAULT_OG_IMAGE, organizationRef } from '@/lib/seo';
+import { DEFAULT_OG_IMAGE, organizationRef, faqPageJsonLd, type FaqItem } from '@/lib/seo';
+import ToolFaq from '@/components/ToolFaq';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dalili.study';
 const PAYS_COUNT = Object.keys(PAYS_INFO).length;
@@ -30,6 +32,33 @@ export const metadata: Metadata = {
   },
 };
 
+const FAQ: FaqItem[] = [
+  {
+    question: 'Quand commencer les démarches Campus France ?',
+    answer:
+      'Dès le mois d\'octobre de l\'année qui précède la rentrée : la plateforme Études en France ouvre le 1er octobre. Pour la rentrée de septembre 2027, la Licence 1 (DAP) ferme le 15 décembre 2026 (le 11 décembre en Tunisie) ; les autres niveaux ferment entre le 15 décembre 2026 et le 1er février 2027 selon le pays. Le test de français doit être passé avant de soumettre le dossier. Dates relevées sur les sites officiels de Campus France le 30 novembre 2026.',
+  },
+  {
+    question: 'Combien de temps prend le traitement du visa étudiant France ?',
+    answer:
+      'Le traitement du visa étudiant pour la France prend généralement 3 à 6 semaines après l\'avis favorable de Campus France. Pour les pays d\'Afrique subsaharienne (Sénégal, Côte d\'Ivoire, Cameroun), prévoir 4 à 8 semaines. Il est conseillé de ne pas acheter son billet d\'avion avant d\'avoir le visa en main.',
+  },
+  {
+    question: 'Qu\'est-ce que l\'OFII et pourquoi est-ce obligatoire ?',
+    answer:
+      'L\'OFII (Office Français de l\'Immigration et de l\'Intégration) permet de valider ton visa long séjour une fois arrivé en France. La validation se fait sur ANEF (administration-etrangers-en-france.interieur.gouv.fr) et est OBLIGATOIRE dans les 3 mois suivant ton arrivée. Ne pas le faire peut entraîner des problèmes pour le renouvellement de ton titre de séjour.',
+  },
+];
+
+const COUNTRY_GUIDES = [
+  { label: 'Maroc', href: '/pays/etudier-en-france-depuis-le-maroc' },
+  { label: 'Algérie', href: '/pays/etudier-en-france-depuis-algerie' },
+  { label: 'Tunisie', href: '/pays/etudier-en-france-depuis-tunisie' },
+  { label: 'Sénégal', href: '/pays/etudier-en-france-depuis-senegal' },
+  { label: 'Côte d’Ivoire', href: '/pays/etudier-en-france-depuis-cote-ivoire' },
+  { label: 'Cameroun', href: '/pays/etudier-en-france-depuis-cameroun' },
+];
+
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -53,36 +82,7 @@ const jsonLd = [
     dateModified: '2026-11-30',
     inLanguage: 'fr',
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'Quand commencer les démarches Campus France ?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Dès le mois d\'octobre de l\'année qui précède la rentrée : la plateforme Études en France ouvre le 1er octobre. Pour la rentrée de septembre 2027, la Licence 1 (DAP) ferme le 15 décembre 2026 (le 11 décembre en Tunisie) ; les autres niveaux ferment entre le 15 décembre 2026 et le 1er février 2027 selon le pays. Le test de français doit être passé avant de soumettre le dossier. Dates relevées sur les sites officiels de Campus France le 30 novembre 2026.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Combien de temps prend le traitement du visa étudiant France ?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Le traitement du visa étudiant pour la France prend généralement 3 à 6 semaines après l\'avis favorable de Campus France. Pour les pays d\'Afrique subsaharienne (Sénégal, Côte d\'Ivoire, Cameroun), prévoir 4 à 8 semaines. Il est conseillé de ne pas acheter son billet d\'avion avant d\'avoir le visa en main.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Qu\'est-ce que l\'OFII et pourquoi est-ce obligatoire ?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'L\'OFII (Office Français de l\'Immigration et de l\'Intégration) permet de valider ton visa long séjour une fois arrivé en France. La validation se fait sur ANEF (administration-etrangers-en-france.interieur.gouv.fr) et est OBLIGATOIRE dans les 3 mois suivant ton arrivée. Ne pas le faire peut entraîner des problèmes pour le renouvellement de ton titre de séjour.',
-        },
-      },
-    ],
-  },
+  faqPageJsonLd(FAQ),
 ];
 
 export default function CalendrierPage() {
@@ -137,6 +137,39 @@ export default function CalendrierPage() {
 
           {/* Tool */}
           <CalendrierOutil />
+
+          {/* Contenu de référence rendu côté serveur, lisible sans JavaScript (GRO-009, 02/12/2026) */}
+          <section aria-labelledby="dates-limites" style={{ marginTop: 72 }}>
+            <h2 id="dates-limites" style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(1.6rem,3vw,2.2rem)', letterSpacing: '0.04em', color: '#fff', margin: '0 0 14px' }}>
+              Dates limites Campus France 2027 par pays
+            </h2>
+            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.92rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.75)', margin: '0 0 20px' }}>
+              Ton planning part de ces dates limites officielles, publiées par l’espace Campus France de chaque pays.
+              Le test de français, l’entretien, le choix définitif et le visa sont détaillés étape par étape dans le{' '}
+              <Link href="/blog/campus-france-calendrier-2026-2027" style={{ color: '#4d8fff', textDecoration: 'underline', textUnderlineOffset: 3 }}>guide du calendrier Campus France 2026-2027</Link>.
+            </p>
+            <CampusFranceCalendar />
+          </section>
+
+          <section aria-labelledby="guides-pays" style={{ marginTop: 56 }}>
+            <h2 id="guides-pays" style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(1.6rem,3vw,2.2rem)', letterSpacing: '0.04em', color: '#fff', margin: '0 0 14px' }}>
+              Guides pour étudier en France selon ton pays
+            </h2>
+            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.92rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.75)', margin: '0 0 20px' }}>
+              Procédure Campus France, test de français, visa et budget, expliqués pour chaque pays :
+            </p>
+            <ul style={{ display: 'flex', flexWrap: 'wrap', gap: 10, listStyle: 'none', padding: 0, margin: 0 }}>
+              {COUNTRY_GUIDES.map(g => (
+                <li key={g.href}>
+                  <Link href={g.href} data-cta="guide_pays" data-cta-location="calendrier_pays" style={{ display: 'inline-block', padding: '10px 16px', border: '1px solid rgba(77,143,255,0.3)', borderRadius: 100, fontFamily: 'var(--font-montserrat)', fontWeight: 600, fontSize: '0.78rem', color: '#fff', textDecoration: 'none' }}>
+                    {g.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <ToolFaq id="faq-calendrier" title="Questions fréquentes sur le calendrier Campus France" items={FAQ} />
 
           {/* Cross-links */}
           <div style={{ marginTop: 80, paddingTop: 48, borderTop: '1px solid rgba(255,255,255,0.06)' }}>
