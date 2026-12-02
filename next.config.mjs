@@ -1,5 +1,22 @@
+import fs from 'node:fs';
+
+// PERF-003 (01/12/2026) : les miniatures d'articles sont passées de PNG à WebP. Les anciennes
+// adresses .png (données structurées déjà indexées, partages) redirigent vers le .webp de même
+// nom. La liste vient des WebP présents : un PNG qui existe encore n'est jamais redirigé.
+const BLOG_WEBP_REDIRECTS = fs
+  .readdirSync(new URL('./public/images/blog/', import.meta.url))
+  .filter(f => f.endsWith('.webp') && !fs.existsSync(new URL(`./public/images/blog/${f.replace(/\.webp$/, '.png')}`, import.meta.url)))
+  .map(f => ({
+    source: `/images/blog/${f.replace(/\.webp$/, '.png')}`,
+    destination: `/images/blog/${f}`,
+    permanent: true,
+  }));
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return BLOG_WEBP_REDIRECTS;
+  },
   poweredByHeader: false,
   compress: true,
   // Default (60s) is too short for this build machine to collect page data

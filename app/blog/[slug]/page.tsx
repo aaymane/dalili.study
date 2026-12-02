@@ -315,7 +315,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
                   src={fm.thumbnail}
                   alt={fm.title}
                   fill
-                  sizes="(max-width:900px) 100vw, 780px"
+                  sizes="(max-width:900px) 100vw, 900px"
                   style={{ objectFit: 'cover' }}
                   placeholder="blur"
                   blurDataURL={BLUR_DATA[fm.thumbnail] ?? BLUR_DATA[Object.keys(BLUR_DATA)[0]]}

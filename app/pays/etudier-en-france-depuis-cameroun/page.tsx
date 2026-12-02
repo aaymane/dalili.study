@@ -154,7 +154,7 @@ export default function CamerounPage() {
                 'Passeport valide',
                 'TCF-DAP si candidat anglophone en Licence 1',
                 'Lettre d\'admission de l\'établissement français',
-                'Justificatifs de ressources (877,50 €/mois minimum dès le 1er août 2026, 615 €/mois avant)',
+                'Justificatifs de ressources (891,80 €/mois minimum depuis le 1er décembre 2026, 877,50 €/mois d’août à novembre 2026, 615 €/mois avant août 2026)',
                 'Assurance santé pour les 3 premiers mois',
               ].map((doc, i) => (
                 <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 12, padding: '12px 0', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>

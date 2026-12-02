@@ -14,12 +14,12 @@ const smicNow      = getTierAt(REGULATORY_FIGURES.smicHoraire);
 
 export const metadata: Metadata = {
   title: 'Statistiques — Études en France pour étudiants étrangers 2026',
-  description: 'Chiffres vérifiés et sourcés : visa étudiant France délais, budget 877,50€/mois dès août 2026, frais de scolarité, logement CROUS, CAF — données officielles 2025-2026.',
+  description: 'Chiffres vérifiés et sourcés : visa étudiant France délais, budget 891,80 €/mois depuis décembre 2026, frais de scolarité, logement CROUS, CAF — données officielles 2025-2026.',
   alternates: { canonical: `${SITE_URL}/stats` },
   robots: { index: true, follow: true },
   openGraph: {
     title: 'Statistiques études en France — étudiants étrangers 2026',
-    description: 'Toutes les données officielles : 358 000 étudiants étrangers, 877,50 €/mois exigés dès août 2026 (615 € avant), frais de scolarité, loyers par ville.',
+    description: 'Toutes les données officielles : 358 000 étudiants étrangers, 891,80 €/mois exigés depuis décembre 2026, frais de scolarité, loyers par ville.',
     url: `${SITE_URL}/stats`,
     siteName: 'Dalili',
     type: 'website',
