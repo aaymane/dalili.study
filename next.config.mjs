@@ -12,10 +12,17 @@ const BLOG_WEBP_REDIRECTS = fs
     permanent: true,
   }));
 
+// Miniature de l'ancien article fusionné le 04/07/2026 dans visa-etudiant-france-senegal-2026
+// (redirection de page dans vercel.json) : fichier supprimé le 02/12/2026, anciens partages
+// renvoyés vers la miniature actuelle de l'article.
+const RETIRED_BLOG_IMAGES = [
+  { source: '/images/blog/visa-etudiant-france-senegal-procedure.png', destination: '/images/blog/senegal-visa.webp', permanent: true },
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async redirects() {
-    return BLOG_WEBP_REDIRECTS;
+    return [...BLOG_WEBP_REDIRECTS, ...RETIRED_BLOG_IMAGES];
   },
   poweredByHeader: false,
   compress: true,

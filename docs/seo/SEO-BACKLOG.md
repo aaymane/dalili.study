@@ -1,6 +1,6 @@
 # Backlog SEO / GEO / Growth — Dalili
 
-Mis à jour : 01/12/2026. **Sprint 5 fait** (ECO-001, ECO-002, CNT-005, PRD-005, PRD-006, PRD-001b volet recherche, GEO-001b, outil `check-claims`) — détail dans `SEO-CHANGELOG.md`. **Sprint 1 livré en production le 30/11/2026** ; sprint 2 en production (CRO-001, SEO-005 compte bloqué, LNK-001 universités) ; sprint 3 Campus France en production ; sprint 4 fait (QA-001 en CI, CNT-003, CNT-004, diagnostic assistant PRD-001, synchronisation sécurisée avec sauvegarde/restauration) (SEO-001 à SEO-004, TRK-001, PERF-001, QA-001) — détail dans `SEO-CHANGELOG.md`. Écosystème site + app : `ECOSYSTEM-WEB-APP.md` (règles d'impact §6). Analyse des refus de l'assistant : `docs/GUIDES-A-ECRIRE.md` (référence unique). Priorités : **P0** corrections critiques · **P1** fort impact · **P2** développement stratégique · **P3** expérimentations.
+Mis à jour : 02/12/2026. **Sprint 6 clos et en production** (PR #15, #16 ; base de l'assistant synchronisée et vérifiée le 02/12). **Sprint 7 croissance proposé** (section en fin de fichier). **Sprint 5 fait** (ECO-001, ECO-002, CNT-005, PRD-005, PRD-006, PRD-001b volet recherche, GEO-001b, outil `check-claims`) — détail dans `SEO-CHANGELOG.md`. **Sprint 1 livré en production le 30/11/2026** ; sprint 2 en production (CRO-001, SEO-005 compte bloqué, LNK-001 universités) ; sprint 3 Campus France en production ; sprint 4 fait (QA-001 en CI, CNT-003, CNT-004, diagnostic assistant PRD-001, synchronisation sécurisée avec sauvegarde/restauration) (SEO-001 à SEO-004, TRK-001, PERF-001, QA-001) — détail dans `SEO-CHANGELOG.md`. Écosystème site + app : `ECOSYSTEM-WEB-APP.md` (règles d'impact §6). Analyse des refus de l'assistant : `docs/GUIDES-A-ECRIRE.md` (référence unique). Priorités : **P0** corrections critiques · **P1** fort impact · **P2** développement stratégique · **P3** expérimentations.
 Notation : Impact / Effort / Confiance sur 5. Score = I × C × (6 − E). Preuves détaillées : `SEO-AUDIT-VALIDATION.md`.
 
 ## Top 15 — meilleur rapport impact / effort
@@ -76,10 +76,10 @@ Notation : Impact / Effort / Confiance sur 5. Score = I × C × (6 − E). Preuv
 | GEO-002 | Auteurs réels + page À propos (méthode de vérification, fondateurs) | P2 | S3 |
 | GEO-003 | Benchmark IA mensuel (30 requêtes, navigation privée) + suivi des sources IA dans GA4 | P2 | S2 |
 | DATA-001 | `/stats` → baromètre trimestriel (questions agrégées par pays, coûts) | P2 | S4+ |
-| PRD-002 | Comparateur comptes bloqués / AVI (données sourcées, neutre) | P2 | S4+ |
+| PRD-002 | Comparateur comptes bloqués / AVI (données sourcées, neutre) — relevé en P1 le 02/12 : « compte bloqué » 447 impr., pos. 6,6, 0 clic (voir sprint 7) | P1 | S8 |
 | PRD-003 | Calendrier Campus France par pays (refonte de `/calendrier` en pages pays) | P2 | S3 |
 | AUTH-001 | Programme partenaires (associations étudiantes, Instituts français, universités) | P2 | continu |
-| CNT-002b | Mise à jour post-clôture DAP (16/12/2026) + dates Côte d'Ivoire dès publication | P1 | S4 |
+| CNT-002b | Mise à jour après les clôtures Campus France (calendrier JSON) : DAP le 11/12 (Tunisie) et le 15/12 (Maroc, Algérie, Sénégal, Cameroun, Liban), autres niveaux le 18/12 (Tunisie) et le 22/12 (Algérie) → passer l'article calendrier, `/calendrier`, les guides pays et l'encadré des pages Campus France en mode « après la date limite » à partir du 16/12, puis du 23/12 ; dates Côte d'Ivoire dès publication ; synchroniser l'assistant | P1 | S7 (16/12) |
 | CNT-003 | Vérifier les montants « BGF » des guides Tunisie et Liban (700-800 €/mois, sans source officielle) — **fait (sprint 4)** | P1 | S4 |
 | CNT-004 | Arbitrer les chiffres en attente : TCF Maroc, frais Campus France Maroc (`PENDING_FIGURES`) — **fait (sprint 4)** | P1 | S4 |
 | INTL-001 | Pilote arabe sur 3 piliers (`/ar/`, hreflang) | P3 | S6+ |
@@ -94,9 +94,9 @@ Notation : Impact / Effort / Confiance sur 5. Score = I × C × (6 − E). Preuv
 | ECO-002 | ✅ fait (S5) — Parcours de l'app : l'étape `campus-france` tombe au 03/02/2027 pour une arrivée au 01/09/2027 (`offsetDays: -210`), après toutes les dates officielles → décalage aligné sur la DAP et dates officielles par pays ajoutées au parcours (ajout de champ, sans casser la forme), depuis `lib/data/campus-france-calendar.ts` | P0 avant lancement app | S5 |
 | CNT-009 | ✅ fait (suivi S5) — Mêmes erreurs dans d'autres pages : ancienne adresse Campus France Alger et « environ 85 € » (guide visa Algérie, témoignages, page pays Algérie), « commence 5 à 6 mois avant » (Côte d'Ivoire) ; à synchroniser après fusion | P1 | S5 |
 | PERF-002 | Images OG des articles générées à la demande : jusqu'à 6,2 s en production (`budget-etudiant-senegalais-france-2026`, 01/12/2026) et échecs ponctuels du contrôle SEO local sous charge → génération statique au build (comme `/checklist` au sprint 4) | P2 | S6 |
-| PERF-003 | ✅ fait (S6, `seo/sprint-6-qualite`) : 48 PNG → WebP (83 → 4,7 Mo), redirections `.png` → `.webp`, `sizes` 900 px ; 5 PNG non référencés à trancher — Miniatures d'articles en PNG brut : 53 fichiers, 92 Mo dans `public/images/blog` (≈ 1,8 Mo chacun, dont 4 « ChatGPT Image… » référencés nulle part) → WebP 1600×900 comme les 5 miniatures du 01/12/2026 ; la couverture déclare `sizes="…780px"` mais s'affiche à 898 px sur un écran de 1440 px (image légèrement agrandie) | P2 | S6 |
+| PERF-003 | ✅ fait (S6, `seo/sprint-6-qualite`) : 48 PNG → WebP (83 → 4,7 Mo), redirections `.png` → `.webp`, `sizes` 900 px ; 5 PNG non référencés supprimés le 02/12 (validé par le fondateur ; l'ancienne miniature du Sénégal redirige vers `senegal-visa.webp`) — Miniatures d'articles en PNG brut : 53 fichiers, 92 Mo dans `public/images/blog` (≈ 1,8 Mo chacun, dont 4 « ChatGPT Image… » référencés nulle part) → WebP 1600×900 comme les 5 miniatures du 01/12/2026 ; la couverture déclare `sizes="…780px"` mais s'affiche à 898 px sur un écran de 1440 px (image légèrement agrandie) | P2 | S6 |
 | PERF-004 | ✅ fait (suivi S5, branche `seo/sprint-5-polices`) — Polices Google (`Montserrat`, `Bebas_Neue`, `DM_Sans` dans `app/layout.tsx`) téléchargées pendant le build : préproduction Vercel de la PR #11 en échec le 01/12/2026 (`next/font` : réponse de Google Fonts sans URL de fichier attendue), alors que le même commit passe en CI et en local → polices hébergées dans le dépôt (`next/font/local`), build indépendant de Google | P2 | S6 |
-| CNT-010 | ✅ fait (S6, commité avec `seo/sprint-6-qualite` : la branche `seo/sprint-6-miniature-calendrier` n'a jamais été créée) ; logo Campus France sur le visuel à trancher — Article `campus-france-calendrier-2026-2027` sans miniature : carte vide dans la grille `/blog` → visuel à fournir | P3 | S6 |
+| CNT-010 | ✅ fait (S6, commité avec `seo/sprint-6-qualite` : la branche `seo/sprint-6-miniature-calendrier` n'a jamais été créée) ; visuel actuel conservé temporairement (décision du 02/12), le fondateur prépare une version sans logo officiel → CNT-010b — Article `campus-france-calendrier-2026-2027` sans miniature : carte vide dans la grille `/blog` → visuel à fournir | P3 | S6 |
 | CNT-011 | ✅ fait (S6) : 320 € (liban.campusfrance.org, 01/12/2026), `fraisCefLiban` ; synchronisation après fusion — Frais CEF Liban « environ 100 à 120 $ » sans source (`campus-france-liban-procedure-2026`, encadré, étape 4 et FAQ), repris tel quel par l'assistant (benchmark F10, 01/12/2026) → montant de liban.campusfrance.org daté, sinon « non publié au JJ/MM/AAAA » ; puis synchronisation | P1 | S6 |
 | CNT-012 | ✅ fait (S6) : « au plus tôt 4 mois, au plus tard 2 mois » (service-public F2231, 01/12/2026), + adresse ANEF et validation « gratuite » corrigées dans les FAQ ; reste le rappel `renouvellement` de l'app (`offsetDays: 300`), à décider par le fondateur — Délai de demande du titre de séjour étudiant contradictoire : « 2 mois avant » (`ofii-validation-visa-etudiant-france-guide`), « 2 à 4 mois » (`visa-etudiant-france-tout-savoir-avant-partir`), « 3 à 4 mois » (`titre-sejour-etudiant-france-renouvellement`) ; l'assistant mélange les trois (benchmark P04) → règle officielle (service-public.fr / ANEF) datée, conseil pratique distinct, trois guides alignés | P1 | S6 |
 | ECO-005 | Option : champ `thumbnail` (URL absolue) dans `GuideSummary` de l'API de contenu (ajout seulement) pour afficher les visuels dans l'app — décision produit côté app | P3 | — |
@@ -105,5 +105,71 @@ Notation : Impact / Effort / Confiance sur 5. Score = I × C × (6 − E). Preuv
 | CNT-008 | Affirmations sensibles sans source : 2 444 repérées, ~2 100 sans source à proximité (beaucoup d'estimations de budget) → traiter par trafic : villes et universités (loyers, coûts), budget, sécurité sociale | P2 | S6-S8 |
 | PRD-001c | ✅ mesuré le 01/12 (65 questions, 0,24 $) : 0,55 = 49 bonnes, 0 refus injustifié, repli 7,7 % contre 47 / 3 / 12,3 % à 0,60, aucune invention ; 0,55 validé par le fondateur et appliqué dans le code (branche `seo/sprint-6-assistant-contenu`) — Benchmark, volet génération (réponses justes, inventions, coût, latence) : `node --env-file=.env.local scripts/assistant-benchmark.mjs` avec `ANTHROPIC_API_KEY` en local, après la synchronisation du sprint 5 ; améliorer la confirmation plein texte (V12 refusé à tort) | P1 | S6 |
 | PRD-007 | Modèle de l'assistant : `claude-haiku-4-5` est classé « Legacy » par Anthropic → évaluer le successeur avec le même benchmark avant tout changement | P2 | S6-S7 |
+| CNT-010b | Miniature de l'article calendrier sans logo officiel de Campus France (visuel fourni par le fondateur) → WebP 1600×900, même nom de fichier | P3 | quand fourni |
+| KB-001 | Base de l'assistant : 8 réponses de FAQ identiques mot pour mot entre guides pays (bourses, TCF, avis Campus France, VLS-TS, frais Aix/Strasbourg) occupent deux places dans les extraits retenus → dédoublonner par `content_hash` au moment de la recherche (`mergeMatches`, site et app) | P3 | S8 |
 | ECO-003 | Continuité site → app (jalon M5 de l'app) côté site : `tool_results` (fin de l'écrasement de la liste d'attente, migration par le circuit de l'app), `.well-known` (liens universels), RPC `claim_site_history()` sur email vérifié | P2 | S7 |
 | ECO-004 | Mesure de bout en bout au lancement de l'app : liens stores marqués (UTM) depuis les pages où l'app apporte plus (parcours, rappels, mentor), source « site » dans l'onboarding, tableau acquisition → activation | P2 | lancement |
+
+## Sprint 7 — Croissance SEO / GEO (proposé le 02/12/2026, en attente de validation)
+
+Données : GSC 3 mois et 28 jours au 30/11/2026 (onglets 4 et 5 de l'audit), Semrush (onglet 7), Aperçus IA testés le 30/11 (onglet 14), inventaire d'indexation (onglet 2), liens internes relevés dans le dépôt le 02/12. « Potentiel » = impressions 3 mois × 8 % − clics actuels, si la page atteint le top 3 : **plafond théorique, pas une prévision**. Pages dont le titre a changé entre le 30/11 et le 02/12 (médecine, compte bloqué, bourses Sénégal, Campus France Algérie) : pas de retouche avant la mesure à J+28.
+
+Règle de chaque action : état avant (title, meta, H1, position) dans `SEO-CHANGELOG.md`, chiffres depuis `regulatory-figures.ts` ou `campus-france-calendar.json`, revue à J+28 dans GSC, base de l'assistant synchronisée après fusion. Aucun slug modifié (contrat de l'app).
+
+### P0 — Fenêtre Campus France (dates limites du 11 au 22/12/2026)
+
+| ID | Page | Constat (données) | Action | Potentiel |
+|---|---|---|---|---|
+| GRO-001 | `/blog/campusfrance-maroc-guide-complet` (titre inchangé depuis le 26/06) | 2 193 impr. en positions 4-20, 4 clics ; « frais campus france maroc » pos. 9, « maroc campus france » 209 impr. pos. 7,1, 0 clic ; Semrush « maroc france campus » 1 600/mois pos. 9 | Title et meta sur la date limite (15/12/2026, 23 h 59 heure marocaine) et les frais (`fraisCefMaroc`) ; encadré-réponse en tête (date, frais, 3 étapes, lien vers l'article calendrier) | +172 clics/3 mois |
+| GRO-002 | `/blog/campusfrance-senegal-guide-inscription-dakar` (titre du 06/08) | 3 982 impr. en positions 4-20, 15 clics ; « campus france sénégal inscription » 468 impr. pos. 7,1 (CTR 0,2 %) ; « contact campus france sénégal » 745 impr. pos. 7,8 | Title et meta sur l'inscription 2027 (date limite du 15/12) et le contact ; bloc « Contact officiel » sourcé et daté (adresse, canaux de l'Espace Campus France Sénégal). Ne pas viser la requête navigationnelle « campus france sénégal » (11 550 impr.) | +305 clics/3 mois |
+| GRO-003 | `/blog/tcf-tunisie-centres-dates-2026` (titre du 26/06, 169 clics/3 mois) | « tcf tunisie prix » 247 impr. pos. 7,5, 0 clic ; « tcf dap tunisie » 146 impr. ; encadré « Points clés » à estimations non sourcées (CNT-006, page n° 1 de la liste) ; **0 lien éditorial entrant** | Prix relevés à la source (Institut français de Tunisie), datés ; title avec « prix » ; section TCF DAP / TCF TP ; liens depuis les guides Campus France, visa et bourses Tunisie. Date limite DAP Tunisie : 11/12 | +178 clics/3 mois |
+| GRO-004 | `/blog/lettre-motivation-campus-france-exemple-2026` | « Explorée, non indexée » au 30/11 ; absente des SERP testées ; 4 liens entrants, aucun depuis une page à trafic ; sujet du moment (dossiers à finaliser avant le 15/12) | 5 exemples complets par cursus (licence, master, médecine, école, réorientation) + structure ; liens depuis les 6 guides Campus France pays et l'article calendrier ; demande d'indexation | page aujourd'hui invisible |
+
+### P1 — Requêtes à volume en positions 4-20 (titres stables depuis juin-août)
+
+| ID | Page | Constat | Action | Potentiel |
+|---|---|---|---|---|
+| GRO-005 | `/blog/frais-scolarite-universite-france-etudiant-etranger-2026` ↔ `/blog/cvec-2026-2027-montant-paiement-exoneration` | Cannibalisation : le title des frais de scolarité (« CVEC + frais de scolarité 2026… ») capte les requêtes CVEC (1 361 impr., pos. 9-10, 2 clics) alors que le guide CVEC existe depuis le 01/11 ; Semrush « cvec 2026 » **8 100/mois**, pos. 13 | Title des frais recentré sur les droits d'inscription ; section CVEC réduite à 2 lignes + lien vers le guide CVEC (mapping déjà décidé) ; liens vers le guide CVEC depuis compte bloqué, budget, checklist, arrivée | +106 clics/3 mois sur la page frais ; tête de requête la plus volumineuse à portée |
+| GRO-006 | `/blog/carte-vitale-etudiant-etranger-guide` (titre du 06/08) | « carte vitale étudiant étranger » pos. 18 ; Semrush « ameli etudiant etranger » 5 400/mois pos. 12, « amelie etudiant etranger » 1 300 pos. 7 ; « etudiant-etranger.ameli.fr inscription » 143 impr. pos. 4,7, 0 clic ; Aperçu IA présent, Dalili non cité | H2 + réponse extractible « S'inscrire sur etudiant-etranger.ameli.fr : étapes » (source ameli datée) ; title avec « ameli » ; fusion + 301 de `securite-sociale-etudiante-france-inscription` (non indexée, décision du mapping) | +152 clics/3 mois |
+| GRO-007 | `/blog/securite-sociale-complementaire-sante-solidaire-etudiant-etranger` (titre du 22/06) | 984 impr., 1 clic ; « cmu etudiant etranger » pos. 13, « css etudiant » pos. 9, « sécurité sociale étudiant étranger » pos. 17 ; 2 liens éditoriaux entrants | Title « sécurité sociale + CSS (ex-CMU) » ; liens depuis carte Vitale, budget, arrivée, OFII | +78 clics/3 mois |
+| GRO-008 | `/blog/ofii-validation-visa-etudiant-france-guide` (titre du 21/06) | 611 impr., 3 clics ; « validation visa etudiant etranger » pos. 10, « prix validation visa long séjour » pos. 8 | Title et meta avec le prix de la validation (montant sourcé et daté) et le délai de 3 mois | +45 clics/3 mois |
+
+### P1 — Indexation (levier structurel)
+
+| ID | Constat | Action |
+|---|---|---|
+| GRO-009 | 33 pages « explorées, non indexées » au 30/11 : 11 guides villes, 4 universités, hubs `/villes`, `/calendrier`, `/comparer`, 12 articles (lettre de motivation, budget, titre de séjour, Liban, médecine admission…) | 1) Inspection d'URL dans GSC (lecture) pour connaître l'état au 02/12 après les sprints 5-6 ; 2) par lot : contenu propre à la page (tableau de coûts sourcé pour chaque ville), liens depuis les pages pays et les piliers, puis demande d'indexation ; `/calendrier` en premier (saison) |
+
+### P1 — Maillage interne stratégique (≈ 20 liens éditoriaux, sans nouveau composant)
+
+| ID | Sources (pages à trafic) | Cibles | Pourquoi |
+|---|---|---|---|
+| GRO-010 | compte bloqué (475 clics/3 mois), faculté de médecine privée, bourses Tunisie et Sénégal, guide médecine (9 liens externes), calendrier TCF Maroc | guide CVEC, CSS, carte Vitale, lettre de motivation, article calendrier, TCF Tunisie, guides Campus France Sénégal et Maroc | Les cibles P0-P1 reçoivent 0 à 2 liens éditoriaux depuis les pages qui ont de l'autorité ; ancres descriptives, un lien par section pertinente |
+
+### P2 — GEO (moteurs de recherche IA)
+
+| ID | Constat | Action |
+|---|---|---|
+| GRO-011 | Aperçu IA présent mais Dalili non cité alors que la page est classée : carte Vitale (pos. 7), logement CROUS (pos. 3) ; absent : frais de scolarité, alternance, « combien d'argent pour étudier en France », Cameroun ; 96 sessions venues d'assistants IA en 3 mois (Gemini 55, ChatGPT 18, Claude 8, Perplexity 12) | Sur ces 6 pages, sous chaque H2 clé : réponse autonome de 40-60 mots (chiffre + source officielle + date), tableau HTML daté (levier 3 de `GEO-STRATEGY.md`) ; benchmark mensuel (GEO-003) sur les mêmes 30 requêtes pour mesurer |
+
+### P2 — Acquisition de futurs utilisateurs de l'app (avant lancement)
+
+| ID | Constat | Action |
+|---|---|---|
+| GRO-012 | App pas encore sur les stores (`APP-LAUNCH-STRATEGY.md`) ; 76 inscrits à la liste d'attente ; parcours calendrier sans inscription depuis juillet (BUG-001) | Pendant la fenêtre Campus France : appel à la liste d'attente contextualisé (« Reçois un rappel avant ta prochaine échéance ») sur l'article calendrier et les guides Maroc, Sénégal, Tunisie, mesuré par `waitlist_signup` par page ; BUG-001 vérifié d'abord, sans écrire en production. Liens de store marqués (UTM) seulement au lancement |
+
+### P2 — Backlinks de qualité (sans achat)
+
+| ID | Constat | Action |
+|---|---|---|
+| GRO-013 | 20 liens externes vus par GSC (euromedpath.com ×9 vers le pilier médecine, linkedin, reddit) ; profil Semrush artificiel (98 % AS 0-10, réseau « dangereux ») | 1) Liste privée de 20 cibles dans `.seo-private/` (associations d'étudiants maghrébins et ouest-africains, services relations internationales, centres TCF, presse diaspora) ; 2) ressource citable : tableaux TCF et calendrier Campus France consolidés, datés et sourcés ; 3) mentions sans lien de « Dalili » à convertir ; 4) actions manuelles GSC vérifiées chaque mois, pas de désaveu massif sans preuve d'achat. Objectif 90 jours : +15 domaines référents pertinents (`GROWTH-STRATEGY.md`) |
+
+### Nouveaux contenus à fort potentiel (après P0-P1, une intention = une URL)
+
+| ID | Sujet | Données | Décision |
+|---|---|---|---|
+| GRO-014 | TCF DAP : prix, centres par pays, différence avec le TCF TP | « tcf dap tunisie » 146 impr., « prix tcf dap » (GSC) ; onglet 11 | Page dédiée multipays si les requêtes TCF DAP hors Tunisie persistent après GRO-003 |
+| GRO-015 | « Combien d'argent pour étudier en France » | Absent des SERP et des Aperçus IA testés ; guide budget non indexé au 30/11 | Encadré-réponse chiffré (891,80 €/mois, budget annuel) dans le guide budget existant + indexation (GRO-009) |
+| PRD-002 | Comparateur neutre comptes bloqués / AVI | « compte bloqué » 447 impr., pos. 6,6, 0 clic ; concurrents commerciaux (avicenter) | Passe en P1 : tableau sourcé (frais, délais, pays acceptés) dans le guide, liens `sponsored` si partenariat |
+
+**Proposition de sprint 7 (cette semaine, avant le 11/12)** : GRO-001 à GRO-004 + GRO-010 (liens vers ces pages) + GRO-005 (CVEC). Puis sprint 8 : GRO-006 à GRO-009, GRO-011, GRO-012. Revue J+28 : 06/01/2027.
