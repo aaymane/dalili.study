@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Globe, CheckCircle2, X } from 'lucide-react';
-import { track } from '@/lib/analytics';
+import { trackSignupIfNew } from '@/lib/analytics';
 import { signupContext } from '@/lib/signup-context';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -29,7 +29,7 @@ export default function WaitlistCTA() {
         body: JSON.stringify({ email: t, source: 'blog_cta', ...signupContext() }),
       });
       if (!res.ok) throw new Error();
-      track('waitlist_signup', { source: 'blog_cta' });
+      trackSignupIfNew('blog_cta', await res.json().catch(() => null));
       setStatus('success');
     } catch {
       setStatus('idle');

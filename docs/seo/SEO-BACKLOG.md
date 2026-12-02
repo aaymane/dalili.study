@@ -70,11 +70,13 @@ Notation : Impact / Effort / Confiance sur 5. Score = I × C × (6 − E). Preuv
 ## Backlog P1-P3 (après sprint 1)
 | ID | Action | P | Sprint |
 |---|---|---|---|
-| CRO-003 | Parcours `/calendrier` : proposer l'inscription dès le premier écran (rappel avant la prochaine échéance) au lieu d'après 3 étapes ; erreurs affichées dans la page au lieu d'`alert()`. **Proposition, à valider par le fondateur avant tout changement** (BUG-001) | P2 | S8 |
+| CRO-003 | ✅ fait (S8, 02/12) : encart PDF au-dessus des étapes, case liste d'attente facultative, erreurs dans la page, `email_form_view` ; mesure après renforcement du trafic, sans test A/B | P1 | S8 |
 | DATA-002 | ✅ fait (S8, 02/12) : `lib/log.ts`, `removeConsole` sauf `console.error` (détail dans le changelog) — Routes calendrier, simulateur, comparateur : retirer l'email et le contenu du message des journaux serveur (`console.log`) — donnée personnelle dans les logs Vercel | P1 | S8 |
 | DATA-003 | ✅ fait sans migration (S8, 02/12) : `lib/waitlist.ts`, origine conservée, historique dans `metadata`, source envoyée par les 3 formulaires qui n'en avaient pas ; table `tool_results` à autoriser — Upsert `waitlist` (`onConflict: 'email'`, `ignoreDuplicates: false`) : le champ `source` est écrasé à chaque nouvelle inscription d'un même email → attribution par outil faussée ; conserver la première source (sans migration si possible, sinon circuit de l'app) | P2 | S8 |
 | CNT-013 | ✅ fait (S8, 02/12) : 5 Instituts vérifiés sur if-maroc.org, sur les 2 pages TCF Maroc — `tcf-maroc-2026-guide-complet` : adresses des Instituts français de Casablanca (« 121 avenue Hassan II ») et Rabat (« 1 rue Abou Inane ») non vérifiées — les mêmes adresses étaient fausses pour les Espaces Campus France dans le guide Maroc (corrigé le 02/12) ; vérifier sur if-maroc.org avant correction | P1 | S8 |
-| DATA-004 | GA4 : vérifier dans l'interface les événements depuis le 30/11 (`simulator_*`, `waitlist_signup`, `checklist_download`) ; proposer de marquer `waitlist_signup` et `partner_form_submit` comme événements clés (modification de la propriété, sur validation) ; `cta_click` défini mais jamais émis | P0 | S8 |
+| DATA-004 | ✅ fait (S8, 02/12) : événements vérifiés dans GA4, `waitlist_signup` marqué événement clé, conversion réservée aux nouveaux inscrits, `cta_click` bien émis (constat initial erroné) ; reste : marquer `partner_form_submit` comme événement clé (à valider) | P0 | S8 |
+| CRO-004 | Simulateur et comparateur : même traitement que CRO-003 (case liste d'attente facultative au lieu d'une inscription implicite, `alert()` remplacés par des erreurs dans la page) | P1 | S9 |
+| DATA-005 | Inscription de test contrôlée en production (procédure dans `ANALYTICS-TRACKING.md`), puis lecture de la seule ligne de test | P0 | S8 |
 | CNT-014 | `tcf-maroc-2026-guide-complet` : modes de paiement (« espèces généralement pas acceptées »), annulation (« 72 h ») et délais non sourcés, à vérifier sur if-maroc.org | P2 | S8 |
 | CRO-002 | `/checklist` : bouton au-dessus de la ligne de flottaison sur mobile, mesure (11 % d'engagement) | P1 | S2 |
 | CNT-002 | Hub `/villes` : H1 descriptif, tableau comparatif coût/loyer/CROUS servi en HTML | P1 | S2 |
@@ -145,6 +147,7 @@ Règle de chaque action : état avant (title, meta, H1, position) dans `SEO-CHAN
 | ID | Constat | Action |
 |---|---|---|
 | GRO-009 | Constat du 02/12 (inspection d'URL) : le guide CVEC, publié le 01/11, est inconnu de Google malgré le sitemap lu le 30/11 → indexation demandée ; à recontrôler avec les autres pages récentes — 33 pages « explorées, non indexées » au 30/11 : 11 guides villes, 4 universités, hubs `/villes`, `/calendrier`, `/comparer`, 12 articles (lettre de motivation, budget, titre de séjour, Liban, médecine admission…) | 1) Inspection d'URL dans GSC (lecture) pour connaître l'état au 02/12 après les sprints 5-6 ; 2) par lot : contenu propre à la page (tableau de coûts sourcé pour chaque ville), liens depuis les pages pays et les piliers, puis demande d'indexation ; `/calendrier` en premier (saison) |
+| GRO-009b | Lot 1 fait (S8, 02/12) : `/calendrier`, `/comparer` (contenu serveur + FAQ visible), images de partage prégénérées (9 erreurs 5xx). Lots suivants : 11 villes + `/villes` (contenu propre et sourcé par ville, liens depuis les pages pays), 4 universités, 15 articles ; `securite-sociale-etudiante-france-inscription` traitée avec GRO-006 (fusion) ; demandes d'indexation après déploiement | P1 | S8-S9 |
 
 ### P1 — Maillage interne stratégique (≈ 20 liens éditoriaux, sans nouveau composant)
 

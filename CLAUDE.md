@@ -405,6 +405,13 @@ Documentation vivante : `docs/seo/` (lire `SEO-BACKLOG.md` et `SEO-CHANGELOG.md`
 - `ANALYTICS-TRACKING.md` — plan de mesure GA4 (aucune donnée personnelle vers GA4)
 - `GEO-STRATEGY.md`, `CONTENT-STRATEGY.md`, `GROWTH-STRATEGY.md`, `SEO-CHANGELOG.md`
 
+## Réécritures SEO : aucune connaissance utile perdue (règle permanente)
+Avant de livrer toute réécriture, fusion ou suppression de contenu (article, FAQ, page outil, page pays ou ville) :
+1. Comparer l'ancienne et la nouvelle version : intertitres, questions de FAQ, tableaux, chiffres, dates, adresses, conseils pratiques et cas particuliers par pays (`git diff`, ou la liste des intertitres et des FAQ avant et après).
+2. Ne retirer une information que si elle est incorrecte, obsolète, redondante ou invérifiable ; la remplacer par la version vérifiée et datée plutôt que de la supprimer quand la question reste légitime.
+3. En cas de fusion ou de redirection, reporter les informations uniques de la page retirée dans la page conservée.
+4. Signaler dans le changelog ce qui a été retiré et pourquoi, puis vérifier les réponses de l'assistant sur les sujets touchés après la resynchronisation.
+
 ## Données privées
 - Exports GSC / GA4 / Semrush, classeur d'audit et rapports : `/.seo-private/` (ignoré par Git). Ne jamais les déplacer dans le dépôt suivi ni les publier.
 - Python d'analyse : `/.seo-private/.venv/bin/python -I` (pandas, openpyxl).

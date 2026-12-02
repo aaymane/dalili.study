@@ -2,9 +2,16 @@
 // This file is auto-discovered for every /blog/[slug] route and generates a
 // dynamic 1200×630 image injected as <meta property="og:image"> automatically.
 import { ImageResponse } from 'next/og';
-import { getRawPost } from '@/lib/blog';
+import { getAllPosts, getRawPost } from '@/lib/blog';
 
 export const runtime     = 'nodejs'; // needs fs access via getRawPost
+
+// Images générées au build (GRO-009, 02/12/2026) : à la demande, la fonction serverless ne trouvait pas
+// les fichiers content/blog (même image générique pour tous les articles) et répondait en 2 à 3,5 s,
+// avec des erreurs 5xx intermittentes relevées par la Search Console sur 9 URL /opengraph-image.
+export function generateStaticParams() {
+  return getAllPosts().map(p => ({ slug: p.slug }));
+}
 export const size        = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -26,7 +33,8 @@ export default async function OgImage({ params }: { params: { slug: string } }) 
     const { frontmatter: fm } = getRawPost(params.slug);
     title    = fm.title;
     category = fm.category ?? '';
-    excerpt  = fm.excerpt  ?? '';
+    // ≈ n'existe pas dans la police intégrée (téléchargement d'une police au build, en échec) : remplacé par ~.
+    excerpt  = (fm.excerpt ?? '').replace(/≈/g, '~');
   } catch { /* keep defaults */ }
 
   const cat      = CAT[category] ?? DEFAULT_CAT;

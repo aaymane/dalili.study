@@ -8,6 +8,12 @@ import { notifyCallStarted } from '@/lib/notify';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { logError } from '@/lib/log';
 
+/** Code d'erreur court renvoyé par Daily (jamais le corps complet, qui peut reprendre des paramètres de la requête). */
+async function dailyErrorCode(res: Response): Promise<string> {
+  const body = (await res.json().catch(() => null)) as { error?: unknown } | null;
+  return typeof body?.error === 'string' ? body.error : 'unknown';
+}
+
 const DAILY_API = 'https://api.daily.co/v1';
 /**
  * The room opens 15 minutes before the call and closes 45 minutes after it starts (a call lasts 30 minutes, plus
@@ -50,7 +56,7 @@ async function roomFor(bookingId: string, exp: number): Promise<string | null> {
     }),
   });
   if (!created.ok) {
-    logError('Daily room creation failed', await created.text().catch(() => ''), { status: created.status });
+    logError('Daily room creation failed', undefined, { status: created.status, error: await dailyErrorCode(created) });
     return null;
   }
   return ((await created.json()) as { url: string }).url;
@@ -128,7 +134,7 @@ export async function callAccess(bookingId: string, userId: string): Promise<Cal
     }),
   });
   if (!res.ok) {
-    logError('Daily token failed', await res.text().catch(() => ''), { status: res.status });
+    logError('Daily token failed', undefined, { status: res.status, error: await dailyErrorCode(res) });
     return { ok: false, status: 502, error: 'Le service vidéo ne répond pas. Réessaie dans un instant.' };
   }
   const { token } = (await res.json()) as { token: string };

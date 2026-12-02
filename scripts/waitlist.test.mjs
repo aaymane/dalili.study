@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { errorLogEntry, redactLogText } from '../lib/log.ts';
-import { mergeSignupMetadata, safeInternalPath, toWaitlistSource } from '../lib/waitlist-metadata.ts';
+import { applyWaitlistSignup, mergeSignupMetadata, safeInternalPath, signupVersion, toWaitlistSource } from '../lib/waitlist-metadata.ts';
 
 test('le journal masque les emails et n\'écrit jamais l\'objet complet', () => {
   const pgError = { code: '23502', message: 'null value for user@example.com', details: 'Failing row contains (secret@x.fr, …)' };
@@ -38,4 +38,60 @@ test('metadata : historique cumulé, clés existantes conservées', () => {
   assert.equal(second.last_source, 'simulateur');
   assert.deepEqual(second.tools, { calendrier: { pays: 'Maroc' }, simulateur: { total: 900 } });
   assert.equal(second.note, 'gardée');
+});
+
+// Table `waitlist` en mémoire : chaque lecture cède la main, pour que deux requêtes lisent la même version.
+function memoryStore(initial = []) {
+  const rows = new Map(initial.map(r => [r.email, structuredClone(r)]));
+  const tick = () => new Promise(r => setImmediate(r));
+  return {
+    rows,
+    async insertIfNew(row) { await tick(); if (rows.has(row.email)) return false; rows.set(row.email, structuredClone(row)); return true; },
+    async read(email) { await tick(); const r = rows.get(email); return r ? structuredClone({ source: r.source, metadata: r.metadata }) : null; },
+    async updateIfVersion(email, version, patch) {
+      await tick();
+      const r = rows.get(email);
+      if (!r || signupVersion(r.metadata) !== version) return false;
+      Object.assign(r, structuredClone(patch));
+      return true;
+    },
+  };
+}
+
+test('inscriptions simultanées : aucun historique perdu, origine conservée', async () => {
+  const store = memoryStore();
+  assert.equal(await applyWaitlistSignup(store, 'a@x.fr', { source: 'calendrier', toolData: { pays: 'Maroc' } }, 't1'), 'new');
+  const outcomes = await Promise.all([
+    applyWaitlistSignup(store, 'a@x.fr', { source: 'simulateur', toolData: { total: 900 } }, 't2'),
+    applyWaitlistSignup(store, 'a@x.fr', { source: 'comparateur', toolData: { villes: ['lyon'] } }, 't3'),
+    applyWaitlistSignup(store, 'a@x.fr', { source: 'home' }, 't4'),
+  ]);
+  assert.deepEqual(outcomes, ['existing', 'existing', 'existing']);
+  const row = store.rows.get('a@x.fr');
+  assert.equal(row.source, 'calendrier');
+  assert.deepEqual(row.simulateur_data, { pays: 'Maroc' });
+  assert.equal(row.metadata.signups, 4);
+  assert.deepEqual([...row.metadata.sources].sort(), ['calendrier', 'comparateur', 'home', 'simulateur']);
+  assert.deepEqual(Object.keys(row.metadata.tools).sort(), ['calendrier', 'comparateur', 'simulateur']);
+});
+
+test('deux premières inscriptions simultanées : une seule conversion', async () => {
+  const store = memoryStore();
+  const outcomes = await Promise.all([
+    applyWaitlistSignup(store, 'b@x.fr', { source: 'home' }, 't1'),
+    applyWaitlistSignup(store, 'b@x.fr', { source: 'blog_cta' }, 't2'),
+  ]);
+  assert.deepEqual([...outcomes].sort(), ['existing', 'new']);
+  assert.equal(store.rows.get('b@x.fr').metadata.signups, 2);
+});
+
+test('ligne antérieure à DATA-003 : origine reprise, page d\'entrée non inventée', async () => {
+  const store = memoryStore([{ email: 'c@x.fr', source: 'web', simulateur_data: null, metadata: {} }]);
+  assert.equal(await applyWaitlistSignup(store, 'c@x.fr', { source: 'calendrier', page: '/calendrier', landing: '/blog/x' }, 't1'), 'existing');
+  const m = store.rows.get('c@x.fr').metadata;
+  assert.equal(store.rows.get('c@x.fr').source, 'web');
+  assert.deepEqual(m.sources, ['web', 'calendrier']);
+  assert.equal(m.signups, 2);
+  assert.equal(m.first_landing, undefined);
+  assert.equal(m.last_landing, '/blog/x');
 });

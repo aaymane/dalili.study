@@ -12,6 +12,7 @@ import ClusterLinks from '@/components/blog/ClusterLinks';
 import WaitlistCTA from '@/components/blog/WaitlistCTA';
 import KeyFacts from '@/components/blog/KeyFacts';
 import AssistantCTA from '@/components/blog/AssistantCTA';
+import ToolCTA, { toolsForArticle } from '@/components/blog/ToolCTA';
 import CampusFranceCalendar, { CampusFranceDeadlines } from '@/components/blog/CampusFranceCalendar';
 import { notFound } from 'next/navigation';
 import { DEFAULT_OG_IMAGE, organizationRef } from '@/lib/seo';
@@ -75,6 +76,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
   const related         = getRelatedPosts(params.slug, 3);
   const clusterSlug     = CLUSTER_MAP[params.slug];
   const clusterArticles = clusterSlug ? getClusterArticles(clusterSlug, params.slug) : [];
+  const articleTools    = toolsForArticle(params.slug, clusterSlug, mdxSource);
 
   // MdxComponents.jsx infers each component's parameter type from destructuring,
   // making optional HTML attributes (children, id, href) appear required.
@@ -344,6 +346,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
           {/* Article body */}
           <article className="article-prose">
             {content}
+            <ToolCTA tools={articleTools} />
             <ClusterLinks currentSlug={params.slug} articles={clusterArticles} />
           </article>
 

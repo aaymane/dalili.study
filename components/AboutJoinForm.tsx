@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { track } from '@/lib/analytics';
+import { trackSignupIfNew } from '@/lib/analytics';
 import { signupContext } from '@/lib/signup-context';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -20,7 +20,7 @@ export default function AboutJoinForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, source: 'about', ...signupContext() }),
       });
-      if (res.ok) track('waitlist_signup', { source: 'about' });
+      if (res.ok) trackSignupIfNew('about', await res.json().catch(() => null));
       setStatus(res.ok ? 'success' : 'error');
     } catch {
       setStatus('error');

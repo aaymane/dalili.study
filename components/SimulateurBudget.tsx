@@ -19,7 +19,7 @@ import {
   SAVINGS,
   mid,
 } from '@/lib/tools/budget';
-import { track, trackToolStart } from '@/lib/analytics';
+import { track, trackToolStart, trackSignupIfNew, trackToolComplete } from '@/lib/analytics';
 import { signupContext } from '@/lib/signup-context';
 
 const compteBloqueNow      = getTierAt(REGULATORY_FIGURES.compteBloqueMensuel);
@@ -118,7 +118,7 @@ export default function SimulateurBudget() {
   };
   const goNext  = () => {
     if (step < 5) { transition(() => setStep(s => s + 1)); scrollToTop(); }
-    else { track('simulator_complete', { tool: 'budget' }); transition(() => setStep(6)); scrollToTop(); }
+    else { trackToolComplete('budget', JSON.stringify(answers)); transition(() => setStep(6)); scrollToTop(); }
   };
   const goBack  = () => { if (step > 0) transition(() => setStep(s => s - 1)); };
   const goReset = () => transition(() => {
@@ -160,7 +160,8 @@ export default function SimulateurBudget() {
       const data = await response.json();
 
       if (response.ok && data.ok) {
-        track('waitlist_signup', { source: 'budget' });
+        track('tool_pdf_sent', { tool: 'budget', waitlist_opt_in: true });
+        trackSignupIfNew('budget', data);
         setEmailSent(true);
         transition(() => setStep(7));
       } else {

@@ -1,25 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { logError } from '@/lib/log';
+import { isAdmin, unauthorized } from '@/lib/admin-auth';
 
+// Diagnostic Resend réservé à l'administrateur : en-tête x-admin-token comparé en temps constant
+// (lib/admin-auth.ts, comme /api/admin/*). Aucun jeton dans l'URL, aucune donnée journalisée.
 export const dynamic = 'force-dynamic';
 
-const ADMIN_TOKEN = process.env.ADMIN_TOKEN;
-
-function unauthorized() {
-  return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-}
-
-function checkAuth(request: NextRequest) {
-  const token = request.headers.get('x-admin-token');
-  return ADMIN_TOKEN && token === ADMIN_TOKEN;
-}
-
 export async function GET(request: NextRequest) {
-  if (!checkAuth(request)) return unauthorized();
+  if (!isAdmin(request)) return unauthorized();
 
   const apiKey = process.env.RESEND_API_KEY;
-
 
   if (!apiKey) {
     return NextResponse.json({
