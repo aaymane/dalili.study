@@ -152,7 +152,7 @@ export default function CoteIvoirePage() {
                 'Acte de naissance (extrait ANASUR, traduit si nécessaire)',
                 'Passeport valide (au moins 18 mois de validité restante recommandés)',
                 'Lettre d\'admission de l\'établissement français',
-                'Justificatifs de ressources (877,50 €/mois minimum dès le 1er août 2026, 615 €/mois avant)',
+                'Justificatifs de ressources (891,80 €/mois minimum depuis le 1er décembre 2026, 877,50 €/mois d’août à novembre 2026, 615 €/mois avant août 2026)',
                 'Attestation Campus France (avis favorable)',
                 'Assurance santé pour les 3 premiers mois',
                 'Photos d\'identité biométriques récentes',

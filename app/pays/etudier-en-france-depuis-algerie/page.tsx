@@ -162,7 +162,7 @@ export default function AlgeriePage() {
                 'Relevés de notes de toutes les années post-bac',
                 'Dossier Campus France complété et validé (Algérie = pays CEF obligatoire)',
                 'Attestation d\'admission ou d\'inscription dans un établissement français',
-                'Justificatif de ressources : 877,50 €/mois minimum dès le 1er août 2026, 615 €/mois avant (relevés bancaires ou attestation de prise en charge)',
+                'Justificatif de ressources : 891,80 €/mois minimum depuis le 1er décembre 2026, 877,50 €/mois d’août à novembre 2026, 615 €/mois avant août 2026 (relevés bancaires ou attestation de prise en charge)',
                 'Justificatif de logement (CROUS, bail, attestation d\'hébergement)',
                 'Assurance voyage (minimum 30 000 €, durée du séjour)',
                 'Formulaire France-Visas (rempli en ligne avant le RDV VFS)',

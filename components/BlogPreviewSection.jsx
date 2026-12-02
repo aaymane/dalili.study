@@ -43,7 +43,7 @@ const ARTICLES = [
     category: 'Santé',
     accentRgb: '244,63,94',
     accent: '#F43F5E',
-    thumbnail: '/images/blog/carte-vitale-etudiant-etranger-guide.png',
+    thumbnail: '/images/blog/carte-vitale-etudiant-etranger-guide.webp',
     title: "Carte Vitale étudiant étranger : obtenir la sienne",
     excerpt: "Numéro provisoire, attestation de droits, numéro définitif, carte Vitale physique : quatre choses différentes, avec quatre délais différents. Ce qu'ameli.fr annonce réellement pour chacune.",
     readTime: '9 min',

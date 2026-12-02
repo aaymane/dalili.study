@@ -58,7 +58,7 @@ export const JOURNEY: JourneyStep[] = [
     title: 'Regarde les bourses possibles',
     window: '11 à 12 mois avant',
     oneLiner: 'Une bourse peut payer tes frais de scolarité, ton loyer ou ton billet. Les dossiers se préparent tôt.',
-    why: 'Les dates limites tombent souvent un an avant la rentrée. Après, c’est trop tard.',
+    why: 'Les dossiers de bourse ferment souvent plusieurs mois avant la rentrée. Après, c’est trop tard.',
     minutes: 15,
     brief: 'Avant tout, regarde si une bourse peut t’aider : les dossiers se ferment tôt. {minutes} min aujourd’hui suffisent pour noter les dates.',
     howTo: [
@@ -73,7 +73,7 @@ export const JOURNEY: JourneyStep[] = [
       SN: ['bourses-etudiants-senegalais-france-2026'],
       LB: ['bourses-etudiants-libanais-france-2026'],
     },
-    reviewed: false,
+    reviewed: true,
   },
   {
     id: 'tcf',
@@ -84,7 +84,7 @@ export const JOURNEY: JourneyStep[] = [
     title: 'Prouve ton niveau de français',
     window: '11 mois avant, avant ta candidature',
     oneLiner: "Le TCF est un test officiel de français. C'est ta preuve que tu peux suivre des cours en France.",
-    why: "Campus France et la plupart des formations te le demandent. Sans lui, ton dossier n'avance pas.",
+    why: "Campus France et la plupart des formations te le demandent, sauf dispense (le guide de ton pays les liste). Quand il est exigé, ton dossier n'avance pas sans lui.",
     minutes: 10,
     brief: 'Avant tout, il te faut un niveau de français officiel. On le fait ensemble : {minutes} min aujourd’hui pour trouver ta session.',
     howTo: [
@@ -102,7 +102,7 @@ export const JOURNEY: JourneyStep[] = [
       SN: ['tcf-senegal-dakar-guide-2026'],
     },
     figures: [{ kind: 'figure', id: 'tcfMaroc', label: 'Prix du TCF', countries: ['MA'] }],
-    reviewed: false,
+    reviewed: true,
   },
   {
     id: 'ecole',
@@ -133,7 +133,7 @@ export const JOURNEY: JourneyStep[] = [
       { kind: 'figure', id: 'fraisScolariteLicence', label: 'Frais de scolarité en licence (université publique)' },
       { kind: 'figure', id: 'fraisScolariteMaster', label: 'Frais de scolarité en master (université publique)' },
     ],
-    reviewed: false,
+    reviewed: true,
   },
   {
     id: 'documents',
@@ -155,7 +155,7 @@ export const JOURNEY: JourneyStep[] = [
     action: { label: 'Voir le guide des documents' },
     terms: ['Apostille'],
     guides: { default: ['apostille-legalisation-traduction-documents-etudiant-etranger'] },
-    reviewed: false,
+    reviewed: true,
   },
   {
     id: 'campus-france',
@@ -193,7 +193,7 @@ export const JOURNEY: JourneyStep[] = [
       { kind: 'figure', id: 'fraisCefLiban', label: 'Frais Campus France', countries: ['LB'] },
       { kind: 'pending', id: 'fraisCefAlgerie', label: 'Frais Campus France', countries: ['DZ'] },
     ],
-    reviewed: false,
+    reviewed: true,
   },
   {
     id: 'ressources',
@@ -204,7 +204,7 @@ export const JOURNEY: JourneyStep[] = [
     title: 'Prouve que tu peux vivre en France',
     window: '4 mois avant',
     oneLiner: 'Le consulat veut voir assez d’argent pour toute l’année : compte bloqué, garant ou bourse.',
-    why: 'C’est l’une des premières causes de refus de visa. Le montant a augmenté en août 2026.',
+    why: 'Des ressources insuffisantes sont un motif de refus de visa. Le montant exigé suit le SMIC : il a encore augmenté le 1er décembre 2026.',
     minutes: 15,
     brief: 'Le consulat veut voir que tu peux vivre en France. {minutes} min aujourd’hui pour choisir comment le prouver.',
     howTo: [
@@ -216,7 +216,7 @@ export const JOURNEY: JourneyStep[] = [
     terms: ['Compte bloqué'],
     guides: { default: ['compte-bloque-visa-etudiant-france-guide'] },
     figures: [{ kind: 'figure', id: 'compteBloqueMensuel', label: 'Ressources exigées par mois' }],
-    reviewed: false,
+    reviewed: true,
   },
   {
     id: 'visa',
@@ -502,7 +502,7 @@ export const JOURNEY: JourneyStep[] = [
     action: { label: 'Voir si je suis concerné' },
     terms: ['CAF', 'APL'],
     guides: { default: ['reforme-apl-etudiant-etranger-2026', 'caf-etudiant-etranger-delais-documents-erreurs'] },
-    reviewed: false,
+    reviewed: true,
   },
   {
     id: 'mutuelle',
@@ -545,7 +545,7 @@ export const JOURNEY: JourneyStep[] = [
     ],
     action: { label: 'Lire le guide médecin traitant' },
     guides: { default: ['medecin-traitant-france-etudiant-etranger'] },
-    reviewed: false,
+    reviewed: true,
   },
   {
     id: 'vitale',
@@ -592,16 +592,20 @@ export const JOURNEY: JourneyStep[] = [
       { kind: 'figure', id: 'heuresTravailEtudiant', label: 'Heures de travail autorisées', countries: ['MA', 'TN', 'SN', 'LB', 'CI', 'CM'] },
       { kind: 'figure', id: 'heuresTravailEtudiantAlgerien', label: 'Heures de travail autorisées', countries: ['DZ'] },
     ],
-    reviewed: false,
+    reviewed: true,
   },
   {
     id: 'renouvellement',
     phase: 'first_months',
-    offsetDays: 300,
+    // 250 et non 300 (01/12/2026) : la demande se fait au plus tôt 4 mois et au plus tard 2 mois avant la
+    // fin du visa (service-public F2231). À 300 jours après l'arrivée, les rappels (J-7, veille) tombaient
+    // après la date limite si le visa commence 2 semaines avant l'arrivée ; à 250, ils tombent début mai
+    // pour une arrivée le 1er septembre, dans la fenêtre légale.
+    offsetDays: 250,
     icon: 'passport',
     tags: ['TITRE DE SÉJOUR'],
     title: 'Renouvelle ton titre de séjour',
-    window: '2 à 4 mois avant la fin de ton visa',
+    window: 'Entre 4 et 2 mois avant la fin de ton visa',
     oneLiner: 'Ton visa étudiant dure un an. Pour rester, tu demandes un titre de séjour en ligne avant qu’il expire.',
     why: 'Une demande en retard peut te mettre en situation irrégulière, même si tu es inscrit·e.',
     minutes: 15,
@@ -615,7 +619,7 @@ export const JOURNEY: JourneyStep[] = [
     terms: ['Titre de séjour', 'ANEF'],
     guides: { default: ['titre-sejour-etudiant-france-renouvellement'] },
     figures: [{ kind: 'figure', id: 'compteBloqueMensuel', label: 'Ressources exigées par mois' }],
-    reviewed: false,
+    reviewed: true,
   },
 ];
 
