@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Globe, CheckCircle2, X } from 'lucide-react';
 import { track } from '@/lib/analytics';
+import { signupContext } from '@/lib/signup-context';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -25,7 +26,7 @@ export default function WaitlistCTA() {
       const res = await fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: t }),
+        body: JSON.stringify({ email: t, source: 'blog_cta', ...signupContext() }),
       });
       if (!res.ok) throw new Error();
       track('waitlist_signup', { source: 'blog_cta' });

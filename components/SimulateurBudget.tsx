@@ -20,6 +20,7 @@ import {
   mid,
 } from '@/lib/tools/budget';
 import { track, trackToolStart } from '@/lib/analytics';
+import { signupContext } from '@/lib/signup-context';
 
 const compteBloqueNow      = getTierAt(REGULATORY_FIGURES.compteBloqueMensuel);
 const compteBloqueAdjacent = describeAdjacentTier(REGULATORY_FIGURES.compteBloqueMensuel);
@@ -147,8 +148,8 @@ export default function SimulateurBudget() {
         housing, food, transport,
         tuitionMonthly, tuitionAnnual,
         total, cafMid, reste,
+        ...signupContext(),
       };
-      console.log('[Simulateur] Envoi payload:', JSON.stringify(payload));
 
       const response = await fetch('/api/simulateur', {
         method:  'POST',
@@ -157,7 +158,6 @@ export default function SimulateurBudget() {
       });
 
       const data = await response.json();
-      console.log('🔵 Réponse API simulateur:', JSON.stringify(data));
 
       if (response.ok && data.ok) {
         track('waitlist_signup', { source: 'budget' });

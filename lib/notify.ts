@@ -4,6 +4,7 @@
 
 import { createHash } from 'crypto';
 import { supabaseAdmin } from '@/lib/supabase-admin';
+import { logError } from '@/lib/log';
 
 export type NotifyEvent =
   | 'booking_created'
@@ -35,7 +36,7 @@ export async function once(subjectId: string, event: NotifyEvent): Promise<boole
   const { error } = await supabaseAdmin.from('notification_events').insert({ subject_id: subjectId, event });
   if (!error) return true;
   if (error.code === '23505') return false;
-  console.error('notification_events insert failed:', error);
+  logError('notification_events insert failed', error);
   return false;
 }
 
@@ -43,7 +44,7 @@ export async function once(subjectId: string, event: NotifyEvent): Promise<boole
 export async function pushTo(userId: string, message: PushMessage): Promise<number> {
   const { data: rows, error } = await supabaseAdmin.from('push_tokens').select('token').eq('user_id', userId);
   if (error) {
-    console.error('push_tokens read failed:', error);
+    logError('push_tokens read failed', error);
     return 0;
   }
   const tokens = (rows ?? []).map(r => r.token as string);
@@ -62,7 +63,7 @@ export async function pushTo(userId: string, message: PushMessage): Promise<numb
       }))
     ),
   }).catch(err => {
-    console.error('Expo push failed:', err);
+    logError('Expo push failed', err);
     return null;
   });
   if (!res?.ok) return 0;

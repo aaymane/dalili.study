@@ -6,6 +6,7 @@
 
 import { notifyCallStarted } from '@/lib/notify';
 import { supabaseAdmin } from '@/lib/supabase-admin';
+import { logError } from '@/lib/log';
 
 const DAILY_API = 'https://api.daily.co/v1';
 /**
@@ -49,7 +50,7 @@ async function roomFor(bookingId: string, exp: number): Promise<string | null> {
     }),
   });
   if (!created.ok) {
-    console.error('Daily room creation failed:', created.status, await created.text().catch(() => ''));
+    logError('Daily room creation failed', await created.text().catch(() => ''), { status: created.status });
     return null;
   }
   return ((await created.json()) as { url: string }).url;
@@ -101,7 +102,7 @@ export async function callAccess(bookingId: string, userId: string): Promise<Cal
       .eq('id', b.id)
       .is('call_started_at', null)
       .select('id');
-    if (opened?.length) await notifyCallStarted(b.id).catch(err => console.error('call_started push failed:', err));
+    if (opened?.length) await notifyCallStarted(b.id).catch(err => logError('call_started push failed', err));
   }
 
   const exp = Math.floor((start + CLOSES_AFTER_MS) / 1000);
@@ -127,7 +128,7 @@ export async function callAccess(bookingId: string, userId: string): Promise<Cal
     }),
   });
   if (!res.ok) {
-    console.error('Daily token failed:', res.status, await res.text().catch(() => ''));
+    logError('Daily token failed', await res.text().catch(() => ''), { status: res.status });
     return { ok: false, status: 502, error: 'Le service vidéo ne répond pas. Réessaie dans un instant.' };
   }
   const { token } = (await res.json()) as { token: string };
@@ -155,13 +156,13 @@ export async function endCall(bookingId: string, userId: string): Promise<{ ok: 
     if (b.status !== 'confirmed') return { ok: false, status: 409, error: 'Ce rendez-vous n’est pas (ou plus) confirmé.' };
     const { error } = await supabaseAdmin.from('bookings').update({ status: 'done' }).eq('id', b.id).eq('status', 'confirmed');
     if (error) {
-      console.error('endCall update failed:', error);
+      logError('endCall update failed', error);
       return { ok: false, status: 500, error: 'L’appel n’a pas pu être terminé. Réessaie.' };
     }
   }
   if (process.env.DAILY_API_KEY) {
     const res = await daily(`/rooms/dalili-${b.id}`, { method: 'DELETE' }).catch(() => null);
-    if (res && !res.ok && res.status !== 404) console.error('Daily room delete failed:', res.status);
+    if (res && !res.ok && res.status !== 404) logError('Daily room delete failed', undefined, { status: res.status });
   }
   return { ok: true };
 }

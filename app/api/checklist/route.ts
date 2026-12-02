@@ -1,6 +1,7 @@
 import { renderToBuffer } from '@react-pdf/renderer';
 import { ChecklistPDF } from '@/lib/ChecklistPDF';
 import React from 'react';
+import { logError } from '@/lib/log';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -19,7 +20,7 @@ export async function GET() {
       },
     });
   } catch (err) {
-    console.error('PDF generation failed:', err);
+    logError('PDF generation failed', err);
     return new Response('PDF generation failed', { status: 500 });
   }
 }

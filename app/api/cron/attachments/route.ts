@@ -4,6 +4,7 @@
 import { timingSafeEqual } from 'crypto';
 import { NextResponse } from 'next/server';
 import { purgeExpiredAttachments } from '@/lib/attachments';
+import { logError } from '@/lib/log';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -22,7 +23,7 @@ export async function GET(request: Request): Promise<Response> {
   try {
     return NextResponse.json({ removed: await purgeExpiredAttachments() });
   } catch (error) {
-    console.error('attachments purge failed:', error);
+    logError('attachments purge failed', error);
     return NextResponse.json({ error: 'Purge failed' }, { status: 500 });
   }
 }

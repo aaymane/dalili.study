@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { track } from '@/lib/analytics';
+import { signupContext } from '@/lib/signup-context';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -17,7 +18,7 @@ export default function AboutJoinForm() {
       const res = await fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, source: 'about', ...signupContext() }),
       });
       if (res.ok) track('waitlist_signup', { source: 'about' });
       setStatus(res.ok ? 'success' : 'error');

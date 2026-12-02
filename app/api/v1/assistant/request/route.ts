@@ -8,6 +8,7 @@
 
 import { json, preflight } from '@/lib/assistant/app-auth';
 import { supabaseAdmin } from '@/lib/supabase-admin';
+import { logError } from '@/lib/log';
 
 export const runtime = 'nodejs';
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -28,7 +29,7 @@ export async function POST(request: Request): Promise<Response> {
     .eq('fallback_triggered', true)
     .gte('created_at', new Date(Date.now() - 86_400_000).toISOString());
   if (error) {
-    console.error('assistant request flag failed:', error);
+    logError('assistant request flag failed', error);
     return json({ error: 'Erreur serveur, réessaie dans un instant.' }, 500);
   }
   return json({ ok: true });

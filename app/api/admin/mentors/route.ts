@@ -12,6 +12,7 @@ import { isAdmin, unauthorized } from '@/lib/admin-auth';
 import { purgeMentorDocuments, signedMentorDocuments } from '@/lib/mentor-documents';
 import { notifyMentorValidated } from '@/lib/notify';
 import { supabaseAdmin } from '@/lib/supabase-admin';
+import { logError } from '@/lib/log';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -93,7 +94,7 @@ export async function PATCH(request: Request) {
     const userId = updated?.[0]?.user_id;
     if (userId) {
       const purge = await purgeMentorDocuments(userId);
-      if (purge) console.error('mentor documents not deleted after validation:', purge.error);
+      if (purge) logError('mentor documents not deleted after validation', purge.error);
     }
     // The database webhook notifies the mentor; this is the fallback (sent once either way).
     await notifyMentorValidated(id);
@@ -121,9 +122,9 @@ export async function DELETE(request: Request) {
       .from('mentor_trust')
       .update({ rejected_at: new Date().toISOString(), rejected_reason: reason })
       .eq('user_id', userId);
-    if (trustError) console.error('mentor refusal reason not saved:', trustError);
+    if (trustError) logError('mentor refusal reason not saved', trustError);
     const purge = await purgeMentorDocuments(userId);
-    if (purge) console.error('mentor documents not deleted after refusal:', purge.error);
+    if (purge) logError('mentor documents not deleted after refusal', purge.error);
   }
   return NextResponse.json({ ok: true });
 }

@@ -4,6 +4,7 @@
 import { json, preflight, requireUser } from '@/lib/assistant/app-auth';
 import { redactPersonalData } from '@/lib/assistant/redact';
 import { supabaseAdmin } from '@/lib/supabase-admin';
+import { logError } from '@/lib/log';
 
 export const runtime = 'nodejs';
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -25,7 +26,7 @@ export async function POST(request: Request): Promise<Response> {
 
   const { error } = await supabaseAdmin.from('assistant_feedback').insert({ query_id: queryId, reason, comment: comment || null, channel: 'app' });
   if (error) {
-    console.error('assistant_feedback insert failed:', error);
+    logError('assistant_feedback insert failed', error);
     return json({ error: 'Erreur serveur, réessaie dans un instant.' }, 500);
   }
   return json({ ok: true });

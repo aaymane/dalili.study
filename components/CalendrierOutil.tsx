@@ -9,6 +9,7 @@ import {
   type Urgence,
 } from '@/lib/calendrier-data';
 import { track, trackToolStart } from '@/lib/analytics';
+import { signupContext } from '@/lib/signup-context';
 
 // ── Professional SVG icons ────────────────────────────────────────────────
 
@@ -215,15 +216,13 @@ export default function CalendrierOutil() {
     if (!email.includes('@') || sending) return;
     setSending(true);
     try {
-      const payload = { email, pays, rentree };
-      console.log('[Calendrier] Envoi payload:', JSON.stringify(payload));
+      const payload = { email, pays, rentree, ...signupContext() };
       const response = await fetch('/api/calendrier', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
         body:    JSON.stringify(payload),
       });
       const data = await response.json();
-      console.log('🔵 Réponse API calendrier:', JSON.stringify(data));
       if (response.ok && data.ok) {
         track('waitlist_signup', { source: 'calendrier' });
         setSent(true);
