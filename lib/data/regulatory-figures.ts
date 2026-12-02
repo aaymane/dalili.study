@@ -198,6 +198,32 @@ export const REGULATORY_FIGURES = {
       },
     ],
   },
+  tcfTunisie: {
+    id: 'tcf-tunisie',
+    label: "Prix du TCF tout public (épreuves obligatoires) — Institut français de Tunisie (tous pôles)",
+    tiers: [
+      {
+        value: 335,
+        unit: 'TND',
+        validFrom: '2026-12-02',
+        source: 'https://www.institutfrancais-tunisie.com/examens/tcf-tp-so-tcf-irn/',
+        sourceLabel: 'Institut français de Tunisie — page TCF tout public (« 335 DT », épreuves obligatoires), relevé le 02/12/2026',
+      },
+    ],
+  },
+  tcfTunisieExpressionEcrite: {
+    id: 'tcf-tunisie-expression-ecrite',
+    label: "Prix du TCF tout public + épreuve d'expression écrite (exigée pour la DAP par Campus France Tunisie) — Institut français de Tunisie",
+    tiers: [
+      {
+        value: 555,
+        unit: 'TND',
+        validFrom: '2026-12-02',
+        source: 'https://www.institutfrancais-tunisie.com/examens/tcf-tp-so-tcf-irn/',
+        sourceLabel: 'Institut français de Tunisie — page TCF tout public (« 555 DT », épreuves obligatoires + expression écrite), relevé le 02/12/2026',
+      },
+    ],
+  },
   fraisCefTunisie: {
     id: 'frais-cef-tunisie',
     label: 'Frais de dossier de la procédure Campus France (Études en France) en Tunisie',
@@ -420,6 +446,12 @@ export interface PendingFigure {
 // Vide au 01/12/2026 : les trois chiffres en attente (TCF Maroc, frais Campus France Maroc et Tunisie)
 // ont été confirmés sur les sources officielles et déplacés dans REGULATORY_FIGURES.
 export const PENDING_FIGURES: Record<string, PendingFigure> = {
+  fraisCefSenegal: {
+    id: 'frais-cef-senegal',
+    label: 'Frais de dossier de la procédure Campus France (Études en France) au Sénégal',
+    candidates: [{ value: 85000, unit: 'XOF', seenIn: 'senegal.campusfrance.org, FAQ mise à jour le 30/09/2025, relevée le 02/12/2026 (« 85 000 Fcfa », non rattaché explicitement à la campagne 2027)' }],
+    checkAt: 'https://www.senegal.campusfrance.org/les-questions-frequemment-posees',
+  },
   fraisCefAlgerie: {
     id: 'frais-cef-algerie',
     label: 'Frais de dossier de la procédure Campus France (Études en France) en Algérie',
