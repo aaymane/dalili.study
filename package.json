@@ -11,7 +11,7 @@
     "contract:check": "node scripts/check-content-contract.mjs",
     "embeddings:backup": "node --env-file=.env.local scripts/embeddings-backup.mjs",
     "seo:check": "node scripts/seo-check.mjs",
-    "test": "node --test scripts/*.test.mjs",
+    "test": "node --test --experimental-strip-types scripts/*.test.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

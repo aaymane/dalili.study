@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
-import { supabaseAdmin } from '@/lib/supabase-admin';
+import { recordWaitlistSignup } from '@/lib/waitlist';
+import { logError } from '@/lib/log';
 import { genererCalendrier, PAYS_INFO, RENTREES } from '@/lib/calendrier-data';
 import { generateCalendrierPDF } from '@/lib/calendrier-pdf';
 import { renderCalendrierEmail } from '@/emails/CalendrierEmail';
@@ -11,18 +12,13 @@ const ADMIN    = 'boyayman388@gmail.com';
 
 export async function POST(request: NextRequest) {
   try {
-    console.log('🚀 ROUTE CALENDRIER APPELÉE');
     const body    = await request.json();
-    console.log('📦 Body complet:', JSON.stringify(body));
 
     const email   = String(body.email   ?? '').trim().toLowerCase();
     const pays    = String(body.pays    ?? '').trim();
     const rentree = String(body.rentree ?? '').trim();
-    console.log('📧 Email extrait:', email || '⚠️ UNDEFINED/VIDE');
-    console.log('🌍 Pays:', pays, '| Rentrée:', rentree);
 
     if (!email || !EMAIL_RE.test(email)) {
-      console.log('❌ Email invalide — rejet');
       return NextResponse.json({ ok: false, error: 'Email invalide.' }, { status: 400 });
     }
 
@@ -34,25 +30,13 @@ export async function POST(request: NextRequest) {
 
     const etapes = genererCalendrier(pays, rentree);
 
-    // ── Save to Supabase ──────────────────────────────────────────────
-    const { error: dbError } = await supabaseAdmin
-      .from('waitlist')
-      .upsert(
-        {
-          email,
-          source: 'calendrier',
-          simulateur_data: { pays: paysInfo.label, rentree: rentreeInfo.label },
-        },
-        { onConflict: 'email', ignoreDuplicates: false }
-      );
-
-    if (dbError) console.error('[calendrier] Supabase error:', dbError.message);
+    // ── Liste d'attente (origine conservée, DATA-003) ──
+    await recordWaitlistSignup(email, { source: 'calendrier', page: body.page, landing: body.landing, toolData: { pays: paysInfo.label, rentree: rentreeInfo.label } });
 
     // ── Send emails ───────────────────────────────────────────────────
     const apiKey = process.env.RESEND_API_KEY;
-    console.log('🔑 RESEND_API_KEY présente:', apiKey ? `oui (${apiKey.slice(0,8)}...)` : '❌ NON — manquante');
     if (!apiKey) {
-      console.error('❌ RESEND_API_KEY non définie — email non envoyé');
+      logError('calendrier', 'RESEND_API_KEY missing');
       return NextResponse.json({ ok: false, error: 'RESEND_API_KEY non configurée.' }, { status: 500 });
     }
 
@@ -62,23 +46,20 @@ export async function POST(request: NextRequest) {
     // ── ÉTAPE 1 : Génération PDF ─────────────────────────────────────────
     let pdfBuffer: Buffer;
     try {
-      console.log('🔄 Génération PDF calendrier...');
       pdfBuffer = await generateCalendrierPDF(
         paysInfo.label,
         paysInfo.emoji,
         rentreeInfo.label,
         etapes,
       );
-      console.log('✅ PDF généré:', pdfBuffer.length, 'bytes');
     } catch (pdfErr: unknown) {
       const msg = pdfErr instanceof Error ? pdfErr.message : JSON.stringify(pdfErr);
-      console.error('❌ Erreur PDF:', msg);
+      logError('calendrier pdf failed', msg);
       return NextResponse.json({ ok: false, error: `Erreur génération PDF: ${msg}` }, { status: 500 });
     }
 
     // ── ÉTAPE 2 : Envoi emails via Resend ────────────────────────────────
     try {
-      console.log('📤 Envoi Resend vers:', email);
 
       const [adminResult, userResult] = await Promise.all([
 
@@ -131,20 +112,19 @@ export async function POST(request: NextRequest) {
         }),
 
       ]);
+      for (const [recipient, result] of [['admin', adminResult], ['user', userResult]] as const) {
+        if (result.error) logError('calendrier email failed', result.error, { recipient });
+      }
 
-      console.log('✅ Resend admin result:', JSON.stringify(adminResult));
-      console.log('✅ Resend user result:', JSON.stringify(userResult));
-      console.log('✅ Calendrier envoyé à:', email, paysInfo.label, rentreeInfo.label);
     } catch (resendErr: unknown) {
       const msg = resendErr instanceof Error ? resendErr.message : JSON.stringify(resendErr);
-      console.error('❌ Erreur Resend:', msg);
+      logError('calendrier email failed', msg);
       return NextResponse.json({ ok: false, error: `Erreur envoi email: ${msg}` }, { status: 500 });
     }
 
-    console.log('🏁 Route calendrier terminée — ok:true');
     return NextResponse.json({ ok: true, success: true });
   } catch (err) {
-    console.error('[calendrier]', err);
+    logError('calendrier', err);
     return NextResponse.json({ ok: false, error: 'Erreur serveur.' }, { status: 500 });
   }
 }

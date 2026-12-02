@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { track } from '@/lib/analytics';
+import { signupContext } from '@/lib/signup-context';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -87,7 +88,7 @@ export default function EmailCapture() {
       const res = await fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: t }),
+        body: JSON.stringify({ email: t, source: 'home', ...signupContext() }),
       });
       if (!res.ok) throw new Error();
       track('waitlist_signup', { source: 'home' });

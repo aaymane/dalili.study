@@ -6,6 +6,7 @@ import { CITIES } from '@/lib/cities';
 import { getScores, recommander, totalScore } from '@/lib/comparer-scores';
 import type { CityScores } from '@/lib/comparer-scores';
 import { track, trackToolStart } from '@/lib/analytics';
+import { signupContext } from '@/lib/signup-context';
 
 // ── Config ───────────────────────────────────────────────────────────────
 
@@ -171,15 +172,13 @@ export default function ComparateurVilles({ initialSlugs = [] }: { initialSlugs?
     if (!email.includes('@') || sending) return;
     setSending(true);
     try {
-      const payload = { email, villes: selected };
-      console.log('[Comparer] Envoi payload:', JSON.stringify(payload));
+      const payload = { email, villes: selected, ...signupContext() };
       const response = await fetch('/api/comparer', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
         body:    JSON.stringify(payload),
       });
       const data = await response.json();
-      console.log('🔵 Réponse API comparer:', JSON.stringify(data));
       if (response.ok && data.ok) {
         track('waitlist_signup', { source: 'comparateur' });
         setSent(true);

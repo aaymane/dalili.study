@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
-import { supabaseAdmin } from '@/lib/supabase-admin';
+import { recordWaitlistSignup } from '@/lib/waitlist';
+import { logError } from '@/lib/log';
 import { CITIES } from '@/lib/cities';
 import { getScores, recommander } from '@/lib/comparer-scores';
 import { generateComparateurPDF } from '@/lib/comparer-pdf';
@@ -43,20 +44,15 @@ function buildRecommandation(slugs: string[], recoSlug: string): string {
 
 export async function POST(request: NextRequest) {
   try {
-    console.log('🚀 ROUTE COMPARER APPELÉE');
     const body   = await request.json();
-    console.log('📦 Body complet:', JSON.stringify(body));
 
     const email  = String(body.email  ?? '').trim().toLowerCase();
     const villesParam: string[] = Array.isArray(body.villes)
       ? body.villes.map((v: unknown) => String(v).trim())
       : [];
 
-    console.log('📧 Email extrait:', email || '⚠️ UNDEFINED/VIDE');
-    console.log('🏙️ Villes:', villesParam);
 
     if (!email || !EMAIL_RE.test(email)) {
-      console.log('❌ Email invalide — rejet');
       return NextResponse.json({ ok: false, error: 'Email invalide.' }, { status: 400 });
     }
 
@@ -73,25 +69,13 @@ export async function POST(request: NextRequest) {
     const recoCity      = CITIES[recoSlug];
     const recommandation = buildRecommandation(slugs, recoSlug);
 
-    // ── Save to Supabase ─────────────────────────────────────────────────
-    const { error: dbError } = await supabaseAdmin
-      .from('waitlist')
-      .upsert(
-        {
-          email,
-          source: 'comparateur',
-          simulateur_data: { villes: slugs.map(s => CITIES[s]?.name) },
-        },
-        { onConflict: 'email', ignoreDuplicates: false }
-      );
-
-    if (dbError) console.error('[comparer] Supabase error:', dbError.message);
+    // ── Liste d'attente (origine conservée, DATA-003) ──
+    await recordWaitlistSignup(email, { source: 'comparateur', page: body.page, landing: body.landing, toolData: { villes: slugs.map(s => CITIES[s]?.name) } });
 
     // ── Send emails ──────────────────────────────────────────────────────
     const apiKey = process.env.RESEND_API_KEY;
-    console.log('🔑 RESEND_API_KEY présente:', apiKey ? `oui (${apiKey.slice(0,8)}...)` : '❌ NON — manquante');
     if (!apiKey) {
-      console.error('❌ RESEND_API_KEY non définie — email non envoyé');
+      logError('comparer', 'RESEND_API_KEY missing');
       return NextResponse.json({ ok: false, error: 'RESEND_API_KEY non configurée.' }, { status: 500 });
     }
 
@@ -120,7 +104,6 @@ export async function POST(request: NextRequest) {
     // ── ÉTAPE 1 : Génération PDF ─────────────────────────────────────────
     let pdfBuffer: Buffer;
     try {
-      console.log('🔄 Génération PDF comparateur...');
       const villesPDFData = slugs.map((slug, idx) => ({
         city:     CITIES[slug]!,
         scores:   getScores(slug),
@@ -128,16 +111,14 @@ export async function POST(request: NextRequest) {
         recoBest: slug === recoSlug,
       }));
       pdfBuffer = await generateComparateurPDF(villesPDFData, recommandation);
-      console.log('✅ PDF généré:', pdfBuffer.length, 'bytes');
     } catch (pdfErr: unknown) {
       const msg = pdfErr instanceof Error ? pdfErr.message : JSON.stringify(pdfErr);
-      console.error('❌ Erreur PDF:', msg);
+      logError('comparer pdf failed', msg);
       return NextResponse.json({ ok: false, error: `Erreur génération PDF: ${msg}` }, { status: 500 });
     }
 
     // ── ÉTAPE 2 : Envoi emails via Resend ────────────────────────────────
     try {
-      console.log('📤 Envoi Resend vers:', email, '| Villes:', titreVilles);
 
       const [adminResult, userResult] = await Promise.all([
 
@@ -189,20 +170,19 @@ export async function POST(request: NextRequest) {
         }),
 
       ]);
+      for (const [recipient, result] of [['admin', adminResult], ['user', userResult]] as const) {
+        if (result.error) logError('comparer email failed', result.error, { recipient });
+      }
 
-      console.log('✅ Resend result admin:', JSON.stringify(adminResult));
-      console.log('✅ Resend result user:', JSON.stringify(userResult));
-      console.log('✅ Emails envoyés à:', email, '|', titreVilles);
     } catch (resendErr: unknown) {
       const msg = resendErr instanceof Error ? resendErr.message : JSON.stringify(resendErr);
-      console.error('❌ Erreur Resend:', msg);
+      logError('comparer email failed', msg);
       return NextResponse.json({ ok: false, error: `Erreur envoi email: ${msg}` }, { status: 500 });
     }
 
-    console.log('🏁 Comparer terminé — ok:true');
     return NextResponse.json({ ok: true, success: true });
   } catch (err) {
-    console.error('[comparer]', err);
+    logError('comparer', err);
     return NextResponse.json({ ok: false, error: 'Erreur serveur.' }, { status: 500 });
   }
 }

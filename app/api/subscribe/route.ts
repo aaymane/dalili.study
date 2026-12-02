@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
-import { supabaseAdmin } from "@/lib/supabase-admin";
+import { recordWaitlistSignup, toWaitlistSource } from "@/lib/waitlist";
+import { logError } from "@/lib/log";
 import { renderWaitlistEmail } from "@/emails/WaitlistEmail";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -11,24 +12,19 @@ export async function POST(request: NextRequest) {
   try {
     const body   = await request.json();
     const email  = String(body.email  ?? "").trim().toLowerCase();
-    const source = String(body.source ?? "web").trim();
+    const source = toWaitlistSource(body.source);
 
     if (!email || !EMAIL_RE.test(email)) {
       return NextResponse.json({ ok: false, error: "Email invalide." }, { status: 400 });
     }
 
     // ── Save to Supabase ─────────────────────────────────────────────────────
-    const { error: dbError } = await supabaseAdmin
-      .from("waitlist")
-      .upsert({ email, source }, { onConflict: "email", ignoreDuplicates: true });
-
-    if (dbError) {
-      console.error("[subscribe] Supabase error:", dbError.message);
-    }
+    // Origine conservée pour un inscrit existant (DATA-003)
+    await recordWaitlistSignup(email, { source, page: body.page, landing: body.landing });
 
     const apiKey = process.env.RESEND_API_KEY;
     if (!apiKey) {
-      console.error("[subscribe] RESEND_API_KEY is not set");
+      logError("subscribe", "RESEND_API_KEY missing");
       return NextResponse.json({ ok: false, error: "Erreur serveur." }, { status: 500 });
     }
 
@@ -36,7 +32,7 @@ export async function POST(request: NextRequest) {
     const timestamp = new Date().toLocaleString("fr-FR", { timeZone: "Europe/Paris" });
 
     try {
-      await Promise.all([
+      const [adminResult, userResult] = await Promise.all([
 
         // ── Admin notification ────────────────────────────────────────────────
         resend.emails.send({
@@ -83,16 +79,18 @@ export async function POST(request: NextRequest) {
         }),
 
       ]);
+      for (const [recipient, result] of [['admin', adminResult], ['user', userResult]] as const) {
+        if (result.error) logError('subscribe email failed', result.error, { recipient });
+      }
 
-      console.log("[subscribe] Emails sent to admin and:", email);
     } catch (resendErr) {
-      console.error("[subscribe] Resend error:", JSON.stringify(resendErr, null, 2));
+      logError("subscribe email failed", resendErr);
       return NextResponse.json({ ok: false, error: "Erreur envoi email." }, { status: 500 });
     }
 
     return NextResponse.json({ ok: true });
   } catch (err) {
-    console.error("[subscribe]", err);
+    logError("subscribe", err);
     return NextResponse.json({ ok: false, error: "Erreur serveur." }, { status: 500 });
   }
 }

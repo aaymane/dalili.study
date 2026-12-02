@@ -433,3 +433,35 @@ Conversions : `waitlist_signup` par page suivi depuis le 30/11/2026 (base 0) ; l
   - Non rétabli : l'ancien exemple « master de droit » (affirmations invérifiables sur Paris 1) ; le droit apparaît dans l'exemple de réorientation.
 - **Tests** : lint, tests 21/21, build 242 pages ; build servi en local : les 2 pages en 200, données structurées FAQ 16 questions (TCF) et 7 (lettre), `check-claims` 5/21 (TCF, prix du tableau sourcé juste en dessous) et 0/1 (lettre).
 - **À faire après fusion** : synchroniser la base de l'assistant (fondateur) ; nouvelle demande d'indexation inutile (la file prioritaire est déjà prise, Google explorera la version à jour).
+
+## 2026-12-02 — Sprint 8, chantier 1 : confidentialité, attribution, adresses du Maroc (branche `seo/sprint-8-donnees`)
+- **Contrôle de production après la PR #19** (`d61414d`) : CI au vert, déploiement Vercel Production, sections rétablies en ligne. Assistant public de production (`/api/assistant`, 7 questions, journalisées dans `assistant_queries`, canal `site`) : réponses justes et sourcées sur le prix du TCF Tunisie et la formule de L1, le TCF pour un master, la pièce d'identité, l'inscription en ligne, la lettre en anglais, l'adresse corrigée de Casablanca, le contact du Sénégal. Nuance : « inscription en ligne » au lieu de « réservation en ligne ».
+- **DATA-002 — constat** : `compiler.removeConsole: true` retirait déjà tous les `console.*` du code compilé. Les emails écrits par les routes calendrier, simulateur et comparateur n'atteignaient donc pas les journaux de production, **mais aucune erreur non plus** : un échec d'écriture en base, de PDF ou d'envoi Resend était invisible.
+- **DATA-002 — correctif** :
+  - nouveau `lib/log.ts` (`logError`) : nom, code, statut et message tronqué, emails masqués ; jamais l'objet d'erreur complet (un `details` Postgres peut contenir la ligne refusée) ;
+  - tous les `console.error` serveur passent par `logError` (routes d'outils, `subscribe`, `partenaires`, `checklist`, `cron`, `admin/mentors`, `api/v1/*`, `lib/call.ts`, `lib/notify.ts`, `lib/assistant/answer.ts`) ;
+  - logs de débogage supprimés : corps complet, email, préfixe de la clé Resend (y compris `/api/test-email`), charge utile des formulaires côté navigateur ;
+  - `removeConsole: { exclude: ['error'] }` : seules les erreurs, sans donnée personnelle, apparaissent dans les journaux Vercel ;
+  - les erreurs d'envoi Resend (renvoyées dans le résultat, sans exception) sont maintenant détectées.
+- **DATA-003 — constats** :
+  - chaque outil écrasait `source` et `simulateur_data` du précédent ;
+  - les formulaires de l'accueil, de l'appel à l'action des articles et de la page À propos **n'envoyaient pas de `source`**, donc toutes ces inscriptions étaient enregistrées « web » ;
+  - `source` était un texte libre non filtré.
+- **DATA-003 — correctif, sans migration** :
+  - nouveau `lib/waitlist.ts` (`recordWaitlistSignup`), qui remplace 4 écritures dupliquées. `source` garde la première origine ; `simulateur_data` reste cohérent avec elle, et l'admin l'affiche selon `source`. `metadata` cumule les origines, le dernier résultat de chaque outil, le nombre d'inscriptions, la page du formulaire et la page d'entrée de la visite (chemins internes uniquement, revalidés côté serveur) ;
+  - `source` filtrée par liste blanche ;
+  - les 3 formulaires envoient leur source.
+  - Fonctions pures dans `lib/waitlist-metadata.ts`, testées. Solution durable recommandée par l'audit de l'app : table `tool_results` (migration à autoriser).
+  - Les origines déjà écrasées ne sont pas récupérables.
+- **GA4 (sans navigateur)** :
+  - balise `G-95T08PB2MV` présente en production ;
+  - événements de l'assistant reçus jusqu'au 30/11 (`assistant_open` 18, `assistant_question` 11, `assistant_fallback` 1) ;
+  - colonne « Événements clés » à 0 : `waitlist_signup` n'est pas marqué comme événement clé (modification de la propriété, à valider) ;
+  - `cta_click` défini dans `lib/analytics.ts` mais émis nulle part.
+  - Vérification des événements depuis le 30/11 dans l'interface GA4 : en attente (extension Chrome déconnectée).
+- **CNT-013** : pages « Contact & accès » de if-maroc.org relevées le 02/12/2026.
+  - Erreurs sur les deux pages TCF Maroc : adresses de Casablanca, Fès et Tanger fausses ; les 2 téléphones donnés étaient faux (Casablanca, Rabat) ; liens vers `institutfrancais-maroc.com`, domaine qui ne répond plus ; Alliance française de Casablanca (site qui ne répond plus) retirée.
+  - Remplacés par un tableau vérifié des 5 Instituts et par l'inscription « exclusivement en ligne ».
+  - Pages : `tcf-maroc-2026-guide-complet`, `calendrier-tcf-maroc-2026-dates-sessions`.
+  - **Groupe témoin du 06/01/2027** : `calendrier-tcf-maroc-2026-dates-sessions` en sort (corrigée le 02/12) ; restent `tcf-senegal-dakar-guide-2026`, `visa-etudiant-france-maroc-2026` et `delf-dalf-vs-tcf-etudiant-etranger-france`.
+- **Non testé en local** : l'écriture réelle dans `waitlist` (la base locale est celle de production). À valider après déploiement par une inscription de test du fondateur, avec son propre email, puis lecture de la ligne.

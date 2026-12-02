@@ -9,6 +9,7 @@ import { Resend } from 'resend';
 import { getClientIp } from '@/lib/assistant/rate-limit';
 import { PARTNER_KIND_LABEL, PARTNER_LIMITS as L, isPartnerKind } from '@/lib/partner-leads';
 import { supabaseAdmin } from '@/lib/supabase-admin';
+import { logError } from '@/lib/log';
 
 export const runtime = 'nodejs';
 
@@ -60,7 +61,7 @@ export async function POST(request: NextRequest) {
 
   const { error } = await supabaseAdmin.from('partner_leads').insert({ ...lead, ip_hash: ipHash });
   if (error) {
-    console.error('[partenaires] insert failed:', error.message);
+    logError('partenaires insert failed', error);
     return NextResponse.json({ ok: false, error: 'Envoi impossible pour le moment. Réessayez, ou écrivez à bonjour@dalili.study.' }, { status: 500 });
   }
 
@@ -92,7 +93,7 @@ export async function POST(request: NextRequest) {
           <p style="margin:18px 0 0;font-size:14px;line-height:1.6;color:rgba(255,255,255,0.85);white-space:pre-wrap">${esc(lead.message)}</p>
           <p style="margin:20px 0 0;font-size:12px;color:rgba(255,255,255,0.5)">Répondre à cet email écrit directement au contact. Suivi : admin › Partenaires.</p></div></div>`,
       })
-      .catch(err => console.error('[partenaires] email failed:', err));
+      .catch(err => logError('partenaires email failed', err));
   }
 
   return NextResponse.json({ ok: true });

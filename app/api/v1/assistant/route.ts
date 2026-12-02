@@ -8,6 +8,7 @@ import { isCountryCode } from '@/lib/assistant/retrieval-hints';
 import { json, preflight, requireUser, withCors } from '@/lib/assistant/app-auth';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import type { CountryCode } from '@/lib/content/guides';
+import { logError } from '@/lib/log';
 
 export const runtime = 'nodejs';
 
@@ -42,7 +43,7 @@ export async function POST(request: Request): Promise<Response> {
 
   const { data, error } = await supabaseAdmin.rpc('assistant_consume', { p_user: auth.userId, p_limit: DAILY_LIMIT });
   if (error) {
-    console.error('assistant_consume failed:', error);
+    logError('assistant_consume failed', error);
     return json({ error: 'Dalili IA arrive très bientôt dans l’app.' }, 503);
   }
   const quota = (Array.isArray(data) ? data[0] : data) as { allowed: boolean; used: number } | null;
@@ -64,7 +65,7 @@ export async function POST(request: Request): Promise<Response> {
         p_output: u.outputTokens,
         p_cost: u.costUsd ?? 0,
       });
-      if (usageError) console.error('assistant_record_usage failed:', usageError);
+      if (usageError) logError('assistant_record_usage failed', usageError);
     },
   });
   res.headers.set('X-Quota-Remaining', String(Math.max(0, DAILY_LIMIT - quota.used)));

@@ -11,6 +11,7 @@ import { purgeUserFiles } from '@/lib/attachments';
 import { purgeMentorDocuments } from '@/lib/mentor-documents';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { purgeVault } from '@/lib/vault';
+import { logError } from '@/lib/log';
 
 export const runtime = 'nodejs';
 
@@ -22,7 +23,7 @@ export async function DELETE(request: Request): Promise<Response> {
   const auth = await requireUser(request);
   if ('error' in auth) return auth.error;
   const fail = (step: string, error: unknown) => {
-    console.error(`account deletion failed (${step}):`, error);
+    logError('account deletion failed', error, { step });
     return json({ error: 'Suppression impossible pour le moment. Réessaie dans quelques minutes.' }, 503);
   };
 

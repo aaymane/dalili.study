@@ -38,7 +38,9 @@ const nextConfig = {
   },
 
   compiler: {
-    removeConsole: true,
+    // console.error est conservé pour voir les erreurs serveur dans les journaux Vercel ; côté serveur,
+    // il ne passe que par lib/log.ts, qui n'écrit aucune donnée personnelle (DATA-002, 02/12/2026).
+    removeConsole: { exclude: ['error'] },
   },
 
   images: {

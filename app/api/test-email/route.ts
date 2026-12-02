@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { logError } from '@/lib/log';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,10 +20,6 @@ export async function GET(request: NextRequest) {
 
   const apiKey = process.env.RESEND_API_KEY;
 
-  console.log('=== TEST EMAIL ROUTE ===');
-  console.log('API Key présente:', !!apiKey);
-  console.log('API Key prefix:', apiKey?.slice(0, 12) + '...');
-  console.log('NODE_ENV:', process.env.NODE_ENV);
 
   if (!apiKey) {
     return NextResponse.json({
@@ -42,9 +39,8 @@ export async function GET(request: NextRequest) {
       name: d.name,
       status: d.status,
     }));
-    console.log('Domains:', JSON.stringify(domainStatus));
   } catch (e: unknown) {
-    console.log('Domain check error:', e);
+    logError('test-email domain check failed', e);
   }
 
   // Test 2 — envoyer un email minimal (sans fond noir, sans emoji)
@@ -86,7 +82,6 @@ export async function GET(request: NextRequest) {
       text: `Dalili — Test de livraison\nHorodatage: ${ts}\nEnvironnement: ${process.env.NODE_ENV}`,
     });
 
-    console.log('=== RESEND RESULT ===', JSON.stringify(result));
 
     if (result.error) {
       return NextResponse.json({
@@ -107,7 +102,6 @@ export async function GET(request: NextRequest) {
 
   } catch (error: unknown) {
     const err = error as Error;
-    console.log('=== RESEND ERROR ===', err.message, JSON.stringify(error));
     return NextResponse.json({
       success: false,
       error: err.message,

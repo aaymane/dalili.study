@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
-import { supabaseAdmin } from "@/lib/supabase-admin";
+import { recordWaitlistSignup } from '@/lib/waitlist';
+import { logError } from '@/lib/log';
 import { renderBudgetResultEmail } from "@/emails/BudgetResultEmail";
 import { generateSimulateurPDF } from "@/lib/simulateur-pdf";
 
@@ -50,12 +51,9 @@ const PAYS_LABELS: Record<string, string> = {
 
 export async function POST(request: NextRequest) {
   try {
-    console.log('🚀 ROUTE SIMULATEUR APPELÉE');
     const body = await request.json();
-    console.log('📦 Body complet:', JSON.stringify(body));
 
     const email          = String(body.email          ?? '').trim().toLowerCase();
-    console.log('📧 Email extrait:', email || '⚠️ UNDEFINED/VIDE');
     const ville          = String(body.ville          ?? '').trim();
     const logement       = String(body.logement       ?? '').trim();
     const niveau         = String(body.niveau         ?? '').trim();
@@ -87,20 +85,13 @@ export async function POST(request: NextRequest) {
       budget_estime: total, caf_estimee: cafMid, reste,
     };
 
-    const { error: dbError } = await supabaseAdmin
-      .from('waitlist')
-      .upsert(
-        { email, source: 'simulateur', simulateur_data },
-        { onConflict: 'email', ignoreDuplicates: false }
-      );
-
-    if (dbError) console.error('[simulateur] Supabase error:', dbError.message);
+    // ── Liste d'attente (origine conservée, DATA-003) ──
+    await recordWaitlistSignup(email, { source: 'simulateur', page: body.page, landing: body.landing, toolData: simulateur_data });
 
     // ── Send emails via Resend ────────────────────────────────────────────
     const apiKey = process.env.RESEND_API_KEY;
-    console.log('🔑 RESEND_API_KEY présente:', apiKey ? `oui (${apiKey.slice(0,8)}...)` : '❌ NON — manquante');
     if (!apiKey) {
-      console.error('❌ RESEND_API_KEY non définie — email non envoyé');
+      logError('simulateur', 'RESEND_API_KEY missing');
       return NextResponse.json({ ok: false, success: false, error: 'RESEND_API_KEY non configurée.' }, { status: 500 });
     }
 
@@ -110,23 +101,20 @@ export async function POST(request: NextRequest) {
     // ── ÉTAPE 1 : Génération PDF ──────────────────────────────────────────
     let pdfBuffer: Buffer;
     try {
-      console.log('🔄 Génération PDF...');
       pdfBuffer = await generateSimulateurPDF({
         villeName, logementName, niveauName, paysName, paySlug: pays,
         paiement_frais, housing, food, transport,
         tuitionMonthly, tuitionAnnual,
         totalDepenses: total, cafEstimee: cafMid, resteAFinancer: reste,
       });
-      console.log('✅ PDF généré:', pdfBuffer.length, 'bytes');
     } catch (pdfErr: unknown) {
       const msg = pdfErr instanceof Error ? pdfErr.message : JSON.stringify(pdfErr);
-      console.error('❌ Erreur PDF:', msg);
+      logError('simulateur pdf failed', msg);
       return NextResponse.json({ ok: false, success: false, error: `Erreur génération PDF: ${msg}` }, { status: 500 });
     }
 
     // ── ÉTAPE 2 : Envoi emails via Resend ────────────────────────────────
     try {
-      console.log('📤 Envoi Resend vers:', email);
       const [adminResult, userResult] = await Promise.all([
 
         // ── Admin notification ────────────────────────────────────────────
@@ -186,19 +174,19 @@ export async function POST(request: NextRequest) {
         }),
 
       ]);
+      for (const [recipient, result] of [['admin', adminResult], ['user', userResult]] as const) {
+        if (result.error) logError('simulateur email failed', result.error, { recipient });
+      }
 
-      console.log('✅ Resend result admin:', JSON.stringify(adminResult));
-      console.log('✅ Resend result user:', JSON.stringify(userResult));
     } catch (resendErr: unknown) {
       const msg = resendErr instanceof Error ? resendErr.message : JSON.stringify(resendErr);
-      console.error('❌ Erreur Resend:', msg);
+      logError('simulateur email failed', msg);
       return NextResponse.json({ ok: false, success: false, error: `Erreur envoi email: ${msg}` }, { status: 500 });
     }
 
-    console.log('🏁 Simulateur terminé — ok:true');
     return NextResponse.json({ ok: true, success: true });
   } catch (err) {
-    console.error('[simulateur]', err);
+    logError('simulateur', err);
     return NextResponse.json({ ok: false, success: false, error: 'Erreur serveur.' }, { status: 500 });
   }
 }

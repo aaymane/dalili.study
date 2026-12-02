@@ -33,6 +33,7 @@ import { expandWithGlossary, rankForCountry } from '@/lib/assistant/retrieval-hi
 import { detectDistress, parseModelFlags, type AssistantFlag } from '@/lib/assistant/flags';
 import { ZERO_USAGE, addUsage, usageOf, type Usage } from '@/lib/assistant/cost';
 import { actionsFromSources } from '@/lib/assistant/actions';
+import { logError } from '@/lib/log';
 
 // Conservative on purpose — start by refusing borderline questions rather
 // than risking a stretched answer. Tune upward only after reviewing real
@@ -117,10 +118,10 @@ async function logQuery(row: Record<string, unknown>) {
     const legacy = Object.fromEntries(Object.entries(row).filter(([k]) => LEGACY_COLUMNS.includes(k)));
     const retry = await supabaseAdmin.from('assistant_queries').insert(legacy);
     if (!retry.error) return;
-    console.error('assistant_queries insert failed:', retry.error);
+    logError('assistant_queries insert failed', retry.error);
     return;
   }
-  console.error('assistant_queries insert failed:', error);
+  logError('assistant_queries insert failed', error);
 }
 
 /**
@@ -174,14 +175,14 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
     try {
       retrievalQuery = await condenseQuestion(history, question, track);
     } catch (err) {
-      console.error('Question condensing failed, falling back to single-turn retrieval:', err);
+      logError('Question condensing failed, falling back to single-turn retrieval', err);
     }
   }
   if (retrievalQuery === question && lang !== 'fr') {
     try {
       retrievalQuery = await translateToFrench(question, lang, track);
     } catch (err) {
-      console.error('Question translation failed, embedding original text:', err);
+      logError('Question translation failed, embedding original text', err);
     }
   }
   const searchQuery = expandWithGlossary(retrievalQuery);
@@ -194,7 +195,7 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
   );
   const matchError = results.find(r => r.error)?.error;
   if (matchError) {
-    console.error('match_content_chunks failed:', matchError);
+    logError('match_content_chunks failed', matchError);
     return new Response(JSON.stringify({ error: 'Erreur serveur, réessaie dans un instant.' }), { status: 500 });
   }
 
@@ -223,7 +224,7 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
       output_tokens: usage.outputTokens,
       cost_usd: usage.costUsd,
     });
-    await input.onUsage?.(usage).catch(err => console.error('Usage tracking failed:', err));
+    await input.onUsage?.(usage).catch(err => logError('Usage tracking failed', err));
     const body =
       line({ type: 'meta', queryId, lang }) +
       (distress ? line({ type: 'flags', flags: ['distress'] }) : '') +
@@ -281,10 +282,10 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
           cost_usd: usage.costUsd,
         });
       } catch (err) {
-        console.error('Assistant generation failed:', err);
+        logError('Assistant generation failed', err);
         send({ type: 'error', message: 'Erreur pendant la génération de la réponse.' });
       } finally {
-        await input.onUsage?.(usage).catch(err => console.error('Usage tracking failed:', err));
+        await input.onUsage?.(usage).catch(err => logError('Usage tracking failed', err));
         controller.close();
       }
     },
