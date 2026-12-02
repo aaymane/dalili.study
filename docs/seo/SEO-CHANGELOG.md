@@ -412,3 +412,24 @@ Conversions : `waitlist_signup` par page suivi depuis le 30/11/2026 (base 0) ; l
 **Projections** : seuls les plafonds théoriques du backlog (impressions × 8 % − clics, si top 3) existent ; ce ne sont pas des prévisions de trafic. Saisonnalité attendue : pic avant les dates limites (11-22/12), creux pendant les fêtes, puis reprise en janvier ; comparer à 28 jours (09/12/2026-05/01/2027 contre 03/11-30/11/2026) et toujours rapporter les écarts à ceux du groupe témoin.
 
 - **Tests** : lint, typecheck, tests 21/21, build 242 pages ; build servi en local : `seo:check` 134/134 sans problème (og:image 0 erreur, aucune page faiblement liée), `contract:check` respecté (19 chiffres vérifiés, dont `tcf-tunisie` et `tcf-tunisie-expression-ecrite` ajoutés), titles rendus vérifiés ; `check-claims` : 0 affirmation non sourcée sur la lettre et le guide Maroc, 1 sur le guide Sénégal, 5 sur le TCF Tunisie (prix répétés dans le tableau, source datée juste en dessous) ; la page frais garde 28 affirmations non sourcées antérieures (tableau par université, CNT-006). Dry-run des embeddings (lecture seule) : 2 127 extraits inchangés, 78 à recalculer (33 mises à jour, 45 ajouts), 40 obsolètes à supprimer, 26 mises à jour de métadonnées seules, sur les 16 pages modifiées.
+
+## 2026-12-02 — Sprint 7 en production, Search Console, compléments TCF et lettre (branche `seo/sprint-7-complements`)
+- **Production (PR #18, `c62ba05`)** : CI de `main` au vert, déploiement Vercel Production ; titles des 5 pages, adresses corrigées du guide Maroc et chiffres `tcf-tunisie` / `tcf-tunisie-expression-ecrite` de `figures.json` vérifiés en ligne.
+- **Search Console, inspection d'URL le 02/12/2026 (à la demande du fondateur), puis demande d'indexation pour chaque page** :
+
+| Page | État au 02/12 | Dernière exploration |
+|---|---|---|
+| Lettre de motivation | Explorée, actuellement non indexée (exploration, récupération et indexation autorisées) | 21/08/2026 : Google n'a pas vu la réécriture |
+| TCF Tunisie | Indexée | 17/11/2026 |
+| Campus France Maroc | Indexée | 29/11/2026 |
+| Campus France Sénégal | Indexée | 18/11/2026 |
+| Frais de scolarité | Indexée | 19/11/2026 |
+| Guide CVEC | **Google ne reconnaît pas cette URL** (aucun sitemap ni page d'origine détectés) | jamais : 0 impression expliqué |
+
+  Sitemap : envoyé et lu le 30/11/2026, « Opération effectuée », 131 pages découvertes ; le guide CVEC y figure en production (132 URL). Le libellé « Erreur de traitement temporaire » de l'inspection d'URL est un état antérieur à cette lecture. Aucune modification de la propriété.
+- **Compléments (relecture du fondateur : ne perdre aucune information utile)** — comparaison avec les versions d'avant le sprint :
+  - TCF Tunisie : 7 questions de l'ancienne FAQ rétablies avec des réponses vérifiées (TCF pour un master, niveau requis, pièce d'identité, inscription en ligne, TCF ou DELF, épreuve la plus difficile, « même francophone ») → 16 questions contre 15 avant. Section « Quel niveau viser selon ta formation ? » : tableau des certifications par candidature, repères B1 / B2 / C1 présentés comme des repères, pas des règles (Campus France Tunisie ne publie aucun niveau minimum), formations enseignées en anglais (dispense de Campus France Maroc hors L1 ; rien de publié pour la Tunisie). Inscription : réservation en ligne, inscription et paiement sur place (pas de paiement en ligne mentionné) ; pièce d'identité : liste non publiée par l'Institut français, sa FAQ évoque la carte d'identité. Corrigé au passage : l'ancienne FAQ annonçait des résultats « en 15 jours » (5 semaines environ selon l'Institut français).
+  - Lettre de motivation : section « Particularités selon ton pays » rétablie avec des faits vérifiés (sans les affirmations non vérifiables de l'ancienne version, dont la mention de l'AMCI) ; FAQ « en anglais » (Campus France ne publie pas de règle) et « faire relire » ; mention des mentors présentée comme une fonction à venir (« Mentors bientôt » sur le site).
+  - Non rétabli : l'ancien exemple « master de droit » (affirmations invérifiables sur Paris 1) ; le droit apparaît dans l'exemple de réorientation.
+- **Tests** : lint, tests 21/21, build 242 pages ; build servi en local : les 2 pages en 200, données structurées FAQ 16 questions (TCF) et 7 (lettre), `check-claims` 5/21 (TCF, prix du tableau sourcé juste en dessous) et 0/1 (lettre).
+- **À faire après fusion** : synchroniser la base de l'assistant (fondateur) ; nouvelle demande d'indexation inutile (la file prioritaire est déjà prise, Google explorera la version à jour).

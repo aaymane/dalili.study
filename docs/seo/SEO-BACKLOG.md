@@ -142,7 +142,7 @@ Règle de chaque action : état avant (title, meta, H1, position) dans `SEO-CHAN
 
 | ID | Constat | Action |
 |---|---|---|
-| GRO-009 | 33 pages « explorées, non indexées » au 30/11 : 11 guides villes, 4 universités, hubs `/villes`, `/calendrier`, `/comparer`, 12 articles (lettre de motivation, budget, titre de séjour, Liban, médecine admission…) | 1) Inspection d'URL dans GSC (lecture) pour connaître l'état au 02/12 après les sprints 5-6 ; 2) par lot : contenu propre à la page (tableau de coûts sourcé pour chaque ville), liens depuis les pages pays et les piliers, puis demande d'indexation ; `/calendrier` en premier (saison) |
+| GRO-009 | Constat du 02/12 (inspection d'URL) : le guide CVEC, publié le 01/11, est inconnu de Google malgré le sitemap lu le 30/11 → indexation demandée ; à recontrôler avec les autres pages récentes — 33 pages « explorées, non indexées » au 30/11 : 11 guides villes, 4 universités, hubs `/villes`, `/calendrier`, `/comparer`, 12 articles (lettre de motivation, budget, titre de séjour, Liban, médecine admission…) | 1) Inspection d'URL dans GSC (lecture) pour connaître l'état au 02/12 après les sprints 5-6 ; 2) par lot : contenu propre à la page (tableau de coûts sourcé pour chaque ville), liens depuis les pages pays et les piliers, puis demande d'indexation ; `/calendrier` en premier (saison) |
 
 ### P1 — Maillage interne stratégique (≈ 20 liens éditoriaux, sans nouveau composant)
 
