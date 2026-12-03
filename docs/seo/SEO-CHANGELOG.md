@@ -532,7 +532,13 @@ Conversions : `waitlist_signup` par page suivi depuis le 30/11/2026 (base 0) ; l
 ### GA4 et données
 - `partner_form_submit` (événement clé validé par le fondateur) n'est émis que si `/api/partenaires` répond `saved: true` : plus d'événement pour le piège à robots, dont la réponse reste `{ ok: true }` (sans `saved`, rien ne trahit la détection). Le marquage dans GA4 se fera à la première réception (l'interface ne permet de cocher qu'un événement déjà reçu ; aucun en 28 jours).
 - GA4 chargé seulement si `VERCEL_ENV === 'production'` (les aperçus de PR n'envoient plus rien).
-- Consentement : **non conforme en l'état** (cookies GA4 sans choix préalable) ; proposition et effets sur la mesure dans `ANALYTICS-TRACKING.md`, décision du fondateur requise.
+- **Consentement (CONS-001, ajouté avant la fusion à la demande du fondateur)** : GA4 déposait ses cookies dès la première page, sans choix préalable. Désormais :
+  - bandeau « Mesure d'audience » avec Refuser et Accepter identiques ; rien n'est chargé avant le choix ni après un refus ;
+  - GA4 après « Accepter » seulement, signaux publicitaires refusés, Google Signals désactivé, cookies de 13 mois au plus ;
+  - choix gardé 6 mois ; « Gérer les cookies » dans le pied de page et sur `/confidentialite`, dont la section Cookies est réécrite (la mention « refusez-les dans votre navigateur » n'était plus exacte) ;
+  - la même page précise qu'un PDF demandé sans liste d'attente n'est pas enregistré en base.
+  - Contrôlé dans Chrome sur un build local en mode production, avec l'envoi GA4 bloqué par `ga-disable` dans l'onglet. Avant le choix et après un refus : ni script Google ni `dataLayer`. Après « Accepter » : gtag.js chargé, file dans l'ordre consentement, réglages, config. Retrait : page rechargée et cookies `_ga*` de test supprimés. « Gérer les cookies » rouvre le bandeau avec le choix actuel et y place le focus. Mobile : le bandeau se place au-dessus de la bulle de l'assistant.
+  - **Effet sur la mesure** : GA4 ne compte plus que les visiteurs qui acceptent. Les volumes GA4 avant et après le déploiement ne sont pas comparables ; les bilans du 06/01/2027 s'appuient sur la Search Console et Supabase.
 - Doublons : le ratio d'un événement par utilisateur ne suffit pas. Garde-fous en place dans le code : `waitlist_signup` seulement pour `waitlist: 'new'` (test de concurrence), `simulator_complete` dédupliqué par paramètres, `email_form_view` une fois par outil et par page. La preuve en production viendra de DATA-005 (procédure réécrite : PDF sans inscription, première et seconde inscription).
 - Inscriptions de test : une adresse `+…test…` est marquée `metadata.test = true` (test unitaire), pour l'exclure des KPI commerciaux.
 

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import CookieSettingsButton from '@/components/CookieSettingsButton';
 
 export const metadata: Metadata = {
   title: 'Confidentialité',
@@ -98,7 +99,7 @@ export default function ConfidentialitePage() {
         <p style={styles.p}>DALILI collecte uniquement :</p>
         <ul style={styles.ul}>
           <li>Votre adresse email (si vous vous inscrivez sur le site)</li>
-          <li>Les données de navigation anonymes via Google Analytics</li>
+          <li>Les données de navigation via Google Analytics, uniquement si vous l’acceptez (voir « Cookies »)</li>
           <li>Les coordonnées professionnelles envoyées depuis la page Partenaires (organisation, nom, fonction, email, téléphone, message)</li>
         </ul>
 
@@ -108,6 +109,10 @@ export default function ConfidentialitePage() {
           <li>Vous envoyer les ressources demandées (checklist PDF, simulateur budget)</li>
           <li>Vous informer des nouvelles fonctionnalités DALILI</li>
         </ul>
+        <p style={styles.p}>
+          Si vous demandez seulement un PDF (calendrier, budget, comparaison de villes) sans cocher la liste d’attente,
+          votre adresse sert uniquement à l’envoyer et n’est pas enregistrée dans notre base de données.
+        </p>
         <p style={styles.p}>
           Une demande de partenariat sert uniquement à vous répondre et n’est lue que par l’équipe DALILI. L’adresse IP
           n’est pas conservée : seule une empreinte chiffrée est gardée, pour limiter les envois répétés.
@@ -124,9 +129,37 @@ export default function ConfidentialitePage() {
           Délai de réponse : 30 jours maximum.
         </p>
 
-        <h2 style={styles.h2}>Cookies</h2>
+        <h2 id="cookies" style={{ ...styles.h2, scrollMarginTop: 96 }}>Cookies</h2>
         <p style={styles.p}>
-          {"Ce site utilise des cookies analytiques (Google Analytics) pour mesurer l'audience de façon anonyme. Vous pouvez les refuser dans les paramètres de votre navigateur."}
+          Google Analytics (Google) mesure l’audience du site : pages vues, durée des visites, utilisation des outils.
+          Ses cookies (<code>_ga</code> et <code>_ga_…</code>) ne sont déposés qu’après votre accord, donné avec le bouton
+          « Accepter » du bandeau « Mesure d’audience », et expirent au bout de 13 mois au plus. Les fonctions publicitaires
+          de Google sont désactivées, et aucune donnée d’identité (email, nom, contenu de vos questions) n’est transmise à
+          Google Analytics.
+        </p>
+        <p style={styles.p}>
+          Refuser n’a aucune conséquence sur l’accès au site. Votre choix est conservé 6 mois dans votre navigateur, puis la
+          question vous est reposée. Vous pouvez le modifier à tout moment ; en cas de retrait, les cookies Google Analytics
+          sont supprimés.
+        </p>
+        <CookieSettingsButton
+          style={{
+            minHeight: 44,
+            padding: '0 18px',
+            marginBottom: 16,
+            borderRadius: 8,
+            border: '1px solid rgba(77,143,255,0.45)',
+            background: 'transparent',
+            color: '#4d8fff',
+            fontFamily: 'var(--font-dm-sans)',
+            fontSize: '0.88rem',
+            cursor: 'pointer',
+          }}
+        />
+        <p style={styles.p}>
+          Sans votre accord, le site n’utilise que le stockage nécessaire à son fonctionnement, dans votre navigateur :
+          la mémorisation de votre choix et celle de l’animation d’accueil déjà vue. La mesure de la vitesse des pages
+          (Vercel Speed Insights) ne dépose pas de cookie.
         </p>
 
         <h2 style={styles.h2}>Hébergement des données</h2>
@@ -145,7 +178,7 @@ export default function ConfidentialitePage() {
         </p>
 
         <h2 style={styles.h2}>Mise à jour</h2>
-        <p style={styles.p}>Dernière mise à jour : octobre 2026</p>
+        <p style={styles.p}>Dernière mise à jour : 3 décembre 2026</p>
 
         <div style={styles.divider} />
       </div>

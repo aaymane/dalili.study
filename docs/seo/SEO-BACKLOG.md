@@ -77,7 +77,7 @@ Notation : Impact / Effort / Confiance sur 5. Score = I × C × (6 − E). Preuv
 | DATA-004 | ✅ fait (S8, 02/12) : événements vérifiés dans GA4, `waitlist_signup` marqué événement clé, conversion réservée aux nouveaux inscrits, `cta_click` bien émis (constat initial erroné) ; reste : marquer `partner_form_submit` comme événement clé (à valider) | P0 | S8 |
 | CRO-004 ✅ (S8 ch. 3, 03/12) | Simulateur et comparateur : même traitement que CRO-003 (case liste d'attente facultative au lieu d'une inscription implicite, `alert()` remplacés par des erreurs dans la page) | P1 | S9 |
 | DATA-005 | Inscription de test contrôlée en production (procédure dans `ANALYTICS-TRACKING.md`), puis lecture de la seule ligne de test | P0 | S8 |
-| CONS-001 | Consentement GA4 (CNIL) : cookies déposés sans choix préalable ; bandeau Accepter / Refuser, GA4 après acceptation, `/confidentialite` à jour — **décision du fondateur** (effet sur la comparabilité GA4) | P0 | S9 |
+| CONS-001 ✅ (S8 ch. 3, 03/12) | Consentement GA4 (CNIL) : bandeau Accepter / Refuser, GA4 seulement après acceptation, « Gérer les cookies », `/confidentialite` à jour — GA4 ne mesure plus que les visiteurs consentants (comparabilité) | P0 | S8 |
 | CNT-014 | `tcf-maroc-2026-guide-complet` : modes de paiement (« espèces généralement pas acceptées »), annulation (« 72 h ») et délais non sourcés, à vérifier sur if-maroc.org | P2 | S8 |
 | CRO-002 | `/checklist` : bouton au-dessus de la ligne de flottaison sur mobile, mesure (11 % d'engagement) | P1 | S2 |
 | CNT-002 | Hub `/villes` : H1 descriptif, tableau comparatif coût/loyer/CROUS servi en HTML | P1 | S2 |
