@@ -105,7 +105,8 @@ export interface Heading {
   id: string;
 }
 
-export function getAllPosts(): PostMeta[] {
+/** Articles publiés, du plus récent au plus ancien. `includeMerged` : seulement pour l'API de contenu de l'app. */
+export function getAllPosts({ includeMerged = false }: { includeMerged?: boolean } = {}): PostMeta[] {
   if (!fs.existsSync(POSTS_DIR)) return [];
   return fs
     .readdirSync(POSTS_DIR)
@@ -115,6 +116,7 @@ export function getAllPosts(): PostMeta[] {
       const { data } = matter(fs.readFileSync(path.join(POSTS_DIR, filename), 'utf8'));
       return { slug, ...(data as Omit<PostMeta, 'slug'>) };
     })
+    .filter(post => includeMerged || !post.mergedInto)
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 

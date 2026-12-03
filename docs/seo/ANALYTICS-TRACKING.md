@@ -23,7 +23,7 @@ Propriété GA4 : `G-95T08PB2MV` (chargée via `@next/third-parties` dans `app/l
 | Activation | `tool_pdf_sent` | PDF d'un outil envoyé par email (réponse serveur OK) | `tool`, `waitlist_opt_in` | non (usage) | nouveau (S8) |
 | Activation | `checklist_download` | clic sur le téléchargement de la checklist (pas d'email collecté) | `cta_location` | non (usage) | ✅ 2 |
 | **Conversion** | `waitlist_signup` | **nouvel inscrit** confirmé par le serveur (réponse `waitlist: 'new'`) ; un inscrit déjà présent ou un PDF sans case cochée n'émettent rien | `source` = home\|blog_cta\|about\|budget\|calendrier\|comparateur | **oui, depuis le 02/12/2026** | ✅ 1 |
-| **Conversion** | `partner_form_submit` | `/api/partenaires` OK | `partner_kind` | à marquer (validation) | aucun (0 lead depuis le 30/11) |
+| **Conversion** | `partner_form_submit` | `/api/partenaires` répond `saved: true` (demande réellement enregistrée ; jamais pour le piège à robots) | `partner_kind` | **validé le 03/12** ; à cocher dans GA4 dès sa première réception (l'interface ne permet de marquer qu'un événement déjà reçu) | aucun (0 lead depuis le 30/11) |
 | Qualité | `assistant_fallback` | réponse de repli | `channel`, `follow_up` | non | ✅ 3 |
 
 **Conversions et usage (02/12/2026)** : seules `waitlist_signup` et `partner_form_submit` sont des conversions (`funnel_stage` = lead / commercial). Tout le reste mesure l'usage des outils et de l'assistant. `checklist_download` est passé de `lead` à `activation` : aucun contact n'est collecté.
@@ -65,15 +65,21 @@ Dimension personnalisée recommandée : `content_cluster` (envoyée avec `page_v
 3. Réseau : inspecter la requête `collect` (paramètres `ep.*`) pour confirmer l'absence de PII.
 4. Après déploiement : rapports Temps réel puis Événements (J+1) ; marquer les événements clés.
 
-## Inscription de test contrôlée en production (procédure, à faire par le fondateur)
-1. Fenêtre de navigation privée ; arriver par un article (ex. `/blog/campus-france-calendrier-2026-2027`), puis aller sur `/calendrier` par un lien.
-2. Choisir un pays et une rentrée, puis demander le PDF avec **une adresse de test à soi**, par exemple ton adresse habituelle avec un suffixe `+s8test`. **Cocher** la case liste d'attente.
-3. Vérifier : email reçu avec le PDF ; GA4 **Temps réel** : `simulator_complete`, `email_form_view`, `tool_pdf_sent`, `waitlist_signup` (source `calendrier`).
-4. Recommencer depuis `/simulateur` avec la même adresse : `tool_pdf_sent` attendu, **pas** de `waitlist_signup` (inscrit existant).
-5. Prévenir Claude, qui lit la ligne de cette seule adresse de test : `source` = `calendrier` (première origine conservée), `metadata.sources` = calendrier puis simulateur, `signups` = 2, `first_landing` = l'article. Rien n'est modifié.
-6. Supprimer la ligne de test ensuite, depuis l'admin ou sur autorisation explicite.
+## Inscription de test contrôlée en production (DATA-005, à faire par le fondateur après le déploiement du chantier 3)
+
+Adresse : ton adresse Gmail habituelle avec un suffixe, par exemple `prenom+s8test@gmail.com` (même boîte de réception). Toute adresse dont la partie locale se termine par `+…test…` est marquée `metadata.test = true` à l'enregistrement (`isTestEmail`, `lib/waitlist-metadata.ts`) : elle suit le circuit réel mais reste identifiable.
+
+1. **Préparation** : fenêtre de navigation privée ; GA4 ouvert sur **Rapports > Temps réel** dans une autre fenêtre. Note l'heure de début.
+2. **PDF sans liste d'attente** : arrive par un article (ex. `/blog/campus-france-calendrier-2026-2027`), clique le lien vers `/calendrier`, génère un calendrier et demande le PDF avec `prenom+s8pdf@gmail.com`, **case non cochée**. Attendu : PDF reçu ; GA4 `email_form_view`, `tool_pdf_sent` (`waitlist_opt_in` = false), **aucun** `waitlist_signup` ; notification interne « PDF seul », sans l'adresse.
+3. **Première inscription** : même page, adresse `prenom+s8test@gmail.com`, **case cochée**. Attendu : PDF reçu ; GA4 `tool_pdf_sent` (true) puis `waitlist_signup` (source `calendrier`), une seule fois.
+4. **Seconde inscription** : va sur `/simulateur`, termine la simulation (le budget s'affiche sans email), demande le PDF avec la même adresse `+s8test`, case cochée. Attendu : `tool_pdf_sent`, **pas** de `waitlist_signup` (inscrit existant : aucune nouvelle conversion).
+5. **Préviens Claude**, qui lit uniquement ces deux adresses de test, sans rien modifier :
+   - `+s8test` : `source` = `calendrier` (première origine conservée), `metadata.sources` = calendrier puis simulateur, `signups` = 2, `first_landing` = l'article, `tools` = calendrier et simulateur, `test` = true ;
+   - `+s8pdf` : **aucune ligne** (adresse non conservée).
+6. **Exclusion des KPI** : supprime ensuite la ligne `+s8test` depuis l'admin (les compteurs de l'admin proviennent de la vue `waitlist_stats`, qui ne peut pas filtrer sans migration). En attendant, les analyses de Claude excluent `metadata.test = true`. Dans GA4, la conversion de test est identifiable par son heure (étape 3) : la noter dans le changelog et la retrancher des bilans.
 
 ## Questions ouvertes (décisions fondateur)
-- Consentement (CNIL) : mettre en place Consent Mode v2 + bandeau ? Impact attendu : baisse des sessions mesurées.
+- **Consentement (constat du 03/12/2026, décision du fondateur requise)** : GA4 dépose ses cookies dès la première page, sans bandeau ni choix préalable ; la politique de confidentialité indique seulement qu'on peut les refuser dans le navigateur. Pour la CNIL, Google Analytics n'entre pas dans l'exemption des mesures d'audience : il faut un consentement préalable, avec un refus aussi simple que l'acceptation. Proposition : bandeau sobre (Accepter / Refuser au même niveau), GA4 chargé seulement après acceptation, mise à jour de `/confidentialite`. Effet attendu : une partie des sessions ne sera plus mesurée, donc les comparaisons GA4 avant / après ne seront plus homogènes ; les KPI du 06/01/2027 devront s'appuyer sur la Search Console (non concernée) et sur Supabase pour les inscriptions.
+- **GA4 par environnement (03/12/2026)** : chargé uniquement si `VERCEL_ENV === 'production'` ; ni les aperçus de PR ni les tests locaux n'envoient d'événements.
 - Conserver ou retirer le conteneur GTM vide ?
 - Collecte automatique des données fournies par l'utilisateur dans GA4 : à désactiver si active.

@@ -343,7 +343,7 @@ export const UNIVERSITIES: Record<string, University> = {
     campusFranceUrl: 'https://www.campusfrance.org',
     relatedArticles: [
       { slug: 'visa-etudiant-france-maroc-2026', title: 'Visa étudiant France - Maroc 2026' },
-      { slug: 'securite-sociale-etudiante-france-inscription', title: 'Sécurité sociale étudiante : inscription' },
+      { slug: 'carte-vitale-etudiant-etranger-guide', title: 'Ameli étudiant étranger : inscription et carte Vitale' },
     ],
     thumbnail: '/images/universites/montpellier.webp',
   },

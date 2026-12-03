@@ -1,6 +1,7 @@
 // Encart vers l'outil Dalili le plus utile au thème de l'article (maillage vers les outils, sprint 8).
 // Composant serveur : un lien HTML, aucun JavaScript ; `cta_click` est émis par AnalyticsListener
-// (data-cta, cta_type = tool). Inséré par app/blog/[slug]/page.tsx après le corps de l'article.
+// (data-cta, cta_type = tool). Inséré par app/blog/[slug]/page.tsx après le corps de l'article,
+// et sur les pages pays après les dates limites Campus France (location="pays", 03/12/2026).
 
 import Link from 'next/link';
 
@@ -67,7 +68,7 @@ export function toolsForArticle(slug: string, cluster: string | undefined, mdxSo
   return (BY_CLUSTER[cluster] ?? []).filter(key => !mdxSource.includes(`](${TOOLS[key].href}`));
 }
 
-export default function ToolCTA({ tools }: { tools: ToolKey[] }) {
+export default function ToolCTA({ tools, location = 'article' }: { tools: ToolKey[]; location?: 'article' | 'pays' }) {
   const [main, secondary] = tools;
   if (!main) return null;
   const tool = TOOLS[main];
@@ -89,7 +90,7 @@ export default function ToolCTA({ tools }: { tools: ToolKey[] }) {
         <Link
           href={tool.href}
           data-cta={main}
-          data-cta-location="article_tool"
+          data-cta-location={`${location}_tool`}
           style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, padding: '0 20px', borderRadius: 8, background: '#014DF8', fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.8rem', color: '#fff', textDecoration: 'none' }}
         >
           {tool.label} →
@@ -98,7 +99,7 @@ export default function ToolCTA({ tools }: { tools: ToolKey[] }) {
           <Link
             href={TOOLS[secondary].href}
             data-cta={secondary}
-            data-cta-location="article_tool_secondary"
+            data-cta-location={`${location}_tool_secondary`}
             style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.88rem', color: '#4d8fff', textDecoration: 'underline', textUnderlineOffset: 3 }}
           >
             {TOOLS[secondary].label}

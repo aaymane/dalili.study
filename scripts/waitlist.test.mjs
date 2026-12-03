@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { errorLogEntry, redactLogText } from '../lib/log.ts';
-import { applyWaitlistSignup, mergeSignupMetadata, safeInternalPath, signupVersion, toWaitlistSource } from '../lib/waitlist-metadata.ts';
+import { applyWaitlistSignup, isTestEmail, mergeSignupMetadata, safeInternalPath, signupVersion, toWaitlistSource } from '../lib/waitlist-metadata.ts';
 
 test('le journal masque les emails et n\'écrit jamais l\'objet complet', () => {
   const pgError = { code: '23502', message: 'null value for user@example.com', details: 'Failing row contains (secret@x.fr, …)' };
@@ -94,4 +94,18 @@ test('ligne antérieure à DATA-003 : origine reprise, page d\'entrée non inven
   assert.equal(m.signups, 2);
   assert.equal(m.first_landing, undefined);
   assert.equal(m.last_landing, '/blog/x');
+});
+
+test('inscription de test (alias +…test) : marquée pour être exclue des KPI, seconde inscription sans nouvelle conversion', async () => {
+  assert.equal(isTestEmail('prenom+s8test@gmail.com'), true);
+  assert.equal(isTestEmail('prenom.test@gmail.com'), false);
+  assert.equal(isTestEmail('prenom@gmail.com'), false);
+  const store = memoryStore([]);
+  assert.equal(await applyWaitlistSignup(store, 'p+s8test@gmail.com', { source: 'calendrier', page: '/calendrier', landing: '/blog/a' }, 't1'), 'new');
+  assert.equal(await applyWaitlistSignup(store, 'p+s8test@gmail.com', { source: 'simulateur', page: '/simulateur', landing: '/simulateur' }, 't2'), 'existing');
+  const row = store.rows.get('p+s8test@gmail.com');
+  assert.equal(row.metadata.test, true);
+  assert.equal(row.source, 'calendrier');
+  assert.equal(row.metadata.first_landing, '/blog/a');
+  assert.deepEqual(row.metadata.sources, ['calendrier', 'simulateur']);
 });

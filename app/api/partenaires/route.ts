@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
 
   // Robots: the hidden field is filled, or the form was sent faster than a human can type.
   if (clean(body.website_confirm, 50) || Date.now() - Number(body.startedAt ?? 0) < MIN_FILL_MS) {
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true }); // piège à robots : réponse inchangée (sans saved), rien n'est enregistré
   }
 
   const lead = {
@@ -96,5 +96,5 @@ export async function POST(request: NextRequest) {
       .catch(err => logError('partenaires email failed', err));
   }
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, saved: true });
 }

@@ -300,7 +300,9 @@ async function main() {
       continue;
     }
 
-    const { kept: chunks, dropped } = dedupeChunks(chunkPost(source, slug, frontmatter, body));
+    // Guide fusionné (frontmatter `mergedInto`) : la page web redirige vers la cible, ses extraits sont supprimés.
+    const merged = typeof parsed.data.mergedInto === 'string';
+    const { kept: chunks, dropped } = merged ? { kept: [], dropped: [] } : dedupeChunks(chunkPost(source, slug, frontmatter, body));
     for (const d of dropped) console.warn(`Duplicate ${d.source_type} "${d.heading}" in ${slug}: only the first one is indexed.`);
 
     const { data: existing, error } = await supabase

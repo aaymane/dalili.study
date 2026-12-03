@@ -110,9 +110,9 @@ export default function RootLayout({
         <AnalyticsListener />
         <SpeedInsights />
       </body>
-      {/* GA4 seulement dans les builds Vercel (production et aperçus) : les tests en local
-          (`next dev`, `next start`) n'envoient plus d'événements à la propriété de production (02/12/2026). */}
-      {process.env.VERCEL ? <GoogleAnalytics gaId="G-95T08PB2MV" /> : null}
+      {/* GA4 uniquement en production Vercel (VERCEL_ENV, variable système lue au build) : ni les aperçus
+          de PR ni les tests locaux (`next dev`, `next start`) n'envoient d'événements à la propriété (03/12/2026). */}
+      {process.env.VERCEL_ENV === 'production' ? <GoogleAnalytics gaId="G-95T08PB2MV" /> : null}
     </html>
   );
 }
