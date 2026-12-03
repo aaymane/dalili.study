@@ -20,9 +20,16 @@ const RETIRED_BLOG_IMAGES = [
 ];
 
 /** @type {import('next').NextConfig} */
+// Guides fusionnés (frontmatter `mergedInto`) : redirection permanente vers le guide conservé.
+// L'API de contenu continue de servir l'ancien slug pour l'app (docs/seo/ECOSYSTEM-WEB-APP.md §6).
+const MERGED_POSTS = [
+  // GRO-006 (03/12/2026) : vue d'ensemble de 632 mots, jamais indexée, fusionnée dans le guide ameli / carte Vitale.
+  { source: '/blog/securite-sociale-etudiante-france-inscription', destination: '/blog/carte-vitale-etudiant-etranger-guide', permanent: true },
+];
+
 const nextConfig = {
   async redirects() {
-    return [...BLOG_WEBP_REDIRECTS, ...RETIRED_BLOG_IMAGES];
+    return [...BLOG_WEBP_REDIRECTS, ...RETIRED_BLOG_IMAGES, ...MERGED_POSTS];
   },
   poweredByHeader: false,
   compress: true,

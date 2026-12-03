@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition, type FormEvent } from 'react';
+import { useState, useTransition } from 'react';
 import {
   PAYS_INFO,
   RENTREES,
@@ -8,9 +8,8 @@ import {
   type CalendrierStep,
   type Urgence,
 } from '@/lib/calendrier-data';
-import { track, trackToolStart, trackToolComplete, trackFormView, trackSignupIfNew } from '@/lib/analytics';
-import CalendrierPdfForm, { PDF_FORM_CSS, type PdfFormStatus } from '@/components/CalendrierPdfForm';
-import { signupContext } from '@/lib/signup-context';
+import { trackToolStart, trackToolComplete } from '@/lib/analytics';
+import ToolPdfForm, { PDF_FORM_CSS, useToolPdfForm } from '@/components/ToolPdfForm';
 
 // ── Professional SVG icons ────────────────────────────────────────────────
 
@@ -186,7 +185,6 @@ function StepCard({ step, index }: { step: CalendrierStep; index: number }) {
   );
 }
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 // ── Main component ────────────────────────────────────────────────────────
 
@@ -194,13 +192,6 @@ export default function CalendrierOutil() {
   const [pays,    setPays]    = useState('');
   const [rentree, setRentree] = useState('');
   const [steps,   setSteps]   = useState<CalendrierStep[] | null>(null);
-  const [email,   setEmail]   = useState('');
-  const [status,  setStatus]  = useState<PdfFormStatus>('idle');
-  const [error,   setError]   = useState<string | null>(null);
-  // Formulaire qui a été envoyé : l'erreur n'est affichée (et annoncée) que sous celui-ci.
-  const [errorAt, setErrorAt] = useState<string | null>(null);
-  const [joinWaitlist,   setJoinWaitlist]   = useState(false);
-  const [waitlistResult, setWaitlistResult] = useState<string | null>(null);
   const [, start] = useTransition();
 
   const paysInfo    = pays    ? PAYS_INFO[pays]    : null;
@@ -211,7 +202,7 @@ export default function CalendrierOutil() {
     if (!canGenerate) return;
     trackToolStart('calendrier');
     trackToolComplete('calendrier', `${pays}:${rentree}`);
-    if (status !== 'sending') { setStatus('idle'); setError(null); }
+    pdf.reset();
     const generated = genererCalendrier(pays, rentree);
     start(() => setSteps(generated));
     setTimeout(() => {
@@ -219,53 +210,10 @@ export default function CalendrierOutil() {
     }, 100);
   }
 
-  async function handleEmailSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    if (status === 'sending') return;
-    setErrorAt(e.currentTarget.dataset.variant ?? null);
-    const value = email.trim();
-    if (!EMAIL_PATTERN.test(value)) {
-      setError('Saisis une adresse email valide, par exemple prenom@gmail.com.');
-      setStatus('error');
-      return;
-    }
-    setStatus('sending');
-    setError(null);
-    try {
-      const response = await fetch('/api/calendrier', {
-        method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify({ email: value, pays, rentree, waitlist: joinWaitlist, ...signupContext() }),
-      });
-      const data = (await response.json().catch(() => null)) as { ok?: boolean; waitlist?: string } | null;
-      if (response.ok && data?.ok) {
-        track('tool_pdf_sent', { tool: 'calendrier', waitlist_opt_in: joinWaitlist });
-        trackSignupIfNew('calendrier', data);
-        setWaitlistResult(data.waitlist ?? null);
-        setStatus('sent');
-        return;
-      }
-      setError(response.status === 400
-        ? 'Cette adresse email ne semble pas valide. Vérifie-la et réessaie.'
-        : 'L’envoi n’a pas abouti. Réessaie dans un instant : ton calendrier reste affiché ci-dessous.');
-      setStatus('error');
-    } catch {
-      setError('Connexion impossible. Vérifie ta connexion internet et réessaie.');
-      setStatus('error');
-    }
-  }
-
-  const pdfForm = {
-    paysLabel: paysInfo?.label ?? '',
-    rentreeLabel: rentreeInfo?.label ?? '',
-    stepCount: steps?.length ?? 0,
-    email,
-    onEmailChange: (v: string) => { setEmail(v); if (status === 'error') { setStatus('idle'); setError(null); } },
-    joinWaitlist,
-    onJoinWaitlistChange: setJoinWaitlist,
-    status,
-    waitlistResult,
-    onSubmit: handleEmailSubmit,
+  const pdf = useToolPdfForm({ tool: 'calendrier', endpoint: '/api/calendrier', payload: () => ({ pays, rentree }) });
+  const pdfText = {
+    idPrefix: 'cal',
+    description: `Tes ${steps?.length ?? 0} étapes ${paysInfo?.label ?? ''} → ${rentreeInfo?.label ?? ''}, avec les liens officiels cliquables.`,
   };
 
   return (
@@ -443,7 +391,7 @@ export default function CalendrierOutil() {
           </div>
 
           {/* Encart PDF au-dessus des étapes (CRO-003) : facultatif, le calendrier reste lisible sans email */}
-          <CalendrierPdfForm variant="inline" {...pdfForm} error={errorAt === 'inline' ? error : null} onVisible={() => trackFormView('calendrier', 'above_steps')} />
+          <ToolPdfForm {...pdf.slot('inline', 'above_steps')} {...pdfText} title="Garde ce calendrier en PDF" />
 
           {/* Cards */}
           <div>
@@ -451,7 +399,7 @@ export default function CalendrierOutil() {
           </div>
 
           {/* Bloc PDF après les étapes */}
-          <CalendrierPdfForm variant="full" {...pdfForm} error={errorAt === 'full' ? error : null} onVisible={() => trackFormView('calendrier', 'below_steps')} />
+          <ToolPdfForm {...pdf.slot('full', 'below_steps')} {...pdfText} title="Reçois ce calendrier en PDF" />
         </div>
       )}
     </>

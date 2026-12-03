@@ -98,10 +98,11 @@ export default function PartnerForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...f, website_confirm: trap.current?.value ?? '', startedAt: startedAt.current }),
       });
-      const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      const json = (await res.json().catch(() => ({}))) as { ok?: boolean; saved?: boolean; error?: string };
       if (res.ok && json.ok) {
         // Seul le type d'organisation (valeur d'une liste fermée) est transmis à GA4.
-        if (f.kind) track('partner_form_submit', { partner_kind: f.kind });
+        // Événement clé : seulement si la demande est réellement enregistrée (pas pour le piège à robots).
+        if (f.kind && json.saved) track('partner_form_submit', { partner_kind: f.kind });
         setStatus('sent');
         return;
       }

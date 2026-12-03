@@ -132,7 +132,7 @@ export default function SimulateurPage() {
               5 questions. Une estimation personnalisée de ton budget mensuel, les aides CAF auxquelles tu as droit, et les ressources adaptées à ta situation.
             </p>
             <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.78rem', color: 'rgba(255,255,255,0.3)', margin: 0 }}>
-              {VILLES_COUNT} villes · Données 2025-2026 · Gratuit
+              {VILLES_COUNT} villes · Données 2025-2026 · Gratuit, sans inscription
             </p>
           </div>
 

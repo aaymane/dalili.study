@@ -82,8 +82,18 @@ export type SignupOutcome = 'new' | 'existing';
  * Deux requêtes simultanées pour le même email ne peuvent pas effacer l'historique l'une de l'autre :
  * la mise à jour est conditionnée à la version lue (verrou optimiste), et relue puis refusionnée en cas de conflit.
  */
+/**
+ * Inscription de test (procédure DATA-005) : alias Gmail du type `prenom+s8test@gmail.com`.
+ * Elle suit le circuit réel mais porte `metadata.test = true`, pour être exclue des KPI commerciaux.
+ */
+export function isTestEmail(email: string): boolean {
+  const local = email.split('@')[0] ?? '';
+  return /\+[a-z0-9-]*test[a-z0-9-]*$/i.test(local);
+}
+
 export async function applyWaitlistSignup(store: WaitlistStore, email: string, signup: SignupContext, at: string, maxAttempts = 5): Promise<SignupOutcome> {
-  const newRow = () => ({ email, source: signup.source, simulateur_data: (signup.toolData ?? null) as Json | null, metadata: mergeSignupMetadata({}, signup, at) });
+  const flag = (m: Json): Json => (isTestEmail(email) ? { ...m, test: true } : m);
+  const newRow = () => ({ email, source: signup.source, simulateur_data: (signup.toolData ?? null) as Json | null, metadata: flag(mergeSignupMetadata({}, signup, at)) });
   if (await store.insertIfNew(newRow())) return 'new';
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
     const row = await store.read(email);
@@ -91,7 +101,7 @@ export async function applyWaitlistSignup(store: WaitlistStore, email: string, s
       if (await store.insertIfNew(newRow())) return 'new';
       continue;
     }
-    const patch: Json = { metadata: mergeSignupMetadata(row.metadata, signup, at, row.source ?? null) };
+    const patch: Json = { metadata: flag(mergeSignupMetadata(row.metadata, signup, at, row.source ?? null)) };
     if (signup.toolData && row.source === signup.source) patch.simulateur_data = signup.toolData;
     if (await store.updateIfVersion(email, signupVersion(row.metadata), patch)) return 'existing';
   }

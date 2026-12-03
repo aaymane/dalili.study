@@ -33,7 +33,8 @@ export const metadata: Metadata = {
   },
 };
 
-const CITY_LIST = Object.values(CITIES).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+// Seules les villes notées par le comparateur (Caen a un guide mais pas encore de scores).
+const CITY_LIST = Object.values(CITIES).filter(c => c.slug in CITY_SCORES).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
 const BY_BUDGET = [...CITY_LIST].sort((a, b) => a.monthlyBudgetMax - b.monthlyBudgetMax);
 const budget = (c: (typeof CITY_LIST)[number]) => `${c.name} (${c.monthlyBudgetMin}-${c.monthlyBudgetMax} €/mois)`;
 const PARIS = CITIES['etudier-a-paris'];

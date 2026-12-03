@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { fontVariables } from "./fonts";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
@@ -9,6 +8,7 @@ import AssistantWidget from "@/components/AssistantWidget";
 import PublicOnly from "@/components/PublicOnly";
 import SiteFooter from "@/components/SiteFooter";
 import AnalyticsListener from "@/components/AnalyticsListener";
+import ConsentManager from "@/components/ConsentManager";
 import { SITE_URL, DEFAULT_OPEN_GRAPH, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
 export const viewport: Viewport = {
@@ -97,6 +97,10 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd()) }}
         />
+        {/* Bandeau de consentement, premier dans l'ordre de tabulation. GA4 n'est chargé qu'après « Accepter »,
+            et seulement en production Vercel (VERCEL_ENV, lu au build) : les aperçus de PR et les tests locaux
+            affichent le bandeau mais n'envoient rien à la propriété (03/12/2026). */}
+        <ConsentManager gaId={process.env.VERCEL_ENV === 'production' ? 'G-95T08PB2MV' : undefined} />
         {/* Fixed background — mounted once, shared across all pages, zero re-init cost */}
         <StarCanvas />
         <PublicOnly>
@@ -110,9 +114,6 @@ export default function RootLayout({
         <AnalyticsListener />
         <SpeedInsights />
       </body>
-      {/* GA4 seulement dans les builds Vercel (production et aperçus) : les tests en local
-          (`next dev`, `next start`) n'envoient plus d'événements à la propriété de production (02/12/2026). */}
-      {process.env.VERCEL ? <GoogleAnalytics gaId="G-95T08PB2MV" /> : null}
     </html>
   );
 }

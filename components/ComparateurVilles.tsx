@@ -5,8 +5,8 @@ import Link from 'next/link';
 import { CITIES } from '@/lib/cities';
 import { getScores, recommander, totalScore } from '@/lib/comparer-scores';
 import type { CityScores } from '@/lib/comparer-scores';
-import { track, trackToolStart, trackSignupIfNew, trackToolComplete } from '@/lib/analytics';
-import { signupContext } from '@/lib/signup-context';
+import { trackToolStart, trackToolComplete } from '@/lib/analytics';
+import ToolPdfForm, { PDF_FORM_CSS, useToolPdfForm } from '@/components/ToolPdfForm';
 
 // ── Config ───────────────────────────────────────────────────────────────
 
@@ -82,25 +82,6 @@ function IconShare({ size = 14 }: { size?: number }) {
   );
 }
 
-function IconEmail({ size = 16, color = 'currentColor' }: { size?: number; color?: string }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-      <polyline points="22,6 12,13 2,6" />
-    </svg>
-  );
-}
-
-function IconDownload({ size = 14 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-      <polyline points="7 10 12 15 17 10" />
-      <line x1="12" y1="15" x2="12" y2="3" />
-    </svg>
-  );
-}
-
 // ── Stars component ───────────────────────────────────────────────────────
 
 function Stars({ score, color, size = 14 }: { score: number; color: string; size?: number }) {
@@ -133,11 +114,10 @@ function Stars({ score, color, size = 14 }: { score: number; color: string; size
 export default function ComparateurVilles({ initialSlugs = [] }: { initialSlugs?: string[] }) {
   const [selected, setSelected]  = useState<string[]>(initialSlugs);
   const [showing,  setShowing]   = useState(initialSlugs.length >= 2);
-  const [email,    setEmail]     = useState('');
-  const [sending,  setSending]   = useState(false);
-  const [sent,     setSent]      = useState(false);
   const [copied,   setCopied]    = useState(false);
   const [, start] = useTransition();
+  // PDF par email facultatif ; liste d'attente sur case cochée uniquement (CRO-004)
+  const pdf = useToolPdfForm({ tool: 'comparateur', endpoint: '/api/comparer', payload: () => ({ villes: selected }) });
 
   // Sync URL param
   useEffect(() => {
@@ -156,6 +136,7 @@ export default function ComparateurVilles({ initialSlugs = [] }: { initialSlugs?
       return [...prev, slug];
     });
     setShowing(false);
+    pdf.reset();
   }
 
   function handleCompare() {
@@ -165,34 +146,6 @@ export default function ComparateurVilles({ initialSlugs = [] }: { initialSlugs?
     setTimeout(() => {
       document.getElementById('comparer-result')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 80);
-  }
-
-  async function handleEmailSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!email.includes('@') || sending) return;
-    setSending(true);
-    try {
-      const payload = { email, villes: selected, ...signupContext() };
-      const response = await fetch('/api/comparer', {
-        method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify(payload),
-      });
-      const data = await response.json();
-      if (response.ok && data.ok) {
-        track('tool_pdf_sent', { tool: 'comparateur', waitlist_opt_in: true });
-        trackSignupIfNew('comparateur', data);
-        setSent(true);
-      } else {
-        console.error('[Comparer] Erreur API:', data);
-        alert('Erreur envoi email: ' + JSON.stringify(data));
-      }
-    } catch (error) {
-      console.error('[Comparer] Fetch error:', error);
-      alert('Erreur réseau: ' + error);
-    } finally {
-      setSending(false);
-    }
   }
 
   async function handleShare() {
@@ -224,10 +177,9 @@ export default function ComparateurVilles({ initialSlugs = [] }: { initialSlugs?
       <style>{`
         @keyframes fadeIn   { from { opacity: 0; } to { opacity: 1; } }
         @keyframes slideUp  { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+        ${PDF_FORM_CSS}
         @media (max-width: 640px) {
           .cv-cols-grid { grid-template-columns: 1fr !important; }
-          .cv-email-form { flex-direction: column !important; }
-          .cv-email-form input, .cv-email-form button { width: 100% !important; min-width: 0 !important; }
           .cv-reco-btns { flex-direction: column !important; }
           .cv-reco-btns a { text-align: center; justify-content: center; }
         }
@@ -649,56 +601,13 @@ export default function ComparateurVilles({ initialSlugs = [] }: { initialSlugs?
             </div>
           )}
 
-          {/* ── Email CTA ───────────────────────────────────────────────── */}
-          <div style={{
-            padding: 'clamp(24px,4vw,40px)',
-            background: 'rgba(1,77,248,0.07)',
-            border: '1px solid rgba(1,77,248,0.2)',
-            borderRadius: 16,
-          }}>
-            {!sent ? (
-              <>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
-                  <IconEmail color="#4d8fff" />
-                  <p style={{ margin: 0, fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(1.2rem,2.5vw,1.7rem)', letterSpacing: '0.04em', color: '#fff' }}>
-                    Reçois cette comparaison en PDF
-                  </p>
-                </div>
-                <p style={{ margin: '0 0 24px', fontFamily: 'var(--font-dm-sans)', fontSize: '0.87rem', color: 'rgba(255,255,255,0.5)' }}>
-                  Tableau comparatif complet + guides pour {selectedCities.map(x => x.city?.name).join(', ')} — directement dans ta boîte
-                </p>
-                <form onSubmit={handleEmailSubmit} className="cv-email-form" style={{ display: 'flex', gap: 10, maxWidth: 460, flexWrap: 'wrap' }}>
-                  <input
-                    type="email" value={email} onChange={e => setEmail(e.target.value)}
-                    placeholder="ton@email.com" required
-                    style={{ flex: 1, minWidth: 200, padding: '13px 18px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 8, color: '#fff', fontFamily: 'var(--font-dm-sans)', fontSize: '0.9rem', outline: 'none' }}
-                  />
-                  <button
-                    type="submit" disabled={sending}
-                    style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '13px 22px', background: '#014DF8', border: 'none', borderRadius: 8, cursor: sending ? 'not-allowed' : 'pointer', opacity: sending ? 0.7 : 1 }}
-                  >
-                    <IconDownload />
-                    <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.78rem', color: '#fff' }}>
-                      {sending ? 'Envoi…' : 'Envoyer le PDF'}
-                    </span>
-                  </button>
-                </form>
-              </>
-            ) : (
-              <div style={{ animation: 'fadeIn 0.4s ease', textAlign: 'center' }}>
-                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#22C55E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block', margin: '0 auto 12px' }} aria-hidden="true">
-                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                  <polyline points="22 4 12 14.01 9 11.01" />
-                </svg>
-                <p style={{ margin: '0 0 6px', fontFamily: 'var(--font-bebas)', fontSize: 'clamp(1.2rem,2.5vw,1.6rem)', letterSpacing: '0.04em', color: '#fff' }}>
-                  PDF envoyé sur ta boîte
-                </p>
-                <p style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontSize: '0.85rem', color: 'rgba(255,255,255,0.82)' }}>
-                  Vérifie aussi tes spams. Pense à ajouter bonjour@dalili.study à tes contacts.
-                </p>
-              </div>
-            )}
-          </div>
+          {/* ── PDF par email (facultatif) ── */}
+          <ToolPdfForm
+            {...pdf.slot('full', 'results')}
+            idPrefix="cv"
+            title="Reçois cette comparaison en PDF"
+            description={`Le tableau comparatif complet pour ${selectedCities.map(x => x.city?.name).join(', ')}, avec notre recommandation et les guides des villes.`}
+          />
 
         </div>
       )}

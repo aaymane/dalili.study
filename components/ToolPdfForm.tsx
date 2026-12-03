@@ -1,20 +1,23 @@
 'use client';
 
-// Formulaire « Reçois ce calendrier en PDF » (CRO-003, 02/12/2026).
-// Deux emplacements partagent le même état (CalendrierOutil) : un encart compact au-dessus des étapes,
-// et le bloc complet après les étapes. Le calendrier reste consultable sans email.
-// Distinction explicite : l'email sert à envoyer le PDF ; l'inscription à la liste d'attente de l'app
-// n'a lieu que si la case est cochée (non cochée par défaut). Aucune promesse de rappels automatiques.
+// Formulaire « Reçois ce résultat en PDF » des outils (CRO-003 calendrier 02/12/2026, CRO-004 simulateur et comparateur 03/12/2026).
+// L'outil reste utilisable sans email. Distinction explicite : l'email sert à envoyer le PDF ; l'inscription
+// à la liste d'attente de l'app n'a lieu que si la case est cochée (non cochée par défaut). Aucune promesse de rappels.
+// `useToolPdfForm` porte l'état et l'envoi (validation, erreurs dans la page, événements GA4) ; un outil peut afficher
+// deux emplacements (variant 'inline' et 'full') qui partagent cet état.
 
-import { useEffect, useRef, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { track, trackFormView, trackSignupIfNew, type ToolId } from '@/lib/analytics';
+import { signupContext } from '@/lib/signup-context';
 
 export type PdfFormStatus = 'idle' | 'sending' | 'sent' | 'error';
 
 interface Props {
   variant: 'inline' | 'full';
-  paysLabel: string;
-  rentreeLabel: string;
-  stepCount: number;
+  /** Préfixe des identifiants HTML (un par outil). */
+  idPrefix: string;
+  title: string;
+  description: string;
   email: string;
   onEmailChange: (value: string) => void;
   joinWaitlist: boolean;
@@ -32,7 +35,7 @@ const BLUE = '#014DF8';
 const ERROR = '#ef4444';
 const SUCCESS = '#22C55E';
 
-export default function CalendrierPdfForm(props: Props) {
+export default function ToolPdfForm(props: Props) {
   const { variant, status, error } = props;
   const ref = useRef<HTMLDivElement>(null);
   const onVisible = useRef(props.onVisible);
@@ -52,7 +55,7 @@ export default function CalendrierPdfForm(props: Props) {
   }, []);
 
   const inline = variant === 'inline';
-  const id = `cal-pdf-${variant}`;
+  const id = `${props.idPrefix}-pdf-${variant}`;
   const sending = status === 'sending';
 
   if (status === 'sent') {
@@ -79,13 +82,8 @@ export default function CalendrierPdfForm(props: Props) {
   return (
     <div ref={ref} className={`cal-pdf cal-pdf--${variant}`}>
       <div className="cal-pdf__intro">
-        <p className="cal-pdf__title">
-          {inline ? 'Garde ce calendrier en PDF' : 'Reçois ce calendrier en PDF'}
-        </p>
-        <p className="cal-pdf__text">
-          Tes {props.stepCount} étapes {props.paysLabel} → {props.rentreeLabel}, avec les liens officiels cliquables.
-          Un seul email : ton PDF, sans abonnement.
-        </p>
+        <p className="cal-pdf__title">{props.title}</p>
+        <p className="cal-pdf__text">{props.description} Un seul email : ton PDF, sans abonnement.</p>
       </div>
 
       <form onSubmit={props.onSubmit} data-variant={variant} className="cal-pdf__form" noValidate aria-describedby={error ? `${id}-error` : undefined}>
@@ -141,10 +139,91 @@ export default function CalendrierPdfForm(props: Props) {
   );
 }
 
-/** Styles du formulaire, injectés une fois par CalendrierOutil (charte : fond sombre, bleu #014DF8, Bebas / Montserrat / DM Sans). */
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+interface ToolPdfOptions {
+  tool: ToolId;
+  /** Route API qui génère et envoie le PDF (`/api/calendrier`, `/api/simulateur`, `/api/comparer`). */
+  endpoint: string;
+  /** Paramètres de l'outil ajoutés à l'envoi (l'email, la case et l'origine sont ajoutés ici). */
+  payload: () => Record<string, unknown>;
+}
+
+/** État et envoi partagés par les emplacements du formulaire d'un outil. */
+export function useToolPdfForm({ tool, endpoint, payload }: ToolPdfOptions) {
+  const [email, setEmail] = useState('');
+  const [status, setStatus] = useState<PdfFormStatus>('idle');
+  const [error, setError] = useState<string | null>(null);
+  // Emplacement envoyé : l'erreur n'est affichée (et annoncée) que sous celui-ci.
+  const [errorAt, setErrorAt] = useState<string | null>(null);
+  const [joinWaitlist, setJoinWaitlist] = useState(false);
+  const [waitlistResult, setWaitlistResult] = useState<string | null>(null);
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (status === 'sending') return;
+    setErrorAt(e.currentTarget.dataset.variant ?? null);
+    const value = email.trim();
+    if (!EMAIL_PATTERN.test(value)) {
+      setError('Saisis une adresse email valide, par exemple prenom@gmail.com.');
+      setStatus('error');
+      return;
+    }
+    setStatus('sending');
+    setError(null);
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...payload(), email: value, waitlist: joinWaitlist, ...signupContext() }),
+      });
+      const data = (await response.json().catch(() => null)) as { ok?: boolean; waitlist?: string } | null;
+      if (response.ok && data?.ok) {
+        track('tool_pdf_sent', { tool, waitlist_opt_in: joinWaitlist });
+        trackSignupIfNew(tool, data);
+        setWaitlistResult(data.waitlist ?? null);
+        setStatus('sent');
+        return;
+      }
+      setError(response.status === 400
+        ? 'Cette adresse email ne semble pas valide. Vérifie-la et réessaie.'
+        : 'L’envoi n’a pas abouti. Réessaie dans un instant : ton résultat reste affiché.');
+      setStatus('error');
+    } catch {
+      setError('Connexion impossible. Vérifie ta connexion internet et réessaie.');
+      setStatus('error');
+    }
+  }
+
+  /** À appeler quand les paramètres de l'outil changent : le PDF déjà envoyé ne correspond plus. */
+  function reset() {
+    if (status !== 'sending') { setStatus('idle'); setError(null); }
+  }
+
+  /** Props communes ; chaque emplacement ajoute variant, title, description et onVisible via `slot`. */
+  function slot(variant: 'inline' | 'full', location: string) {
+    return {
+      variant,
+      email,
+      onEmailChange: (v: string) => { setEmail(v); if (status === 'error') { setStatus('idle'); setError(null); } },
+      joinWaitlist,
+      onJoinWaitlistChange: setJoinWaitlist,
+      status,
+      error: errorAt === variant ? error : null,
+      waitlistResult,
+      onSubmit,
+      onVisible: () => trackFormView(tool, location),
+    };
+  }
+
+  return { slot, reset, status };
+}
+
+/** Styles du formulaire, injectés une fois par outil (charte : fond sombre, bleu #014DF8, Bebas / Montserrat / DM Sans). */
 export const PDF_FORM_CSS = `
   .cal-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-  .cal-pdf { border-radius: 16px; border: 1px solid rgba(1,77,248,0.22); background: rgba(1,77,248,0.07); animation: fadeIn 0.4s ease; }
+  @keyframes toolPdfIn { from { opacity: 0; } to { opacity: 1; } }
+  .cal-pdf { border-radius: 16px; border: 1px solid rgba(1,77,248,0.22); background: rgba(1,77,248,0.07); animation: toolPdfIn 0.4s ease; }
   .cal-pdf--inline { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px 28px; align-items: center; padding: 20px 24px; margin-bottom: 28px; }
   .cal-pdf--full { margin-top: 40px; padding: clamp(24px,4vw,40px); text-align: center; }
   .cal-pdf--full .cal-pdf__form { max-width: 460px; margin: 0 auto; }

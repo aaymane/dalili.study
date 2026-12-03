@@ -19,8 +19,8 @@ import {
   SAVINGS,
   mid,
 } from '@/lib/tools/budget';
-import { track, trackToolStart, trackSignupIfNew, trackToolComplete } from '@/lib/analytics';
-import { signupContext } from '@/lib/signup-context';
+import { trackToolStart, trackToolComplete } from '@/lib/analytics';
+import ToolPdfForm, { PDF_FORM_CSS, useToolPdfForm } from '@/components/ToolPdfForm';
 
 const compteBloqueNow      = getTierAt(REGULATORY_FIGURES.compteBloqueMensuel);
 const compteBloqueAdjacent = describeAdjacentTier(REGULATORY_FIGURES.compteBloqueMensuel);
@@ -63,16 +63,13 @@ const dot = (selected: boolean): React.CSSProperties => ({
 
 // ── Main component ────────────────────────────────────────────────────────
 export default function SimulateurBudget() {
-  // steps: 0-5 = questions (6 total), 6 = email capture, 7 = results
+  // steps: 0-5 = questions (6 total), 6 = résultats (accès libre ; PDF par email facultatif, CRO-004)
   const simulateurRef = useRef<HTMLDivElement>(null);
   const [step,     setStep]     = useState(0);
   const [visible,  setVisible]  = useState(true);
   const [answers,  setAnswers]  = useState<Answers>({
     ville: '', logement: '', niveau: '', paiement_frais: '', pays: '', bourse: '',
   });
-  const [email,    setEmail]    = useState('');
-  const [sending,  setSending]  = useState(false);
-  const [emailSent,setEmailSent]= useState(false);
 
   const STEP_KEYS: (keyof Answers)[] = ['ville', 'logement', 'niveau', 'paiement_frais', 'pays', 'bourse'];
   const currentKey = STEP_KEYS[step] as keyof Answers | undefined;
@@ -118,63 +115,29 @@ export default function SimulateurBudget() {
   };
   const goNext  = () => {
     if (step < 5) { transition(() => setStep(s => s + 1)); scrollToTop(); }
-    else { trackToolComplete('budget', JSON.stringify(answers)); transition(() => setStep(6)); scrollToTop(); }
+    else { trackToolComplete('budget', JSON.stringify(answers)); pdf.reset(); transition(() => setStep(6)); scrollToTop(); }
   };
   const goBack  = () => { if (step > 0) transition(() => setStep(s => s - 1)); };
   const goReset = () => transition(() => {
     setStep(0);
     setAnswers({ ville: '', logement: '', niveau: '', paiement_frais: '', pays: '', bourse: '' });
-    setEmail(''); setEmailSent(false); setSending(false);
+    pdf.reset();
   });
   const select = (key: keyof Answers, val: string) => {
     trackToolStart('budget');
     setAnswers(a => ({ ...a, [key]: val }));
   };
 
-  // ── Email submission ──────────────────────────────────────────────────
-  const handleEmailSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.includes('@') || sending) return;
-    setSending(true);
-    try {
-      const payload = {
-        email,
-        ville:          answers.ville,
-        logement:       answers.logement,
-        niveau:         answers.niveau,
-        paiement_frais: answers.paiement_frais,
-        pays:           answers.pays,
-        bourse:         answers.bourse,
-        housing, food, transport,
-        tuitionMonthly, tuitionAnnual,
-        total, cafMid, reste,
-        ...signupContext(),
-      };
-
-      const response = await fetch('/api/simulateur', {
-        method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify(payload),
-      });
-
-      const data = await response.json();
-
-      if (response.ok && data.ok) {
-        track('tool_pdf_sent', { tool: 'budget', waitlist_opt_in: true });
-        trackSignupIfNew('budget', data);
-        setEmailSent(true);
-        transition(() => setStep(7));
-      } else {
-        console.error('[Simulateur] Erreur API:', data);
-        alert('Erreur envoi email — réessaie dans quelques secondes. (détails: ' + JSON.stringify(data) + ')');
-      }
-    } catch (error) {
-      console.error('[Simulateur] Fetch error:', error);
-      alert('Erreur réseau : ' + error);
-    } finally {
-      setSending(false);
-    }
-  };
+  // ── PDF par email (facultatif) ────────────────────────────────────────
+  const pdf = useToolPdfForm({
+    tool: 'budget',
+    endpoint: '/api/simulateur',
+    payload: () => ({
+      ville: answers.ville, logement: answers.logement, niveau: answers.niveau,
+      paiement_frais: answers.paiement_frais, pays: answers.pays, bourse: answers.bourse,
+      housing, food, transport, tuitionMonthly, tuitionAnnual, total, cafMid, reste,
+    }),
+  });
 
   // ── Keyboard ──────────────────────────────────────────────────────────
   useEffect(() => {
@@ -187,6 +150,15 @@ export default function SimulateurBudget() {
   // ── Render ────────────────────────────────────────────────────────────
   return (
     <div ref={simulateurRef} style={{ maxWidth: 720, margin: '0 auto', padding: '0 clamp(16px,3vw,24px)' }}>
+      {/* Styles mobiles des étapes (auparavant injectés seulement à l'étape email) et du formulaire PDF */}
+      <style>{`
+        @media (max-width: 640px) {
+          .sim-next-wrap { justify-content: stretch !important; }
+          .sim-next-btn  { width: 100% !important; justify-content: center !important; }
+          .sim-city-grid { grid-template-columns: repeat(2, 1fr) !important; }
+        }
+        ${PDF_FORM_CSS}
+      `}</style>
 
       {/* ── Questions (steps 0-5) ── */}
       {step < 6 && (
@@ -233,28 +205,9 @@ export default function SimulateurBudget() {
         </>
       )}
 
-      {/* ── Email capture (step 6) ── */}
+      {/* ── Results (step 6) ── */}
       {step === 6 && (
         <div style={{ opacity: visible ? 1 : 0, transform: visible ? 'translateY(0)' : 'translateY(8px)', transition: 'opacity 0.18s ease, transform 0.18s ease' }}>
-          <EmailCaptureStep
-            email={email} setEmail={setEmail}
-            sending={sending} onSubmit={handleEmailSubmit}
-            city={city} total={total}
-          />
-        </div>
-      )}
-
-      {/* ── Results (step 7) ── */}
-      {step === 7 && (
-        <div style={{ opacity: visible ? 1 : 0, transform: visible ? 'translateY(0)' : 'translateY(8px)', transition: 'opacity 0.18s ease, transform 0.18s ease' }}>
-          {emailSent && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 18px', background: 'rgba(34,197,94,0.08)', border: '1px solid rgba(34,197,94,0.2)', borderRadius: 12, marginBottom: 24 }}>
-              <span style={{ fontSize: '1rem' }}>📧</span>
-              <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.85rem', color: 'rgba(255,255,255,0.75)' }}>
-                Budget envoyé sur <strong style={{ color: '#fff' }}>{email}</strong> — vérifie ta boîte (et les spams) !
-              </span>
-            </div>
-          )}
           <ResultsPanel
             city={city} housing={housing} food={food} transport={transport}
             tuitionMonthly={tuitionMonthly} tuitionAnnual={tuitionAnnual}
@@ -262,6 +215,14 @@ export default function SimulateurBudget() {
             cafEligible={cafEligible}
             logement={logement} niveau={niveau} paiementFrais={paiementFrais}
             bourseNote={bourseNote} answers={answers} onReset={goReset}
+            pdfSlot={
+              <ToolPdfForm
+                {...pdf.slot('full', 'results')}
+                idPrefix="sim"
+                title="Reçois ton budget en PDF"
+                description={`Ton estimation${city ? ` pour ${city.name}` : ''} poste par poste${total > 0 ? ` (${total} €/mois)` : ''}, avec les aides à demander.`}
+              />
+            }
           />
         </div>
       )}
@@ -269,101 +230,6 @@ export default function SimulateurBudget() {
   );
 }
 
-// ── Email capture ─────────────────────────────────────────────────────────
-function EmailCaptureStep({
-  email, setEmail, sending, onSubmit, city, total,
-}: {
-  email: string; setEmail: (v: string) => void;
-  sending: boolean; onSubmit: (e: React.FormEvent) => void;
-  city: CityData | undefined; total: number;
-}) {
-  return (
-    <div style={{ textAlign: 'center', maxWidth: 560, margin: '0 auto' }}>
-      <div style={{ marginBottom: 32 }}>
-        <div style={{
-          display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-          width: 120, height: 120, borderRadius: '50%',
-          background: 'radial-gradient(circle at 50% 40%, rgba(1,77,248,0.25) 0%, rgba(1,77,248,0.06) 100%)',
-          border: '1px solid rgba(77,143,255,0.25)',
-          boxShadow: '0 0 48px rgba(1,77,248,0.2)',
-        }}>
-          <span style={{ fontSize: '2.6rem' }}>🎉</span>
-        </div>
-      </div>
-
-      {city && total > 0 && (
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '8px 20px', background: 'rgba(1,77,248,0.08)', border: '1px solid rgba(77,143,255,0.2)', borderRadius: 100, marginBottom: 20 }}>
-          <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.62rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.82)' }}>
-            Budget estimé à {city.name}
-          </span>
-          <span style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.1rem', letterSpacing: '0.04em', color: '#4d8fff' }}>
-            {total} €/mois
-          </span>
-        </div>
-      )}
-
-      <h2 style={{ fontFamily: 'var(--font-bebas)', fontSize: 'clamp(2rem,5vw,2.8rem)', letterSpacing: '0.04em', color: '#fff', margin: '0 0 16px', lineHeight: 1.1 }}>
-        Ton budget est prêt !
-      </h2>
-      <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 'clamp(0.9rem,1.8vw,1rem)', color: 'rgba(255,255,255,0.55)', margin: '0 0 36px', lineHeight: 1.75, maxWidth: 480, marginLeft: 'auto', marginRight: 'auto' }}>
-        Entre ton email pour recevoir ton estimation complète en PDF + tous les guides dont tu as besoin pour préparer ton arrivée en France.
-      </p>
-
-      <form onSubmit={onSubmit} className="sim-email-form" style={{ display: 'flex', flexDirection: 'column', gap: 14, alignItems: 'center' }}>
-        <input
-          type="email" value={email} onChange={e => setEmail(e.target.value)}
-          placeholder="ton@email.com" required autoFocus disabled={sending}
-          style={{
-            width: '100%', maxWidth: 420, boxSizing: 'border-box',
-            padding: '15px 20px', borderRadius: 12,
-            background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.14)',
-            fontFamily: 'var(--font-dm-sans)', fontSize: '1rem', color: '#fff', outline: 'none',
-            transition: 'border-color 0.2s',
-          }}
-          onFocus={e => (e.currentTarget.style.borderColor = 'rgba(77,143,255,0.5)')}
-          onBlur={e  => (e.currentTarget.style.borderColor = 'rgba(255,255,255,0.14)')}
-        />
-        <button
-          type="submit" disabled={sending || !email.includes('@')}
-          style={{
-            width: '100%', maxWidth: 420,
-            padding: '15px 28px', borderRadius: 12,
-            background: (sending || !email.includes('@')) ? 'rgba(255,255,255,0.07)' : 'linear-gradient(135deg,#014DF8,#4d8fff)',
-            border: 'none', cursor: (sending || !email.includes('@')) ? 'not-allowed' : 'pointer',
-            fontFamily: 'var(--font-montserrat)', fontWeight: 700,
-            fontSize: '0.85rem', letterSpacing: '0.1em', textTransform: 'uppercase',
-            color: (sending || !email.includes('@')) ? 'rgba(255,255,255,0.3)' : '#fff',
-            transition: 'all 0.2s ease',
-            boxShadow: (sending || !email.includes('@')) ? 'none' : '0 4px 28px rgba(1,77,248,0.4)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
-          }}
-        >
-          {sending ? (
-            <>
-              <span style={{ display: 'inline-block', width: 16, height: 16, border: '2px solid rgba(255,255,255,0.3)', borderTopColor: '#fff', borderRadius: '50%', animation: 'spin 0.7s linear infinite' }} />
-              Préparation de ton budget…
-            </>
-          ) : 'Recevoir mon budget gratuit →'}
-        </button>
-        <style>{`
-          @keyframes spin { to { transform: rotate(360deg); } }
-          @media (max-width: 640px) {
-            .sim-next-wrap { justify-content: stretch !important; }
-            .sim-next-btn  { width: 100% !important; justify-content: center !important; }
-            .sim-city-grid { grid-template-columns: repeat(2, 1fr) !important; }
-            .sim-email-form { flex-direction: column !important; align-items: stretch !important; }
-            .sim-email-form input, .sim-email-form button { max-width: 100% !important; width: 100% !important; }
-          }
-        `}</style>
-        <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.72rem', color: 'rgba(255,255,255,0.68)', margin: 0 }}>
-          Gratuit · Pas de spam · Tu peux te désabonner à tout moment
-        </p>
-      </form>
-    </div>
-  );
-}
-
-// ── Step content ──────────────────────────────────────────────────────────
 function StepContent({ step, answers, select }: {
   step: number; answers: Answers; select: (key: keyof Answers, val: string) => void;
 }) {
@@ -537,14 +403,14 @@ function ResultsPanel({
   city, housing, food, transport,
   tuitionMonthly, tuitionAnnual,
   total, cafMin, cafMax, reste, cafEligible,
-  logement, niveau, paiementFrais, bourseNote, answers, onReset,
+  logement, niveau, paiementFrais, bourseNote, answers, onReset, pdfSlot,
 }: {
   city: CityData | undefined;
   housing: number; food: number; transport: number;
   tuitionMonthly: number; tuitionAnnual: number;
   total: number; cafMin: number; cafMax: number; reste: number; cafEligible: boolean;
   logement: string; niveau: string; paiementFrais: string; bourseNote: string;
-  answers: Answers; onReset: () => void;
+  answers: Answers; onReset: () => void; pdfSlot: React.ReactNode;
 }) {
   const PAYS_GUIDE: Record<string, { label: string; slug: string }> = {
     maroc:         { label: 'Étudier depuis le Maroc',          slug: 'etudier-en-france-depuis-le-maroc' },
@@ -825,6 +691,9 @@ function ResultsPanel({
           </p>
         </div>
       )}
+
+      {/* ── PDF par email (facultatif) ── */}
+      <div style={{ marginBottom: 24 }}>{pdfSlot}</div>
 
       {/* ── CTAs ── */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 12, marginBottom: 32 }}>

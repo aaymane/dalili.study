@@ -85,8 +85,12 @@ export async function POST(request: NextRequest) {
       budget_estime: total, caf_estimee: cafMid, reste,
     };
 
-    // ── Liste d'attente (origine conservée, DATA-003) ──
-    const waitlist = await recordWaitlistSignup(email, { source: 'simulateur', page: body.page, landing: body.landing, toolData: simulateur_data });
+    // ── Liste d'attente : seulement sur consentement explicite (case à cocher, CRO-004) ──
+    // Sans consentement, l'email sert uniquement à envoyer le PDF : il n'est pas enregistré.
+    const joinWaitlist = body.waitlist === true;
+    const waitlist = joinWaitlist
+      ? await recordWaitlistSignup(email, { source: 'simulateur', page: body.page, landing: body.landing, toolData: simulateur_data })
+      : 'not_requested';
 
     // ── Send emails via Resend ────────────────────────────────────────────
     const apiKey = process.env.RESEND_API_KEY;
@@ -121,7 +125,7 @@ export async function POST(request: NextRequest) {
         resend.emails.send({
           from:    FROM,
           to:      ADMIN,
-          subject: `[Simulateur] Budget — ${email} · ${villeName} · ${total}€/mois`,
+          subject: `[Simulateur] Budget — ${joinWaitlist ? email : 'PDF seul'} · ${villeName} · ${total}€/mois`,
           html: `
             <div style="font-family:sans-serif;max-width:560px;background:#010510;color:#fff;border-radius:12px;border:1px solid rgba(1,77,248,0.3);overflow:hidden">
               <div style="background:linear-gradient(135deg,#014df8,#0a1628);padding:24px 28px">
@@ -130,7 +134,7 @@ export async function POST(request: NextRequest) {
               </div>
               <div style="padding:28px">
                 <table style="width:100%;border-collapse:collapse">
-                  <tr><td style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.4);font-size:12px;width:120px">Email</td><td style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:#4d8fff;font-size:13px;font-weight:600">${email}</td></tr>
+                  <tr><td style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.4);font-size:12px;width:120px">Email</td><td style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:#4d8fff;font-size:13px;font-weight:600">${joinWaitlist ? `${email} (liste d’attente)` : 'non conservé (PDF seul)'}</td></tr>
                   <tr><td style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.4);font-size:12px">Ville</td><td style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.8);font-size:13px">${villeName}</td></tr>
                   <tr><td style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.4);font-size:12px">Logement</td><td style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.8);font-size:13px">${logementName}</td></tr>
                   <tr><td style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.4);font-size:12px">Niveau</td><td style="padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.8);font-size:13px">${niveauName}</td></tr>

@@ -514,7 +514,93 @@ Conversions : `waitlist_signup` par page suivi depuis le 30/11/2026 (base 0) ; l
   - Correctif : cet extrait est rendu autonome (« finalises l'inscription et le paiement sur place : seule la réservation du créneau se fait en ligne »). Modèle et seuil inchangés.
 - **`tool_results`** : proposition d'architecture dans `TOOL-RESULTS-PROPOSAL.md`, alignée sur le jalon M5 de l'app (`claim_site_history()`). Aucune migration.
 - **CLAUDE.md** : règle permanente « aucune connaissance utile perdue lors des réécritures SEO ».
-- **GA4 en local** : la balise se chargeait aussi en `next dev` et `next start`. Les vérifications locales du 02/12 (calendrier Maroc → septembre 2027) ont envoyé quelques événements de test (`page_view`, `simulator_start`, `simulator_complete`, `email_form_view`, nom d'hôte `localhost`) à la propriété de production ; on peut les exclure en filtrant sur le nom d'hôte. GA4 n'est désormais chargé que dans les builds Vercel (`process.env.VERCEL`), aperçus compris.
+- **GA4 en local** : la balise se chargeait aussi en `next dev` et `next start`. Les vérifications locales du 02/12 (calendrier Maroc → septembre 2027) ont envoyé quelques événements de test (`page_view`, `simulator_start`, `simulator_complete`, nom d'hôte `localhost` ; `email_form_view` n'apparaît finalement pas dans la liste GA4 au 03/12) à la propriété de production ; on peut les exclure en filtrant sur le nom d'hôte. GA4 n'est désormais chargé que dans les builds Vercel (`process.env.VERCEL`), aperçus compris.
 - **Contrôle visuel (Chrome, build local)** : encart au-dessus des étapes (bureau et 390 px) ; erreur affichée sous le seul formulaire envoyé. Une erreur d'hydratation venait des guillemets dans le CSS injecté (`[aria-invalid="true"]`, échappés par React) : corrigée. Encart outil vérifié dans un article (`data-cta` présents). Aucun formulaire envoyé.
 - **Image de partage** : « ≈ » (absent de la police intégrée, téléchargement d'une police en échec au build) est remplacé par « ~ » dans les extraits.
 - **Non testé** : l'écriture réelle en base (procédure d'inscription de test dans `ANALYTICS-TRACKING.md`) et l'indexation effective. Demandes d'indexation de `/calendrier` et `/comparer` à faire après le déploiement.
+
+
+## 2026-12-03 — Sprint 8, chantier 3 : production du chantier 2, CRO-004, santé (GRO-006/007), GEO, GRO-009 (branche `seo/sprint-8-chantier-3`)
+
+### Production du chantier 2 (vérifié le 03/12)
+- `2ec745d` en ligne, CI verte. `/calendrier` (798 mots, 3 H2, 3 FAQ visibles) et `/comparer` (522 mots) en `index, follow`.
+- Images de partage : 1200 × 630, titre propre à chaque article (contrôle visuel), servies depuis le cache Vercel (`HIT`) en 0,6 à 1,8 s (mesure depuis le poste, téléchargement de 175 Ko compris).
+- Encart outil en fin d'article présent en production (`data-cta-location="article_tool"`).
+- Assistant, « Quelle pièce d'identité apporter le jour du TCF en Tunisie ? » : la réponse dit désormais « finaliser ton inscription et ton paiement sur place », source `tcf-tunisie-centres-dates-2026` (1 question, journalisée dans `assistant_queries`).
+- Search Console : indexation demandée pour `/calendrier`, `/comparer`, Sorbonne Université, Université de Lille et Université Grenoble Alpes ; quota quotidien atteint à la 6e demande.
+
+### GA4 et données
+- `partner_form_submit` (événement clé validé par le fondateur) n'est émis que si `/api/partenaires` répond `saved: true` : plus d'événement pour le piège à robots, dont la réponse reste `{ ok: true }` (sans `saved`, rien ne trahit la détection). Le marquage dans GA4 se fera à la première réception (l'interface ne permet de cocher qu'un événement déjà reçu ; aucun en 28 jours).
+- GA4 chargé seulement si `VERCEL_ENV === 'production'` (les aperçus de PR n'envoient plus rien).
+- **Consentement (CONS-001, ajouté avant la fusion à la demande du fondateur)** : GA4 déposait ses cookies dès la première page, sans choix préalable. Désormais :
+  - bandeau « Mesure d'audience » avec Refuser et Accepter identiques ; rien n'est chargé avant le choix ni après un refus ;
+  - GA4 après « Accepter » seulement, signaux publicitaires refusés, Google Signals désactivé, cookies de 13 mois au plus ;
+  - choix gardé 6 mois ; « Gérer les cookies » dans le pied de page et sur `/confidentialite`, dont la section Cookies est réécrite (la mention « refusez-les dans votre navigateur » n'était plus exacte) ;
+  - la même page précise qu'un PDF demandé sans liste d'attente n'est pas enregistré en base.
+  - Contrôlé dans Chrome sur un build local en mode production, avec l'envoi GA4 bloqué par `ga-disable` dans l'onglet. Avant le choix et après un refus : ni script Google ni `dataLayer`. Après « Accepter » : gtag.js chargé, file dans l'ordre consentement, réglages, config. Retrait : page rechargée et cookies `_ga*` de test supprimés. « Gérer les cookies » rouvre le bandeau avec le choix actuel et y place le focus. Mobile : le bandeau se place au-dessus de la bulle de l'assistant.
+  - **Effet sur la mesure** : GA4 ne compte plus que les visiteurs qui acceptent. Les volumes GA4 avant et après le déploiement ne sont pas comparables ; les bilans du 06/01/2027 s'appuient sur la Search Console et Supabase.
+- Doublons : le ratio d'un événement par utilisateur ne suffit pas. Garde-fous en place dans le code : `waitlist_signup` seulement pour `waitlist: 'new'` (test de concurrence), `simulator_complete` dédupliqué par paramètres, `email_form_view` une fois par outil et par page. La preuve en production viendra de DATA-005 (procédure réécrite : PDF sans inscription, première et seconde inscription).
+- Inscriptions de test : une adresse `+…test…` est marquée `metadata.test = true` (test unitaire), pour l'exclure des KPI commerciaux.
+
+### CRO-004 (simulateur et comparateur, principes du calendrier)
+- Le simulateur **exigeait un email pour afficher le budget** : le résultat s'affiche désormais directement ; le PDF devient facultatif, sous le résultat.
+- Simulateur et comparateur : liste d'attente seulement si la case est cochée (non cochée par défaut) ; sans elle, l'adresse n'est pas enregistrée et la notification interne indique « PDF seul ».
+- Erreurs affichées dans la page (plus d'`alert()` ni de JSON brut) ; `email_form_view`, `tool_pdf_sent` (avec `waitlist_opt_in`), `waitlist_signup` si nouvel inscrit.
+- Un seul composant et une seule logique d'envoi pour les trois outils (`components/ToolPdfForm.tsx`, `useToolPdfForm`) ; `CalendrierPdfForm.tsx` supprimé.
+- Correctif mobile : les styles mobiles des étapes du simulateur n'étaient injectés qu'à l'étape email.
+- `/comparer` annonçait 15 villes dans la liste et 14 dans l'en-tête : Caen a un guide mais pas de scores ; la liste ne montre plus que les 14 villes comparables.
+- Contrôlé dans Chrome (local, bureau et 390 px) : résultat sans email, case non cochée, erreur sous le formulaire. Aucun formulaire envoyé.
+
+### Découverte des outils
+- Pages pays (6) : un encart outils (calendrier, simulateur) après les dates limites Campus France, suivi `pays_tool`. Avant : outils liés seulement depuis le pied de page.
+
+### GRO-006 / GRO-007 (santé)
+- **Intentions** (mapping et Semrush) : « ameli étudiant étranger » 5 400/mois, pos. 12 ; « carte vitale étudiant étranger » pos. 18 ; « css étudiant » pos. 9 ; « sécurité sociale étudiant étranger » pos. 17. Trois pages se partageaient ces requêtes.
+- **Fusion** `securite-sociale-etudiante-france-inscription` (632 mots, jamais indexée) → `carte-vitale-etudiant-etranger-guide` : redirection 301 côté site (`next.config.mjs`), champ `mergedInto` ; la page sort du blog, du sitemap et de la base de l'assistant (ses extraits seront supprimés à la prochaine synchronisation), mais **l'API de contenu sert toujours le slug** (contrat de l'app et étape « assurance » de `journey.ts`, inchangés ; `url` pointe vers le guide conservé). liens internes mis à jour dans 12 contenus (10 articles, 2 guides villes) et dans la fiche Université de Montpellier ; le lien de `visa-etudiant-france-senegal-2026` (gel de mesure) passe par la 301 jusqu'au 06/01. Liens externes : les 20 liens GSC du 30/11 viennent d'euromedpath (pilier médecine), LinkedIn, GitHub et Reddit ; leurs pages cibles n'ont pas été vérifiées une à une, la 301 les transmet de toute façon.
+- **Connaissances comparées** :
+  - reprises dans le guide carte Vitale : la réforme de 2019 (fin des mutuelles étudiantes obligatoires, LMDE et SMERRA), le rattachement au régime général, la mutuelle complémentaire facultative, et les deux questions de FAQ (mêmes droits que les étudiants français ; affiliation gratuite) ;
+  - plafond CSS : déjà dans le guide CSS, désormais vérifié ;
+  - **non reprise** : « justificatif de domicile » parmi les pièces, absent de la liste officielle consultée le 03/12.
+- **Guide ameli / carte Vitale**, titre « Ameli étudiant étranger : inscription et carte Vitale 2026 » :
+  - réponse autonome sous l'étape 1 ;
+  - liste officielle des pièces (etudiant-etranger.ameli.fr, page Assistance, 03/12) : **ajout** de l'acte de naissance (apostille ou légalisation selon le pays) et du visa, et d'un blocage « acte non apostillé » ;
+  - portail en 5 langues, fermeture de l'espace après inscription, numéro 3646 ;
+  - **retiré** : l'autorisation parentale des moins de 16 ans, absente de la liste officielle.
+- **Guide CSS**, titre « Sécurité sociale et CSS (ex-CMU) étudiant étranger 2026 » :
+  - plafonds vérifiés (ameli 31/03/2026, service-public 01/07/2026) : 10 421 €/an pour la version gratuite, 14 069 €/an avec participation, à 8, 14 ou 21 €/mois selon l'âge ;
+  - **corrigé** : « du 1er avril 2026 au 31 mars 2027 » (aucune date de fin publiée) et « quelques euros par jour » ;
+  - **ajouté** : l'exception aux 3 mois de résidence pour les étudiants, et la règle du foyer parental avant 25 ans ;
+  - consultation chez un généraliste à 30 € : 19 € remboursés avec médecin traitant, 8,40 € sans (ameli, 03/12), **au lieu de** 25 € et « 30-40 % » ;
+  - **retirés** : les montants du spécialiste (30 €, environ 21 € et 9 €), non vérifiables.
+- **Médecin traitant** (non indexée) :
+  - mêmes corrections ; l'exemple du dermatologue (50 €, 40 €, 28 €, 16 €, non vérifiable) est **remplacé** par l'exemple chiffré d'ameli ;
+  - plafond CSS 9 720 € → 10 421 € ;
+  - **retiré** : le tarif de 25 € de la téléconsultation.
+
+### GEO (GRO-011) : réponses autonomes, chiffrées, sourcées et datées
+- Pages traitées :
+  - carte Vitale (étape 1) ;
+  - CSS ;
+  - budget : réponse et question « Combien d'argent faut-il pour étudier en France en 2026 ? », 891,80 €/mois soit 10 701,60 € ;
+  - Cameroun : dates 2027 ;
+  - alternance : grille des salaires d'apprenti 2026 (service-public F2918, 01/12/2026) ;
+  - logement CROUS : campagne DSE 2026-2027 du 1er mars au 31 mai 2026, dates 2027-2028 « non publiées au 03/12/2026 ».
+- **Frais de scolarité non modifiée** (gel de mesure jusqu'au 06/01).
+- CROUS, **retirés ou corrigés** :
+  - la statistique « 80 % des étudiants étrangers », sans source ;
+  - « date limite début mai » ;
+  - « bourses réservées aux Français et Européens », remplacé par les conditions officielles (titre de séjour, 2 ans de domicile et de foyer fiscal en France).
+- Mesure : protocole et référence dans `GEO-STRATEGY.md` ; aucun résultat garanti.
+
+### GRO-009 : quelles URL doivent être indexées
+Sur les 34 « explorées, non indexées » :
+- **À indexer (30)** : `/villes` et 11 villes, 4 universités, 14 articles.
+- **Fusionnée (1)** : `securite-sociale-etudiante-france-inscription`, redirigée.
+- **Redirection (1)** : `visa-etudiant-france-senegal-procedure`, déjà en 301.
+- **Hors objectif (2)** : `/?ref=producthunt`, doublon paramétré de l'accueil (canonical vers `/`), et `/contact`, page utilitaire.
+
+Le contenu n'est pas trop maigre : 1 500 à 3 250 mots par ville, avec un indice de Jaccard de 0,27 à 0,43 entre villes (faible recouvrement), et 3 100 à 4 200 mots par université. La plupart ont été explorées avant leur enrichissement du 01/11. Leviers : demandes d'indexation étalées (quota), liens depuis les pages pays et les outils, liens externes (liste privée de 20 partenaires dans `.seo-private/`).
+
+### Non testé
+- Écritures réelles en base et emails (DATA-005, à faire par le fondateur).
+- Effet sur l'indexation et les citations IA.

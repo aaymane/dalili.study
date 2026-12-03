@@ -24,3 +24,18 @@ Objectif : que Dalili soit **trouvé, compris et cité** par Google (Aperçus IA
 - 30 requêtes fixes (liste de l'onglet 14 de l'Excel), **navigation privée**, localisation notée, même jour du mois.
 - ChatGPT, Perplexity, Gemini, Copilot : compte dédié sans historique ; consigner « cité / mentionné / absent » et les sources concurrentes.
 - GA4 : sessions par source IA + conversions associées (dès TRK-001).
+
+## Suivi des 6 pages prioritaires (GRO-011, depuis le 03/12/2026)
+
+Optimisation faite le 03/12 (chantier 3 du sprint 8) : réponse autonome de 40 à 60 mots sous le H2 clé, avec un chiffre, une source officielle et une date de vérification. Aucun résultat n'est garanti : les moteurs IA citent selon leurs propres critères, et une seule mesure par mois reste bruitée.
+
+| Page | Requête suivie | Situation de départ (audit du 30/11) | Modifiée le |
+|---|---|---|---|
+| `carte-vitale-etudiant-etranger-guide` | ameli étudiant étranger ; carte vitale étudiant étranger | Aperçu IA présent, Dalili non cité (pos. 7) | 03/12 |
+| `logement-crous-etudiant-etranger-demande` | logement crous étudiant étranger | Aperçu IA présent, Dalili non cité (pos. 3) | 03/12 |
+| `budget-mensuel-etudiant-etranger-france-2026` | combien d'argent pour étudier en France | Absent ; page non indexée | 03/12 |
+| `alternance-etudiant-etranger-france` | alternance étudiant étranger | Absent | 03/12 |
+| `etudier-en-france-depuis-cameroun` | étudier en France depuis le Cameroun | Absent | 03/12 |
+| `frais-scolarite-universite-france-etudiant-etranger-2026` | frais de scolarité université France étudiant étranger | Absent | gel de mesure jusqu'au 06/01/2027 |
+
+Mesure : le 06/01/2027 puis chaque mois, selon le protocole ci-dessus (navigation privée, mêmes requêtes). Pour chaque requête et chaque moteur, noter « cité avec lien / mentionné / absent », la phrase reprise et les sources concurrentes. Dans GA4, suivre les sessions venues des assistants IA (référents chatgpt.com, perplexity.ai, gemini.google.com, copilot.microsoft.com, claude.ai) vers ces six pages.

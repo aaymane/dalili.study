@@ -234,12 +234,13 @@ function summaryOf(slug: string, data: Record<string, unknown>): GuideSummary {
     date: String(data.date ?? ''),
     updatedDate: String(data.updatedDate ?? data.date ?? ''),
     readTime: String(data.readTime ?? ''),
-    url: `${SITE}/blog/${slug}`,
+    url: `${SITE}/blog/${typeof data.mergedInto === 'string' ? data.mergedInto : slug}`,
   };
 }
 
 export function listGuides(): GuideSummary[] {
-  return getAllPosts().map(p => summaryOf(p.slug, p as unknown as Record<string, unknown>));
+  // Les guides fusionnés restent servis : l'app peut encore pointer vers leur slug (contrat ajout seulement).
+  return getAllPosts({ includeMerged: true }).map(p => summaryOf(p.slug, p as unknown as Record<string, unknown>));
 }
 
 export function getGuide(slug: string): Guide | null {

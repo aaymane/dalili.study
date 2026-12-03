@@ -69,8 +69,12 @@ export async function POST(request: NextRequest) {
     const recoCity      = CITIES[recoSlug];
     const recommandation = buildRecommandation(slugs, recoSlug);
 
-    // ── Liste d'attente (origine conservée, DATA-003) ──
-    const waitlist = await recordWaitlistSignup(email, { source: 'comparateur', page: body.page, landing: body.landing, toolData: { villes: slugs.map(s => CITIES[s]?.name) } });
+    // ── Liste d'attente : seulement sur consentement explicite (case à cocher, CRO-004) ──
+    // Sans consentement, l'email sert uniquement à envoyer le PDF : il n'est pas enregistré.
+    const joinWaitlist = body.waitlist === true;
+    const waitlist = joinWaitlist
+      ? await recordWaitlistSignup(email, { source: 'comparateur', page: body.page, landing: body.landing, toolData: { villes: slugs.map(s => CITIES[s]?.name) } })
+      : 'not_requested';
 
     // ── Send emails ──────────────────────────────────────────────────────
     const apiKey = process.env.RESEND_API_KEY;
@@ -126,7 +130,7 @@ export async function POST(request: NextRequest) {
         resend.emails.send({
           from:    FROM,
           to:      ADMIN,
-          subject: `[Comparateur] ${email} · ${titreVilles}`,
+          subject: `[Comparateur] ${joinWaitlist ? email : 'PDF seul'} · ${titreVilles}`,
           html: `
             <div style="font-family:sans-serif;max-width:480px;background:#010510;color:#fff;border-radius:12px;border:1px solid rgba(1,77,248,0.3);overflow:hidden">
               <div style="background:linear-gradient(135deg,#014df8,#0a1628);padding:20px 24px">
@@ -135,7 +139,7 @@ export async function POST(request: NextRequest) {
               </div>
               <div style="padding:24px">
                 <table style="width:100%;border-collapse:collapse">
-                  <tr><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.4);font-size:12px;width:100px">Email</td><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:#4d8fff;font-size:13px;font-weight:600">${email}</td></tr>
+                  <tr><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.4);font-size:12px;width:100px">Email</td><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:#4d8fff;font-size:13px;font-weight:600">${joinWaitlist ? `${email} (liste d’attente)` : 'non conservé (PDF seul)'}</td></tr>
                   <tr><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.4);font-size:12px">Villes</td><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.8);font-size:13px">${titreVilles}</td></tr>
                   <tr><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.4);font-size:12px">Recommandée</td><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:#f59e0b;font-size:13px">${recoCity?.name ?? '-'}</td></tr>
                   <tr><td style="padding:8px 0;color:rgba(255,255,255,0.4);font-size:12px">Date</td><td style="padding:8px 0;color:rgba(255,255,255,0.6);font-size:12px">${timestamp}</td></tr>

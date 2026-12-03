@@ -4,6 +4,7 @@ import RelatedArticles from '@/components/blog/RelatedArticles';
 import { MapPin, FileText } from 'lucide-react';
 import { DEFAULT_OG_IMAGE } from '@/lib/seo';
 import { CampusFranceDeadlines } from '@/components/blog/CampusFranceCalendar';
+import ToolCTA from '@/components/blog/ToolCTA';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dalili.study';
 
@@ -109,6 +110,11 @@ export default function AlgeriePage() {
           {/* Dates limites Campus France (lib/data/campus-france-calendar.ts) */}
           <section style={{ marginBottom: 48 }}>
             <CampusFranceDeadlines country="algerie" />
+          </section>
+
+          {/* Découverte des outils (sprint 8, chantier 3) : un seul encart, après les dates limites */}
+          <section style={{ marginBottom: 48 }}>
+            <ToolCTA tools={['calendrier', 'simulateur']} location="pays" />
           </section>
 
           <section style={{ marginBottom: 48 }}>

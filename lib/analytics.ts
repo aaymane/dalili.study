@@ -6,10 +6,12 @@
 //    de texte saisi, d'identifiant de compte. Seuls des identifiants techniques courts sont envoyés,
 //    et toute chaîne libre passe par `clean()` (rejette tout ce qui ressemble à un email ou à du texte).
 //  - Un événement de succès (lead, inscription) n'est émis qu'après une réponse serveur OK.
-//  - GA4 est chargé directement (<GoogleAnalytics> dans app/layout.tsx) ; les page_view sont gérés
+//  - GA4 n'est chargé qu'après consentement (components/ConsentManager.tsx, CONS-001) ; sans « Accepter »,
+//    `track` ne fait rien. Les page_view sont gérés
 //    par GA4 (mesure améliorée, historique du navigateur) : ne jamais en émettre manuellement.
 
 import { sendGAEvent } from '@next/third-parties/google';
+import { hasAnalyticsConsent } from '@/lib/consent';
 
 /**
  * Étape du tunnel. Seuls `lead` (waitlist_signup) et `commercial` (partner_form_submit) sont de vraies
@@ -80,7 +82,7 @@ export function clean(value: string): string {
 }
 
 export function track<E extends AnalyticsEvent>(event: E, params: EventParams[E]): void {
-  if (typeof window === 'undefined') return;
+  if (typeof window === 'undefined' || !hasAnalyticsConsent()) return;
   const safe: Record<string, string | boolean> = { funnel_stage: FUNNEL_STAGE[event] };
   for (const [k, v] of Object.entries(params as Record<string, unknown>)) {
     if (typeof v === 'boolean') safe[k] = v;
@@ -95,6 +97,7 @@ const FIRST_QUESTION_KEY = 'dalili:assistant-first-question';
 
 /** Émet assistant_question, et assistant_first_question une seule fois par session de navigation. */
 export function trackAssistantQuestion(channel: AssistantChannel, followUp: boolean): void {
+  if (!hasAnalyticsConsent()) return; // sans accord, pas non plus de marqueur de session
   track('assistant_question', { channel, follow_up: followUp });
   try {
     if (sessionStorage.getItem(FIRST_QUESTION_KEY)) return;

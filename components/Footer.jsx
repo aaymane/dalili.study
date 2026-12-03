@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { FileText } from 'lucide-react';
+import CookieSettingsButton from '@/components/CookieSettingsButton';
 
 const ROW1_ITEMS = [
   'DALILI', '✦', 'TON GUIDE EN FRANCE', '✦', 'MENTORS', '✦',
@@ -152,6 +153,18 @@ export default function Footer({ children }) {
               {label}
             </Link>
           ))}
+          <CookieSettingsButton
+            style={{
+              padding: 0,
+              border: 0,
+              background: 'none',
+              cursor: 'pointer',
+              fontFamily: 'var(--font-dm-sans)',
+              fontSize: '0.72rem',
+              color: 'rgba(255,255,255,0.90)',
+              letterSpacing: '0.04em',
+            }}
+          />
         </div>
       </div>
     </footer>

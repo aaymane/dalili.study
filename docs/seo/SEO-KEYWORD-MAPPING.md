@@ -13,7 +13,7 @@ Règle : avant de créer une page, vérifier ici qu'aucune URL ne porte déjà l
 | faculté de médecine privée (prix) | `/blog/faculte-medecine-privee-france-prix` | — | Conserver |
 | CVEC (montant, paiement, exonération) | `/blog/cvec-2026-2027-montant-paiement-exoneration` | `/blog/frais-scolarite-universite-france-etudiant-etranger-2026` | Réduire la section CVEC des frais de scolarité à un résumé + lien |
 | CMU / Complémentaire santé solidaire | `/blog/securite-sociale-complementaire-sante-solidaire-etudiant-etranger` | `/blog/carte-vitale-etudiant-etranger-guide` | Lien explicite carte vitale → CSS |
-| carte Vitale / ameli étudiant étranger | `/blog/carte-vitale-etudiant-etranger-guide` | `/blog/securite-sociale-etudiante-france-inscription` (non indexée) | Fusion + 301 |
+| carte Vitale / ameli étudiant étranger | `/blog/carte-vitale-etudiant-etranger-guide` | `/blog/securite-sociale-etudiante-france-inscription` (non indexée) | ✅ Fusion + 301 faites le 03/12/2026 (slug conservé par l’API de l’app) |
 | étudier en France depuis {pays} | `/pays/etudier-en-france-depuis-{pays}` | `/blog/etudier-en-france-depuis-{tunisie,cameroun,cote-ivoire}` | Fusion progressive vers `/pays/*` + 301, après enrichissement des piliers (ne pas perdre les 63 + 38 clics/3 mois des articles) |
 | campus france {pays} (navigationnel) | guides pays respectifs | — | Normal : 1 page par pays. Viser les sous-intentions (contact, frais, délais) |
 | calendrier TCF Maroc | `/blog/calendrier-tcf-maroc-2026-dates-sessions` | `/blog/tcf-maroc-2026-guide-complet` | Fusion + 301 |

@@ -11,6 +11,11 @@ export interface PostMeta {
   ogImage?: string;
   thumbnail?: string;
   cluster?: string;
+  /**
+   * Guide fusionné dans un autre (slug cible) : la page web redirige en 301 (next.config.mjs), il disparaît
+   * du blog, du sitemap et de la base de l'assistant, mais l'API de contenu le sert toujours (contrat de l'app).
+   */
+  mergedInto?: string;
   /** Sujet affiché dans le CTA vers l'assistant (ex. « le compte bloqué »). */
   assistantTopic?: string;
 }

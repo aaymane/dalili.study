@@ -784,3 +784,72 @@ input[type="email"]:focus {
 }
 .pays-hub-link:hover,
 .pays-hub-link:focus-visible { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Bandeau de consentement (components/ConsentManager.tsx, CONS-001) : « Refuser » et « Accepter » ont le
+   même poids visuel. Sur bureau, en bas à gauche pour laisser la bulle de l'assistant libre ; sur mobile,
+   au-dessus de la bulle. */
+.consent-banner {
+  position: fixed;
+  z-index: 65;
+  left: max(20px, env(safe-area-inset-left));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  width: min(400px, calc(100vw - 116px));
+  padding: 18px 20px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(77, 143, 255, 0.22);
+  background: rgba(1, 5, 16, 0.95);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+  animation: consentIn 240ms ease-out;
+}
+.consent-banner:focus { outline: none; }
+.consent-banner:focus-visible { outline: 2px solid #4d8fff; outline-offset: 3px; }
+.consent-banner__title {
+  margin: 0 0 6px;
+  font-family: var(--font-montserrat);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #4d8fff;
+}
+.consent-banner__text {
+  margin: 0 0 14px;
+  font-family: var(--font-dm-sans);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+}
+.consent-banner__text a { color: #4d8fff; text-decoration: underline; text-underline-offset: 3px; }
+.consent-banner__current {
+  margin: -6px 0 12px;
+  font-family: var(--font-dm-sans);
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.62);
+}
+.consent-banner__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.consent-banner__actions button {
+  min-height: 44px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-family: var(--font-montserrat);
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.consent-banner__actions button:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.45); }
+.consent-banner__actions button:focus-visible { outline: 2px solid #4d8fff; outline-offset: 2px; }
+@media (max-width: 520px) {
+  .consent-banner {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    bottom: calc(max(20px, env(safe-area-inset-bottom)) + 68px);
+  }
+}
+@keyframes consentIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .consent-banner { animation: none; } }
