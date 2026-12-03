@@ -604,3 +604,25 @@ Le contenu n'est pas trop maigre : 1 500 à 3 250 mots par ville, avec un indice
 ### Non testé
 - Écritures réelles en base et emails (DATA-005, à faire par le fondateur).
 - Effet sur l'indexation et les citations IA.
+
+## 2026-12-03 — Clôture du Sprint 8 (branche `seo/sprint-8-cloture`)
+
+- **Synchronisation de l'assistant** (fondateur, 03/12) : 2 210 extraits ; la page fusionnée n'a plus d'extraits. Vérifié avant : ses 6 extraits sont couverts par le guide Ameli, sauf le « justificatif de domicile » (absent de la liste officielle) et la fin de validité « 31 mars 2027 » (non publiée) ; le plafond de la CSS reste dans le guide CSS, lié depuis le guide Ameli.
+- **Réponses réelles de l'assistant** (production, 4 questions, journalisées) :
+  - inscription à ameli et pièces à fournir : liste officielle, sans justificatif de domicile ; source guide Ameli ;
+  - délais de la carte Vitale : soins avec l'attestation provisoire ; source guide Ameli ;
+  - plafond de la CSS : 10 421 €/an, environ 868 €/mois, 14 069 € avec participation ; source guide CSS ;
+  - généraliste avec ou sans médecin traitant : 19 € contre 8,40 € ; sources guides CSS et médecin traitant.
+- **Correction** : la réponse sur le médecin traitant affirmait qu'avec la CSS, « ne pas avoir de médecin traitant ne te coûte pas d'argent ». Elle reprenait le guide médecin traitant, qui contredisait le guide CSS. Selon la fiche F10027 de service-public.gouv.fr (vérifiée le 01/07/2026), le tiers payant de la CSS suppose de respecter le parcours de soins. Phrase **corrigée** : la CSS couvre la part non remboursée, sans franchise ni participation de 2 €, mais déclarer un médecin traitant reste utile. Une section à resynchroniser.
+- **Ancien guide sécurité sociale, servi à l'app** (étape « assurance » du parcours) :
+  - « justificatif de domicile » et « RIB français » **remplacés** par la liste officielle (pièce d'identité, acte de naissance apostillé ou légalisé selon le pays, visa, titre de séjour, attestation d'inscription, IBAN) ;
+  - « plafond valable du 1er avril 2026 au 31 mars 2027 » **remplacé** par « 10 421 €/an, environ 868 €/mois, en vigueur depuis le 1er avril 2026, revalorisé chaque 1er avril » ;
+  - « couvre les 30 % non remboursés » **remplacé** par « prend en charge ce que l'Assurance Maladie ne rembourse pas ».
+  Sur le site, la page reste redirigée et sans extraits dans l'assistant.
+- **Consentement en production** (Chrome, envoi GA4 bloqué dans l'onglet de test) :
+  - avant le choix et après un refus, aucune requête vers Google ;
+  - après « Accepter », seul gtag.js est chargé, avec la publicité refusée ;
+  - le retrait recharge la page et supprime les cookies `_ga*`.
+- **Search Console** : nouvelle demande pour Aix-Marseille refusée (quota quotidien atteint). Le sitemap est lu le 30/11, 131 URL, sans erreur.
+- **Partenaires** : 5 messages personnalisés dans `.seo-private/out/partenaires-backlinks-2026-12.md`, à envoyer à la main.
+- Bilan : `docs/seo/SPRINT-8-BILAN.md`. Sprint 9 : `docs/SPRINT-9-LANCEMENT-APP.md`.
