@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import Link from 'next/link';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -177,11 +177,28 @@ function MarkdownMessage({ content }: { content: string }) {
   );
 }
 
-export default function AssistantPanel({ onClose }: { onClose: () => void }) {
+// Mobile layout (full-height sheet, keyboard-aware) below this width; must match app/globals.css.
+const MOBILE_QUERY = '(max-width: 639px)';
+
+/** CSS custom property for the opening cascade (delay = rank × 45 ms, app/globals.css). */
+const rank = (i: number) => ({ '--i': i }) as CSSProperties;
+
+interface AssistantPanelProps {
+  /** The panel is folding back into the floating button; `onClosed` fires when it is done. */
+  closing: boolean;
+  onClose: () => void;
+  onClosed: () => void;
+  /** The floating button: the panel opens out of it and closes back into it. */
+  originRef: RefObject<HTMLElement>;
+}
+
+export default function AssistantPanel({ closing, onClose, onClosed, originRef }: AssistantPanelProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [pending, setPending] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
@@ -191,6 +208,100 @@ export default function AssistantPanel({ onClose }: { onClose: () => void }) {
   useEffect(() => {
     track('assistant_open', { channel: 'site' });
   }, []);
+
+  // Keyboard fix: the panel follows the *visual* viewport. On iOS and recent Android, the virtual keyboard
+  // shrinks only the visual viewport (and may scroll it), so a panel pinned to the layout viewport ended up
+  // with its input hidden under the keyboard. Written as CSS variables, without re-rendering.
+  const syncViewport = useCallback(() => {
+    const panel = panelRef.current;
+    const vv = window.visualViewport;
+    if (!panel || !vv || panel.dataset.state === 'closing') return;
+    const scroller = scrollRef.current;
+    const pinned = !!scroller && scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 80;
+    panel.style.setProperty('--vv-top', `${vv.offsetTop}px`);
+    panel.style.setProperty('--vv-height', `${vv.height}px`);
+    panel.dataset.keyboard = window.innerHeight - vv.height > 120 ? 'open' : 'closed';
+    if (pinned && scroller) scroller.scrollTop = scroller.scrollHeight;
+  }, []);
+
+  // Where the opening starts: the centre of the floating button, in the panel's own coordinates
+  // (the panel is never transformed, only its surface, so this measure is exact).
+  const measureOrigin = useCallback(() => {
+    const panel = panelRef.current;
+    if (!panel) return;
+    const p = panel.getBoundingClientRect();
+    const o = originRef.current?.getBoundingClientRect();
+    const ox = o ? o.left + o.width / 2 - p.left : p.width - 32;
+    const oy = o ? o.top + o.height / 2 - p.top : p.height + 44;
+    const far = Math.max(
+      Math.hypot(ox, oy),
+      Math.hypot(p.width - ox, oy),
+      Math.hypot(ox, p.height - oy),
+      Math.hypot(p.width - ox, p.height - oy)
+    );
+    panel.style.setProperty('--ox', `${Math.round(ox)}px`);
+    panel.style.setProperty('--oy', `${Math.round(oy)}px`);
+    panel.style.setProperty('--r0', `${Math.ceil(far)}px`);
+    // Margin so the end of the reveal also uncovers the drop shadow.
+    panel.style.setProperty('--r', `${Math.ceil(far) + 80}px`);
+  }, [originRef]);
+
+  useLayoutEffect(() => {
+    syncViewport();
+    measureOrigin();
+    const vv = window.visualViewport;
+    if (!vv) return;
+    let frame = 0;
+    const onChange = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(syncViewport);
+    };
+    vv.addEventListener('resize', onChange);
+    vv.addEventListener('scroll', onChange);
+    return () => {
+      cancelAnimationFrame(frame);
+      vv.removeEventListener('resize', onChange);
+      vv.removeEventListener('scroll', onChange);
+    };
+  }, [syncViewport, measureOrigin]);
+
+  // Mobile: the sheet covers the page, so the page must not scroll (or rubber-band) underneath it.
+  useEffect(() => {
+    if (!window.matchMedia(MOBILE_QUERY).matches) return;
+    const html = document.documentElement;
+    const { body } = document;
+    const before = { html: html.style.overflow, body: body.style.overflow, y: window.scrollY };
+    html.style.overflow = 'hidden';
+    body.style.overflow = 'hidden';
+    return () => {
+      html.style.overflow = before.html;
+      body.style.overflow = before.body;
+      if (Math.abs(window.scrollY - before.y) > 1) window.scrollTo(0, before.y);
+    };
+  }, []);
+
+  // Desktop: ready to type straight away. Not on touch screens, where it would throw the keyboard over the suggestions.
+  useEffect(() => {
+    if (window.matchMedia('(pointer: fine)').matches) inputRef.current?.focus({ preventScroll: true });
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
+  // Closing: the keyboard leaves together with the panel, which folds back into the button it came from
+  // (re-measured: the keyboard may have resized the panel). Safety net if `animationend` never fires.
+  useLayoutEffect(() => {
+    if (!closing) return;
+    inputRef.current?.blur();
+    measureOrigin();
+    const timer = window.setTimeout(onClosed, 450);
+    return () => window.clearTimeout(timer);
+  }, [closing, measureOrigin, onClosed]);
 
   async function ask(question: string) {
     const trimmed = question.trim();
@@ -240,188 +351,157 @@ export default function AssistantPanel({ onClose }: { onClose: () => void }) {
     setPending(false);
   }
 
+  const state = closing ? 'closing' : 'open';
+
   return (
-    <div
-      role="dialog"
-      aria-label="Assistant Dalili"
-      className="fixed z-[65] flex flex-col overflow-hidden"
-      style={{
-        // top is pinned below the 64px navbar so the panel never covers it,
-        // even on short mobile viewports where 100vh is unreliable (address
-        // bar collapse/expand). With both top and bottom set, height is
-        // computed to fill exactly the space between them — no maxHeight
-        // guesswork needed.
-        top: 'calc(env(safe-area-inset-top) + 80px)',
-        bottom: 'calc(max(20px, env(safe-area-inset-bottom)) + 72px)',
-        right: 'max(16px, env(safe-area-inset-right))',
-        width: 'min(400px, calc(100vw - 32px))',
-        borderRadius: 20,
-        background: 'linear-gradient(180deg, rgba(20,26,54,0.98) 0%, rgba(5,9,20,0.98) 100%)',
-        border: '1px solid rgba(255,255,255,0.1)',
-        boxShadow: '0 24px 64px rgba(0,0,0,0.55), 0 0 0 1px rgba(1,77,248,0.08)',
-        backdropFilter: 'blur(20px)',
-      }}
-    >
-      <div
-        className="flex items-center gap-3 px-5 py-4 shrink-0"
-        style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}
-      >
-        <div
-          className="flex items-center justify-center rounded-full shrink-0"
-          style={{ width: 36, height: 36, background: 'rgba(1,77,248,0.15)' }}
+    <>
+      <div className="assistant-scrim" data-state={state} onClick={onClose} aria-hidden />
+      <div ref={panelRef} className="assistant-panel" data-state={state}>
+        <section
+          role="dialog"
+          aria-label="Assistant Dalili"
+          className="assistant-surface"
+          onAnimationEnd={e => {
+            if (closing && e.target === e.currentTarget) onClosed();
+          }}
         >
-          <Sparkles size={18} color="#4d8fff" />
-        </div>
-        <div className="min-w-0">
-          <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.92rem', color: '#fff' }}>
-            Assistant Dalili
-          </p>
-          <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.74rem', color: 'rgba(255,255,255,0.45)' }}>
-            Réponses basées uniquement sur nos guides vérifiés
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Fermer l'assistant"
-          className="ml-auto flex items-center justify-center rounded-full shrink-0 transition-colors hover:bg-white/10"
-          style={{ width: 28, height: 28 }}
-        >
-          <X size={16} color="rgba(255,255,255,0.6)" />
-        </button>
-      </div>
+          <span className="assistant-flare" aria-hidden />
+          <span className="assistant-aurora" aria-hidden />
 
-      <div ref={scrollRef} data-lenis-prevent className="flex-1 min-h-0 overflow-y-auto px-4 py-4">
-        {messages.length === 0 && (
-          <div className="flex flex-col gap-2">
-            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.82rem', color: 'rgba(255,255,255,0.55)', marginBottom: 4 }}>
-              Pose une question sur le visa, le budget, le logement ou tes démarches. Quelques idées :
-            </p>
-            {STARTER_QUESTIONS.map(q => (
-              <button
-                key={q}
-                type="button"
-                onClick={() => ask(q)}
-                className="text-left transition-colors hover:bg-white/[0.06]"
-                style={{
-                  fontFamily: 'var(--font-dm-sans)',
-                  fontSize: '0.82rem',
-                  color: 'rgba(255,255,255,0.8)',
-                  padding: '10px 14px',
-                  borderRadius: 12,
-                  border: '1px solid rgba(255,255,255,0.08)',
-                  background: 'rgba(255,255,255,0.03)',
-                }}
-              >
-                {q}
-              </button>
-            ))}
-          </div>
-        )}
-
-        <div className="flex flex-col gap-3">
-          {messages.map(m => (
-            <div key={m.id} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-              <div style={{ maxWidth: '88%' }}>
-                <div
-                  dir="auto"
-                  style={{
-                    fontFamily: 'var(--font-dm-sans)',
-                    fontSize: '0.86rem',
-                    lineHeight: 1.6,
-                    color: m.role === 'user' ? '#fff' : 'rgba(255,255,255,0.9)',
-                    background: m.role === 'user' ? 'rgba(1,77,248,0.25)' : 'rgba(255,255,255,0.05)',
-                    border: m.isError ? '1px solid rgba(239,68,68,0.35)' : '1px solid rgba(255,255,255,0.06)',
-                    borderRadius: 14,
-                    padding: '10px 14px',
-                    // pre-wrap only for plain text (user input, the pending
-                    // placeholder) — Markdown output manages its own line
-                    // breaks via real block elements, and pre-wrap on top of
-                    // that would turn the model's soft-wrapped source text
-                    // into unwanted literal line breaks.
-                    whiteSpace: m.role === 'user' || m.pending ? 'pre-wrap' : 'normal',
-                  }}
-                >
-                  {m.pending ? (
-                    <span className="flex items-center gap-2" style={{ color: 'rgba(255,255,255,0.5)' }}>
-                      <Loader2 size={14} className="animate-spin" /> Recherche dans nos guides…
-                    </span>
-                  ) : m.role === 'assistant' ? (
-                    <MarkdownMessage content={m.content} />
-                  ) : (
-                    m.content
-                  )}
-                </div>
-
-                {!!m.sources?.length && (
-                  <div className="flex flex-col gap-1.5 mt-2">
-                    {m.sources.map(s => (
-                      <Link
-                        key={s.url + s.title}
-                        href={s.url}
-                        className="flex items-center gap-2 transition-colors hover:bg-white/[0.06]"
-                        style={{
-                          fontFamily: 'var(--font-dm-sans)',
-                          fontSize: '0.76rem',
-                          color: '#4d8fff',
-                          padding: '8px 12px',
-                          borderRadius: 10,
-                          border: '1px solid rgba(1,77,248,0.2)',
-                          background: 'rgba(1,77,248,0.06)',
-                        }}
-                      >
-                        <ExternalLink size={13} className="shrink-0" />
-                        <span className="truncate">{s.title}</span>
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
+          <header className="assistant-header">
+            <div data-stagger style={rank(0)} className="assistant-avatar">
+              <Sparkles size={18} color="#4d8fff" />
             </div>
-          ))}
-        </div>
+            <div data-stagger style={rank(1)} className="min-w-0">
+              <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.92rem', color: '#fff' }}>
+                Assistant Dalili
+              </p>
+              <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.74rem', color: 'rgba(255,255,255,0.55)' }}>
+                Réponses basées uniquement sur nos guides vérifiés
+              </p>
+            </div>
+            <button type="button" onClick={onClose} aria-label="Fermer l'assistant" className="assistant-close">
+              <X size={18} />
+            </button>
+          </header>
+
+          <div ref={scrollRef} data-lenis-prevent className="assistant-scroll">
+            {messages.length === 0 && (
+              <div className="flex flex-col gap-2">
+                <p
+                  data-stagger
+                  style={{ ...rank(2), fontFamily: 'var(--font-dm-sans)', fontSize: '0.82rem', color: 'rgba(255,255,255,0.6)', marginBottom: 4 }}
+                >
+                  Pose une question sur le visa, le budget, le logement ou tes démarches. Quelques idées :
+                </p>
+                {STARTER_QUESTIONS.map((q, i) => (
+                  <button key={q} type="button" data-stagger style={rank(3 + i)} onClick={() => ask(q)} className="assistant-starter">
+                    {q}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div className="flex flex-col gap-3">
+              {messages.map(m => (
+                <div key={m.id} data-role={m.role} className={`assistant-bubble flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                  <div style={{ maxWidth: '88%', minWidth: 0 }}>
+                    <div
+                      dir="auto"
+                      style={{
+                        fontFamily: 'var(--font-dm-sans)',
+                        fontSize: '0.86rem',
+                        lineHeight: 1.6,
+                        color: m.role === 'user' ? '#fff' : 'rgba(255,255,255,0.9)',
+                        background: m.role === 'user' ? 'rgba(1,77,248,0.25)' : 'rgba(255,255,255,0.05)',
+                        border: m.isError ? '1px solid rgba(239,68,68,0.35)' : '1px solid rgba(255,255,255,0.06)',
+                        borderRadius: 14,
+                        padding: '10px 14px',
+                        overflowWrap: 'anywhere',
+                        // pre-wrap only for plain text (user input, the pending
+                        // placeholder) — Markdown output manages its own line
+                        // breaks via real block elements, and pre-wrap on top of
+                        // that would turn the model's soft-wrapped source text
+                        // into unwanted literal line breaks.
+                        whiteSpace: m.role === 'user' || m.pending ? 'pre-wrap' : 'normal',
+                      }}
+                    >
+                      {m.pending ? (
+                        <span className="flex items-center gap-2" style={{ color: 'rgba(255,255,255,0.55)' }}>
+                          <span className="assistant-dots" aria-hidden>
+                            <i />
+                            <i />
+                            <i />
+                          </span>
+                          Recherche dans nos guides…
+                        </span>
+                      ) : m.role === 'assistant' ? (
+                        <MarkdownMessage content={m.content} />
+                      ) : (
+                        m.content
+                      )}
+                    </div>
+
+                    {!!m.sources?.length && (
+                      <div className="flex flex-col gap-1.5 mt-2">
+                        {m.sources.map(s => (
+                          <Link
+                            key={s.url + s.title}
+                            href={s.url}
+                            className="flex items-center gap-2 transition-colors hover:bg-white/[0.06]"
+                            style={{
+                              fontFamily: 'var(--font-dm-sans)',
+                              fontSize: '0.76rem',
+                              color: '#4d8fff',
+                              padding: '8px 12px',
+                              borderRadius: 10,
+                              border: '1px solid rgba(1,77,248,0.2)',
+                              background: 'rgba(1,77,248,0.06)',
+                            }}
+                          >
+                            <ExternalLink size={13} className="shrink-0" />
+                            <span className="truncate">{s.title}</span>
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <form
+            data-stagger
+            style={rank(4)}
+            onSubmit={e => {
+              e.preventDefault();
+              ask(input);
+            }}
+            className="assistant-form"
+          >
+            {/* Never disabled while an answer loads: disabling a focused field closes the mobile keyboard and
+                makes the whole page jump. `ask()` already ignores a second question during the answer. */}
+            <input
+              ref={inputRef}
+              type="text"
+              value={input}
+              onChange={e => setInput(e.target.value)}
+              placeholder="Pose ta question…"
+              aria-label="Ta question"
+              maxLength={300}
+              enterKeyHint="send"
+              autoComplete="off"
+              className="assistant-input"
+            />
+            <button type="submit" disabled={pending || !input.trim()} aria-label="Envoyer" className="assistant-send">
+              {pending ? <Loader2 size={15} color="#fff" className="animate-spin" /> : <Send size={15} color="#fff" />}
+            </button>
+          </form>
+
+          <p className="assistant-disclaimer">Généré à partir de nos guides — vérifie les infos critiques sur les sources officielles.</p>
+        </section>
       </div>
-
-      <form
-        onSubmit={e => {
-          e.preventDefault();
-          ask(input);
-        }}
-        className="flex items-center gap-2 px-4 py-3 shrink-0"
-        style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}
-      >
-        <input
-          type="text"
-          value={input}
-          onChange={e => setInput(e.target.value)}
-          placeholder="Pose ta question…"
-          maxLength={300}
-          disabled={pending}
-          className="flex-1 bg-transparent outline-none"
-          style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.86rem', color: '#fff' }}
-        />
-        <button
-          type="submit"
-          disabled={pending || !input.trim()}
-          aria-label="Envoyer"
-          className="flex items-center justify-center rounded-full shrink-0 disabled:opacity-40 transition-opacity"
-          style={{ width: 34, height: 34, background: '#014df8' }}
-        >
-          <Send size={15} color="#fff" />
-        </button>
-      </form>
-
-      <p
-        style={{
-          fontFamily: 'var(--font-dm-sans)',
-          fontSize: '0.68rem',
-          color: 'rgba(255,255,255,0.3)',
-          padding: '0 16px 12px',
-          textAlign: 'center',
-        }}
-      >
-        Généré à partir de nos guides — vérifie les infos critiques sur les sources officielles.
-      </p>
-    </div>
+    </>
   );
 }

@@ -1,45 +1,71 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { MessageCircle, X } from 'lucide-react';
 import { OPEN_ASSISTANT_EVENT } from './OpenAssistantButton';
 
-// Loaded only once the user actually opens the widget — keeps the chat
-// logic (fetch/stream handling, message list) out of every page's initial JS.
-const AssistantPanel = dynamic(() => import('./AssistantPanel'), { ssr: false });
+// Loaded only once the user shows intent (hover, focus, touch) or opens the
+// widget — keeps the chat logic (fetch/stream handling, Markdown) out of every
+// page's initial JS, while the first opening still feels instant.
+const loadPanel = () => import('./AssistantPanel');
+const AssistantPanel = dynamic(loadPanel, { ssr: false });
+
+// 'closing' keeps the panel mounted while it folds back into the button (styles: app/globals.css, « Assistant Dalili »).
+type Phase = 'closed' | 'open' | 'closing';
 
 export default function AssistantWidget() {
-  const [open, setOpen] = useState(false);
+  const [phase, setPhase] = useState<Phase>('closed');
+  const [openings, setOpenings] = useState(0);
+  const fabRef = useRef<HTMLButtonElement>(null);
+  const open = phase === 'open';
+
+  const phaseRef = useRef<Phase>('closed');
+  phaseRef.current = phase;
+
+  const show = useCallback(() => {
+    if (phaseRef.current === 'open') return;
+    setOpenings(n => n + 1);
+    setPhase('open');
+  }, []);
+  const close = useCallback(() => setPhase(p => (p === 'open' ? 'closing' : p)), []);
+  const closed = useCallback(() => {
+    setPhase(p => (p === 'closing' ? 'closed' : p));
+    // Focus returns to the button only if it was in the panel (about to unmount), never stolen from the page.
+    const active = document.activeElement;
+    if (!active || active === document.body || active.closest('.assistant-panel')) fabRef.current?.focus({ preventScroll: true });
+  }, []);
 
   // Lets other pages (e.g. /assistant) open this same widget instance via a
   // plain window event instead of duplicating the chat UI/logic elsewhere.
   useEffect(() => {
-    const handler = () => setOpen(true);
-    window.addEventListener(OPEN_ASSISTANT_EVENT, handler);
-    return () => window.removeEventListener(OPEN_ASSISTANT_EVENT, handler);
-  }, []);
+    window.addEventListener(OPEN_ASSISTANT_EVENT, show);
+    return () => window.removeEventListener(OPEN_ASSISTANT_EVENT, show);
+  }, [show]);
+
+  const preload = () => void loadPanel();
 
   return (
     <>
       <button
+        ref={fabRef}
         type="button"
-        onClick={() => setOpen(v => !v)}
+        data-assistant-fab
+        onClick={() => (open ? close() : show())}
+        onPointerEnter={preload}
+        onFocus={preload}
+        onTouchStart={preload}
         aria-label={open ? "Fermer l'assistant Dalili" : "Poser une question à l'assistant Dalili"}
         aria-expanded={open}
-        className="fixed z-[70] flex items-center justify-center rounded-full transition-transform duration-300 hover:scale-105 active:scale-95"
-        style={{
-          bottom: 'max(20px, env(safe-area-inset-bottom))',
-          right: 'max(20px, env(safe-area-inset-right))',
-          width: 56,
-          height: 56,
-          background: 'linear-gradient(135deg, #014df8 0%, #4d8fff 100%)',
-          boxShadow: '0 8px 28px rgba(1,77,248,0.45), 0 0 0 1px rgba(255,255,255,0.08)',
-        }}
+        className="assistant-fab"
       >
-        {open ? <X size={22} color="#fff" strokeWidth={2.25} /> : <MessageCircle size={22} color="#fff" strokeWidth={2.25} />}
+        {openings > 0 ? <span key={openings} className="assistant-fab__ring" aria-hidden /> : null}
+        <MessageCircle className="assistant-fab__icon assistant-fab__icon--chat" size={22} color="#fff" strokeWidth={2.25} aria-hidden />
+        <X className="assistant-fab__icon assistant-fab__icon--close" size={22} color="#fff" strokeWidth={2.25} aria-hidden />
       </button>
-      {open && <AssistantPanel onClose={() => setOpen(false)} />}
+      {phase !== 'closed' ? (
+        <AssistantPanel closing={phase === 'closing'} onClose={close} onClosed={closed} originRef={fabRef} />
+      ) : null}
     </>
   );
 }

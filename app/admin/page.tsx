@@ -145,7 +145,7 @@ function LoginScreen({ onAuth }: { onAuth: (token: string) => void }) {
                 padding: '13px 16px',
                 background: 'rgba(255,255,255,0.04)',
                 border: `1px solid ${error ? 'rgba(255,80,80,0.4)' : 'rgba(255,255,255,0.09)'}`,
-                borderRadius: 12, color: '#fff', fontSize: 15,
+                borderRadius: 12, color: '#fff', fontSize: 16,
                 outline: 'none', letterSpacing: '0.08em',
                 transition: 'border-color 0.2s',
               }}
@@ -187,7 +187,7 @@ function StatCard({ label, value, sub, accent = '#4d8fff', trend }: {
   label: string; value: number; sub?: string; accent?: string; trend?: number;
 }) {
   return (
-    <div style={{
+    <div className="admin-stat" style={{
       background: 'rgba(255,255,255,0.025)',
       border: '1px solid rgba(255,255,255,0.07)',
       borderRadius: 16, padding: '22px 24px',
@@ -201,7 +201,7 @@ function StatCard({ label, value, sub, accent = '#4d8fff', trend }: {
       <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.9)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 10 }}>
         {label}
       </div>
-      <div style={{ fontSize: 32, fontWeight: 700, color: '#fff', lineHeight: 1, marginBottom: sub ? 6 : 0 }}>
+      <div className="admin-stat__value" style={{ fontSize: 32, fontWeight: 700, color: '#fff', lineHeight: 1, marginBottom: sub ? 6 : 0 }}>
         <AnimatedNumber value={value} />
       </div>
       {sub && <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.9)', marginTop: 4 }}>{sub}</div>}
@@ -327,7 +327,7 @@ export default function AdminPage() {
   const totalPages = Math.ceil(count / 50);
 
   return (
-    <div style={{
+    <div className="admin-root" style={{
       minHeight: '100vh', background: '#010510',
       fontFamily: 'var(--font-dm-sans)', color: '#fff',
       backgroundImage: 'radial-gradient(ellipse 70% 40% at 50% 0%, rgba(1,77,248,0.08) 0%, transparent 60%)',
@@ -427,11 +427,21 @@ export default function AdminPage() {
           .table-head {
             display: none !important;
           }
+          /* Row as a compact card: email, then source | status, date, then the actions. */
           .table-row {
-            display: flex !important;
-            flex-direction: column !important;
-            gap: 12px !important;
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            align-items: start !important;
+            gap: 12px 16px !important;
             padding: 16px 18px !important;
+          }
+          .row-email, .row-actions-wrap {
+            grid-column: 1 / -1;
+          }
+          /* In the column layout, flex-basis 240px became a 240px-tall search box. */
+          .admin-search {
+            flex: none !important;
+            min-width: 0 !important;
           }
           .mobile-label {
             display: block;
@@ -444,6 +454,62 @@ export default function AdminPage() {
           .row-actions-wrap select {
             flex: 1;
           }
+          /* Below 16 px, iOS zooms the whole page when a field gets focus. */
+          .admin-root input, .admin-root select, .admin-root textarea {
+            font-size: 16px !important;
+          }
+          .admin-root button, .admin-root select {
+            min-height: 40px;
+          }
+          .row-actions-wrap button {
+            width: 40px !important;
+            height: 40px !important;
+          }
+          /* Tabs: one swipeable row instead of four wrapped rows. */
+          .admin-tabs {
+            flex-wrap: nowrap !important;
+            overflow-x: auto;
+            margin: 0 calc(-1 * clamp(20px, 4vw, 52px)) 24px !important;
+            padding: 2px clamp(20px, 4vw, 52px) 6px;
+            scroll-snap-type: x proximity;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+          }
+          .admin-tabs::-webkit-scrollbar { display: none; }
+          .admin-tabs button {
+            flex-shrink: 0;
+            white-space: nowrap;
+            scroll-snap-align: center;
+          }
+          .admin-metrics {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 10px !important;
+          }
+          .admin-metric, .admin-stat {
+            padding: 16px !important;
+          }
+          .admin-metric__value, .admin-stat__value {
+            font-size: 24px !important;
+          }
+          .admin-card {
+            padding: 16px !important;
+          }
+          /* Fields and buttons of a card share the width: big enough to tap, nothing overflows. */
+          .admin-card input, .admin-card select {
+            flex: 1 1 140px;
+            width: auto !important;
+            min-width: 0;
+          }
+          .admin-card textarea {
+            width: 100%;
+            box-sizing: border-box;
+          }
+          .admin-card button {
+            flex: 1 1 auto;
+          }
+        }
+        .admin-card, .admin-metric, .table-row {
+          overflow-wrap: anywhere;
         }
       `}</style>
 
@@ -528,7 +594,7 @@ export default function AdminPage() {
         {/* ── Search + Filters ── */}
         <div className="filter-outer">
           {/* Search */}
-          <div style={{ position: 'relative', flex: '1 1 240px', minWidth: 200 }}>
+          <div className="admin-search" style={{ position: 'relative', flex: '1 1 240px', minWidth: 200 }}>
             <svg style={{ position: 'absolute', left: 13, top: '50%', transform: 'translateY(-50%)', color: 'rgba(255,255,255,0.85)' }}
               width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
@@ -623,7 +689,7 @@ export default function AdminPage() {
               }}
             >
               {/* Email */}
-              <div style={{ overflow: 'hidden' }}>
+              <div className="row-email" style={{ overflow: 'hidden' }}>
                 <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.92)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {e.email}
                 </div>

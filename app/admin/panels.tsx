@@ -41,7 +41,7 @@ const day = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { day: '2
 // ── Tabs ─────────────────────────────────────────────────────────────────────
 export function AdminTabs({ tab, onChange, waiting, safety, leads = 0, partners = 0 }: { tab: AdminTab; onChange: (t: AdminTab) => void; waiting: number; safety: number; leads?: number; partners?: number }) {
   return (
-    <div role="tablist" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 32 }}>
+    <div role="tablist" aria-label="Sections de l’admin" className="admin-tabs" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 32 }}>
       {TABS.map(t => {
         const on = tab === t.id;
         const badge = t.id === 'mentors' ? waiting : t.id === 'securite' ? safety : t.id === 'ecoles' ? leads : t.id === 'partenaires' ? partners : 0;
@@ -50,7 +50,11 @@ export function AdminTabs({ tab, onChange, waiting, safety, leads = 0, partners 
             key={t.id}
             role="tab"
             aria-selected={on}
-            onClick={() => onChange(t.id)}
+            onClick={e => {
+              onChange(t.id);
+              // Mobile: the tabs scroll sideways; keep the chosen one in view.
+              e.currentTarget.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }}
             style={{
               display: 'flex', alignItems: 'center', gap: 8,
               padding: '9px 18px', borderRadius: 100, cursor: 'pointer', fontSize: 13, fontWeight: 500,
@@ -123,10 +127,10 @@ type Overview = {
 
 function Metric({ label, value, sub, accent }: { label: string; value: string | number; sub?: string; accent: string }) {
   return (
-    <div style={{ ...C.card, padding: '22px 24px', position: 'relative', overflow: 'hidden' }}>
+    <div className="admin-metric" style={{ ...C.card, padding: '22px 24px', position: 'relative', overflow: 'hidden' }}>
       <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2, background: `linear-gradient(90deg,transparent,${accent}55,transparent)` }} />
       <div style={{ fontSize: 11, color: C.text, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 10 }}>{label}</div>
-      <div style={{ fontSize: 32, fontWeight: 700, color: '#fff', lineHeight: 1 }}>{value}</div>
+      <div className="admin-metric__value" style={{ fontSize: 32, fontWeight: 700, color: '#fff', lineHeight: 1 }}>{value}</div>
       {sub ? <div style={{ fontSize: 12, color: C.dim, marginTop: 8 }}>{sub}</div> : null}
     </div>
   );
@@ -158,7 +162,7 @@ export function OverviewPanel({ token, onGoMentors, onGoSafety }: { token: strin
               · les étudiants ne les voient pas encore →
             </button>
           ) : null}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 14 }}>
+          <div className="admin-metrics" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 14 }}>
             <Metric label="Comptes dans l’app" value={data.accounts.total} sub={`+${data.accounts.week} cette semaine`} accent={C.blue} />
             <Metric label="Mentors validés" value={data.mentors.active} sub={`${data.mentors.waiting} en attente`} accent={C.green} />
             <Metric label="Demandes d’appel" value={data.calls.pending} sub="en attente de réponse" accent={C.amber} />
@@ -295,7 +299,7 @@ function MentorCard({
     m.is_active ? `${m.sessions_count} appel${m.sessions_count > 1 ? 's' : ''}` : null,
   ].filter(Boolean);
   return (
-    <div style={{ ...C.card, padding: 20, display: 'grid', gap: 12 }}>
+    <div className="admin-card" style={{ ...C.card, padding: 20, display: 'grid', gap: 12 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
         <div>
           <div style={{ fontSize: 17, fontWeight: 700 }}>
@@ -519,7 +523,7 @@ function SafetyCard({
     onClose(status, by.trim());
   };
   return (
-    <div style={{ ...C.card, padding: 20, display: 'grid', gap: 10, ...(r.status === 'open' ? { borderColor: 'rgba(248,113,113,0.3)' } : {}) }}>
+    <div className="admin-card" style={{ ...C.card, padding: 20, display: 'grid', gap: 10, ...(r.status === 'open' ? { borderColor: 'rgba(248,113,113,0.3)' } : {}) }}>
       <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap', fontSize: 12 }}>
         <span style={{ color: reason.color, fontWeight: 700 }}>● {reason.label}</span>
         <span style={{ color: C.dim }}>
@@ -655,7 +659,7 @@ function LeadCard({ l, busy, onDone }: { l: Lead; busy: boolean; onDone: (status
   const s = l.student;
   const facts = [s.country ? COUNTRIES[s.country] ?? s.country : null, s.city ? `vient de ${s.city}` : null, s.level ? LEVELS[s.level] ?? s.level : null].filter(Boolean);
   return (
-    <div style={{ ...C.card, padding: 20, display: 'grid', gap: 10, ...(l.status === 'new' ? { borderColor: 'rgba(77,143,255,0.35)' } : {}) }}>
+    <div className="admin-card" style={{ ...C.card, padding: 20, display: 'grid', gap: 10, ...(l.status === 'new' ? { borderColor: 'rgba(77,143,255,0.35)' } : {}) }}>
       <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap', fontSize: 12 }}>
         <span style={{ color: C.blue, fontWeight: 700 }}>● {l.school}</span>
         <span style={{ color: C.dim }}>{day(l.created_at)}</span>
@@ -776,7 +780,7 @@ function PartnerCard({ l, busy, onMove }: { l: PartnerLead; busy: boolean; onMov
   const off = busy || by.trim().length < 2;
   const site = l.website ? (/^https?:\/\//i.test(l.website) ? l.website : `https://${l.website}`) : null;
   return (
-    <div style={{ ...C.card, padding: 20, display: 'grid', gap: 10, ...(l.status === 'nouveau' ? { borderColor: 'rgba(251,191,36,0.35)' } : {}) }}>
+    <div className="admin-card" style={{ ...C.card, padding: 20, display: 'grid', gap: 10, ...(l.status === 'nouveau' ? { borderColor: 'rgba(251,191,36,0.35)' } : {}) }}>
       <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap', fontSize: 12 }}>
         <span style={{ color: PARTNER_COLOR[l.status], fontWeight: 700 }}>● {PARTNER_STATUS_LABEL[l.status]}</span>
         <span style={{ color: C.text }}>{PARTNER_KIND_LABEL[l.kind]}</span>
@@ -921,7 +925,7 @@ export function FeedbackPanel({ token }: { token: string }) {
       {list.length ? (
         <div style={{ display: 'grid', gap: 12 }}>
           {list.map(r => (
-            <div key={r.id} style={{ ...C.card, padding: 20, display: 'grid', gap: 8 }}>
+            <div key={r.id} className="admin-card" style={{ ...C.card, padding: 20, display: 'grid', gap: 8 }}>
               <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap', fontSize: 12 }}>
                 <span style={{ color: REASONS[r.reason]?.color ?? C.dim, fontWeight: 700 }}>● {REASONS[r.reason]?.label ?? r.reason}</span>
                 <span style={{ color: C.dim }}>
