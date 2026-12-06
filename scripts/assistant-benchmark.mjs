@@ -29,6 +29,7 @@ const { expandWithGlossary, rankForCountry } = jiti(path.join(ROOT, 'lib', 'assi
 const { embedQueries } = jiti(path.join(ROOT, 'lib', 'assistant', 'voyage.ts'));
 const { detectLanguage, translateToFrench } = jiti(path.join(ROOT, 'lib', 'assistant', 'language.ts'));
 const { usageOf, addUsage, ZERO_USAGE } = jiti(path.join(ROOT, 'lib', 'assistant', 'cost.ts'));
+const { detectSmallTalk } = jiti(path.join(ROOT, 'lib', 'assistant', 'small-talk.ts'));
 
 const arg = n => { const i = process.argv.indexOf(`--${n}`); return i > -1 ? process.argv[i + 1] : null; };
 const ONLY = arg('only') ? new Set(arg('only').split(',')) : null;
@@ -93,6 +94,8 @@ async function run(q) {
   let usage = ZERO_USAGE;
   const track = (model, u) => (usage = addUsage(usage, usageOf(model, u)));
   const lang = detectLanguage(q.question);
+  // Comme en production : une salutation ou un merci reçoit une réponse fixe, sans recherche ni génération.
+  if (detectSmallTalk(q.question, lang)) return { id: q.id, category: q.category, skipped: 'accueil, réponse fixe sans IA (lib/assistant/small-talk.ts)' };
   let retrievalQuery = q.question;
   if (lang !== 'fr') {
     if (!GENERATE) return { id: q.id, category: q.category, skipped: 'traduction par le modèle nécessaire (génération désactivée)' };
