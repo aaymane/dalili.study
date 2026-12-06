@@ -626,3 +626,44 @@ Le contenu n'est pas trop maigre : 1 500 à 3 250 mots par ville, avec un indice
 - **Search Console** : nouvelle demande pour Aix-Marseille refusée (quota quotidien atteint). Le sitemap est lu le 30/11, 131 URL, sans erreur.
 - **Partenaires** : 5 messages personnalisés dans `.seo-private/out/partenaires-backlinks-2026-12.md`, à envoyer à la main.
 - Bilan : `docs/seo/SPRINT-8-BILAN.md`. Sprint 9 : `docs/SPRINT-9-LANCEMENT-APP.md`.
+
+## 2026-12-06 — Titre de séjour étudiant : code e-photo et audit administratif (branche `fix/titre-sejour-ephoto`)
+
+Signalé par le fondateur : le guide `titre-sejour-etudiant-france-renouvellement` ne parlait pas du code e-photo. Toute la page a été revérifiée le 06/12/2026 auprès des sources officielles :
+- [F2231](https://www.service-public.gouv.fr/particuliers/vosdroits/F2231) (vérifiée par Service Public le 01/12/2026) ;
+- la liste des justificatifs « étudiant » et l'aide en ligne de l'ANEF (textes de l'interface) ;
+- la page du ministère de l'Intérieur sur les documents provisoires de l'ANEF ;
+- les fiches F38329, F39530, F17048, F17319 et F2215.
+
+**Ajouté**
+- Section « Le code e-photo » : code de 22 caractères, saisi sans espace et en majuscules ; une seule démarche ; validité 6 mois ; activation jusqu'à 48 h. Cabines et photographes agréés, carte de France Titres (ANTS). Erreur n° 2 et FAQ dédiées.
+- Contrat d'engagement à respecter les principes de la République : à signer en version française. Les Marocains et les Tunisiens étudiants le signent ; les Algériens en sont dispensés.
+- Carte pluriannuelle étudiant : durée égale aux années restantes du cycle ; critères du caractère réel et sérieux des études ; un redoublement par cycle ne suffit pas à le remettre en cause.
+- Examen civique : il ne concerne pas la carte étudiant, qui n'est pas soumise au CIR. Ajouté en texte et en FAQ.
+- ANEF :
+  - l'attestation de dépôt n'est pas un document de séjour ;
+  - une prise d'empreintes peut être demandée ;
+  - convocation en préfecture pour la remise de la carte ;
+  - formats acceptés (.jpg, .pdf, .png, .bmp, .tiff), 10 Mo par fichier, traduction des pièces.
+- Refus implicite au bout de 90 jours sans réponse.
+- Encadré FAQ pour les Algériens (F2215, 803 h/an).
+
+**Corrigé**
+- Justificatif de domicile : moins de **6** mois, et non 3. Liste des pièces acceptées, hébergement chez un particulier, hôtel.
+- Timbres fiscaux : **100 €** (taxe et droit de timbre, F2231). Le « 150 € pour une carte pluriannuelle » est retiré : la fiche officielle n'indique qu'un montant.
+- Récépissé → **attestation de prolongation d'instruction**. Avec le précédent titre, elle autorise le franchissement des frontières Schengen. Le guide disait l'inverse. La durée de « 3 mois renouvelable » est retirée, car la source ne la publie pas.
+- Recours : en cas de refus notifié avec OQTF, le délai est de **48 h, 15 jours ou 30 jours** au tribunal administratif, et non 2 mois. Les 2 mois valent seulement après un refus implicite.
+- « APS recherche d'emploi » → carte (ou VLS-TS) « recherche d'emploi / création d'entreprise » : 1 an, non renouvelable (F17319). Corrigé aussi dans `informatique-france-etudiant-etranger`.
+- « Ce que fait Dalili » :
+  - les rappels décrits correspondent maintenant à l'étape `renouvellement` réelle de l'app ;
+  - la mise en relation « avec des étudiants de ta préfecture » est retirée, la fonction n'existant pas.
+- Liste des ressources alignée sur l'officiel : attestation de solde créditeur, virements d'un tiers, fiches de paie, bourses.
+
+**Retiré** (invérifiable ou absent des listes officielles)
+- Tableau des délais par ville (2 à 6 mois, etc.) : aucun délai n'est publié officiellement. Il est remplacé par le repère officiel des 90 jours.
+- Pièces absentes des listes officielles : attestation de validation OFII, avis d'imposition, « passeport entier, toutes les pages ». La page indique désormais que la préfecture peut demander des compléments.
+- Phrases non vérifiables sur l'interface de l'ANEF (« crée un compte avec ton numéro de titre », « impossible de sauvegarder en cours de route »).
+
+**Après fusion** : resynchroniser l'assistant. Deux guides ont changé ; le guide de renouvellement est lu par l'étape `renouvellement` de l'app. Vérifier `/api/content/v1` pour ce slug et le rendu dans l'app.
+
+**Signalé, non modifié** : le guide `ofii-validation-visa-etudiant-france-guide` décrit une « photo d'identité numérique, JPG, max 500 Ko » pour la validation du visa. À revérifier dans un audit séparé.
