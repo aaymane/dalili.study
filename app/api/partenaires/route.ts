@@ -10,6 +10,7 @@ import { getClientIp } from '@/lib/assistant/rate-limit';
 import { PARTNER_KIND_LABEL, PARTNER_LIMITS as L, isPartnerKind } from '@/lib/partner-leads';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { logError } from '@/lib/log';
+import { PARTNERS_INBOX } from '@/lib/email-addresses';
 
 export const runtime = 'nodejs';
 
@@ -17,7 +18,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_PER_HOUR = 3;
 const MIN_FILL_MS = 3000;
 const FROM = 'Dalili <bonjour@dalili.study>';
-const TEAM = 'boyayman388@gmail.com';
+const TEAM = PARTNERS_INBOX;
 
 const clean = (v: unknown, max: number) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
 const esc = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);

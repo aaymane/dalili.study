@@ -2,12 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { recordWaitlistSignup } from '@/lib/waitlist';
 import { logError } from '@/lib/log';
+import { TEAM_INBOX } from '@/lib/email-addresses';
 import { renderBudgetResultEmail } from "@/emails/BudgetResultEmail";
 import { generateSimulateurPDF } from "@/lib/simulateur-pdf";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const FROM     = "Dalili <bonjour@dalili.study>";
-const ADMIN    = "boyayman388@gmail.com";
+const ADMIN    = TEAM_INBOX;
 
 const VILLE_LABELS: Record<string, string> = {
   'etudier-a-bordeaux':         'Bordeaux',

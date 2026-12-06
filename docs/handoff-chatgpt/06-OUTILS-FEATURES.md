@@ -6,7 +6,7 @@ Ces 4 outils sont la partie "produit utilitaire gratuit" de Dalili — ils appor
 
 - Composant : `components/SimulateurBudget.tsx` (863 lignes — le plus gros composant du site)
 - Logique : l'utilisateur choisit une ville, un type de logement (CROUS/colocation/studio/chez l'habitant), un niveau d'études, un pays d'origine, une bourse éventuelle, un mode de paiement des frais (annuel/mensuel) → calcul du budget total mensuel, de la CAF/APL estimée, et du "reste à financer"
-- Route : `app/api/simulateur/route.ts` — valide l'email (regex simple), upsert dans `waitlist` avec `source: 'simulateur'` et une colonne `simulateur_data` (JSONB : ville, logement, niveau, pays, bourse, budget_estime, caf_estimee, reste), génère un PDF (`lib/simulateur-pdf.ts`), envoie en parallèle (`Promise.all`) un email de notification à l'admin (`boyayman388@gmail.com`) et un email à l'utilisateur avec le PDF en pièce jointe (`emails/BudgetResultEmail.ts` pour le HTML, PDF attaché en base64)
+- Route : `app/api/simulateur/route.ts` — valide l'email (regex simple), upsert dans `waitlist` avec `source: 'simulateur'` et une colonne `simulateur_data` (JSONB : ville, logement, niveau, pays, bourse, budget_estime, caf_estimee, reste), génère un PDF (`lib/simulateur-pdf.ts`), envoie en parallèle (`Promise.all`) un email de notification à l'admin (`bonjour@dalili.study (boîte privée de l’équipe, via ImprovMX)`) et un email à l'utilisateur avec le PDF en pièce jointe (`emails/BudgetResultEmail.ts` pour le HTML, PDF attaché en base64)
 - **Note qualité de code** : cette route contient de nombreux `console.log` de debug avec emojis (🚀📦📧🔑🔄✅❌🏁) laissés en production — invisibles grâce à `compiler.removeConsole: true` en prod, mais à nettoyer si le code est un jour audité ou repris pour un autre contexte (ex. si `removeConsole` est retiré un jour, ces logs redeviendraient visibles en prod)
 
 ## 2. Comparateur de villes (`/comparer`)
@@ -69,7 +69,7 @@ Note : les colonnes `simulateur_data`, etc., référencées dans les Route Handl
 - `ChecklistEmail.ts` (59 lignes)
 - `emails/components/EmailBase.ts` — wrapper/style de base partagé
 
-Toutes les routes envoient systématiquement **deux emails en parallèle** (`Promise.all`) : un vers `boyayman388@gmail.com` (notification admin format tableau HTML) et un vers l'utilisateur (contenu + PDF le cas échéant). Toutes incluent un header `List-Unsubscribe` (bonne pratique anti-spam/délivrabilité).
+Toutes les routes envoient systématiquement **deux emails en parallèle** (`Promise.all`) : un vers `bonjour@dalili.study (boîte privée de l’équipe, via ImprovMX)` (notification admin format tableau HTML) et un vers l'utilisateur (contenu + PDF le cas échéant). Toutes incluent un header `List-Unsubscribe` (bonne pratique anti-spam/délivrabilité).
 
 `app/api/test-email/route.ts` (108 lignes) existe comme route de test manuel d'envoi d'email — probablement un outil de debug interne, à vérifier s'il doit rester accessible publiquement ou être davantage protégé/retiré (il n'est pas dans le `disallow` du robots.txt, mais `/api/` l'est entièrement — donc non indexable, mais reste **exécutable** par quiconque connaît l'URL si la route n'a pas de protection interne. À vérifier son contenu exact avant de le considérer sûr en prod.)
 

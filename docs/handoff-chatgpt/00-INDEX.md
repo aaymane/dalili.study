@@ -48,7 +48,7 @@ Le fondateur (Aymane Amri) code avec Claude Code depuis plusieurs mois, avec une
 - `www.dalili.study` est aussi redirigé en 301 vers `dalili.study` (voir `vercel.json`)
 - Repo local : `/Users/macdc/Desktop/work/dalili-next`
 - Git user configuré : Aymane Amri
-- Email admin (reçoit les notifications waitlist/simulateur) : `boyayman388@gmail.com`
+- Email admin (reçoit les notifications waitlist/simulateur) : `bonjour@dalili.study (boîte privée de l’équipe, via ImprovMX)`
 - Réseaux mentionnés dans le schema.org Organization : Facebook `dalili.guide`, Twitter/X `@dalilistudy`
 - Fondation : 2025 (`foundingDate` dans le JSON-LD Organization), lancement du contenu blog en volume : ~mai-juillet 2026
 - Hébergement : Vercel (voir `vercel.json`, `@vercel/speed-insights` en dépendance — bien que le commit `ac994eb` ait justement **retiré** le badge Speed Insights visible)

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { recordWaitlistSignup } from '@/lib/waitlist';
 import { logError } from '@/lib/log';
+import { TEAM_INBOX } from '@/lib/email-addresses';
 import { CITIES } from '@/lib/cities';
 import { getScores, recommander } from '@/lib/comparer-scores';
 import { generateComparateurPDF } from '@/lib/comparer-pdf';
@@ -9,7 +10,7 @@ import { renderComparateurEmail } from '@/emails/ComparateurEmail';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const FROM     = 'Dalili <bonjour@dalili.study>';
-const ADMIN    = 'boyayman388@gmail.com';
+const ADMIN    = TEAM_INBOX;
 
 const VILLE_COLORS = ['#014DF8', '#22C55E', '#a855f7'];
 

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { logError } from '@/lib/log';
+import { TEAM_INBOX } from '@/lib/email-addresses';
 import { isAdmin, unauthorized } from '@/lib/admin-auth';
 
 // Diagnostic Resend réservé à l'administrateur : en-tête x-admin-token comparé en temps constant
@@ -40,7 +41,7 @@ export async function GET(request: NextRequest) {
   try {
     const result = await resend.emails.send({
       from: 'Dalili <bonjour@dalili.study>',
-      to:   ['boyayman388@gmail.com'],
+      to:   [TEAM_INBOX],
       subject: `Dalili — Test livraison ${ts}`,
       headers: {
         'X-Entity-Ref-ID': `test-${Date.now()}`,
@@ -85,7 +86,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({
       success: true,
       emailId: result.data?.id,
-      sentTo: 'boyayman388@gmail.com',
+      sentTo: TEAM_INBOX,
       timestamp: ts,
       domainStatus,
       note: 'Email envoyé — verifie ta boite et les SPAMS. Si pas recu dans 2 min → domaine ou quota Resend.',
