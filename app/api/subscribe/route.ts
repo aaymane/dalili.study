@@ -2,11 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { recordWaitlistSignup, toWaitlistSource } from "@/lib/waitlist";
 import { logError } from "@/lib/log";
+import { TEAM_INBOX } from "@/lib/email-addresses";
 import { renderWaitlistEmail } from "@/emails/WaitlistEmail";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const FROM     = "Dalili <bonjour@dalili.study>";
-const ADMIN    = "boyayman388@gmail.com";
+const ADMIN    = TEAM_INBOX;
 
 export async function POST(request: NextRequest) {
   try {
