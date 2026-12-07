@@ -11,7 +11,7 @@
 | **Le guide existe, mais la recherche ne le trouve pas** (similarité entre 0,50 et 0,59, juste sous le seuil de 0,6) | ≈ 20 | Améliorer la recherche (§3) : **ce n'est pas un manque de contenu** |
 | Index vide ou en panne le 24/07 (similarité = 0,00) | 8 | Incident passé. Ajouter une alerte si plus de 3 refus à 0,00 en une heure |
 | **Vrai manque de contenu** | ≈ 18 | Écrire ou compléter les guides du §2 |
-| Hors sujet, salutations, tests (« capitale du Japon », « salut », « mok mok ») | ≈ 9 | Réponses d'accueil fixes, sans appel à l'IA (§4) |
+| Hors sujet, salutations, tests (« capitale du Japon », « salut », « mok mok ») | ≈ 9 | Réponses d'accueil fixes, sans appel à l'IA (§4) : **salutations et remerciements faits le 06/12/2026** |
 | Hors périmètre (Canada, Québec, Mauritanie, support du compte Études en France) | 4 | Refus poli + renvoi vers le bon interlocuteur |
 
 ## 2. Guides à écrire ou compléter (par fréquence)
@@ -41,19 +41,33 @@
 
 ## 4. Réponses fixes (sans IA)
 
-| Intention | Réponse |
-|---|---|
-| Salutation (« salut », « bonjour ») | « Salut ! Pose-moi ta question sur tes études en France : visa, logement, budget… » |
-| « D'où viennent tes infos ? » | « Uniquement des guides DALILI, vérifiés par l'équipe. Chaque réponse cite son guide. » (**question de confiance, à ne jamais refuser**) |
-| Frustration (« trop nul ») | « Désolé, je n'ai pas trouvé. Dis-moi ce que tu cherches en une phrase, ou parle à un mentor. » |
+| Intention | Réponse | État |
+|---|---|---|
+| Salutation (« salut », « saluut », « bonjour à tous », « salam alaykoum », « hello », « السلام عليكم »), ou annonce d'une question sans la poser (« j'ai une question », « tu peux m'aider ? ») | « Salut ! Pose-moi ta question sur tes études en France : visa, logement, budget… » (« Salam ! » si l'étudiant a écrit salam ; « وعليكم السلام! » pour السلام عليكم) | **Fait le 06/12/2026**, en français, anglais, arabe et darija |
+| Remerciement (« merci », « merci beaucoup », « thanks », « شكرا ») | « Avec plaisir ! Si tu as une autre question sur tes études en France, je suis là. » | **Fait le 06/12/2026**, mêmes langues |
+| « D'où viennent tes infos ? » | « Uniquement des guides DALILI, vérifiés par l'équipe. Chaque réponse cite son guide. » (**question de confiance, à ne jamais refuser**) | À faire |
+| Frustration (« trop nul ») | « Désolé, je n'ai pas trouvé. Dis-moi ce que tu cherches en une phrase, ou parle à un mentor. » | À faire |
+
+Fonctionnement (`lib/assistant/small-talk.ts`, appelé en tête de `answerQuestion`, donc pour le site et l'app) :
+- le message ne doit contenir **que** des mots d'accueil, de remerciement ou de liaison, au plus 10 ; un seul autre mot ou un chiffre (« Salut, combien coûte le compte bloqué ? », « Salut 2027 ») et la question suit le circuit normal ;
+- ni recherche (Voyage), ni traduction, ni génération (Claude) : réponse `meta` + un `text`, sans sources (types d'événements existants, contrat inchangé) ;
+- journal : `assistant_queries` avec `model = 'small-talk'`, `fallback_triggered = false`, 0 jeton, 0 $ ;
+- app : ne consomme pas l'une des 30 questions du jour ;
+- admin : exclues du nombre de questions, donc du taux de refus ;
+- benchmark : O02 (« Salut ») est « non mesurée », comme en production ;
+- tests : `scripts/check-assistant.ts` (salutations, mercis, vraies questions qui ne doivent pas être prises pour un salut, 64 autres questions du benchmark).
+
+Mesure avant correctif (06/12/2026, agrégat, motif approximatif) : 3 des 77 refus enregistrés étaient une salutation seule (2 site, 1 app).
 
 ## Requête de suivi
 
 ```sql
+-- Les salutations et remerciements (model = 'small-talk', depuis le 06/12/2026) ne sont pas des questions.
 select date_trunc('week', created_at) semaine,
        count(*) filter (where fallback_triggered) refus,
-       count(*) total,
-       round(100.0 * count(*) filter (where fallback_triggered) / count(*)) pct
+       count(*) filter (where model is distinct from 'small-talk') total,
+       round(100.0 * count(*) filter (where fallback_triggered) / nullif(count(*) filter (where model is distinct from 'small-talk'), 0)) pct,
+       count(*) filter (where model = 'small-talk') accueil
 from assistant_queries group by 1 order by 1 desc;
 
 -- Depuis M1 : les sujets que les étudiants ont demandé d'ajouter (« On l'ajoute à nos guides »)
