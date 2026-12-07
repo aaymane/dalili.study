@@ -111,7 +111,8 @@ export default function ConfidentialitePage() {
         </ul>
         <p style={styles.p}>
           Si vous demandez seulement un PDF (calendrier, budget, comparaison de villes) sans cocher la liste d’attente,
-          votre adresse sert uniquement à l’envoyer et n’est pas enregistrée dans notre base de données.
+          votre adresse sert uniquement à l’envoyer et n’est pas enregistrée dans notre base de données. Elle n’y entre
+          que si vous cochez la case, ou si vous cliquez ensuite sur « M’inscrire avec cette adresse ».
         </p>
         <p style={styles.p}>
           Une demande de partenariat sert uniquement à vous répondre et n’est lue que par l’équipe DALILI. L’adresse IP
@@ -178,7 +179,7 @@ export default function ConfidentialitePage() {
         </p>
 
         <h2 style={styles.h2}>Mise à jour</h2>
-        <p style={styles.p}>Dernière mise à jour : 3 décembre 2026</p>
+        <p style={styles.p}>Dernière mise à jour : 7 décembre 2026</p>
 
         <div style={styles.divider} />
       </div>

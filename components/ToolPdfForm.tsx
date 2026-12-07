@@ -2,7 +2,10 @@
 
 // Formulaire « Reçois ce résultat en PDF » des outils (CRO-003 calendrier 02/12/2026, CRO-004 simulateur et comparateur 03/12/2026).
 // L'outil reste utilisable sans email. Distinction explicite : l'email sert à envoyer le PDF ; l'inscription
-// à la liste d'attente de l'app n'a lieu que si la case est cochée (non cochée par défaut). Aucune promesse de rappels.
+// à la liste d'attente de l'app n'a lieu que si la case est cochée (non cochée par défaut, RGPD) ou, après
+// l'envoi, sur clic du bouton « M'inscrire avec cette adresse » (/api/subscribe). Aucune promesse de rappels.
+// Depuis CRO-004 (03/12/2026), plus aucune inscription n'arrivait par les outils : case discrète, décochée,
+// et aucune relance après l'envoi. D'où la case mise en avant et le bouton d'après envoi (07/12/2026).
 // `useToolPdfForm` porte l'état et l'envoi (validation, erreurs dans la page, événements GA4) ; un outil peut afficher
 // deux emplacements (variant 'inline' et 'full') qui partagent cet état.
 
@@ -11,6 +14,14 @@ import { track, trackFormView, trackSignupIfNew, type ToolId } from '@/lib/analy
 import { signupContext } from '@/lib/signup-context';
 
 export type PdfFormStatus = 'idle' | 'sending' | 'sent' | 'error';
+export type JoinAfterStatus = 'idle' | 'sending' | 'done' | 'error';
+
+// Origine enregistrée dans `waitlist.source` pour chaque outil (lib/waitlist-metadata.ts › WAITLIST_SOURCES).
+const WAITLIST_SOURCE: Record<ToolId, 'simulateur' | 'calendrier' | 'comparateur'> = {
+  budget: 'simulateur',
+  calendrier: 'calendrier',
+  comparateur: 'comparateur',
+};
 
 interface Props {
   variant: 'inline' | 'full';
@@ -26,6 +37,9 @@ interface Props {
   error: string | null;
   /** Résultat de la liste d'attente renvoyé par le serveur après l'envoi. */
   waitlistResult: string | null;
+  /** Inscription demandée après l'envoi du PDF (bouton « M'inscrire avec cette adresse »). */
+  joinAfterStatus: JoinAfterStatus;
+  onJoinAfter: () => void;
   onSubmit: (e: FormEvent<HTMLFormElement>) => void;
   /** Appelé une fois quand le formulaire devient visible (événement email_form_view). */
   onVisible: () => void;
@@ -60,21 +74,44 @@ export default function ToolPdfForm(props: Props) {
 
   if (status === 'sent') {
     const waitlistFailed = props.joinWaitlist && props.waitlistResult === 'failed';
-    const onWaitlist = props.waitlistResult === 'new' || props.waitlistResult === 'existing';
+    const onWaitlist = props.waitlistResult === 'new' || props.waitlistResult === 'existing' || props.joinAfterStatus === 'done';
+    const joining = props.joinAfterStatus === 'sending';
     return (
-      <div ref={ref} className={`cal-pdf cal-pdf--${variant} cal-pdf--sent`} role="status">
-        <svg width={inline ? 22 : 36} height={inline ? 22 : 36} viewBox="0 0 24 24" fill="none" stroke={SUCCESS} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}>
-          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-          <polyline points="22 4 12 14.01 9 11.01" />
-        </svg>
-        <div>
-          <p className="cal-pdf__title">PDF envoyé sur ta boîte</p>
-          <p className="cal-pdf__text">
-            Vérifie aussi tes spams.
-            {onWaitlist && ' Tu es aussi inscrit à la liste d’attente : un email au lancement de l’app, rien d’autre.'}
-            {waitlistFailed && ' L’inscription à la liste d’attente n’a pas pu être enregistrée : réessaie plus tard depuis la page d’accueil.'}
-          </p>
+      <div ref={ref} className={`cal-pdf cal-pdf--${variant} cal-pdf--sent`}>
+        <div className="cal-pdf__sent-head" role="status">
+          <svg width={inline ? 22 : 36} height={inline ? 22 : 36} viewBox="0 0 24 24" fill="none" stroke={SUCCESS} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}>
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+            <polyline points="22 4 12 14.01 9 11.01" />
+          </svg>
+          <div>
+            <p className="cal-pdf__title">PDF envoyé sur ta boîte</p>
+            <p className="cal-pdf__text">
+              Vérifie aussi tes spams.
+              {props.joinAfterStatus === 'done'
+                ? ' C’est noté pour la liste d’attente : un email de confirmation, puis un email au lancement de l’app.'
+                : onWaitlist && ' Tu es aussi inscrit à la liste d’attente : un email au lancement de l’app, rien d’autre.'}
+            </p>
+          </div>
         </div>
+
+        {/* Deuxième chance, sur demande explicite : l'adresse déjà saisie n'est enregistrée qu'après ce clic. */}
+        {!onWaitlist && (
+          <div className="cal-pdf__after">
+            <p className="cal-pdf__after-text">
+              {waitlistFailed
+                ? 'L’inscription à la liste d’attente n’a pas pu être enregistrée.'
+                : 'Tu veux être prévenu au lancement de l’app Dalili ? Visa, logement, banque, CAF : l’app te guide pas à pas.'}
+            </p>
+            <button type="button" className="cal-pdf__after-button" onClick={props.onJoinAfter} disabled={joining} aria-busy={joining}>
+              {joining ? 'Inscription…' : waitlistFailed ? 'Réessayer l’inscription' : 'M’inscrire avec cette adresse'}
+            </button>
+            <p className="cal-pdf__legal" role={props.joinAfterStatus === 'error' ? 'alert' : undefined}>
+              {props.joinAfterStatus === 'error'
+                ? 'L’inscription n’a pas abouti. Réessaie dans un instant.'
+                : 'Facultatif. Un email de confirmation, puis un email au lancement ; désinscription en un clic.'}
+            </p>
+          </div>
+        )}
       </div>
     );
   }
@@ -120,7 +157,8 @@ export default function ToolPdfForm(props: Props) {
             onChange={e => props.onJoinWaitlistChange(e.target.checked)}
           />
           <span>
-            M’inscrire aussi à la liste d’attente de l’app Dalili (facultatif : un email au lancement, désinscription en un clic).
+            <strong>Me prévenir au lancement de l’app Dalili</strong>
+            Visa, logement, banque, CAF : l’app te guide pas à pas. Facultatif : un email au lancement, désinscription en un clic.
           </span>
         </label>
 
@@ -158,6 +196,31 @@ export function useToolPdfForm({ tool, endpoint, payload }: ToolPdfOptions) {
   const [errorAt, setErrorAt] = useState<string | null>(null);
   const [joinWaitlist, setJoinWaitlist] = useState(false);
   const [waitlistResult, setWaitlistResult] = useState<string | null>(null);
+  const [joinAfterStatus, setJoinAfterStatus] = useState<JoinAfterStatus>('idle');
+
+  /** Inscription à la liste d'attente après l'envoi du PDF, sur clic explicite, avec l'adresse déjà saisie. */
+  async function joinAfter() {
+    if (joinAfterStatus === 'sending' || joinAfterStatus === 'done') return;
+    setJoinAfterStatus('sending');
+    try {
+      const response = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim(), source: WAITLIST_SOURCE[tool], ...signupContext() }),
+      });
+      const data = (await response.json().catch(() => null)) as { ok?: boolean; waitlist?: string } | null;
+      if (response.ok && data?.ok) {
+        trackSignupIfNew(tool, data);
+        // Consentement donné : un nouvel envoi de PDF (autres paramètres) garde l'inscription cochée.
+        setJoinWaitlist(true);
+        setJoinAfterStatus('done');
+        return;
+      }
+      setJoinAfterStatus('error');
+    } catch {
+      setJoinAfterStatus('error');
+    }
+  }
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -198,6 +261,7 @@ export function useToolPdfForm({ tool, endpoint, payload }: ToolPdfOptions) {
   /** À appeler quand les paramètres de l'outil changent : le PDF déjà envoyé ne correspond plus. */
   function reset() {
     if (status !== 'sending') { setStatus('idle'); setError(null); }
+    if (joinAfterStatus === 'error') setJoinAfterStatus('idle');
   }
 
   /** Props communes ; chaque emplacement ajoute variant, title, description et onVisible via `slot`. */
@@ -211,6 +275,8 @@ export function useToolPdfForm({ tool, endpoint, payload }: ToolPdfOptions) {
       status,
       error: errorAt === variant ? error : null,
       waitlistResult,
+      joinAfterStatus,
+      onJoinAfter: joinAfter,
       onSubmit,
       onVisible: () => trackFormView(tool, location),
     };
@@ -227,8 +293,16 @@ export const PDF_FORM_CSS = `
   .cal-pdf--inline { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px 28px; align-items: center; padding: 20px 24px; margin-bottom: 28px; }
   .cal-pdf--full { margin-top: 40px; padding: clamp(24px,4vw,40px); text-align: center; }
   .cal-pdf--full .cal-pdf__form { max-width: 460px; margin: 0 auto; }
-  .cal-pdf--sent { display: flex; align-items: center; gap: 14px; text-align: left; }
-  .cal-pdf--full.cal-pdf--sent { justify-content: center; }
+  .cal-pdf--sent { display: flex; flex-direction: column; gap: 16px; text-align: left; }
+  .cal-pdf__sent-head { display: flex; align-items: center; gap: 14px; }
+  .cal-pdf--full .cal-pdf__sent-head { justify-content: center; }
+  .cal-pdf__after { padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08); }
+  .cal-pdf--full .cal-pdf__after { width: 100%; max-width: 460px; margin: 0 auto; text-align: center; }
+  .cal-pdf__after-text { margin: 0 0 10px; font-family: var(--font-dm-sans); font-size: 0.85rem; line-height: 1.55; color: rgba(255,255,255,0.82); }
+  .cal-pdf__after-button { min-height: 44px; padding: 0 18px; background: transparent; border: 1px solid #4d8fff; border-radius: 8px; cursor: pointer; font-family: var(--font-montserrat); font-weight: 700; font-size: 0.78rem; color: #fff; transition: background 0.2s ease; }
+  .cal-pdf__after-button:hover:not(:disabled) { background: rgba(1,77,248,0.2); }
+  .cal-pdf__after-button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .cal-pdf__after-button:disabled { opacity: 0.7; cursor: not-allowed; }
   .cal-pdf__title { margin: 0 0 6px; font-family: var(--font-bebas); font-weight: 400; letter-spacing: 0.04em; color: #fff; font-size: clamp(1.15rem,2.2vw,1.5rem); line-height: 1.1; }
   .cal-pdf--full .cal-pdf__title { font-size: clamp(1.2rem,2.5vw,1.7rem); }
   .cal-pdf__text { margin: 0; font-family: var(--font-dm-sans); font-size: 0.85rem; line-height: 1.55; color: rgba(255,255,255,0.6); }
@@ -243,7 +317,10 @@ export const PDF_FORM_CSS = `
   .cal-pdf__button:active:not(:disabled) { transform: scale(0.98); }
   .cal-pdf__button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   .cal-pdf__button:disabled { opacity: 0.7; cursor: not-allowed; }
-  .cal-pdf__consent { display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; padding: 4px 0; cursor: pointer; text-align: left; font-family: var(--font-dm-sans); font-size: 0.78rem; line-height: 1.5; color: rgba(255,255,255,0.6); }
+  .cal-pdf__consent { display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; padding: 12px 14px; border: 1px solid rgba(77,143,255,0.35); border-radius: 10px; background: rgba(1,77,248,0.08); cursor: pointer; text-align: left; font-family: var(--font-dm-sans); font-size: 0.78rem; line-height: 1.5; color: rgba(255,255,255,0.72); transition: border-color 0.2s ease, background 0.2s ease; }
+  .cal-pdf__consent strong { display: block; margin-bottom: 2px; font-size: 0.86rem; font-weight: 600; color: #fff; }
+  .cal-pdf__consent:has(input:checked) { border-color: #4d8fff; background: rgba(1,77,248,0.16); }
+  .cal-pdf__consent:has(input:focus-visible) { outline: 2px solid #4d8fff; outline-offset: 2px; }
   .cal-pdf__consent input { width: 18px; height: 18px; margin: 1px 0 0; flex-shrink: 0; accent-color: ${BLUE}; cursor: pointer; }
   .cal-pdf__error { margin: 8px 0 0; min-height: 0; font-family: var(--font-dm-sans); font-size: 0.82rem; line-height: 1.45; color: ${ERROR}; text-align: left; }
   .cal-pdf__error:empty { display: none; }
@@ -258,6 +335,6 @@ export const PDF_FORM_CSS = `
   }
   @media (prefers-reduced-motion: reduce) {
     .cal-pdf { animation: none; }
-    .cal-pdf__button { transition: none; }
+    .cal-pdf__button, .cal-pdf__after-button, .cal-pdf__consent { transition: none; }
   }
 `;
