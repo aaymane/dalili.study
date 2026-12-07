@@ -5,6 +5,8 @@
 import { sanitizeHistory, type HistoryMessage } from '@/lib/assistant/conversation';
 import { answerQuestion, MAX_QUESTION_LENGTH } from '@/lib/assistant/answer';
 import { isCountryCode } from '@/lib/assistant/retrieval-hints';
+import { detectLanguage } from '@/lib/assistant/language';
+import { detectSmallTalk } from '@/lib/assistant/small-talk';
 import { json, preflight, requireUser, withCors } from '@/lib/assistant/app-auth';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import type { CountryCode } from '@/lib/content/guides';
@@ -39,6 +41,11 @@ export async function POST(request: Request): Promise<Response> {
   }
   if (!question || question.length > MAX_QUESTION_LENGTH) {
     return json({ error: 'Question vide ou trop longue.' }, 400);
+  }
+
+  // A greeting or a thank-you gets a fixed reply that costs nothing: it doesn't use up one of the day's questions.
+  if (detectSmallTalk(question, detectLanguage(question))) {
+    return withCors(await answerQuestion({ question, history, channel: 'app', country, stepId, stream: true }));
   }
 
   const { data, error } = await supabaseAdmin.rpc('assistant_consume', { p_user: auth.userId, p_limit: DAILY_LIMIT });

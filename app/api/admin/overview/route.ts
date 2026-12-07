@@ -4,15 +4,17 @@
 import { NextResponse } from 'next/server';
 import { isAdmin, unauthorized } from '@/lib/admin-auth';
 import { supabaseAdmin } from '@/lib/supabase-admin';
+import { SMALL_TALK_MODEL } from '@/lib/assistant/small-talk';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-/** Number of rows, optionally since a date and/or with one column equal to a value. */
-const count = async (table: string, opts: { since?: string; eq?: [string, string | boolean] } = {}) => {
+/** Number of rows, optionally since a date, with one column equal to a value, and/or one column not equal to a value (NULL kept). */
+const count = async (table: string, opts: { since?: string; eq?: [string, string | boolean]; not?: [string, string] } = {}) => {
   let q = supabaseAdmin.from(table).select('*', { count: 'exact', head: true });
   if (opts.since) q = q.gte('created_at', opts.since);
   if (opts.eq) q = q.eq(opts.eq[0], opts.eq[1]);
+  if (opts.not) q = q.or(`${opts.not[0]}.is.null,${opts.not[0]}.neq."${opts.not[1]}"`);
   const { count: n, error } = await q;
   if (error) throw new Error(`${table}: ${error.message}`);
   return n ?? 0;
@@ -32,7 +34,8 @@ export async function GET(request: Request) {
       count('bookings', { eq: ['status', 'pending'] }),
       count('bookings', { eq: ['status', 'confirmed'] }),
       count('bookings', { eq: ['status', 'done'] }),
-      count('assistant_queries', { since: week }),
+      // Greetings and thank-yous get a fixed reply (lib/assistant/small-talk.ts): not questions, kept out of the refusal rate.
+      count('assistant_queries', { since: week, not: ['model', SMALL_TALK_MODEL] }),
       count('assistant_queries', { since: week, eq: ['fallback_triggered', true] }),
       count('assistant_feedback', { since: week }),
       count('mentorat_reports', { eq: ['status', 'open'] }),

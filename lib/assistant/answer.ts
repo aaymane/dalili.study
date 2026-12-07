@@ -19,6 +19,8 @@
 //   flags    { flags: ['legal'|'stress'|'complex'|'distress'] }
 //   fallback { message, suggestions, queryId }    — refusal, no generation
 //   error    { message }
+// Greetings and thanks (lib/assistant/small-talk.ts) get meta + one text event,
+// no sources: a fixed reply, logged with model = 'small-talk'.
 
 import crypto from 'crypto';
 import Anthropic from '@anthropic-ai/sdk';
@@ -33,6 +35,7 @@ import { expandWithGlossary, rankForCountry } from '@/lib/assistant/retrieval-hi
 import { detectDistress, parseModelFlags, type AssistantFlag } from '@/lib/assistant/flags';
 import { ZERO_USAGE, addUsage, usageOf, type Usage } from '@/lib/assistant/cost';
 import { actionsFromSources } from '@/lib/assistant/actions';
+import { detectSmallTalk, SMALL_TALK_MODEL } from '@/lib/assistant/small-talk';
 import { logError } from '@/lib/log';
 
 // Conservative on purpose — start by refusing borderline questions rather
@@ -164,6 +167,30 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
   const { question, history, channel, country, stepId } = input;
   const queryId = crypto.randomUUID();
   const lang = detectLanguage(question);
+
+  // ── Small talk: greeting, thanks, "j'ai une question" — fixed reply, no retrieval, no Claude ──
+  const smallTalk = detectSmallTalk(question, lang);
+  if (smallTalk) {
+    await logQuery({
+      id: queryId,
+      question: redactPersonalData(question),
+      retrieval_query: null,
+      retrieved_chunk_ids: [],
+      top_similarity: null,
+      fallback_triggered: false,
+      channel,
+      lang: smallTalk.lang,
+      country: country ?? null,
+      step_id: stepId ?? null,
+      model: SMALL_TALK_MODEL,
+      input_tokens: 0,
+      output_tokens: 0,
+      cost_usd: 0,
+    });
+    const body = line({ type: 'meta', queryId, lang: smallTalk.lang }) + line({ type: 'text', delta: smallTalk.reply });
+    return new Response(body, { headers: NDJSON_HEADERS });
+  }
+
   let usage: Usage = ZERO_USAGE;
   const track = (model: string, u: Anthropic.Usage) => (usage = addUsage(usage, usageOf(model, u)));
 

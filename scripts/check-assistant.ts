@@ -1,6 +1,9 @@
 // Tests des briques déterministes du cerveau (sans réseau) :
 //   NEXT_PUBLIC_SUPABASE_URL=http://localhost SUPABASE_SECRET_KEY=x npx tsx scripts/check-assistant.ts
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { detectLanguage } from '../lib/assistant/language';
+import { detectSmallTalk } from '../lib/assistant/small-talk';
 import { countryOfSlug, expandWithGlossary, isCountryCode, rankForCountry } from '../lib/assistant/retrieval-hints';
 import { detectDistress, parseModelFlags, stripFlagsLine } from '../lib/assistant/flags';
 import { extractAndValidateSources } from '../lib/assistant/system-prompt';
@@ -65,5 +68,45 @@ assert.equal(
   actionsFromSources(['compte-bloque-visa-etudiant-france-guide', 'compte-bloque-visa-etudiant-france-guide', 'carte-vitale-etudiant-etranger-guide', 'medecin-traitant-france-etudiant-etranger'], null).length,
   2
 );
+
+// Accueil sans IA : salutations, mercis, « j'ai une question » (docs/GUIDES-A-ECRIRE.md §4)
+const talk = (q: string) => detectSmallTalk(q, detectLanguage(q));
+for (const q of ['Saluut', 'salut', 'slt', 'Bonjour !', 'bonjour à tous', 'Bonsoir', 'coucou', 'Salut, ça va ?', 'ça va ?', 'cc', 'wesh', '👋', "J'ai une question", 'tu peux m’aider ?', 'Bonjour Dalili']) {
+  assert.equal(talk(q)?.intent, 'greeting', q);
+  assert.equal(talk(q)?.lang, 'fr', q);
+}
+for (const q of ['merci', 'Merciii beaucoup !', 'ok merci', 'super merci', 'Merci, bonne journée', '🙏']) {
+  assert.equal(talk(q)?.intent, 'thanks', q);
+}
+assert.deepEqual([talk('hello')?.intent, talk('hello')?.lang], ['greeting', 'en']);
+assert.deepEqual([talk('Hi there')?.lang, talk('thank you so much')?.intent, talk('thank you so much')?.lang], ['en', 'thanks', 'en']);
+assert.equal(talk('salam alaykoum')?.reply.startsWith('Salam !'), true);
+assert.equal(talk('السلام عليكم')?.reply.startsWith('وعليكم السلام!'), true);
+assert.equal(talk('شكراً')?.intent, 'thanks');
+assert.equal(talk('الله يعطيك الصحة')?.intent, 'thanks');
+assert.equal(talk('مرحبا')?.lang, 'ar');
+// Un seul mot hors accueil et la question suit le circuit normal (recherche, seuil, génération)
+for (const q of [
+  'Salut, combien coûte le compte bloqué ?',
+  'Bonjour je veux étudier en France',
+  "J'ai une question sur le visa",
+  'merci mais je n’ai pas compris',
+  'aide CAF',
+  'ok',
+  'oui',
+  'visa',
+  'Moi j’ai un diplôme DEUST de FST',
+  'Comment je peux t’aider ?',
+  '123',
+  'Salut 2027',
+  '👍',
+  'Hi, I need a visa',
+  '',
+]) {
+  assert.equal(talk(q), null, q);
+}
+// Benchmark : seul O02 (« Salut ») est un accueil ; aucune vraie question n'est détournée
+const benchmark = JSON.parse(readFileSync(new URL('./benchmark/assistant-questions.json', import.meta.url), 'utf8')) as { questions: { id: string; question: string }[] };
+assert.deepEqual(benchmark.questions.filter(q => talk(q.question)).map(q => q.id), ['O02']);
 
 console.log('Cerveau : briques déterministes ✓');

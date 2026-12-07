@@ -627,6 +627,22 @@ Le contenu n'est pas trop maigre : 1 500 à 3 250 mots par ville, avec un indice
 - **Partenaires** : 5 messages personnalisés dans `.seo-private/out/partenaires-backlinks-2026-12.md`, à envoyer à la main.
 - Bilan : `docs/seo/SPRINT-8-BILAN.md`. Sprint 9 : `docs/SPRINT-9-LANCEMENT-APP.md`.
 
+## 2026-12-06 — Assistant : salutations et remerciements sans IA (branche `fix/assistant-salutations`)
+
+- **Problème** : « Saluut », « bonjour » ou « merci » partaient dans la recherche, restaient sous le seuil, et l'étudiant lisait « Je n'ai pas cette information dans nos guides » suivi de 3 guides sans rapport, souvent dès son premier message dans l'app. Mesure (agrégat, motif approximatif) : 3 des 77 refus enregistrés étaient une salutation seule (2 site, 1 app).
+- **Correctif** (`lib/assistant/small-talk.ts`, appelé en tête de `answerQuestion`, donc site et app) : réponse fixe en français, anglais, arabe ou darija (`docs/GUIDES-A-ECRIRE.md` §4), sans recherche, traduction ni appel à Claude. Le message ne doit contenir que des mots d'accueil, de remerciement ou de liaison, au plus 10. Un seul autre mot ou un chiffre et la question suit le circuit normal.
+- **Contrat de l'app inchangé** : `meta` + un `text`, sans sources (types existants, aucune clé ajoutée ni retirée). Rendu vérifié dans le code de l'app (`useAssistant.ts`, lecture seule) et du site (`AssistantPanel.tsx`).
+- **Journal** : `assistant_queries` avec `model = 'small-talk'`, `fallback_triggered = false`, 0 jeton, 0 $. Aucune migration (colonne `model` existante, sans contrainte).
+- **Quota de l'app** : une salutation ou un merci ne consomme pas l'une des 30 questions du jour (`app/api/v1/assistant/route.ts`).
+- **Admin** : ces échanges sont exclus du nombre de questions, donc du taux de refus (`app/api/admin/overview/route.ts`). La requête de suivi hebdomadaire de `GUIDES-A-ECRIRE.md` les compte à part (colonne `accueil`), testée en lecture seule.
+- **Benchmark** : O02 (« Salut ») est « non mesurée », comme en production (`scripts/assistant-benchmark.mjs`).
+- **Tests** :
+  - `scripts/check-assistant.ts` : salutations, mercis et vraies questions qui ne doivent pas être prises pour un salut ; les 64 autres questions du benchmark ne sont pas détournées ;
+  - `answerQuestion` de bout en bout, réseau simulé : un seul appel (l'écriture du journal), ni Voyage ni Claude ;
+  - `npm run typecheck`, `npm run lint`, `npm test` : OK.
+- **Non testé** : la réponse en production sur le site et dans l'app (après déploiement), et le filtre admin sur la vraie base.
+- **Reste du §4** : « D'où viennent tes infos ? » et « frustration », non faits.
+
 ## 2026-12-06 — Titre de séjour étudiant : code e-photo et audit administratif (branche `fix/titre-sejour-ephoto`)
 
 Signalé par le fondateur : le guide `titre-sejour-etudiant-france-renouvellement` ne parlait pas du code e-photo. Toute la page a été revérifiée le 06/12/2026 auprès des sources officielles :
