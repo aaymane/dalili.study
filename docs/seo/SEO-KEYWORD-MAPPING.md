@@ -17,6 +17,8 @@ Règle : avant de créer une page, vérifier ici qu'aucune URL ne porte déjà l
 | étudier en France depuis {pays} | `/pays/etudier-en-france-depuis-{pays}` | `/blog/etudier-en-france-depuis-{tunisie,cameroun,cote-ivoire}` | Fusion progressive vers `/pays/*` + 301, après enrichissement des piliers (ne pas perdre les 63 + 38 clics/3 mois des articles) |
 | campus france {pays} (navigationnel) | guides pays respectifs | — | Normal : 1 page par pays. Viser les sous-intentions (contact, frais, délais) |
 | calendrier TCF Maroc | `/blog/calendrier-tcf-maroc-2026-dates-sessions` | `/blog/tcf-maroc-2026-guide-complet` | Fusion + 301 |
+| entretien Campus France (questions, préparation, après l'entretien) — **proposé, en attente de validation** (GRO-016) | `/blog/entretien-campus-france` (à créer) | `/blog/campusfrance-algerie-guide-entretien-2026` (pos. 9,3 sur « question entretien campus france 2026 ») et les sections « questions types » des guides pays | Les guides pays gardent « entretien campus france {pays} » (lieux, délais, pièces, frais) et 3-5 questions propres au pays + lien vers le pilier ; les 15 questions du guide Algérie sont fusionnées dans le pilier sans perte ; la lettre de motivation reste sur sa page (lien réciproque) |
+| TCF Algérie (GRO-017), Campus France Cameroun 2027 (GRO-018), TCF DAP prix par pays (GRO-014), changement de statut étudiant → salarié (GRO-019) | à décider après recherche | Cameroun : `/blog/etudier-en-france-depuis-cameroun` et `/pays/etudier-en-france-depuis-cameroun` ; TCF DAP : guides TCF Maroc, Tunisie, Sénégal | Aucune URL créée avant l'analyse de cannibalisation |
 
 ## Pages à plus d'impressions (top 30)
 

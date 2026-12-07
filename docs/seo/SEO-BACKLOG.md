@@ -181,6 +181,20 @@ Règle de chaque action : état avant (title, meta, H1, position) dans `SEO-CHAN
 |---|---|---|---|
 | GRO-014 | TCF DAP : prix, centres par pays, différence avec le TCF TP | « tcf dap tunisie » 146 impr., « prix tcf dap » (GSC) ; onglet 11 | Page dédiée multipays si les requêtes TCF DAP hors Tunisie persistent après GRO-003 |
 | GRO-015 | « Combien d'argent pour étudier en France » | Absent des SERP et des Aperçus IA testés ; guide budget non indexé au 30/11 | Encadré-réponse chiffré (891,80 €/mois, budget annuel) dans le guide budget existant + indexation (GRO-009) |
+
+### Cinq sujets validés par le fondateur (06/12/2026), dans cet ordre — recherche avant toute rédaction
+
+Règle : aucun guide publié avant présentation de la recherche (SERP, intentions, GSC/Semrush/Trends, questions réelles, sources officielles par pays, cannibalisation, maillage, estimation de trafic avec hypothèses) et validation. Chaque sujet est étudié sous quatre angles : acquisition, utilité pour l'étudiant, conversion vers l'app, monétisation.
+
+| Rang | ID | Sujet | État | Données de départ | Décision proposée |
+|---|---|---|---|---|---|
+| 1 | GRO-016 | Entretien Campus France (questions, déroulement par pays, préparation) | 🔎 recherche livrée le 06/12 : `RECHERCHE-ENTRETIEN-CAMPUS-FRANCE.md` | Semrush : 1 400/mois (DZ 590), variantes 1 900 (FR) + 1 500 (DZ), KD 13 ; GSC : pos. 28 sur la requête principale ; Trends : 60 % de la demande de fin nov. à début mars, pics en baisse depuis 2022 | Nouvelle URL `/blog/entretien-campus-france` + fiche de préparation sans IA ; simulateur IA reporté après le lancement de l'app ; en attente de validation |
+| 1 bis | GRO-020 | Corriger `/faq/campus-france` (avis, recours, pays, plateforme) | à faire, prérequis de GRO-016 | Contredit la réponse du ministère au Sénat (04/09/2025) : l'avis n'est pas communiqué à l'étudiant et n'est pas un critère du visa sauf fraude ; « 30 pays », « EduFrance », « taux de révision 15-20 % » sans source | Réécrire les réponses concernées avec sources datées |
+| 2 | GRO-017 | TCF Algérie 2026-2027 (centres, prix, dates, TCF DAP/TP) | à rechercher | Aucun guide TCF Algérie (guides TCF Maroc, Tunisie, Sénégal existants) ; Algérie = 1er marché de « entretien campus france » | Recherche après validation de GRO-016 |
+| 3 | GRO-018 | Campus France Cameroun 2027 | à rechercher | Trends : « campus france cameroun » 35 de moyenne sur 12 mois (la plus forte des 5 requêtes comparées) ; existant : `/blog/etudier-en-france-depuis-cameroun` et `/pays/etudier-en-france-depuis-cameroun` | Vérifier d'abord la cannibalisation avec ces deux pages |
+| 4 | GRO-014 | TCF DAP : prix par pays | à rechercher (sujet déjà au backlog, ci-dessus) | Trends : 16 de moyenne, pic fin août-septembre ; TCF DAP déjà traité dans les guides TCF Tunisie, Maroc, Sénégal | Page multipays seulement si elle ne cannibalise pas les guides TCF pays |
+| 5 | GRO-019 | Changement de statut étudiant → salarié | à rechercher | Trends : « changement de statut etudiant salarie » ≈ 0 en formulation exacte, à remesurer avec d'autres formulations ; aucune page dédiée (mentions dans le guide Sénégal) | Mesurer la demande réelle avant toute décision |
+
 | PRD-002 | Comparateur neutre comptes bloqués / AVI | « compte bloqué » 447 impr., pos. 6,6, 0 clic ; concurrents commerciaux (avicenter) | Passe en P1 : tableau sourcé (frais, délais, pays acceptés) dans le guide, liens `sponsored` si partenariat |
 
 **Proposition de sprint 7 (cette semaine, avant le 11/12)** : GRO-001 à GRO-004 + GRO-010 (liens vers ces pages) + GRO-005 (CVEC). Puis sprint 8 : GRO-006 à GRO-009, GRO-011, GRO-012. Revue J+28 : 06/01/2027.
