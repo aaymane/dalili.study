@@ -646,14 +646,14 @@ Signalé par le fondateur : le guide `titre-sejour-etudiant-france-renouvellemen
   - convocation en préfecture pour la remise de la carte ;
   - formats acceptés (.jpg, .pdf, .png, .bmp, .tiff), 10 Mo par fichier, traduction des pièces.
 - Refus implicite au bout de 90 jours sans réponse.
-- Encadré FAQ pour les Algériens (F2215, 803 h/an).
+- Encadré FAQ pour les Algériens (F2215). Révisé le 07/12/2026, voir plus bas.
 
 **Corrigé**
 - Justificatif de domicile : moins de **6** mois, et non 3. Liste des pièces acceptées, hébergement chez un particulier, hôtel.
-- Timbres fiscaux : **100 €** (taxe et droit de timbre, F2231). Le « 150 € pour une carte pluriannuelle » est retiré : la fiche officielle n'indique qu'un montant.
+- Timbres fiscaux : ~~100 € seulement~~. **Erreur de la version du 06/12, corrigée le 07/12** : F2231 indique bien 100 € pour la carte d'un an et 150 € pour la carte pluriannuelle (voir plus bas).
 - Récépissé → **attestation de prolongation d'instruction**. Avec le précédent titre, elle autorise le franchissement des frontières Schengen. Le guide disait l'inverse. La durée de « 3 mois renouvelable » est retirée, car la source ne la publie pas.
-- Recours : en cas de refus notifié avec OQTF, le délai est de **48 h, 15 jours ou 30 jours** au tribunal administratif, et non 2 mois. Les 2 mois valent seulement après un refus implicite.
-- « APS recherche d'emploi » → carte (ou VLS-TS) « recherche d'emploi / création d'entreprise » : 1 an, non renouvelable (F17319). Corrigé aussi dans `informatique-france-etudiant-etranger`.
+- Recours : ~~48 h, 15 jours ou 30 jours~~. **Erreur de la version du 06/12, reprise de F2231 et corrigée le 07/12** : ces délais sont antérieurs à la réforme du 15/07/2024 (voir plus bas).
+- « APS recherche d'emploi » → carte (ou VLS-TS) « recherche d'emploi / création d'entreprise » : 1 an, non renouvelable (F17319). Corrigé aussi dans `informatique-france-etudiant-etranger`. **Nuancé le 07/12** : l'APS existe encore pour certaines nationalités (voir plus bas).
 - « Ce que fait Dalili » :
   - les rappels décrits correspondent maintenant à l'étape `renouvellement` réelle de l'app ;
   - la mise en relation « avec des étudiants de ta préfecture » est retirée, la fonction n'existant pas.
@@ -667,3 +667,64 @@ Signalé par le fondateur : le guide `titre-sejour-etudiant-france-renouvellemen
 **Après fusion** : resynchroniser l'assistant. Deux guides ont changé ; le guide de renouvellement est lu par l'étape `renouvellement` de l'app. Vérifier `/api/content/v1` pour ce slug et le rendu dans l'app.
 
 **Signalé, non modifié** : le guide `ofii-validation-visa-etudiant-france-guide` décrit une « photo d'identité numérique, JPG, max 500 Ko » pour la validation du visa. À revérifier dans un audit séparé.
+
+### Révision du 07/12/2026, avant fusion (demandée par le fondateur)
+
+Le fondateur a relevé une incohérence sur les délais de recours contre une OQTF. Toutes les affirmations juridiques de la page ont été revérifiées le 07/12/2026, sur les articles du CESEDA en vigueur (Légifrance) et sur les fiches service-public.gouv.fr F2231, F2215, F18362, F17319, F2713, F12189 et F15763. La page du ministère de l'Intérieur sur les accords bilatéraux de mobilité professionnelle a aussi été consultée.
+
+**Corrigé dans `titre-sejour-etudiant-france-renouvellement`**
+- **Recours contre une OQTF** :
+  - délais : **1 mois** en cas général (R. 911-1, en vigueur depuis le 08/06/2026), **7 jours** en cas d'assignation à résidence ou de détention (L. 614-2, L. 614-3, L. 921-1), **48 heures** en rétention (R. 921-2-1) ;
+  - délais de jugement : 6 mois, 15 jours et 96 heures ;
+  - un recours gracieux ne prolonge pas le délai d'1 mois ;
+  - le délai d'1 mois est interrompu en cas d'assignation ou de rétention (R. 921-1) ;
+  - le recours est suspensif ; aide juridictionnelle possible (L. 911-1).
+- **Désaccord entre fiches** : F2231 (vérifiée par Service Public le 01/12/2026) affiche encore « 48 heures, 15 jours ou 30 jours ». Ce sont les délais d'avant la loi n° 2024-42 (réforme en vigueur le 15/07/2024). Un encadré de la page explique cet écart.
+- **Refus écrit sans OQTF** : renvoi aux voies et délais indiqués sur la décision, sans chiffre non vérifié.
+- **Frais**, depuis le 01/05/2026 (loi n° 2026-103, art. 128 ; L. 436-1, L. 436-5, L. 436-7). Présentés en tableau :
+  - carte d'un an : 100 € (50 € de taxe + 50 € de timbre) ;
+  - carte pluriannuelle : **150 €** (100 € + 50 €) ;
+  - certificat de résidence étudiant algérien : 100 € (F2215) ;
+  - dépôt hors délai : + 180 € (L. 436-5).
+- **APS** : F17319 rappelle que les ressortissants d'un pays lié à la France par un accord sur les flux migratoires peuvent obtenir une APS pour une 1re expérience professionnelle. Ajout d'un tableau par pays, d'après la page du ministère :
+  - APS « Master » : Bénin, Burkina Faso, Maurice, Tunisie, Cap-Vert, Congo (Brazzaville), Gabon, Inde ;
+  - carte RECE de 12 mois : Monténégro, Serbie, Géorgie, Bosnie-Herzégovine.
+  - Les étudiants algériens ne peuvent pas demander la carte RECE (F17319).
+- **Étudiants algériens** (F2215, F2713) :
+  - domicile : justificatif de moins de **3 mois** ;
+  - acte de naissance avec filiation, traduit ;
+  - contrat d'engagement républicain facultatif ;
+  - récépissé pendant l'instruction ;
+  - travail : **autorisation de travail obligatoire**, puis 50 % de la durée annuelle de la branche. Le « 803 h » présenté comme une limite fixe est retiré.
+- **Voyages** (F12189) : tableau des documents qui permettent de revenir en France.
+  - attestation de prolongation d'un renouvellement, avec le titre périmé et le passeport ;
+  - attestation de décision favorable, avec le passeport ;
+  - attestation de dépôt seule : visa de retour ;
+  - attestation de prolongation d'une 1re demande : retour impossible.
+- **Ajouté** : deux questions de FAQ (coût, délai de recours contre une OQTF) ; nuance algérienne dans l'erreur n° 6 ; montant pluriannuel dans l'erreur n° 7.
+
+**Anciennes informations incorrectes corrigées ailleurs sur le site**
+- `litige-universite-etudiant-etranger`, cas 5 :
+  - « recours gracieux 2 mois puis tribunal 2 mois » remplacé par le délai d'1 mois avec OQTF. Le recours gracieux ne le prolonge pas, et le conseil d'origine pouvait faire perdre le droit au recours ;
+  - « récépissé de droit dès le dépôt d'un recours » retiré : aucun texte ne le prévoit ;
+  - « critère généralement 60 crédits ECTS », « changement de formation sans informer la préfecture » et « durée maximale d'études » retirés, faute de source. Remplacés par les critères de F2231 ;
+  - ligne du tableau récapitulatif corrigée.
+- `travailler-en-france-etudiant-etranger` :
+  - Algériens : autorisation de travail obligatoire, 50 % de la durée de la branche. La phrase « le principe reste le même » était fausse ;
+  - « le récépissé y autorise explicitement » remplacé par l'attestation de prolongation ANEF ;
+  - la mention « à faire relire » est retirée.
+- `visa-etudiant-france-algerie-2026` (encadré, section travail, erreur n° 5, FAQ) : autorisation de travail ajoutée ; 803 h présentées comme une approximation. Taxe de validation du visa : **50 € → 100 €**, montant en vigueur depuis le 01/05/2026.
+- `informatique-france-etudiant-etranger` et `ecole-privee-vs-universite-publique-etudiant-etranger` :
+  - « l'ancienne APS » nuancé : la carte RECE n'est pas ouverte aux Algériens, et l'APS existe encore par accord bilatéral ;
+  - « Passeport Talent » remplacé par la carte « Talent », créée par la loi du 26/01/2024.
+- `app/checklist` : la validation du VLS-TS coûtait « environ 50 € », remplacé par 100 € depuis le 01/05/2026 (deux occurrences).
+- `app/faq/visa-etudiant-france` : 803 h nuancées (autorisation de travail, F2713).
+- `app/faq/arrivee-france-etudiant` : « le récépissé délivré par ANEF » remplacé par l'attestation de dépôt et l'attestation de prolongation ; « photos » remplacé par le code e-photo.
+- `app/stats` : « 803 h/an, Accord 1968 » remplacé par « ≈ 803 h/an, après autorisation de travail, F2713 ».
+
+**Signalé, non modifié** :
+- `contester-refus-visa-campus-france` : à revérifier dans un audit séparé. Il s'agit d'un autre contentieux, les refus de visa :
+  - chances « 15-25 % » sans source ;
+  - procédure CRRV et délais.
+- `app/faq/visa-etudiant-france`, réponse « avis Campus France contestable » : traitée par GRO-020.
+- `ofii-validation-visa-etudiant-france-guide` : « récépissé de validation », visite médicale OFII pour les étudiants.
