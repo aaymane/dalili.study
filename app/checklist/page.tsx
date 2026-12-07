@@ -77,7 +77,7 @@ const jsonLd = [
         name: "Qu'est-ce que la validation VLS-TS sur ANEF ?",
         acceptedAnswer: {
           '@type': 'Answer',
-          text: "La validation VLS-TS est une démarche obligatoire à effectuer dans les 3 mois suivant ton arrivée en France sur le site administration-etrangers-en-france.interieur.gouv.fr. Sans cette validation, ton visa n'est plus valable comme titre de séjour. Elle coûte environ 50€.",
+          text: "La validation VLS-TS est une démarche obligatoire à effectuer dans les 3 mois suivant ton arrivée en France sur le site administration-etrangers-en-france.interieur.gouv.fr. Sans cette validation, ton visa n'est plus valable comme titre de séjour. Elle coûte 100 € depuis le 1er mai 2026 (service-public.gouv.fr).",
         },
       },
       {
@@ -182,7 +182,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Qu'est-ce que la validation VLS-TS sur ANEF ?",
-    a: "La validation VLS-TS est une démarche obligatoire à effectuer dans les 3 mois suivant ton arrivée en France sur le site administration-etrangers-en-france.interieur.gouv.fr. Sans cette validation, ton visa n'est plus valable comme titre de séjour. Elle coûte environ 50€.",
+    a: "La validation VLS-TS est une démarche obligatoire à effectuer dans les 3 mois suivant ton arrivée en France sur le site administration-etrangers-en-france.interieur.gouv.fr. Sans cette validation, ton visa n'est plus valable comme titre de séjour. Elle coûte 100 € depuis le 1er mai 2026 (service-public.gouv.fr).",
   },
   {
     q: 'Quand faut-il faire la demande CAF en France ?',

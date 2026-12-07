@@ -171,7 +171,7 @@ export default function StatsPage() {
           <div style={s.statGrid}>
             {[
               { val: '964 h/an', label: 'Maximum travail autorisé (hors UE)', source: 'Service-public.fr' },
-              { val: '803 h/an', label: "Maximum Algérie (accord franco-algérien 1968)", source: 'Accord 1968' },
+              { val: '≈ 803 h/an', label: "Algérie : 50 % de la durée annuelle, après autorisation de travail", source: 'Service-public.fr (F2713)' },
               { val: formatTierValue(smicNow), label: 'SMIC horaire brut 2026', source: smicNow.sourceLabel },
               { val: '~4,35 €/h', label: 'Gratification stage obligatoire (> 2 mois)', source: 'Service-public.fr 2026' },
             ].map((stat, i) => (
