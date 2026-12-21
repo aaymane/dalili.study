@@ -14,7 +14,7 @@ const styles = {
   page: {
     background: '#010510',
     minHeight: '100vh',
-    padding: '80px 24px',
+    padding: '104px 24px 80px',
   } as React.CSSProperties,
   inner: {
     maxWidth: 800,
@@ -31,7 +31,7 @@ const styles = {
   subtitle: {
     fontFamily: 'var(--font-dm-sans)',
     fontSize: '0.82rem',
-    color: 'rgba(255,255,255,0.4)',
+    color: 'rgba(255,255,255,0.72)',
     marginBottom: 56,
     lineHeight: 1.6,
   } as React.CSSProperties,
@@ -69,7 +69,8 @@ const styles = {
   } as React.CSSProperties,
   a: {
     color: '#4d8fff',
-    textDecoration: 'none',
+    textDecoration: 'underline',
+    textUnderlineOffset: 3,
   } as React.CSSProperties,
   badge: {
     display: 'inline-flex',
@@ -79,7 +80,7 @@ const styles = {
     border: '1px solid rgba(1,77,248,0.25)',
     borderRadius: 100,
     fontFamily: 'var(--font-montserrat)',
-    fontSize: '0.6rem',
+    fontSize: '0.6875rem',
     fontWeight: 700,
     letterSpacing: '0.12em',
     color: '#4d8fff',
@@ -89,7 +90,7 @@ const styles = {
 
 export default function ConfidentialitePage() {
   return (
-    <div style={styles.page}>
+    <main style={styles.page}>
       <div style={styles.inner}>
         <h1 style={styles.h1}>Politique de confidentialité</h1>
         <p style={styles.subtitle}>Conforme au Règlement Général sur la Protection des Données (RGPD — UE 2016/679).</p>
@@ -100,6 +101,7 @@ export default function ConfidentialitePage() {
         <ul style={styles.ul}>
           <li>Votre adresse email (si vous vous inscrivez sur le site)</li>
           <li>Les données de navigation via Google Analytics, uniquement si vous l’acceptez (voir « Cookies »)</li>
+          <li>Les questions posées à l’assistant IA (voir « Assistant IA »)</li>
           <li>Les coordonnées professionnelles envoyées depuis la page Partenaires (organisation, nom, fonction, email, téléphone, message)</li>
         </ul>
 
@@ -117,7 +119,28 @@ export default function ConfidentialitePage() {
           Une demande de partenariat sert uniquement à vous répondre et n’est lue que par l’équipe DALILI. L’adresse IP
           n’est pas conservée : seule une empreinte chiffrée est gardée, pour limiter les envois répétés.
         </p>
-        <p style={styles.p}>Vos données ne sont jamais vendues ni partagées avec des tiers.</p>
+        <p style={styles.p}>
+          Vos données ne sont jamais vendues. Elles ne sont transmises qu’aux prestataires techniques nommés sur cette page,
+          pour faire fonctionner le service.
+        </p>
+
+        <h2 id="assistant" style={{ ...styles.h2, scrollMarginTop: 96 }}>Assistant IA</h2>
+        <p style={styles.p}>
+          Quand vous posez une question à l’assistant, son texte et les derniers messages de la conversation sont transmis à
+          deux prestataires américains : <strong style={{ color: 'rgba(255,255,255,0.88)' }}>Voyage AI</strong>, pour retrouver
+          les guides utiles, et <strong style={{ color: 'rgba(255,255,255,0.88)' }}>Anthropic</strong>, pour rédiger la réponse.
+          Aucun compte n’est nécessaire, et votre nom ou votre email ne sont pas demandés.
+        </p>
+        <p style={styles.p}>
+          Nous enregistrons la question, sans la réponse, pour repérer les sujets que nos guides ne couvrent pas encore. Les
+          emails, numéros de téléphone, IBAN et numéros de document que vous auriez écrits sont masqués avant cet
+          enregistrement, et la question n’est reliée ni à une adresse IP ni à une identité. L’adresse IP sert seulement à
+          limiter les envois répétés, sous forme d’empreinte chiffrée.
+        </p>
+        <p style={styles.p}>
+          Conseil : n’écrivez pas votre numéro de passeport, vos coordonnées bancaires ou des informations de santé dans une
+          question. L’assistant n’en a pas besoin pour répondre.
+        </p>
 
         <h2 style={styles.h2}>Vos droits (RGPD)</h2>
         <p style={styles.p}>
@@ -168,6 +191,7 @@ export default function ConfidentialitePage() {
           <li><strong style={{ color: 'rgba(255,255,255,0.88)' }}>Supabase</strong> (base de données) — Union Européenne</li>
           <li><strong style={{ color: 'rgba(255,255,255,0.88)' }}>Vercel</strong> (hébergement) — États-Unis</li>
           <li><strong style={{ color: 'rgba(255,255,255,0.88)' }}>Resend</strong> (emails) — États-Unis</li>
+          <li><strong style={{ color: 'rgba(255,255,255,0.88)' }}>Voyage AI</strong> et <strong style={{ color: 'rgba(255,255,255,0.88)' }}>Anthropic</strong> (assistant IA) — États-Unis</li>
         </ul>
         <p style={styles.p}>Ces prestataires respectent le RGPD.</p>
 
@@ -182,6 +206,6 @@ export default function ConfidentialitePage() {
 
         <div style={styles.divider} />
       </div>
-    </div>
+    </main>
   );
 }
