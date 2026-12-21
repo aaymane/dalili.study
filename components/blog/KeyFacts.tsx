@@ -75,7 +75,7 @@ export default function KeyFacts({ f1, f2, f3, f4, f5, source }: KeyFactsProps) 
           style={{
             fontFamily: 'var(--font-dm-sans, system-ui)',
             fontSize: '11px',
-            color: 'rgba(255,255,255,0.3)',
+            color: 'rgba(255,255,255,0.72)',
             margin: '12px 0 0',
           }}
         >

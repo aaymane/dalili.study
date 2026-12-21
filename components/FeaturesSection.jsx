@@ -95,7 +95,7 @@ export default function FeaturesSection({ guidesCount, guidesUpdatedLabel }) {
             fontSize: '11px',
             letterSpacing: '0.25em',
             textTransform: 'uppercase',
-            color: 'rgba(77,143,255,0.7)',
+            color: 'rgba(77,143,255,0.92)',
             margin: '0 0 12px',
           }}>
             La plateforme
@@ -161,7 +161,7 @@ export default function FeaturesSection({ guidesCount, guidesUpdatedLabel }) {
               display: 'inline-block',
               background: 'rgba(1,77,248,0.1)',
               color: '#4d8fff',
-              fontSize: 10,
+              fontSize: 11,
               fontFamily: 'var(--font-montserrat)',
               fontWeight: 700,
               letterSpacing: '0.12em',
@@ -178,7 +178,7 @@ export default function FeaturesSection({ guidesCount, guidesUpdatedLabel }) {
               fontFamily: 'var(--font-dm-sans)',
               fontWeight: 400,
               fontSize: 14,
-              color: 'rgba(255,255,255,0.6)',
+              color: 'rgba(255,255,255,0.72)',
               lineHeight: 1.75,
               margin: 0,
               flex: 1,
@@ -195,7 +195,7 @@ export default function FeaturesSection({ guidesCount, guidesUpdatedLabel }) {
               <p style={{
                 fontFamily: 'var(--font-dm-sans)',
                 fontSize: 12,
-                color: 'rgba(255,255,255,0.65)',
+                color: 'rgba(255,255,255,0.72)',
                 margin: '0 0 16px',
               }}>
                 {guidesCount} guides{guidesUpdatedLabel ? ` · Mis à jour ${guidesUpdatedLabel}` : ''}
@@ -332,7 +332,7 @@ export default function FeaturesSection({ guidesCount, guidesUpdatedLabel }) {
                 display: 'inline-block',
                 background: 'rgba(251,191,36,0.1)',
                 color: '#fbbf24',
-                fontSize: 9,
+                fontSize: 11,
                 fontFamily: 'var(--font-montserrat)',
                 fontWeight: 700,
                 letterSpacing: '0.12em',

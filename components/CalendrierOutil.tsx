@@ -123,7 +123,7 @@ function StepCard({ step, index }: { step: CalendrierStep; index: number }) {
           marginBottom: 12,
         }}>
           <IconPlane />
-          <span style={{ fontSize: 9, fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#ef4444', fontFamily: 'var(--font-montserrat)' }}>
+          <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#ef4444', fontFamily: 'var(--font-montserrat)' }}>
             Arrivée en France
           </span>
         </div>
@@ -137,9 +137,9 @@ function StepCard({ step, index }: { step: CalendrierStep; index: number }) {
           <p style={{
             margin:        '0 0 4px',
             fontFamily:    'var(--font-montserrat)',
-            fontSize:      '0.58rem',
+            fontSize:      '0.6875rem',
             fontWeight:    700,
-            letterSpacing: '0.15em',
+            letterSpacing: '0.12em',
             textTransform: 'uppercase',
             color:          color,
           }}>
@@ -148,7 +148,7 @@ function StepCard({ step, index }: { step: CalendrierStep; index: number }) {
           <h3 style={{ margin: '0 0 7px', fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.92rem', color: '#ffffff', lineHeight: 1.3 }}>
             {step.action}
           </h3>
-          <p style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontSize: '0.82rem', color: 'rgba(255,255,255,0.6)', lineHeight: 1.65 }}>
+          <p style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontSize: '0.82rem', color: 'rgba(255,255,255,0.72)', lineHeight: 1.65 }}>
             {step.description}
           </p>
         </div>
@@ -167,7 +167,7 @@ function StepCard({ step, index }: { step: CalendrierStep; index: number }) {
             marginLeft:    24,
             fontFamily:    'var(--font-montserrat)',
             fontWeight:    700,
-            fontSize:      '0.58rem',
+            fontSize:      '0.6875rem',
             letterSpacing: '0.1em',
             textTransform: 'uppercase',
             color:          color === '#014DF8' ? '#4d8fff' : color,
@@ -243,9 +243,9 @@ export default function CalendrierOutil() {
         <div style={{ marginBottom: 36 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
             <div style={{ width: 20, height: 20, borderRadius: '50%', background: 'rgba(1,77,248,0.15)', border: '1px solid rgba(1,77,248,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.52rem', color: '#4d8fff' }}>01</span>
+              <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', color: '#4d8fff' }}>01</span>
             </div>
-            <p style={{ margin: 0, fontFamily: 'var(--font-montserrat)', fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.5)' }}>
+            <p style={{ margin: 0, fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.72)' }}>
               Ton pays d&apos;origine
             </p>
           </div>
@@ -269,7 +269,7 @@ export default function CalendrierOutil() {
                 }}
               >
                 <span style={{ fontSize: 18, lineHeight: 1 }}>{p.emoji}</span>
-                <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: pays === p.slug ? 700 : 500, fontSize: '0.78rem', color: pays === p.slug ? '#ffffff' : 'rgba(255,255,255,0.6)' }}>
+                <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: pays === p.slug ? 700 : 500, fontSize: '0.78rem', color: pays === p.slug ? '#ffffff' : 'rgba(255,255,255,0.72)' }}>
                   {p.label}
                 </span>
               </button>
@@ -281,9 +281,9 @@ export default function CalendrierOutil() {
         <div style={{ marginBottom: 36 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
             <div style={{ width: 20, height: 20, borderRadius: '50%', background: 'rgba(1,77,248,0.15)', border: '1px solid rgba(1,77,248,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.52rem', color: '#4d8fff' }}>02</span>
+              <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', color: '#4d8fff' }}>02</span>
             </div>
-            <p style={{ margin: 0, fontFamily: 'var(--font-montserrat)', fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.5)' }}>
+            <p style={{ margin: 0, fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.72)' }}>
               Ta rentrée souhaitée
             </p>
           </div>
@@ -302,7 +302,7 @@ export default function CalendrierOutil() {
                   textAlign:    'left',
                 }}
               >
-                <p style={{ margin: '0 0 2px', fontFamily: 'var(--font-montserrat)', fontWeight: rentree === r.slug ? 700 : 600, fontSize: '0.88rem', color: rentree === r.slug ? '#ffffff' : 'rgba(255,255,255,0.6)' }}>
+                <p style={{ margin: '0 0 2px', fontFamily: 'var(--font-montserrat)', fontWeight: rentree === r.slug ? 700 : 600, fontSize: '0.88rem', color: rentree === r.slug ? '#ffffff' : 'rgba(255,255,255,0.72)' }}>
                   {r.label}
                 </p>
                 <p style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontSize: '0.7rem', color: 'rgba(255,255,255,0.75)' }}>
@@ -337,7 +337,7 @@ export default function CalendrierOutil() {
             <line x1="8" y1="2" x2="8" y2="6" />
             <line x1="3" y1="10" x2="21" y2="10" />
           </svg>
-          <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.82rem', letterSpacing: '0.06em', color: canGenerate ? '#ffffff' : 'rgba(255,255,255,0.25)' }}>
+          <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.82rem', letterSpacing: '0.06em', color: canGenerate ? '#ffffff' : 'rgba(255,255,255,0.72)' }}>
             {paysInfo && rentreeInfo
               ? `Générer le calendrier ${paysInfo.emoji} → ${rentreeInfo.label}`
               : 'Générer mon calendrier'}
@@ -359,7 +359,7 @@ export default function CalendrierOutil() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 28, paddingBottom: 24, borderBottom: '1px solid rgba(255,255,255,0.08)', flexWrap: 'wrap' }}>
             <span style={{ fontSize: 40 }}>{paysInfo?.emoji}</span>
             <div>
-              <p style={{ margin: '0 0 4px', fontFamily: 'var(--font-montserrat)', fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#4d8fff' }}>
+              <p style={{ margin: '0 0 4px', fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff' }}>
                 Ton planning personnalisé
               </p>
               <h2 style={{ margin: 0, fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(1.6rem,3vw,2.2rem)', letterSpacing: '0.04em', color: '#ffffff' }}>
@@ -372,7 +372,7 @@ export default function CalendrierOutil() {
               {(['rouge', 'orange', 'vert'] as Urgence[]).map(u => (
                 <div key={u} style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
                   <UrgenceIcon urgence={u} color={URGENCE_COLOR[u]} />
-                  <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.58rem', color: 'rgba(255,255,255,0.4)', letterSpacing: '0.08em' }}>
+                  <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', color: 'rgba(255,255,255,0.72)', letterSpacing: '0.08em' }}>
                     {URGENCE_LABEL[u]}
                   </span>
                 </div>
@@ -385,7 +385,7 @@ export default function CalendrierOutil() {
             <div style={{ height: 2, background: 'rgba(255,255,255,0.06)', borderRadius: 4 }}>
               <div style={{ width: '100%', height: '100%', background: 'linear-gradient(90deg,#014DF8,#4d8fff)', borderRadius: 4 }} />
             </div>
-            <p style={{ margin: '7px 0 0', fontFamily: 'var(--font-montserrat)', fontSize: '0.58rem', color: 'rgba(255,255,255,0.3)', letterSpacing: '0.1em' }}>
+            <p style={{ margin: '7px 0 0', fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', color: 'rgba(255,255,255,0.72)', letterSpacing: '0.1em' }}>
               {steps.length} étapes · {steps[0]?.mois} → {steps[steps.length - 1]?.mois}
             </p>
           </div>

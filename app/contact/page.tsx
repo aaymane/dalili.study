@@ -21,10 +21,10 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div style={{
+    <main style={{
       background: '#010510',
       minHeight: '100vh',
-      padding: '80px 24px',
+      padding: '104px 24px 80px',
     }}>
       <div style={{ maxWidth: 800, margin: '0 auto' }}>
 
@@ -39,11 +39,11 @@ export default function ContactPage() {
         }}>
           <span style={{
             fontFamily: 'var(--font-montserrat)',
-            fontSize: '0.6rem',
+            fontSize: '0.6875rem',
             fontWeight: 700,
-            letterSpacing: '0.24em',
+            letterSpacing: '0.12em',
             textTransform: 'uppercase',
-            color: 'rgba(77,143,255,0.85)',
+            color: 'rgba(77,143,255,0.92)',
           }}>
             {"Écrire à l'équipe"}
           </span>
@@ -121,7 +121,7 @@ export default function ContactPage() {
           margin: '16px 0 0',
         }}>
           Vous représentez une banque, une école, un assureur ou une association ?{' '}
-          <Link href="/partenaires" style={{ color: '#4d8fff' }}>Proposer un partenariat</Link>
+          <Link href="/partenaires" style={{ color: '#4d8fff', textDecoration: 'underline', textUnderlineOffset: 3 }}>Proposer un partenariat</Link>
         </p>
 
         {/* Divider */}
@@ -131,6 +131,6 @@ export default function ContactPage() {
           margin: '64px 0 0',
         }} />
       </div>
-    </div>
+    </main>
   );
 }

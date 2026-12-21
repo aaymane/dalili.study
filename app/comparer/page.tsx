@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import dynamic from 'next/dynamic';
 import { CITY_SCORES } from '@/lib/comparer-scores';
 import { CITIES } from '@/lib/cities';
 import { DEFAULT_OG_IMAGE, organizationRef, faqPageJsonLd, type FaqItem } from '@/lib/seo';
 import ToolFaq from '@/components/ToolFaq';
 
-const ComparateurVilles = dynamic(() => import('@/components/ComparateurVilles'), { ssr: false });
+import ComparateurVilles from '@/components/ComparateurVilles';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dalili.study';
 const VILLES_COUNT = Object.keys(CITY_SCORES).length;
@@ -102,10 +101,10 @@ export default function ComparerPage() {
             {[{ label: 'Accueil', href: '/' }, { label: 'Comparer les villes', href: null }].map((item, i) => (
               <span key={i} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 {item.href
-                  ? <Link href={item.href} style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.58rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(239,179,112,0.6)', textDecoration: 'none' }}>{item.label}</Link>
-                  : <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.58rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.75)' }}>{item.label}</span>
+                  ? <Link href={item.href} style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(239,179,112,0.92)', textDecoration: 'none' }}>{item.label}</Link>
+                  : <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.75)' }}>{item.label}</span>
                 }
-                {i < 1 && <span style={{ color: 'rgba(255,255,255,0.2)', fontSize: '0.6rem' }}>›</span>}
+                {i < 1 && <span style={{ color: 'rgba(255,255,255,0.72)', fontSize: '0.6875rem' }}>›</span>}
               </span>
             ))}
           </nav>
@@ -118,17 +117,17 @@ export default function ComparerPage() {
                 <line x1="12" y1="20" x2="12" y2="4" />
                 <line x1="6" y1="20" x2="6" y2="14" />
               </svg>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.58rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#4d8fff' }}>
+              <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff' }}>
                 Outil gratuit
               </span>
             </div>
             <h1 style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(2.2rem,6vw,4rem)', letterSpacing: '0.04em', color: '#fff', margin: '0 0 16px', lineHeight: 1.05 }}>
               Compare les villes étudiantes<br />en France
             </h1>
-            <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: 'clamp(0.95rem,1.8vw,1.1rem)', color: 'rgba(255,255,255,0.55)', maxWidth: 560, margin: '0 auto 12px', lineHeight: 1.7 }}>
+            <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: 'clamp(0.95rem,1.8vw,1.1rem)', color: 'rgba(255,255,255,0.72)', maxWidth: 560, margin: '0 auto 12px', lineHeight: 1.7 }}>
               Choisis 2 ou 3 villes et vois en temps réel les différences de budget, d&apos;universités, d&apos;emploi et de qualité de vie — avec une recommandation personnalisée.
             </p>
-            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.78rem', color: 'rgba(255,255,255,0.3)', margin: 0 }}>
+            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.78rem', color: 'rgba(255,255,255,0.72)', margin: 0 }}>
               {VILLES_COUNT} villes · 5 critères · Données 2025-2026 · Gratuit
             </p>
           </div>
@@ -152,7 +151,7 @@ export default function ComparerPage() {
                 <li key={city.slug}>
                   <Link href={`/villes/${city.slug}`} data-cta="guide_ville" data-cta-location="comparer_villes" style={{ display: 'block', height: '100%', padding: '14px 16px', background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 12, textDecoration: 'none' }}>
                     <span style={{ display: 'block', fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.88rem', color: '#fff' }}>Étudier à {city.name}</span>
-                    <span style={{ display: 'block', marginTop: 4, fontFamily: 'var(--font-dm-sans)', fontSize: '0.8rem', lineHeight: 1.5, color: 'rgba(255,255,255,0.65)' }}>{city.tagline}</span>
+                    <span style={{ display: 'block', marginTop: 4, fontFamily: 'var(--font-dm-sans)', fontSize: '0.8rem', lineHeight: 1.5, color: 'rgba(255,255,255,0.72)' }}>{city.tagline}</span>
                   </Link>
                 </li>
               ))}
@@ -172,7 +171,7 @@ export default function ComparerPage() {
                 <div key={item.href} style={{ padding: 24, background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 16 }}>
                   <h3 style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.9rem', color: '#fff', margin: '0 0 8px' }}>{item.title}</h3>
                   <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.82rem', color: 'rgba(255,255,255,0.82)', margin: '0 0 16px', lineHeight: 1.6 }}>{item.desc}</p>
-                  <Link href={item.href} data-cta={item.href.replace(/^\//, '')} data-cta-location="comparer_related" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.65rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff', textDecoration: 'none' }}>
+                  <Link href={item.href} data-cta={item.href.replace(/^\//, '')} data-cta-location="comparer_related" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff', textDecoration: 'none' }}>
                     {item.label}
                   </Link>
                 </div>

@@ -70,7 +70,7 @@ export default function WaitlistCTA() {
           lineHeight: 0.95, letterSpacing: '0.04em',
           color: '#fff', margin: '0 0 12px',
         }}>
-          DALILI T&apos;ACCOMPAGNE<br />
+          DALILI T&apos;ACCOMPAGNE{' '}<br />
           <span style={{ color: 'rgba(255,255,255,0.92)' }}>À CHAQUE ÉTAPE.</span>
         </h2>
 
@@ -94,8 +94,8 @@ export default function WaitlistCTA() {
             border: 'none', cursor: 'pointer',
             borderRadius: 100,
             fontFamily: 'var(--font-montserrat)',
-            fontSize: '0.68rem', fontWeight: 700,
-            letterSpacing: '0.14em', textTransform: 'uppercase',
+            fontSize: '0.6875rem', fontWeight: 700,
+            letterSpacing: '0.12em', textTransform: 'uppercase',
             color: '#fff',
             boxShadow: '0 0 24px rgba(1,77,248,0.5), 0 8px 32px rgba(0,0,0,0.3)',
             transition: 'box-shadow 0.25s, transform 0.25s',
@@ -190,8 +190,8 @@ export default function WaitlistCTA() {
                     }} />
                     <span style={{
                       fontFamily: 'var(--font-montserrat)',
-                      fontSize: '0.52rem', fontWeight: 700,
-                      letterSpacing: '0.2em', textTransform: 'uppercase',
+                      fontSize: '0.6875rem', fontWeight: 700,
+                      letterSpacing: '0.12em', textTransform: 'uppercase',
                       color: '#4d8fff',
                     }}>Early Access</span>
                   </div>
@@ -262,8 +262,8 @@ export default function WaitlistCTA() {
                       border: 'none', cursor: status === 'loading' ? 'default' : 'pointer',
                       borderRadius: 12,
                       fontFamily: 'var(--font-montserrat)',
-                      fontSize: '0.68rem', fontWeight: 700,
-                      letterSpacing: '0.14em', textTransform: 'uppercase',
+                      fontSize: '0.6875rem', fontWeight: 700,
+                      letterSpacing: '0.12em', textTransform: 'uppercase',
                       color: '#fff',
                       boxShadow: '0 0 20px rgba(1,77,248,0.4)',
                       transition: 'background 0.2s, box-shadow 0.2s',

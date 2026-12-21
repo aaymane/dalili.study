@@ -56,7 +56,7 @@ export default function AboutPage() {
           position: absolute;
           right: 60px;
           top: 80px;
-          font-family: Georgia, "Times New Roman", serif;
+          font-family: Georgia, Times, serif;
           font-size: clamp(160px, 16vw, 220px);
           font-weight: 700;
           color: rgba(1,77,248,0.35);
@@ -128,16 +128,16 @@ export default function AboutPage() {
             {/* Breadcrumb */}
             <nav style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 'clamp(32px,5vw,64px)' }}>
               <Link href="/" style={{
-                fontFamily: 'var(--font-montserrat)', fontSize: '0.58rem', fontWeight: 700,
-                letterSpacing: '0.18em', textTransform: 'uppercase',
+                fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700,
+                letterSpacing: '0.12em', textTransform: 'uppercase',
                 color: 'rgba(255,255,255,0.9)', textDecoration: 'none',
               }}>
                 Accueil
               </Link>
-              <span style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.6rem' }}>›</span>
+              <span style={{ color: 'rgba(255,255,255,0.72)', fontSize: '0.6875rem' }}>›</span>
               <span style={{
-                fontFamily: 'var(--font-montserrat)', fontSize: '0.58rem', fontWeight: 700,
-                letterSpacing: '0.18em', textTransform: 'uppercase', color: '#4d8fff',
+                fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700,
+                letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff',
               }}>
                 À propos
               </span>
@@ -190,8 +190,8 @@ export default function AboutPage() {
               marginBottom: 20,
             }}>
               <span style={{
-                fontFamily: 'var(--font-montserrat)', fontSize: '0.6rem', fontWeight: 700,
-                letterSpacing: '0.18em', textTransform: 'uppercase', color: '#4d8fff',
+                fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700,
+                letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff',
               }}>
                 L&apos;ORIGINE
               </span>
@@ -221,8 +221,8 @@ export default function AboutPage() {
               marginBottom: 20,
             }}>
               <span style={{
-                fontFamily: 'var(--font-montserrat)', fontSize: '0.6rem', fontWeight: 700,
-                letterSpacing: '0.18em', textTransform: 'uppercase', color: '#4d8fff',
+                fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700,
+                letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff',
               }}>
                 NOTRE MÉTHODE
               </span>
@@ -255,8 +255,8 @@ export default function AboutPage() {
               marginBottom: 20,
             }}>
               <span style={{
-                fontFamily: 'var(--font-montserrat)', fontSize: '0.6rem', fontWeight: 700,
-                letterSpacing: '0.18em', textTransform: 'uppercase', color: '#4d8fff',
+                fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700,
+                letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff',
               }}>
                 CHIFFRES CLÉS
               </span>
@@ -282,7 +282,7 @@ export default function AboutPage() {
                   <div style={{
                     fontFamily: 'var(--font-montserrat)', fontWeight: 700,
                     fontSize: 11, letterSpacing: '0.15em', textTransform: 'uppercase',
-                    color: 'rgba(255,255,255,0.4)', lineHeight: 1.4,
+                    color: 'rgba(255,255,255,0.72)', lineHeight: 1.4,
                   }}>
                     {stat.label}
                   </div>
@@ -302,8 +302,8 @@ export default function AboutPage() {
               marginBottom: 20,
             }}>
               <span style={{
-                fontFamily: 'var(--font-montserrat)', fontSize: '0.6rem', fontWeight: 700,
-                letterSpacing: '0.18em', textTransform: 'uppercase', color: '#4d8fff',
+                fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700,
+                letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff',
               }}>
                 CE QUE NOUS COUVRONS
               </span>
@@ -355,7 +355,7 @@ export default function AboutPage() {
               <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: 'clamp(16px,1.5vw,18px)', color: '#ffffff', margin: '0 0 8px' }}>
                 Restez informé
               </p>
-              <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 14, color: 'rgba(255,255,255,0.65)', lineHeight: 1.7, margin: '0 0 24px' }}>
+              <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 14, color: 'rgba(255,255,255,0.72)', lineHeight: 1.7, margin: '0 0 24px' }}>
                 {"Laissez votre email — on vous prévient dès qu'un nouveau guide sort."}
               </p>
               <AboutJoinForm />

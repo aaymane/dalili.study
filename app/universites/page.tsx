@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { UNIVERSITIES } from '@/lib/universities';
 import SearchableUniversitesGrid from '@/components/universites/SearchableUniversitesGrid';
 import { DEFAULT_OG_IMAGE } from '@/lib/seo';
+import ScrollRegion from '@/components/ScrollRegion';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dalili.study';
 
@@ -60,14 +61,14 @@ export default function UniversitesPage() {
           {/* Header */}
           <div style={{ marginBottom: 'clamp(48px,8vw,80px)' }}>
             <Link href="/" style={{
-              display: 'inline-flex', alignItems: 'center', gap: 6,
-              fontFamily: 'var(--font-montserrat)', fontSize: '0.58rem', fontWeight: 700,
-              letterSpacing: '0.18em', textTransform: 'uppercase',
-              color: `rgba(${ACCENT.rgb},0.7)`, textDecoration: 'none', marginBottom: 28,
+              display: 'flex', width: 'fit-content', alignItems: 'center', gap: 6,
+              fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700,
+              letterSpacing: '0.12em', textTransform: 'uppercase',
+              color: `rgba(${ACCENT.rgb},0.92)`, textDecoration: 'none', marginBottom: 28,
             }}>← Retour à l&apos;accueil</Link>
 
             <div style={{ display: 'inline-flex', marginBottom: 20, padding: '5px 16px', border: `1px solid rgba(${ACCENT.rgb},0.3)`, borderRadius: 100, background: `rgba(${ACCENT.rgb},0.07)` }}>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.24em', textTransform: 'uppercase', color: `rgba(${ACCENT.rgb},0.85)` }}>
+              <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: `rgba(${ACCENT.rgb},0.92)` }}>
                 {unis.length} établissements
               </span>
             </div>
@@ -88,7 +89,7 @@ export default function UniversitesPage() {
           {/* Comparison table */}
           <div style={{ marginTop: 'clamp(64px,10vw,100px)' }}>
             <div style={{ display: 'inline-flex', marginBottom: 20, padding: '5px 16px', border: `1px solid rgba(${ACCENT.rgb},0.3)`, borderRadius: 100, background: `rgba(${ACCENT.rgb},0.07)` }}>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.24em', textTransform: 'uppercase', color: `rgba(${ACCENT.rgb},0.85)` }}>
+              <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: `rgba(${ACCENT.rgb},0.92)` }}>
                 Comparatif rapide
               </span>
             </div>
@@ -97,16 +98,16 @@ export default function UniversitesPage() {
               <span style={{ color: 'rgba(255,255,255,0.88)' }}>CHOISIR ?</span>
             </h2>
 
-            <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
+            <ScrollRegion label="Comparatif des universités">
               <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: 'var(--font-dm-sans)', minWidth: 700 }}>
                 <thead>
                   <tr>
                     {['Université', 'Point fort', 'Budget / mois', 'QS 2026', 'Avis Dalili'].map(h => (
                       <th key={h} style={{
                         textAlign: 'left', padding: '12px 16px',
-                        fontFamily: 'var(--font-montserrat)', fontSize: '0.58rem', fontWeight: 700,
-                        letterSpacing: '0.16em', textTransform: 'uppercase',
-                        color: `rgba(${ACCENT.rgb},0.7)`,
+                        fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700,
+                        letterSpacing: '0.12em', textTransform: 'uppercase',
+                        color: `rgba(${ACCENT.rgb},0.92)`,
                         borderBottom: `1px solid rgba(255,255,255,0.08)`,
                       }}>{h}</th>
                     ))}
@@ -128,11 +129,11 @@ export default function UniversitesPage() {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </ScrollRegion>
           </div>
 
           <p style={{ marginTop: 48, textAlign: 'center', fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: '0.875rem', color: 'rgba(255,255,255,0.9)' }}>
-            Guides mis à jour en juin 2026 — <Link href="/blog" style={{ color: 'rgba(77,143,255,0.6)', textDecoration: 'none' }}>consulter tous les guides</Link>
+            Pour aller plus loin : <Link href="/blog" style={{ color: '#4d8fff', textDecoration: 'underline', textUnderlineOffset: 3 }}>consulter tous les guides</Link>
           </p>
         </div>
       </main>

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { useRouter, usePathname } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { FileText } from 'lucide-react';
@@ -18,17 +18,22 @@ const CHECKLIST_LINK = { label: 'Checklist PDF', href: '/checklist' };
 
 export default function Navbar() {
   const navRef  = useRef(null);
-  const router  = useRouter();
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
   // Close menu on route change
   useEffect(() => { setIsOpen(false); }, [pathname]);
 
-  // Lock body scroll when mobile menu is open
+  // Lock body scroll when mobile menu is open; Échap referme le menu
   useEffect(() => {
     document.body.style.overflow = isOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
+    if (!isOpen) return;
+    const onKey = (e) => { if (e.key === 'Escape') setIsOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
   }, [isOpen]);
 
   // Scroll-based backdrop
@@ -54,7 +59,6 @@ export default function Navbar() {
   function handleLogoClick() {
     setIsOpen(false);
     sessionStorage.setItem('skipIntro', 'true');
-    router.push('/');
   }
 
   const isHome  = pathname === '/';
@@ -65,6 +69,7 @@ export default function Navbar() {
       <nav
         ref={navRef}
         className="dalili-navbar"
+        aria-label="Navigation principale"
         style={{
           position: 'fixed', top: 0, left: 0, right: 0, zIndex: 1000,
           height: 64,
@@ -76,16 +81,18 @@ export default function Navbar() {
         }}
       >
         {/* ── Logo ── */}
-        <div
+        <Link
+          href="/"
           onClick={handleLogoClick}
-          style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', zIndex: 1001, flexShrink: 0 }}
+          aria-label="Dalili, retour à l’accueil"
+          style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', zIndex: 1001, flexShrink: 0, minHeight: 44 }}
         >
-          <Image src="/images/logo-dalili.svg" alt="DALILI" data-navbar-logo="true" width={32} height={32} style={{ width: 32, height: 32 }} />
+          <Image src="/images/logo-dalili.svg" alt="" data-navbar-logo="true" width={32} height={32} style={{ width: 32, height: 32 }} />
           <span style={{
             fontFamily: 'var(--font-montserrat)', fontWeight: 900,
             fontSize: '0.95rem', color: '#fff', letterSpacing: '0.15em',
           }}>DALILI</span>
-        </div>
+        </Link>
 
         {/* ── Desktop nav links ── */}
         <div className="nav-links-desktop" style={{ display: 'flex', alignItems: 'center', gap: 'clamp(18px,2.5vw,32px)' }}>
@@ -97,14 +104,14 @@ export default function Navbar() {
                 href={link.href}
                 style={{
                   fontFamily: 'var(--font-montserrat)', fontWeight: 600,
-                  fontSize: '0.67rem', letterSpacing: '0.13em', textTransform: 'uppercase',
-                  color: active ? '#4d8fff' : 'rgba(255,255,255,0.52)',
+                  fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase',
+                  color: active ? '#4d8fff' : 'rgba(255,255,255,0.72)',
                   textDecoration: 'none',
                   transition: 'color 0.2s ease',
                   position: 'relative',
                 }}
                 onMouseEnter={e => { if (!active) e.currentTarget.style.color = '#fff'; }}
-                onMouseLeave={e => { if (!active) e.currentTarget.style.color = 'rgba(255,255,255,0.52)'; }}
+                onMouseLeave={e => { if (!active) e.currentTarget.style.color = 'rgba(255,255,255,0.72)'; }}
               >
                 {link.label}
                 {active && (
@@ -133,7 +140,7 @@ export default function Navbar() {
               color: 'rgba(77,143,255,0.9)',
               borderRadius: 100,
               fontFamily: 'var(--font-montserrat)', fontWeight: 700,
-              fontSize: '0.63rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+              fontSize: '0.6875rem', letterSpacing: '0.1em', textTransform: 'uppercase',
               textDecoration: 'none',
               whiteSpace: 'nowrap',
               transition: 'background 0.2s, border-color 0.2s, color 0.2s',
@@ -164,7 +171,7 @@ export default function Navbar() {
               background: '#014df8', color: '#fff',
               borderRadius: 100,
               fontFamily: 'var(--font-montserrat)', fontWeight: 700,
-              fontSize: '0.67rem', letterSpacing: '0.08em',
+              fontSize: '0.6875rem', letterSpacing: '0.08em',
               textDecoration: 'none',
               transition: 'opacity 0.2s, transform 0.2s',
               whiteSpace: 'nowrap',
@@ -226,14 +233,16 @@ export default function Navbar() {
         }}
       >
         {/* Accueil */}
-        <div
+        <Link
+          href="/"
           onClick={handleLogoClick}
           style={{
+            display: 'block', textDecoration: 'none',
             fontFamily: 'var(--font-dm-sans)',
             fontSize: 17, fontWeight: 600, letterSpacing: '0.08em',
             textTransform: 'uppercase',
             color: pathname === '/' ? '#4d8fff' : '#ffffff',
-            cursor: 'pointer', padding: '13px 0',
+            padding: '13px 0',
             borderBottom: '1px solid rgba(255,255,255,0.08)',
             lineHeight: 1,
             opacity: isOpen ? 1 : 0,
@@ -242,7 +251,7 @@ export default function Navbar() {
           }}
         >
           Accueil
-        </div>
+        </Link>
 
         {NAV_LINKS.map((link, i) => {
           const active = pathname === link.href || pathname.startsWith(link.href + '/');

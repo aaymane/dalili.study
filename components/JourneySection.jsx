@@ -168,9 +168,9 @@ export default function JourneySection() {
           }}>
             <span style={{
               fontFamily: 'var(--font-montserrat)',
-              fontSize: '0.6rem', fontWeight: 700,
-              letterSpacing: '0.24em', textTransform: 'uppercase',
-              color: 'rgba(77,143,255,0.85)',
+              fontSize: '0.6875rem', fontWeight: 700,
+              letterSpacing: '0.12em', textTransform: 'uppercase',
+              color: 'rgba(77,143,255,0.92)',
             }}>Ton parcours étape par étape</span>
           </div>
 
@@ -300,7 +300,7 @@ export default function JourneySection() {
                 }}>
                   <span style={{
                     fontFamily: 'var(--font-montserrat)',
-                    fontSize: '0.45rem', fontWeight: 700,
+                    fontSize: '0.6875rem', fontWeight: 700,
                     color: step.accent,
                     letterSpacing: '0.02em',
                   }}>{i + 1}</span>
@@ -357,9 +357,9 @@ export default function JourneySection() {
                 }}>
                   <span style={{
                     fontFamily: 'var(--font-montserrat)',
-                    fontSize: '0.52rem', fontWeight: 700,
-                    letterSpacing: '0.2em', textTransform: 'uppercase',
-                    color: `rgba(${step.accentRgb},0.75)`,
+                    fontSize: '0.6875rem', fontWeight: 700,
+                    letterSpacing: '0.12em', textTransform: 'uppercase',
+                    color: `rgba(${step.accentRgb},0.92)`,
                   }}>{step.number}</span>
                   <div style={{
                     flex: 1, height: 1,
@@ -382,7 +382,7 @@ export default function JourneySection() {
                 {/* Subtitle */}
                 <div style={{
                   fontFamily: 'var(--font-montserrat)',
-                  fontSize: '0.6rem', fontWeight: 700,
+                  fontSize: '0.6875rem', fontWeight: 700,
                   letterSpacing: '0.12em', textTransform: 'uppercase',
                   color: step.accent,
                   marginBottom: 12,
@@ -416,7 +416,7 @@ export default function JourneySection() {
                   border: `1px solid rgba(${step.accentRgb},0.35)`,
                   borderRadius: 100,
                   fontFamily: 'var(--font-montserrat)',
-                  fontSize: '0.58rem', fontWeight: 700,
+                  fontSize: '0.6875rem', fontWeight: 700,
                   letterSpacing: '0.1em',
                   color: step.accent,
                 }}>
@@ -445,8 +445,8 @@ export default function JourneySection() {
             textAlign: 'center',
             marginTop: 18,
             fontFamily: 'var(--font-montserrat)',
-            fontSize: '0.52rem', fontWeight: 700,
-            letterSpacing: '0.26em', textTransform: 'uppercase',
+            fontSize: '0.6875rem', fontWeight: 700,
+            letterSpacing: '0.12em', textTransform: 'uppercase',
             color: 'rgba(255,255,255,0.92)',
             userSelect: 'none',
           }}

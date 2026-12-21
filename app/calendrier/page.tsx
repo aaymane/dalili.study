@@ -36,7 +36,7 @@ const FAQ: FaqItem[] = [
   {
     question: 'Quand commencer les démarches Campus France ?',
     answer:
-      'Dès le mois d\'octobre de l\'année qui précède la rentrée : la plateforme Études en France ouvre le 1er octobre. Pour la rentrée de septembre 2027, la Licence 1 (DAP) ferme le 15 décembre 2026 (le 11 décembre en Tunisie) ; les autres niveaux ferment entre le 15 décembre 2026 et le 1er février 2027 selon le pays. Le test de français doit être passé avant de soumettre le dossier. Dates relevées sur les sites officiels de Campus France le 30 novembre 2026.',
+      'Dès le mois d\'octobre de l\'année qui précède la rentrée : la plateforme Études en France ouvre le 1er octobre. Pour la rentrée de septembre 2027, plusieurs pays ont prolongé leur campagne : la Tunisie jusqu\'au 8 janvier 2027, le Maroc et l\'Algérie jusqu\'au 15 janvier 2027, pour tous les niveaux. Au Liban, la Licence 1 est prolongée jusqu\'au 15 janvier et les autres niveaux restent ouverts jusqu\'au 31 janvier ; au Cameroun, les autres niveaux restent ouverts jusqu\'au 1er février. Au Sénégal, et au Cameroun pour la Licence 1, la date affichée est le 15 décembre 2026 : le ministère ayant porté la date nationale de la Licence 1 au 15 janvier 2027, écris à ton espace Campus France avant de renoncer. Passe ton test de français le plus tôt possible : au Maroc, le reçu de paiement ou la convocation au test suffisent pour déposer le dossier. Dates relevées sur les sites officiels de Campus France le 21 décembre 2026.',
   },
   {
     question: 'Combien de temps prend le traitement du visa étudiant France ?',
@@ -79,7 +79,7 @@ const jsonLd = [
     url: `${SITE_URL}/calendrier`,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', availability: 'https://schema.org/InStock' },
     author: organizationRef,
-    dateModified: '2026-11-30',
+    dateModified: '2026-12-21',
     inLanguage: 'fr',
   },
   faqPageJsonLd(FAQ),
@@ -100,10 +100,10 @@ export default function CalendrierPage() {
             {[{ label: 'Accueil', href: '/' }, { label: 'Calendrier Campus France', href: null }].map((item, i) => (
               <span key={i} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 {item.href
-                  ? <Link href={item.href} style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.58rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(239,179,112,0.6)', textDecoration: 'none' }}>{item.label}</Link>
-                  : <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.58rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.75)' }}>{item.label}</span>
+                  ? <Link href={item.href} style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(239,179,112,0.92)', textDecoration: 'none' }}>{item.label}</Link>
+                  : <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.75)' }}>{item.label}</span>
                 }
-                {i < 1 && <span style={{ color: 'rgba(255,255,255,0.2)', fontSize: '0.6rem' }}>›</span>}
+                {i < 1 && <span style={{ color: 'rgba(255,255,255,0.72)', fontSize: '0.6875rem' }}>›</span>}
               </span>
             ))}
           </nav>
@@ -117,18 +117,18 @@ export default function CalendrierPage() {
                 <line x1="8" y1="2" x2="8" y2="6" />
                 <line x1="3" y1="10" x2="21" y2="10" />
               </svg>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.58rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#4d8fff' }}>
+              <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff' }}>
                 Outil gratuit
               </span>
             </div>
             <h1 style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(2.2rem,6vw,3.8rem)', letterSpacing: '0.04em', color: '#fff', margin: '0 0 16px', lineHeight: 1.05 }}>
               Calendrier Campus France<br />Quand faire quoi ?
             </h1>
-            <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: 'clamp(0.95rem,1.8vw,1.1rem)', color: 'rgba(255,255,255,0.55)', maxWidth: 520, margin: '0 auto 12px', lineHeight: 1.7 }}>
+            <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: 'clamp(0.95rem,1.8vw,1.1rem)', color: 'rgba(255,255,255,0.72)', maxWidth: 520, margin: '0 auto 12px', lineHeight: 1.7 }}>
               Sélectionne ton pays et ta rentrée. On génère ton planning mois par mois avec exactement quoi faire et quand.
             </p>
-            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.78rem', color: 'rgba(255,255,255,0.65)', margin: 0 }}>
-              {PAYS_COUNT} pays · {RENTREES_COUNT} rentrées · Dates officielles 2027 relevées le 30/11/2026 · Gratuit
+            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.78rem', color: 'rgba(255,255,255,0.72)', margin: 0 }}>
+              {PAYS_COUNT} pays · {RENTREES_COUNT} rentrées · Dates officielles 2027 relevées le 21/12/2026 · Gratuit
             </p>
           </div>
 
@@ -197,7 +197,7 @@ export default function CalendrierPage() {
                 <div key={item.href} style={{ padding: 24, background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 16 }}>
                   <h3 style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.9rem', color: '#fff', margin: '0 0 8px' }}>{item.title}</h3>
                   <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.82rem', color: 'rgba(255,255,255,0.82)', margin: '0 0 16px', lineHeight: 1.6 }}>{item.desc}</p>
-                  <Link href={item.href} data-cta={item.href.replace(/^\//, '')} data-cta-location="calendrier_related" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.65rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff', textDecoration: 'none' }}>
+                  <Link href={item.href} data-cta={item.href.replace(/^\//, '')} data-cta-location="calendrier_related" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff', textDecoration: 'none' }}>
                     {item.label}
                   </Link>
                 </div>
