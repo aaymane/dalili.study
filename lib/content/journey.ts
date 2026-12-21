@@ -478,7 +478,11 @@ export const JOURNEY: JourneyStep[] = [
     needs: ['Passeport + visa', 'Certificat de scolarité', 'Acte de naissance (traduit si besoin)', 'RIB'],
     action: { label: "S'inscrire sur Ameli", url: 'https://etudiant-etranger.ameli.fr' },
     terms: ['Ameli', 'Sécurité sociale'],
-    guides: { default: ['securite-sociale-etudiante-france-inscription'] },
+    // 07/12/2026 : le guide `securite-sociale-etudiante-france-inscription` a été fusionné le 03/12 dans le guide
+    // Ameli / carte Vitale (`mergedInto`), ses passages ne sont plus dans la base de l'assistant
+    // (docs/seo/ECOSYSTEM-WEB-APP.md §6 : une fusion met à jour journey.ts). L'app ouvre le premier guide de la
+    // liste ; l'ancien slug reste en second, car le contrat de l'app n'accepte aucun retrait (contract:check).
+    guides: { default: ['carte-vitale-etudiant-etranger-guide', 'securite-sociale-etudiante-france-inscription'] },
     reviewed: true,
   },
   {

@@ -45,19 +45,93 @@
 |---|---|---|
 | Salutation (« salut », « saluut », « bonjour à tous », « salam alaykoum », « hello », « السلام عليكم »), ou annonce d'une question sans la poser (« j'ai une question », « tu peux m'aider ? ») | « Salut ! Pose-moi ta question sur tes études en France : visa, logement, budget… » (« Salam ! » si l'étudiant a écrit salam ; « وعليكم السلام! » pour السلام عليكم) | **Fait le 06/12/2026**, en français, anglais, arabe et darija |
 | Remerciement (« merci », « merci beaucoup », « thanks », « شكرا ») | « Avec plaisir ! Si tu as une autre question sur tes études en France, je suis là. » | **Fait le 06/12/2026**, mêmes langues |
-| « D'où viennent tes infos ? » | « Uniquement des guides DALILI, vérifiés par l'équipe. Chaque réponse cite son guide. » (**question de confiance, à ne jamais refuser**) | À faire |
-| Frustration (« trop nul ») | « Désolé, je n'ai pas trouvé. Dis-moi ce que tu cherches en une phrase, ou parle à un mentor. » | À faire |
+| Provenance et identité (« d'où viennent tes infos ? », « tes sources ? », « t'es un robot ? », « who are you? ») | « Je suis l'assistant IA de DALILI. Je réponds uniquement à partir des guides DALILI, rédigés à partir des sources officielles (Campus France, France-Visas, service-public.fr…) et datés. Chaque réponse cite le guide utilisé… » (**question de confiance, jamais refusée**) | **Fait le 07/12/2026**, mêmes langues. « D'où vient le montant du compte bloqué ? » reste une vraie question (un mot du domaine suffit) |
+| Frustration (« vous êtes nuls », « ça sert à rien », « tu comprends rien », « ça marche pas », « ما فاهم والو ») | « Désolé, je n'ai pas réussi à t'aider. Dis-moi en une phrase ce que tu cherches et depuis quel pays, par exemple : « Combien faut-il sur le compte bloqué depuis le Maroc ? »… » | **Fait le 07/12/2026**, mêmes langues. Insulte seule comprise ; jamais si un signe de détresse est détecté (la détresse garde la priorité) ni si le message parle d'une démarche (« c'est nul, mon visa est refusé » suit le circuit normal) |
 
 Fonctionnement (`lib/assistant/small-talk.ts`, appelé en tête de `answerQuestion`, donc pour le site et l'app) :
 - le message ne doit contenir **que** des mots d'accueil, de remerciement ou de liaison, au plus 10 ; un seul autre mot ou un chiffre (« Salut, combien coûte le compte bloqué ? », « Salut 2027 ») et la question suit le circuit normal ;
 - ni recherche (Voyage), ni traduction, ni génération (Claude) : réponse `meta` + un `text`, sans sources (types d'événements existants, contrat inchangé) ;
-- journal : `assistant_queries` avec `model = 'small-talk'`, `fallback_triggered = false`, 0 jeton, 0 $ ;
+- journal : `assistant_queries` avec `model = 'small-talk'`, `fallback_triggered = false`, 0 jeton, 0 $ ; depuis le 07/12/2026, `retrieval_query = 'small-talk:<intention>'` (`greeting`, `thanks`, `provenance`, `frustration`), pour compter les frustrations sans lire les messages ;
 - app : ne consomme pas l'une des 30 questions du jour ;
 - admin : exclues du nombre de questions, donc du taux de refus ;
 - benchmark : O02 (« Salut ») est « non mesurée », comme en production ;
 - tests : `scripts/check-assistant.ts` (salutations, mercis, vraies questions qui ne doivent pas être prises pour un salut, 64 autres questions du benchmark).
 
 Mesure avant correctif (06/12/2026, agrégat, motif approximatif) : 3 des 77 refus enregistrés étaient une salutation seule (2 site, 1 app).
+
+## 5. Refus qui relancent (depuis le 07/12/2026)
+
+Sous le seuil, Claude n'est toujours pas appelé. Seul le texte du refus change selon la forme du message (`lib/assistant/clarify.ts`), le contrat d'événements reste `{ type: 'fallback', message, suggestions, queryId }` :
+
+| Forme | Exemple (reformulé) | Texte (début) |
+|---|---|---|
+| Étape du parcours (titre d'étape, bouton « Explique-moi » de l'app) | « Explique-moi : Ta ligne téléphone française » | « Je n'ai pas encore de guide détaillé sur cette étape. Le guide le plus proche est proposé ci-dessous. » |
+| Hors périmètre | « Canada », « capitale du Japon » | « Je réponds uniquement aux questions sur les études en France… » |
+| Profil sans question | « j'ai un DEUST » | « Merci pour ces précisions. Qu'est-ce que tu veux faire en France avec ce parcours… ? » |
+| Message vague | « donnez-moi les étapes » | « Tu parles de quelle étape : Campus France, visa, logement… ? » (+ « Et tu viens de quel pays ? » si le pays est inconnu) |
+| Autre | vraie question sans guide | « Je n'ai pas trouvé de réponse fiable… et je préfère ne pas inventer. » + guide le plus proche + « Si tu précises ton pays et ton étape… » |
+
+Rejeu des 159 messages réels distincts (juillet-décembre 2026, seuil 0,55 inchangé) : vague 7, hors périmètre 5, profil 2, étape 1, autre 54 parmi les refus de l'époque.
+
+## 6. Étapes du parcours de l'app sans guide (contrôle automatique)
+
+`node --env-file=.env.local scripts/assistant-journey-coverage.mjs` rejoue la recherche de « Explique-moi : <titre> » pour chaque étape et chaque pays (lecture seule, sans génération). Depuis le 07/12/2026, un titre d'étape est enrichi par les mots-clés, la phrase d'accroche et les termes du lexique de l'étape (`lib/content/journey.ts`), et les guides de la fiche de l'étape passent devant à pertinence voisine (ordre seulement, le seuil ne change pas).
+
+| Mesure du 07/12/2026 (184 couples étape × pays) | Avant | Après |
+|---|---|---|
+| Réponse avec un guide de la fiche | 102 | 160 |
+| Réponse, sans guide de la fiche dans les 6 passages | 12 | 3 |
+| Refus | 70 | 21 |
+
+**Guides à écrire** : les 21 refus restants correspondent à trois étapes de l'app sans guide dédié.
+
+| Étape | Titre dans l'app | Meilleur passage | Guide de la fiche aujourd'hui | Guide à écrire |
+|---|---|---|---|---|
+| `sim` | Ta ligne téléphone française | 0,51 | budget mensuel | Carte SIM et forfait à l'arrivée : opérateurs, eSIM, justificatifs, numéro avant l'arrivée |
+| `assurance` | Assure ton logement | 0,54 | résidence universitaire ou appartement | Assurance habitation étudiant : obligation, attestation pour le bail et le CROUS, prix constatés |
+| `arrivee` | Ton arrivée et tes premiers jours | 0,48 à 0,58 | visa, tout savoir avant de partir | Premiers jours en France : liste des démarches de la première semaine, dans l'ordre |
+
+**Référence corrigée** : l'étape `secu` pointait vers `securite-sociale-etudiante-france-inscription`, fusionné le 03/12/2026 dans `carte-vitale-etudiant-etranger-guide` (`mergedInto`, extraits retirés de la base de l'assistant par la synchronisation, comme prévu). Elle pointe désormais d'abord vers le guide cible (`lib/content/journey.ts`, règle de `docs/seo/ECOSYSTEM-WEB-APP.md` §6) ; l'ancien slug reste en second dans la liste et servi par l'API, car le contrat de l'app n'accepte aucun retrait (`contract:check`). Conséquence dans l'app : la fiche de l'étape propose le guide Ameli / carte Vitale, et une réponse qui cite ce guide propose les étapes `secu` et `vitale`.
+
+## 7. Assistant indisponible (depuis le 10/12/2026)
+
+Du 07/12/2026 (crédit Anthropic épuisé par des benchmarks, vers 13 h 37 UTC) à sa recharge, chaque question au-dessus du seuil recevait « Erreur pendant la génération de la réponse », sur le site et dans l'app. Ces échecs n'étaient pas journalisés : dernière réponse générée le 07/12 à 12:28 UTC, puis 0 jusqu'au 10/12.
+
+Désormais, si Claude ne répond pas (crédit épuisé, panne, surcharge) **avant tout texte affiché**, l'assistant envoie l'événement `fallback` existant (contrat inchangé) :
+- texte : « Je ne peux pas rédiger de réponse pour le moment. Le guide DALILI le plus proche de ta question est proposé ci-dessous… » (français, anglais, arabe, darija ; `unavailableReply`, `lib/assistant/clarify.ts`) ;
+- guides : ceux que la recherche a trouvés au-dessus du seuil (site : jusqu'à trois ; app : le plus proche, avec « Demander à un mentor ») ;
+- journal : `assistant_queries` avec `model = 'unavailable'`, `fallback_triggered = false` (ce n'est pas un manque de contenu) ;
+- si du texte était déjà affiché (app, coupure en cours de réponse), l'erreur reste affichée.
+
+Limites : sur le site, GA4 compte ces cas comme `assistant_fallback` ; dans l'app, « On l'ajoute à nos guides » n'enregistre rien pour eux (la route ne marque que les refus).
+
+## 8. Suites de conversation (depuis le 21/12/2026)
+
+Une question de suite est cherchée deux fois : la question reformulée (`condenseQuestion`) et le message brut, qui protège une question autonome mal reformulée. Les deux listes étaient fusionnées par similarité. Or un message court comme « et en Tunisie ? » obtient 0,75 et plus sur des passages généraux, au-dessus de tous ceux qui contiennent le prix demandé (0,74) : l'assistant répondait « Je n'ai pas cette information » alors que le guide l'a.
+
+Désormais, les deux listes se partagent les 6 places à tour de rôle, la question reformulée d'abord (`interleaveMatches`, `lib/assistant/answer.ts`). Le seuil ne change pas : le meilleur score des deux reste compté.
+
+| Mesure du 21/12/2026 (10 suites construites, recherche seule) | Avant | Après |
+|---|---|---|
+| Suites sans aucun passage contenant la réponse | 3 | 0 |
+| Dont reformulation volontairement fausse (3 cas) | 0 | 0 |
+
+## 9. Tester l'assistant sans vider le crédit
+
+Le crédit Anthropic est partagé avec la production. Tout test payant passe par `scripts/lib/api-budget.mjs`, qui compte le coût réel, garde le cumul entre les exécutions (`.seo-private/benchmarks/budget-api.json`) et bloque un appel **avant** de dépasser le plafond : 0,90 $ au total (`TEST_BUDGET_USD`), pour la limite de 1 € fixée par le fondateur le 21/12/2026.
+
+| Test | Commande | Coût mesuré |
+|---|---|---|
+| Recherche et décision, 65 questions | `scripts/assistant-benchmark.mjs --retrieval-only` | 0 $ |
+| Bout en bout, panne simulée comprise, sans écriture en base | `scripts/assistant-e2e.mjs` (`--free` : 0 $) | 0,02 $ |
+| Génération et relecture, 65 questions, Haiku 5.5 | `ASSISTANT_MODEL=claude-haiku-5-5 JUDGE_MODEL=claude-haiku-5-5 scripts/assistant-benchmark.mjs --judge` | 0,07 $ |
+| Idem, Haiku 4.5 relu par Opus 5.5 (07/12/2026) | `scripts/assistant-benchmark.mjs --judge` | 1,65 $ |
+
+Chaque commande se lance avec `node --env-file=.env.local`. `--reuse <résultat>` relit des réponses déjà payées sans les régénérer.
+
+**Relecteur Haiku 5.5** : sur 58 réponses déjà notées par Opus 5.5, il retrouve les 3 défauts vus par Opus et en signale 13 de plus. Il est donc plus sévère : bon pour trier, à confirmer par Opus avant de conclure.
+
+**Haiku 5.5 à la place de Haiku 4.5 (proposition, non appliquée)** : 0,0006 $ par réponse contre 0,0042 $, soit 7 fois moins ; 2,5 s contre 3,3 s (médianes). Sur 12 réponses tirées au hasard et relues par Opus 5.5 : 10 correctes, 1 partielle, 1 refus justifié, contre 11 correctes et 1 refus pour Haiku 4.5 ; aucune affirmation inventée des deux côtés. La qualité est comparable sur ce petit échantillon, pas démontrée supérieure. Changer le modèle demande d'adapter `answer.ts` (réflexion active par défaut, comptée dans `max_tokens`).
 
 ## Requête de suivi
 
@@ -69,6 +143,10 @@ select date_trunc('week', created_at) semaine,
        round(100.0 * count(*) filter (where fallback_triggered) / nullif(count(*) filter (where model is distinct from 'small-talk'), 0)) pct,
        count(*) filter (where model = 'small-talk') accueil
 from assistant_queries group by 1 order by 1 desc;
+
+-- Depuis le 10/12/2026 : questions sans réponse parce que Claude était injoignable (crédit, panne)
+select created_at::date jour, channel, count(*) from assistant_queries
+where model = 'unavailable' group by 1, 2 order by 1 desc;
 
 -- Depuis M1 : les sujets que les étudiants ont demandé d'ajouter (« On l'ajoute à nos guides »)
 select created_at::date jour, channel, country, question
