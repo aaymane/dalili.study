@@ -120,7 +120,7 @@ const Arrow = () => (
 /** Devenir partenaire : la vitrine de Dalili pour les banques, écoles, assurances, logement, mobilité et associations. */
 export default function PartenairesPage() {
   return (
-    <main id="main-content" className={styles.root}>
+    <main className={styles.root}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* ── Héros : la promesse, et le parcours de l'étudiant où chaque partenaire a sa place ── */}

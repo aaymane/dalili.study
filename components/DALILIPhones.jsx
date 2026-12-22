@@ -95,7 +95,7 @@ const P2_W = 172; // right phone (home) — slightly larger, front
 const P1_H = Math.round(P1_W * RATIO); // ~329px
 const P2_H = Math.round(P2_W * RATIO); // ~373px
 
-export default function DALILIPhones({ revealed = true }) {
+export default function DALILIPhones({ revealed = true, entrance = true }) {
   const [active, setActive] = useState(0);
   const [bp, setBp]         = useState('desktop');
 
@@ -150,15 +150,24 @@ export default function DALILIPhones({ revealed = true }) {
     loadGsap().then(({ gsap }) => {
       if (cancelled) return;
 
-      // Start: blurred, scaled down, below resting pos, at their final rotations
-      gsap.set(p1, { y: 90, scale: 0.80, opacity: 0, filter: 'blur(22px)', rotation: -8 });
-      gsap.set(p2, { y: 100, scale: 0.80, opacity: 0, filter: 'blur(22px)', rotation: 5 });
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        gsap.set(p1, { rotation: -8 });
+        gsap.set(p2, { rotation: 5 });
+        return;
+      }
+
+      // Start: blurred, scaled down, below resting pos, at their final rotations.
+      // Without the intro the phones are already on screen: they only tilt into place.
+      if (entrance) {
+        gsap.set(p1, { y: 90, scale: 0.80, opacity: 0, filter: 'blur(22px)', rotation: -8 });
+        gsap.set(p2, { y: 100, scale: 0.80, opacity: 0, filter: 'blur(22px)', rotation: 5 });
+      }
       if (g1) gsap.set(g1, { opacity: 0, scale: 0.5 });
       if (g2) gsap.set(g2, { opacity: 0, scale: 0.5 });
 
       // Phone 1 — premium rise + blur clear
       gsap.to(p1, {
-        y: 0, scale: 1, opacity: 1, filter: 'blur(0px)',
+        y: 0, scale: 1, opacity: 1, filter: 'blur(0px)', rotation: -8,
         duration: 1.6, ease: 'power4.out', delay: 0.08,
         onComplete: () => {
           // Breathing: y + rotation oscillation, different frequency to phone 2
@@ -171,7 +180,7 @@ export default function DALILIPhones({ revealed = true }) {
 
       // Phone 2 — staggered entry, slightly delayed
       gsap.to(p2, {
-        y: 0, scale: 1, opacity: 1, filter: 'blur(0px)',
+        y: 0, scale: 1, opacity: 1, filter: 'blur(0px)', rotation: 5,
         duration: 1.6, ease: 'power4.out', delay: 0.22,
         onComplete: () => {
           gsap.to(p2, {
@@ -217,7 +226,7 @@ export default function DALILIPhones({ revealed = true }) {
       cancelled = true;
       cleanup();
     };
-  }, [bp, revealed]);
+  }, [bp, revealed, entrance]);
 
   // Mobile: scroll parallax — phones exit upward before text appears
   useEffect(() => {
@@ -302,13 +311,12 @@ export default function DALILIPhones({ revealed = true }) {
     // Horizontal: pair centered at x=50%
     //   phone1 center → 50% - 90px  ∴ left = 50% - 90 - P1_W/2
     //   phone2 center → 50% + 88px  ∴ left = 50% + 88 - P2_W/2
-    // Vertical: each phone independently centered, phone1 sits 18px lower
-    //   phone1: top = 50% - P1_H/2 + 18
-    //   phone2: top = 50% - P2_H/2
+    // Vertical: phone1 sits 18px lower than phone2 (centre to centre)
     const p1Left = `calc(50% - ${90 + Math.round(P1_W / 2)}px)`;
     const p2Left = `calc(50% + ${88 - Math.round(P2_W / 2)}px)`;
-    const p1Top  = `calc(50% - ${Math.round(P1_H / 2) - 18}px)`;
-    const p2Top  = `calc(50% - ${Math.round(P2_H / 2)}px)`;
+    // Les téléphones commencent sous la promesse du héros (.hero-promise), jamais dessous.
+    const p2Top  = `max(calc(50% - ${Math.round(P2_H / 2) - 84}px), 306px)`;
+    const p1Top  = `calc(${p2Top} + ${Math.round((P2_H - P1_H) / 2) + 18}px)`;
 
     return (
       <div ref={containerRef} style={{ position: 'relative', width: '100%', height: '100%' }}>

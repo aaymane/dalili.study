@@ -244,9 +244,9 @@ export default function EmailCapture() {
               }}>
                 <span style={{
                   fontFamily: 'var(--font-montserrat)',
-                  fontSize: '0.62rem',
+                  fontSize: '0.6875rem',
                   fontWeight: 700,
-                  letterSpacing: '0.24em',
+                  letterSpacing: '0.12em',
                   textTransform: 'uppercase',
                   color: '#5a9fff',
                 }}>
@@ -375,7 +375,7 @@ export default function EmailCapture() {
                 textAlign: 'center',
                 letterSpacing: '0.02em',
               }}>
-                Sois parmi les <span style={{ color: 'rgba(77,143,255,0.7)', fontWeight: 600 }}>premiers</span> étudiants sur la liste 🇫🇷
+                Sois parmi les <span style={{ color: 'rgba(77,143,255,0.92)', fontWeight: 600 }}>premiers</span> étudiants sur la liste 🇫🇷
               </p>
             </>
           )}

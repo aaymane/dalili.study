@@ -160,7 +160,9 @@ function countryLine(c, cal) {
 
 function nationalLine(cal) {
   const n = cal.national;
-  return `Dans tous les pays de la procédure, la plateforme Études en France a ouvert le ${formatDateFr(cal.opening)} ; les établissements répondent au plus tard le ${formatDateFr(n.institutionsAnswer)} et l'étudiant confirme son choix définitif au plus tard le ${formatDateFr(n.studentChoice)} (sans réponse, la place est considérée comme refusée). Dates relevées sur les sites officiels de Campus France le ${formatDateFr(cal.verifiedAt)}.`;
+  const earlier = cal.countries.filter(c => c.studentChoice && c.studentChoice < n.studentChoice);
+  const exceptions = earlier.length ? ` Au ${earlier.map(c => c.label).join(' et au ')}, le bureau Campus France affiche un choix définitif au ${formatDateFr(earlier[0].studentChoice)} : retenir cette date.` : '';
+  return `Dans tous les pays de la procédure, la plateforme Études en France a ouvert le ${formatDateFr(cal.opening)}. Pour la Licence 1 (DAP), le ministère de l'Enseignement supérieur a porté la date nationale au ${formatDateFr(n.dapDeadline)} ; les universités répondent au plus tard le ${formatDateFr(n.institutionsAnswer)} et l'étudiant confirme son choix définitif au plus tard le ${formatDateFr(n.studentChoice)} (sans réponse, la place est considérée comme refusée).${exceptions} Dates relevées sur les sites officiels le ${formatDateFr(cal.verifiedAt)}.`;
 }
 
 /**
@@ -175,7 +177,7 @@ export function expandCalendarComponents(body, cal) {
     .replace(/<CampusFranceDeadlines\s+country="([^"]+)"\s*\/>/g, (whole, key) => {
       const c = cal.countries.find(x => x.key === key);
       if (!c) return whole;
-      return `Dates limites Campus France ${c.label} pour la ${cal.rentreeLabel} : ${countryLine(c, cal).replace(/^[^:]+: /, '')} Choix définitif au plus tard le ${formatDateFr(cal.national.studentChoice)}.`;
+      return `Dates limites Campus France ${c.label} pour la ${cal.rentreeLabel} : ${countryLine(c, cal).replace(/^[^:]+: /, '')} Choix définitif au plus tard le ${formatDateFr(c.studentChoice ?? cal.national.studentChoice)}.`;
     });
 }
 

@@ -42,8 +42,8 @@ const FAQ_ITEMS = [
   },
   {
     q: "Que faire en cas de refus de visa étudiant ?",
-    a: "Plusieurs recours : 1) Recours gracieux auprès du consulat dans les 2 mois. 2) Recours devant la Commission de Recours contre les Refus de Visa (CRRV). 3) Recours contentieux devant le tribunal administratif de Nantes (délai 2 mois). Le refus d'avis Campus France est distinct du refus de visa consulaire.",
-    source: "legifrance.gouv.fr",
+    a: "Vous avez 30 jours après le refus pour saisir, par courrier, la Commission de recours contre les décisions de refus de visa (CRRV), à Nantes. Cette étape est obligatoire avant le tribunal. Sans réponse au bout de 2 mois, le recours est rejeté, et vous avez alors 2 mois pour saisir le tribunal administratif de Nantes. Vous pouvez aussi écrire au consulat (recours gracieux), sans attendre sa réponse pour saisir la commission. Un avis défavorable de Campus France est distinct d'un refus de visa.",
+    source: "service-public.gouv.fr (F16162), lu le 21/12/2026",
   },
   {
     q: "Quelle est la différence entre VLS-TS et visa de court séjour ?",
@@ -82,7 +82,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Un refus Campus France empêche-t-il de demander un visa ?",
-    a: "Techniquement non, mais en pratique le consulat requiert l'avis favorable Campus France pour les pays CEF. Un avis défavorable peut être contesté par voie de recours gracieux. Le refus Campus France est distinct du refus de visa ; il faut les traiter séparément.",
+    a: "Non : c'est le consulat qui décide du visa, et l'avis de Campus France est consultatif. Il pèse cependant dans la décision. Vous pouvez demander les motifs de l'avis à votre bureau Campus France et corriger votre dossier. Le refus Campus France est distinct du refus de visa ; il faut les traiter séparément.",
     source: "campusfrance.org",
   },
   {
@@ -136,10 +136,10 @@ export default function FaqVisaPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <div style={{ background: '#010510', minHeight: '100vh', padding: 'clamp(60px,8vw,100px) clamp(16px,5vw,64px)' }}>
+      <main style={{ background: '#010510', minHeight: '100vh', padding: 'clamp(100px,9vw,128px) clamp(16px,5vw,64px) clamp(60px,8vw,100px)' }}>
         <div style={{ maxWidth: 860, margin: '0 auto' }}>
 
-          <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.75)', marginBottom: 14 }}>
+          <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.92)', marginBottom: 14 }}>
             FAQ — Visa étudiant
           </p>
 
@@ -147,7 +147,7 @@ export default function FaqVisaPage() {
             Visa étudiant France : toutes les questions et réponses 2026
           </h1>
 
-          <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '16px', color: 'rgba(255,255,255,0.6)', lineHeight: 1.75, margin: '0 0 56px', maxWidth: 640 }}>
+          <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '16px', color: 'rgba(255,255,255,0.72)', lineHeight: 1.75, margin: '0 0 56px', maxWidth: 640 }}>
             {"20 questions vérifiées sur les sources officielles (france-visas.gouv.fr, Service-public.fr, campusfrance.org, ANEF) pour obtenir votre visa étudiant France en 2026."}
           </p>
 
@@ -181,7 +181,7 @@ export default function FaqVisaPage() {
                 { label: 'FAQ Arrivée en France — premières démarches', href: '/faq/arrivee-france-etudiant' },
               ].map(link => (
                 <li key={link.href}>
-                  <Link href={link.href} style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '14px', color: 'rgba(77,143,255,0.85)', textDecoration: 'none' }}>
+                  <Link href={link.href} style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '14px', color: 'rgba(77,143,255,0.92)', textDecoration: 'none' }}>
                     → {link.label}
                   </Link>
                 </li>
@@ -190,7 +190,7 @@ export default function FaqVisaPage() {
           </div>
 
         </div>
-      </div>
+      </main>
     </>
   );
 }

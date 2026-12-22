@@ -165,11 +165,11 @@ export default function SimulateurBudget() {
         <>
           <div style={{ marginBottom: 40 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.8)' }}>
+              <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.92)' }}>
                 Étape {step + 1} sur 6 — {STEPS[step]}
               </span>
               {step > 0 && (
-                <button onClick={goBack} style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-montserrat)', fontSize: '0.62rem', fontWeight: 600, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.1em' }}>
+                <button onClick={goBack} style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600, color: 'rgba(255,255,255,0.72)', letterSpacing: '0.1em' }}>
                   ← Retour
                 </button>
               )}
@@ -194,7 +194,7 @@ export default function SimulateurBudget() {
                 border: 'none', cursor: canNext ? 'pointer' : 'not-allowed',
                 fontFamily: 'var(--font-montserrat)', fontWeight: 700,
                 fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase',
-                color: canNext ? '#fff' : 'rgba(255,255,255,0.25)',
+                color: canNext ? '#fff' : 'rgba(255,255,255,0.72)',
                 transition: 'all 0.2s ease',
                 boxShadow: canNext ? '0 4px 24px rgba(1,77,248,0.35)' : 'none',
               }}
@@ -234,7 +234,7 @@ function StepContent({ step, answers, select }: {
   step: number; answers: Answers; select: (key: keyof Answers, val: string) => void;
 }) {
   const h2Style: React.CSSProperties = { fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(1.8rem,4vw,2.6rem)', letterSpacing: '0.04em', color: '#fff', margin: '0 0 8px' };
-  const subStyle: React.CSSProperties = { fontFamily: 'var(--font-dm-sans)', fontSize: '0.9rem', color: 'rgba(255,255,255,0.5)', margin: '0 0 28px' };
+  const subStyle: React.CSSProperties = { fontFamily: 'var(--font-dm-sans)', fontSize: '0.9rem', color: 'rgba(255,255,255,0.72)', margin: '0 0 28px' };
 
   // Step 0 — Ville
   if (step === 0) return (
@@ -333,7 +333,7 @@ function StepContent({ step, answers, select }: {
                   {o.label}
                 </span>
                 {o.badge && (
-                  <span style={{ padding: '2px 8px', borderRadius: 100, background: 'rgba(34,197,94,0.12)', border: '1px solid rgba(34,197,94,0.3)', fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.55rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#22C55E' }}>
+                  <span style={{ padding: '2px 8px', borderRadius: 100, background: 'rgba(34,197,94,0.12)', border: '1px solid rgba(34,197,94,0.3)', fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#22C55E' }}>
                     {o.badge}
                   </span>
                 )}
@@ -443,8 +443,8 @@ function ResultsPanel({
   const row = (label: string, value: string, sub?: string) => (
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: isMensuel && sub ? 'flex-start' : 'center', padding: '12px 0', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
       <div>
-        <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.9rem', color: 'rgba(255,255,255,0.62)' }}>{label}</span>
-        {sub && <div style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.68rem', color: 'rgba(255,255,255,0.68)', marginTop: 2 }}>{sub}</div>}
+        <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.9rem', color: 'rgba(255,255,255,0.72)' }}>{label}</span>
+        {sub && <div style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.6875rem', color: 'rgba(255,255,255,0.68)', marginTop: 2 }}>{sub}</div>}
       </div>
       <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.95rem', color: 'rgba(255,255,255,0.82)', flexShrink: 0, marginLeft: 12 }}>{value}</span>
     </div>
@@ -455,7 +455,7 @@ function ResultsPanel({
       {/* Header */}
       <div style={{ marginBottom: 32 }}>
         <div style={{ display: 'inline-flex', padding: '4px 14px', border: '1px solid rgba(77,143,255,0.25)', borderRadius: 100, background: 'rgba(77,143,255,0.07)', marginBottom: 16 }}>
-          <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.58rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#4d8fff' }}>
+          <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff' }}>
             Estimation personnalisée
           </span>
         </div>
@@ -479,13 +479,13 @@ function ResultsPanel({
                 padding: '8px 18px',
                 fontFamily: 'var(--font-montserrat)',
                 fontWeight: 700,
-                fontSize: '0.6rem',
+                fontSize: '0.6875rem',
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
                 border: 'none',
                 cursor: 'pointer',
                 background: btn.active ? (btn.label.includes('NET') ? 'rgba(34,197,94,0.18)' : 'rgba(255,255,255,0.08)') : 'transparent',
-                color: btn.active ? (btn.label.includes('NET') ? '#22c55e' : '#fff') : 'rgba(255,255,255,0.35)',
+                color: btn.active ? (btn.label.includes('NET') ? '#22c55e' : '#fff') : 'rgba(255,255,255,0.72)',
                 transition: 'all 0.18s ease',
               }}
             >
@@ -504,7 +504,7 @@ function ResultsPanel({
 
       {/* ── Budget mensuel ── */}
       <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.09)', borderRadius: 20, padding: 'clamp(20px,3vw,32px)', marginBottom: 20 }}>
-        <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.58rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.75)', margin: '0 0 4px' }}>
+        <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.75)', margin: '0 0 4px' }}>
           💰 {isMensuel ? 'Budget mensuel (tout compris)' : 'Dépenses mensuelles'}
         </p>
         {row(`Loyer (${logementLabel})`, `${housing} €`)}
@@ -523,7 +523,7 @@ function ResultsPanel({
           </span>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}>
             {showNet && (
-              <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.85rem', color: 'rgba(255,255,255,0.28)', textDecoration: 'line-through' }}>
+              <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.85rem', color: 'rgba(255,255,255,0.72)', textDecoration: 'line-through' }}>
                 {total} €
               </span>
             )}
@@ -536,7 +536,7 @@ function ResultsPanel({
         {/* Savings breakdown when NET */}
         {showNet && (
           <div style={{ marginTop: 16, padding: '14px 16px', background: 'rgba(34,197,94,0.05)', border: '1px solid rgba(34,197,94,0.15)', borderRadius: 12 }}>
-            <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.55rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(34,197,94,0.7)', margin: '0 0 10px' }}>
+            <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(34,197,94,0.7)', margin: '0 0 10px' }}>
               Aides déduites
             </p>
             {(() => {
@@ -548,7 +548,7 @@ function ResultsPanel({
               ];
               return savingsItems.map((item, i) => (
                 <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 0', borderBottom: i < savingsItems.length - 1 ? '1px solid rgba(255,255,255,0.04)' : 'none' }}>
-                  <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.78rem', color: 'rgba(255,255,255,0.5)' }}>{item.label}</span>
+                  <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.78rem', color: 'rgba(255,255,255,0.72)' }}>{item.label}</span>
                   <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 600, fontSize: '0.78rem', color: '#22c55e' }}>−{item.val} €</span>
                 </div>
               ));
@@ -563,7 +563,7 @@ function ResultsPanel({
 
       {/* ── CAF ── */}
       <div style={{ background: cafEligible ? 'rgba(34,197,94,0.06)' : 'rgba(245,158,11,0.06)', border: cafEligible ? '1px solid rgba(34,197,94,0.2)' : '1px solid rgba(245,158,11,0.2)', borderRadius: 20, padding: 'clamp(20px,3vw,28px)', marginBottom: 20 }}>
-        <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.58rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: cafEligible ? 'rgba(34,197,94,0.8)' : 'rgba(245,158,11,0.85)', margin: '0 0 4px' }}>
+        <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: cafEligible ? 'rgba(34,197,94,0.8)' : 'rgba(245,158,11,0.85)', margin: '0 0 4px' }}>
           Aides estimées
         </p>
         {!cafEligible ? (
@@ -590,7 +590,7 @@ function ResultsPanel({
             </div>
           </>
         ) : (
-          <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.85rem', color: 'rgba(255,255,255,0.5)', margin: '8px 0 0' }}>
+          <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.85rem', color: 'rgba(255,255,255,0.72)', margin: '8px 0 0' }}>
             Le logement chez l&apos;habitant est rarement éligible à l&apos;APL. Vérifie sur{' '}
             <a href="https://www.caf.fr" target="_blank" rel="noopener noreferrer" style={{ color: '#22C55E' }}>caf.fr</a>.
           </p>
@@ -601,38 +601,38 @@ function ResultsPanel({
       <div style={{ background: 'rgba(139,92,246,0.06)', border: '1px solid rgba(139,92,246,0.2)', borderRadius: 20, padding: 'clamp(20px,3vw,28px)', marginBottom: 20 }}>
         {isMensuel ? (
           <>
-            <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.58rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(167,139,250,0.9)', margin: '0 0 4px' }}>
+            <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(167,139,250,0.9)', margin: '0 0 4px' }}>
               🎓 Frais d&apos;inscription — Répartis sur 12 mois
             </p>
-            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.78rem', color: 'rgba(255,255,255,0.4)', margin: '0 0 16px', lineHeight: 1.6 }}>
+            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.78rem', color: 'rgba(255,255,255,0.72)', margin: '0 0 16px', lineHeight: 1.6 }}>
               Pour faciliter la planification de ton épargne avant la rentrée.
             </p>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '11px 0', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
                 <div>
-                  <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.9rem', color: 'rgba(255,255,255,0.62)' }}>{niveauLabel}</span>
-                  <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.68rem', color: 'rgba(255,255,255,0.68)', display: 'block', marginTop: 2 }}>{tuitionAnnual} € ÷ 12</span>
+                  <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.9rem', color: 'rgba(255,255,255,0.72)' }}>{niveauLabel}</span>
+                  <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.6875rem', color: 'rgba(255,255,255,0.68)', display: 'block', marginTop: 2 }}>{tuitionAnnual} € ÷ 12</span>
                 </div>
                 <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.95rem', color: 'rgba(255,255,255,0.82)' }}>{tuitionMonthly} €/mois</span>
               </div>
             </div>
             <div style={{ marginTop: 12, padding: '11px 14px', background: 'rgba(77,143,255,0.06)', border: '1px solid rgba(77,143,255,0.18)', borderRadius: 8 }}>
-              <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.75rem', color: 'rgba(255,255,255,0.55)', margin: 0, lineHeight: 1.6 }}>
+              <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.75rem', color: 'rgba(255,255,255,0.72)', margin: 0, lineHeight: 1.6 }}>
                 <strong style={{ color: 'rgba(255,255,255,0.85)' }}>CVEC {formatTierValue(cvecTier)}</strong> — paiement unique à la rentrée sur <strong style={{ color: '#fff' }}>messervices.etudiant.gouv.fr</strong>. Exonération possible si boursier.
               </p>
             </div>
             <div style={{ marginTop: 10, padding: '12px 14px', background: 'rgba(245,158,11,0.07)', border: '1px solid rgba(245,158,11,0.18)', borderRadius: 8 }}>
-              <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.75rem', color: 'rgba(255,255,255,0.55)', margin: 0, lineHeight: 1.6 }}>
+              <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.75rem', color: 'rgba(255,255,255,0.72)', margin: 0, lineHeight: 1.6 }}>
                 ⚠️ En réalité ces frais se paient <strong style={{ color: 'rgba(255,255,255,0.8)' }}>en une seule fois</strong> à la rentrée. Cette vue mensuelle est pour planifier ton épargne.
               </p>
             </div>
           </>
         ) : (
           <>
-            <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.58rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(167,139,250,0.9)', margin: '0 0 4px' }}>
+            <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(167,139,250,0.9)', margin: '0 0 4px' }}>
               🎓 Frais d&apos;inscription — À prévoir à la rentrée
             </p>
-            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.78rem', color: 'rgba(255,255,255,0.4)', margin: '0 0 16px', lineHeight: 1.6 }}>
+            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.78rem', color: 'rgba(255,255,255,0.72)', margin: '0 0 16px', lineHeight: 1.6 }}>
               À payer <strong style={{ color: 'rgba(255,255,255,0.7)' }}>une seule fois</strong> à l&apos;inscription, en plus de ton budget mensuel.
             </p>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
@@ -641,7 +641,7 @@ function ResultsPanel({
                 { label: '+ CVEC',   amount: `${CVEC_ANNUAL} €` },
               ].map((it, i) => (
                 <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '11px 0', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-                  <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.9rem', color: 'rgba(255,255,255,0.62)' }}>{it.label}</span>
+                  <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.9rem', color: 'rgba(255,255,255,0.72)' }}>{it.label}</span>
                   <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.95rem', color: 'rgba(255,255,255,0.82)' }}>{it.amount}</span>
                 </div>
               ))}
@@ -651,20 +651,20 @@ function ResultsPanel({
               </div>
             </div>
             <div style={{ marginTop: 12, padding: '11px 14px', background: 'rgba(77,143,255,0.06)', border: '1px solid rgba(77,143,255,0.18)', borderRadius: 8 }}>
-              <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.75rem', color: 'rgba(255,255,255,0.55)', margin: 0, lineHeight: 1.6 }}>
+              <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.75rem', color: 'rgba(255,255,255,0.72)', margin: 0, lineHeight: 1.6 }}>
                 La <strong style={{ color: 'rgba(255,255,255,0.85)' }}>CVEC se paie UNE SEULE FOIS</strong> avant ton inscription sur <strong style={{ color: '#fff' }}>messervices.etudiant.gouv.fr</strong>. Exonération possible si boursier.
               </p>
             </div>
             <div style={{ marginTop: 10, padding: '12px 14px', background: 'rgba(245,158,11,0.07)', border: '1px solid rgba(245,158,11,0.18)', borderRadius: 8 }}>
-              <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.75rem', color: 'rgba(255,255,255,0.55)', margin: 0, lineHeight: 1.65 }}>
+              <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.75rem', color: 'rgba(255,255,255,0.72)', margin: 0, lineHeight: 1.65 }}>
                 ⚠️ La plupart des universités <strong style={{ color: 'rgba(255,255,255,0.8)' }}>exonèrent les étudiants hors UE</strong> des frais différenciés. Vérifie sur le site de ton université.
               </p>
             </div>
           </>
         )}
         <div style={{ marginTop: 14, textAlign: 'right' }}>
-          <a href="https://www.campusfrance.org/fr/les-frais-d-inscription-dans-les-etablissements-d-enseignement-superieur-publics" target="_blank" rel="noopener noreferrer"
-            style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.75rem', color: 'rgba(167,139,250,0.7)', textDecoration: 'none' }}>
+          <a href="https://www.campusfrance.org/fr/cout-etudes-superieures-france-frais-inscription" target="_blank" rel="noopener noreferrer"
+            style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.75rem', color: 'rgb(167,139,250)', textDecoration: 'underline', textUnderlineOffset: 3 }}>
             → Guide frais scolarité — Campus France ↗
           </a>
         </div>
@@ -672,7 +672,7 @@ function ResultsPanel({
 
       {/* ── Note visa consulat ── */}
       <div style={{ background: 'rgba(1,77,248,0.06)', border: '1px solid rgba(1,77,248,0.22)', borderRadius: 14, padding: '16px 20px', marginBottom: 20 }}>
-        <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.9)', margin: '0 0 6px' }}>
+        <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.9)', margin: '0 0 6px' }}>
           Visa étudiant — exigence consulaire
         </p>
         <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.82rem', color: 'rgba(255,255,255,0.7)', margin: 0, lineHeight: 1.7 }}>
@@ -686,7 +686,7 @@ function ResultsPanel({
       {/* ── Bourse note ── */}
       {bourseNote && (
         <div style={{ background: 'rgba(245,158,11,0.06)', border: '1px solid rgba(245,158,11,0.18)', borderRadius: 14, padding: '16px 20px', marginBottom: 20 }}>
-          <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.82rem', color: 'rgba(255,255,255,0.65)', margin: 0, lineHeight: 1.7 }}>
+          <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.82rem', color: 'rgba(255,255,255,0.72)', margin: 0, lineHeight: 1.7 }}>
             💡 {bourseNote}
           </p>
         </div>
@@ -717,12 +717,12 @@ function ResultsPanel({
 
       {/* Recommencer */}
       <div style={{ textAlign: 'center', marginBottom: 24 }}>
-        <button onClick={onReset} style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-montserrat)', fontWeight: 600, fontSize: '0.65rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.72)' }}>
+        <button onClick={onReset} style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-montserrat)', fontWeight: 600, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.72)' }}>
           ↺ Recommencer la simulation
         </button>
       </div>
 
-      <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.68rem', color: 'rgba(255,255,255,0.65)', margin: 0, lineHeight: 1.7 }}>
+      <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.6875rem', color: 'rgba(255,255,255,0.72)', margin: 0, lineHeight: 1.7 }}>
         ⚠️ Estimation indicative — juillet 2026. Frais d&apos;inscription (Licence {formatTierValue(tuitionFigures.licence)}, Master {formatTierValue(tuitionFigures.master)}, Doctorat {formatTierValue(tuitionFigures.doctorat)}) + CVEC {formatTierValue(cvecTier)}. Actualisés chaque année — vérifier sur{' '}
         <a href="https://www.campusfrance.org" target="_blank" rel="noopener noreferrer" style={{ color: 'rgba(255,255,255,0.72)', textDecoration: 'underline' }}>campusfrance.org</a>. L&apos;APL/ALS est soumise, depuis le 1er juillet 2026, à une condition d&apos;éligibilité pour les étudiants hors UE/EEE/Suisse (
         <a href="/blog/reforme-apl-etudiant-etranger-2026" style={{ color: 'rgba(255,255,255,0.72)', textDecoration: 'underline' }}>détail ici</a>

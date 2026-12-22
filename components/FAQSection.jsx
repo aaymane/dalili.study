@@ -62,9 +62,9 @@ export default function FAQSection() {
             }}>
               <span style={{
                 fontFamily: 'var(--font-montserrat)',
-                fontSize: '0.58rem', fontWeight: 700,
-                letterSpacing: '0.22em', textTransform: 'uppercase',
-                color: 'rgba(77,143,255,0.85)',
+                fontSize: '0.6875rem', fontWeight: 700,
+                letterSpacing: '0.12em', textTransform: 'uppercase',
+                color: 'rgba(77,143,255,0.92)',
               }}>FAQ</span>
             </div>
 
@@ -93,8 +93,8 @@ export default function FAQSection() {
             <div style={{
               marginTop: 32,
               fontFamily: 'var(--font-montserrat)',
-              fontSize: '0.55rem', fontWeight: 700,
-              letterSpacing: '0.18em', textTransform: 'uppercase',
+              fontSize: '0.6875rem', fontWeight: 700,
+              letterSpacing: '0.12em', textTransform: 'uppercase',
               color: 'rgba(255,255,255,0.92)',
             }}>
               {open !== null
@@ -160,9 +160,9 @@ export default function FAQSection() {
                     {/* Number */}
                     <span style={{
                       fontFamily: 'var(--font-montserrat)',
-                      fontSize: '0.52rem', fontWeight: 700,
-                      letterSpacing: '0.18em',
-                      color: isOpen ? 'rgba(77,143,255,0.9)' : 'rgba(255,255,255,0.5)',
+                      fontSize: '0.6875rem', fontWeight: 700,
+                      letterSpacing: '0.12em',
+                      color: isOpen ? 'rgba(77,143,255,0.9)' : 'rgba(255,255,255,0.72)',
                       flexShrink: 0,
                       transition: 'color 0.25s',
                       minWidth: 22,
@@ -193,7 +193,7 @@ export default function FAQSection() {
                         borderRadius: '50%',
                         border: `1px solid ${isOpen ? 'rgba(1,77,248,0.6)' : 'rgba(255,255,255,0.12)'}`,
                         background: isOpen ? 'rgba(1,77,248,0.12)' : 'transparent',
-                        color: isOpen ? '#4d8fff' : 'rgba(255,255,255,0.65)',
+                        color: isOpen ? '#4d8fff' : 'rgba(255,255,255,0.72)',
                         fontSize: '1.1rem', lineHeight: 1,
                         fontWeight: 400,
                         transition: 'border-color 0.25s, background 0.25s, color 0.25s',
@@ -250,9 +250,9 @@ export default function FAQSection() {
                             }} />
                             <span style={{
                               fontFamily: 'var(--font-montserrat)',
-                              fontSize: '0.55rem', fontWeight: 700,
-                              letterSpacing: '0.14em', textTransform: 'uppercase',
-                              color: 'rgba(77,143,255,0.8)',
+                              fontSize: '0.6875rem', fontWeight: 700,
+                              letterSpacing: '0.12em', textTransform: 'uppercase',
+                              color: 'rgba(77,143,255,0.92)',
                             }}>Dalili t&apos;accompagne</span>
                           </div>
                         </div>

@@ -130,9 +130,9 @@ export default function BlogPreviewSection() {
             }}>
               <span style={{
                 fontFamily: 'var(--font-montserrat)',
-                fontSize: '0.6rem', fontWeight: 700,
-                letterSpacing: '0.24em', textTransform: 'uppercase',
-                color: 'rgba(77,143,255,0.85)',
+                fontSize: '0.6875rem', fontWeight: 700,
+                letterSpacing: '0.12em', textTransform: 'uppercase',
+                color: 'rgba(77,143,255,0.92)',
               }}>Guide &amp; Ressources</span>
             </div>
 
@@ -163,13 +163,13 @@ export default function BlogPreviewSection() {
             >
               <span style={{
                 fontFamily: 'var(--font-montserrat)',
-                fontSize: '0.65rem', fontWeight: 700,
-                letterSpacing: '0.16em', textTransform: 'uppercase',
-                color: 'rgba(77,143,255,0.65)',
+                fontSize: '0.6875rem', fontWeight: 700,
+                letterSpacing: '0.12em', textTransform: 'uppercase',
+                color: 'rgba(77,143,255,0.92)',
               }}>
                 Voir tous les guides
               </span>
-              <span style={{ color: 'rgba(77,143,255,0.5)', fontSize: '0.8rem' }}>→</span>
+              <span style={{ color: 'rgba(77,143,255,0.92)', fontSize: '0.8rem' }}>→</span>
             </motion.div>
           </Link>
         </motion.div>
@@ -299,8 +299,8 @@ export default function BlogPreviewSection() {
                   }} />
                   <span style={{
                     fontFamily: 'var(--font-montserrat)',
-                    fontSize: '0.52rem', fontWeight: 700,
-                    letterSpacing: '0.16em', textTransform: 'uppercase',
+                    fontSize: '0.6875rem', fontWeight: 700,
+                    letterSpacing: '0.12em', textTransform: 'uppercase',
                     color: article.accent,
                   }}>{article.category}</span>
                 </div>
@@ -322,7 +322,7 @@ export default function BlogPreviewSection() {
                   </svg>
                   <span style={{
                     fontFamily: 'var(--font-montserrat)',
-                    fontSize: '0.5rem', fontWeight: 600,
+                    fontSize: '0.6875rem', fontWeight: 600,
                     letterSpacing: '0.1em',
                     color: 'rgba(255,255,255,0.92)',
                   }}>{article.readTime}</span>
@@ -384,7 +384,7 @@ export default function BlogPreviewSection() {
                   {/* Date */}
                   <span style={{
                     fontFamily: 'var(--font-montserrat)',
-                    fontSize: '0.55rem', fontWeight: 600,
+                    fontSize: '0.6875rem', fontWeight: 600,
                     letterSpacing: '0.12em', textTransform: 'uppercase',
                     color: 'rgba(255,255,255,0.92)',
                   }}>
@@ -398,7 +398,7 @@ export default function BlogPreviewSection() {
                   }}>
                     <span style={{
                       fontFamily: 'var(--font-montserrat)',
-                      fontSize: '0.6rem', fontWeight: 700,
+                      fontSize: '0.6875rem', fontWeight: 700,
                       letterSpacing: '0.12em', textTransform: 'uppercase',
                       color: article.accent,
                     }}>

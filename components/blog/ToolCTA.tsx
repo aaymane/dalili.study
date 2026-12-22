@@ -77,7 +77,7 @@ export default function ToolCTA({ tools, location = 'article' }: { tools: ToolKe
       aria-label="Outil gratuit Dalili"
       style={{ margin: '40px 0 8px', padding: '22px 24px', borderRadius: 14, border: '1px solid rgba(77,143,255,0.22)', background: 'rgba(1,77,248,0.06)' }}
     >
-      <p style={{ margin: '0 0 6px', fontFamily: 'var(--font-montserrat)', fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#4d8fff' }}>
+      <p style={{ margin: '0 0 6px', fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff' }}>
         Outil gratuit
       </p>
       <p style={{ margin: '0 0 8px', fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '1rem', lineHeight: 1.4, color: '#fff' }}>

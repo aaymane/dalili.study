@@ -14,6 +14,7 @@ import { BLUR_DATA } from '@/lib/blur-data';
 import mdxComponents from '@/components/blog/MdxComponents';
 import { organizationRef } from '@/lib/seo';
 import { CITIES } from '@/lib/cities';
+import ScrollRegion from '@/components/ScrollRegion';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dalili.study';
 const ACCENT = '77,143,255';
@@ -120,7 +121,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 function SectionLabel({ children, id }: { children: React.ReactNode; id?: string }) {
   return (
     <h2 id={id} style={{ display: 'inline-flex', margin: '0 0 12px', padding: '4px 14px', border: `1px solid rgba(${ACCENT},0.25)`, borderRadius: 100, background: `rgba(${ACCENT},0.06)`, scrollMarginTop: 100 }}>
-      <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.56rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: `rgba(77,143,255,0.75)` }}>{children}</span>
+      <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: `rgba(77,143,255,0.92)` }}>{children}</span>
     </h2>
   );
 }
@@ -219,10 +220,10 @@ export default async function UniversityPage({ params }: { params: { slug: strin
             {[{ label: 'Accueil', href: '/' }, { label: 'Universités', href: '/universites' }, { label: uni.name, href: null }].map((item, i, arr) => (
               <span key={i} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 {item.href
-                  ? <Link href={item.href} style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.58rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.6)', textDecoration: 'none' }}>{item.label}</Link>
-                  : <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.58rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.9)' }}>{item.label}</span>
+                  ? <Link href={item.href} style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.92)', textDecoration: 'none' }}>{item.label}</Link>
+                  : <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.9)' }}>{item.label}</span>
                 }
-                {i < arr.length - 1 && <span style={{ color: 'rgba(255,255,255,0.92)', fontSize: '0.6rem' }}>›</span>}
+                {i < arr.length - 1 && <span style={{ color: 'rgba(255,255,255,0.92)', fontSize: '0.6875rem' }}>›</span>}
               </span>
             ))}
           </nav>
@@ -230,8 +231,8 @@ export default async function UniversityPage({ params }: { params: { slug: strin
           {/* Header */}
           <div style={{ marginBottom: 56 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 16 }}>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: `rgb(${ACCENT})`, padding: '4px 12px', border: `1px solid rgba(${ACCENT},0.3)`, borderRadius: 100, background: `rgba(${ACCENT},0.08)` }}>{uni.city}</span>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 600, fontSize: '0.58rem', letterSpacing: '0.1em', color: 'rgba(255,255,255,0.88)' }}>{uni.type}</span>
+              <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: `rgb(${ACCENT})`, padding: '4px 12px', border: `1px solid rgba(${ACCENT},0.3)`, borderRadius: 100, background: `rgba(${ACCENT},0.08)` }}>{uni.city}</span>
+              <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 600, fontSize: '0.6875rem', letterSpacing: '0.1em', color: 'rgba(255,255,255,0.88)' }}>{uni.type}</span>
             </div>
 
             <h1 style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(3rem,7vw,6rem)', lineHeight: 0.9, letterSpacing: '0.03em', color: '#fff', margin: '0 0 16px' }}>
@@ -239,7 +240,7 @@ export default async function UniversityPage({ params }: { params: { slug: strin
             </h1>
 
             <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: '1rem', color: 'rgba(255,255,255,0.92)', lineHeight: 1.7, margin: '0 0 32px' }}>
-              Guide complet pour les étudiants marocains, algériens, tunisiens et égyptiens qui souhaitent intégrer {uni.name}.
+              Guide complet pour les étudiants internationaux qui souhaitent intégrer {uni.name}.
             </p>
 
             {/* Cover thumbnail */}
@@ -260,7 +261,7 @@ export default async function UniversityPage({ params }: { params: { slug: strin
 
           {/* ── Sur cette page ── */}
           <nav aria-label="Sur cette page" style={{ marginBottom: 56, padding: '18px 22px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 16 }}>
-            <div style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.5)', marginBottom: 12 }}>
+            <div style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.72)', marginBottom: 12 }}>
               Sur cette page
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 20px' }}>
@@ -282,7 +283,7 @@ export default async function UniversityPage({ params }: { params: { slug: strin
           {/* ── Informations clés ── */}
           <section style={{ marginBottom: 56 }}>
             <SectionLabel id="informations-cles">Informations clés — {uni.name}</SectionLabel>
-            <div style={{ overflowX: 'auto', marginTop: 4 }}>
+            <ScrollRegion label={`Informations clés de ${uni.name}`} style={{ marginTop: 4 }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: 'var(--font-dm-sans)' }}>
                 <tbody>
                   {[
@@ -300,7 +301,7 @@ export default async function UniversityPage({ params }: { params: { slug: strin
                   ))}
                 </tbody>
               </table>
-            </div>
+            </ScrollRegion>
           </section>
 
           {/* ── Formations populaires ── */}
@@ -327,12 +328,12 @@ export default async function UniversityPage({ params }: { params: { slug: strin
                 </Link>
               </p>
             )}
-            <div style={{ overflowX: 'auto', marginTop: 8 }}>
+            <ScrollRegion label={`Budget mensuel pour étudier à ${uni.name}`} style={{ marginTop: 8 }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: 'var(--font-dm-sans)' }}>
                 <thead>
                   <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
                     {['Logement CROUS', 'Studio privé', 'Transport', 'Nourriture'].map(h => (
-                      <th key={h} style={{ padding: '10px 8px', textAlign: 'left', fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.5rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.88)' }}>{h}</th>
+                      <th key={h} style={{ padding: '10px 8px', textAlign: 'left', fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.88)' }}>{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -351,7 +352,7 @@ export default async function UniversityPage({ params }: { params: { slug: strin
                   </tr>
                 </tbody>
               </table>
-            </div>
+            </ScrollRegion>
           </section>
 
           {/* ── Avantages / Inconvénients ── */}
@@ -359,7 +360,7 @@ export default async function UniversityPage({ params }: { params: { slug: strin
             <SectionLabel id="avantages-inconvenients">Avantages et inconvénients — {uni.name}</SectionLabel>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px,100%), 1fr))', gap: 16, marginTop: 12 }}>
               <div style={{ padding: 24, background: 'rgba(16,185,129,0.05)', border: '1px solid rgba(16,185,129,0.15)', borderRadius: 16 }}>
-                <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: '#10B981', margin: '0 0 14px' }}>✅ Avantages</p>
+                <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#10B981', margin: '0 0 14px' }}>✅ Avantages</p>
                 <ul style={{ margin: 0, paddingLeft: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 10 }}>
                   {uni.pros.map((pro, i) => (
                     <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
@@ -370,7 +371,7 @@ export default async function UniversityPage({ params }: { params: { slug: strin
                 </ul>
               </div>
               <div style={{ padding: 24, background: 'rgba(244,63,94,0.05)', border: '1px solid rgba(244,63,94,0.15)', borderRadius: 16 }}>
-                <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: '#F43F5E', margin: '0 0 14px' }}>❌ Inconvénients</p>
+                <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#F43F5E', margin: '0 0 14px' }}>❌ Inconvénients</p>
                 <ul style={{ margin: 0, paddingLeft: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 10 }}>
                   {uni.cons.map((con, i) => (
                     <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
@@ -386,7 +387,7 @@ export default async function UniversityPage({ params }: { params: { slug: strin
           {/* ── Avis Dalili (résumé court de lib/universities.ts) ── */}
           <section style={{ marginBottom: 56 }}>
             <div style={{ padding: 'clamp(24px,3vw,36px)', background: 'rgba(1,77,248,0.06)', border: '1px solid rgba(77,143,255,0.2)', borderRadius: 20 }}>
-              <h2 id="avis-dalili" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#4d8fff', margin: '0 0 16px', scrollMarginTop: 100 }}>★ Avis Dalili sur {uni.name}</h2>
+              <h2 id="avis-dalili" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff', margin: '0 0 16px', scrollMarginTop: 100 }}>★ Avis Dalili sur {uni.name}</h2>
               <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: '1rem', color: 'rgba(255,255,255,0.78)', lineHeight: 1.75, margin: 0 }}>{uni.avis}</p>
             </div>
           </section>
@@ -443,7 +444,7 @@ export default async function UniversityPage({ params }: { params: { slug: strin
                 .map(u => (
                   <li key={u.slug}>
                     <Link href={`/universites/${u.slug}`} style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.86rem', color: 'rgba(255,255,255,0.82)', textDecoration: 'underline', textDecorationColor: `rgba(${ACCENT},0.35)`, textUnderlineOffset: 3 }}>
-                      {u.name} <span style={{ color: 'rgba(255,255,255,0.5)' }}>({u.city})</span>
+                      {u.name} <span style={{ color: 'rgba(255,255,255,0.72)' }}>({u.city})</span>
                     </Link>
                   </li>
                 ))}
@@ -452,7 +453,7 @@ export default async function UniversityPage({ params }: { params: { slug: strin
 
           {/* Back */}
           <div style={{ marginTop: 40 }}>
-            <Link href="/universites" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 600, fontSize: '0.65rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.6)', textDecoration: 'none' }}>
+            <Link href="/universites" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 600, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.92)', textDecoration: 'none' }}>
               ← Toutes les universités
             </Link>
           </div>

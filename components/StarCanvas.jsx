@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 
 // Three depth layers: far / mid / near
 const LAYERS = [
@@ -50,6 +51,9 @@ function buildNebulaCache(W, H) {
 
 export default function StarCanvas() {
   const canvasRef = useRef(null);
+  // Ciel animé sur l'accueil seulement. Ailleurs on lit : un ciel fixe, plus discret, évite les
+  // points lumineux sur le texte et ne consomme rien une fois dessiné.
+  const calm = usePathname() !== '/';
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -57,7 +61,9 @@ export default function StarCanvas() {
     const ctx     = canvas.getContext('2d');
     const isMobile = window.innerWidth < 768;
     const reduced  = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const factor   = isMobile ? 0.25 : 1;
+    const still    = calm || reduced;
+    const factor   = (isMobile ? 0.25 : 1) * (calm ? 0.35 : 1);
+    const glow     = calm ? 0.42 : 1;
 
     let W = 0, H = 0;
     let nebulaCache = null;
@@ -76,14 +82,12 @@ export default function StarCanvas() {
       nebulaCache = buildNebulaCache(W, H);
     }
     resize();
-    window.addEventListener('resize', resize, { passive: true });
 
-    if (!isMobile) {
-      window.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX / W;
-        mouseY = e.clientY / H;
-      }, { passive: true });
+    function onMouseMove(e) {
+      mouseX = e.clientX / W;
+      mouseY = e.clientY / H;
     }
+    if (!isMobile && !still) window.addEventListener('mousemove', onMouseMove, { passive: true });
 
     // Build star layers — pre-cache color strings to avoid GC in draw loop
     const layers = LAYERS.map((cfg) => ({
@@ -139,10 +143,11 @@ export default function StarCanvas() {
     let ab1 = null, ab2 = null, a1x = 0, a1y = 0, a2x = 0, a2y = 0;
 
     function draw(now) {
-      raf = requestAnimationFrame(draw);
-
-      // Throttle: skip if not enough time elapsed (targets ~30fps/~20fps)
-      if (now - last < FRAME_MS) return;
+      if (!still) {
+        raf = requestAnimationFrame(draw);
+        // Throttle: skip if not enough time elapsed (targets ~30fps/~20fps)
+        if (now - last < FRAME_MS) return;
+      }
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
 
@@ -189,8 +194,8 @@ export default function StarCanvas() {
         const oy = my * layer.parallax * H;
 
         for (const s of layer.stars) {
-          const opacity = reduced
-            ? s.base
+          const opacity = still
+            ? s.base * glow
             : Math.max(0.04, Math.min(1, s.base + layer.twinkleAmp * Math.sin(now * s.speed + s.phase)));
 
           const sx = ((s.x * W + ox) % W + W) % W;
@@ -204,7 +209,7 @@ export default function StarCanvas() {
       }
 
       // ── Shooting star
-      if (!reduced) {
+      if (!still) {
         if (!shoot && Date.now() >= nextShoot) launchShoot();
         if (shoot) {
           shoot.life += dt;
@@ -244,8 +249,16 @@ export default function StarCanvas() {
 
     raf = requestAnimationFrame(draw);
 
+    // Redimensionner efface le canvas : un ciel fixe doit être redessiné aussitôt.
+    function onResize() {
+      resize();
+      if (still) draw(performance.now());
+    }
+    window.addEventListener('resize', onResize, { passive: true });
+
     // Pause animation when tab is hidden — saves battery + GPU
     function onVisibility() {
+      if (still) return;
       if (document.hidden) {
         cancelAnimationFrame(raf);
       } else {
@@ -257,10 +270,11 @@ export default function StarCanvas() {
 
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('mousemove', onMouseMove);
       document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, []);
+  }, [calm]);
 
   return (
     <canvas

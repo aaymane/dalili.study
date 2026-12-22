@@ -51,7 +51,7 @@ export default function AssistantCTA({ topic, location = 'article_intro' }: Prop
           cursor: 'pointer',
           fontFamily: 'var(--font-montserrat)',
           fontWeight: 700,
-          fontSize: '0.66rem',
+          fontSize: '0.6875rem',
           letterSpacing: '0.12em',
           textTransform: 'uppercase',
         }}

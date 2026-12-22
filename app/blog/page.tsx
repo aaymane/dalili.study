@@ -9,7 +9,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dalili.study';
 
 export const metadata: Metadata = {
   title: 'Blog — Guides pour étudiants internationaux en France 2026',
-  description: 'Guides pratiques visa, logement, CAF, compte bancaire et toutes les démarches — écrits par et pour les étudiants marocains, algériens, tunisiens et égyptiens en France.',
+  description: 'Campus France, visa, logement, CAF, compte bancaire : guides pas à pas pour les étudiants internationaux en France, vérifiés sur les sources officielles.',
   alternates: {
     canonical: `${SITE_URL}/blog`,
   },
@@ -47,11 +47,11 @@ export default function BlogPage() {
         {/* ── Header ── */}
         <div style={{ marginBottom: 'clamp(32px,5vw,56px)' }}>
           <Link href="/" style={{
-            display: 'inline-flex', alignItems: 'center', gap: 6,
+            display: 'flex', width: 'fit-content', alignItems: 'center', gap: 6,
             fontFamily: 'var(--font-montserrat)',
-            fontSize: '0.58rem', fontWeight: 700,
-            letterSpacing: '0.18em', textTransform: 'uppercase',
-            color: 'rgba(77,143,255,0.7)',
+            fontSize: '0.6875rem', fontWeight: 700,
+            letterSpacing: '0.12em', textTransform: 'uppercase',
+            color: 'rgba(77,143,255,0.92)',
             textDecoration: 'none',
             marginBottom: 28,
           }}>
@@ -66,9 +66,9 @@ export default function BlogPage() {
           }}>
             <span style={{
               fontFamily: 'var(--font-montserrat)',
-              fontSize: '0.6rem', fontWeight: 700,
-              letterSpacing: '0.24em', textTransform: 'uppercase',
-              color: 'rgba(77,143,255,0.85)',
+              fontSize: '0.6875rem', fontWeight: 700,
+              letterSpacing: '0.12em', textTransform: 'uppercase',
+              color: 'rgba(77,143,255,0.92)',
             }}>Guide &amp; Ressources</span>
           </div>
 
@@ -80,19 +80,19 @@ export default function BlogPage() {
             color: '#fff', margin: '0 0 clamp(16px,2vw,24px)',
           }}>
             NOS GUIDES<br />
-            <span style={{ color: 'rgba(255,255,255,0.65)' }}>POUR TOI.</span>
+            <span style={{ color: 'rgba(255,255,255,0.72)' }}>POUR TOI.</span>
           </h1>
 
           <p style={{
             fontFamily: 'var(--font-dm-sans)',
             fontWeight: 400,
             fontSize: 'clamp(0.88rem,1.3vw,1.05rem)',
-            color: 'rgba(255,255,255,0.65)',
+            color: 'rgba(255,255,255,0.72)',
             maxWidth: 'min(500px,88vw)',
             lineHeight: 1.75, margin: 0,
           }}>
-            Guides pratiques pour les étudiants marocains, algériens, tunisiens et égyptiens.
-            Écrits par des gens qui sont passés par là — avec les vraies démarches, pas la version officielle.
+            Campus France, visa, logement, budget, santé : les démarches expliquées pas à pas pour les
+            étudiants internationaux, avec des dates et des montants vérifiés sur les sources officielles.
           </p>
         </div>
 
@@ -107,8 +107,8 @@ export default function BlogPage() {
           marginBottom: 'clamp(12px,2vw,20px)',
         }}>
           <div>
-            <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.8)', margin: '0 0 6px' }}>
-              🧮 Outil gratuit
+            <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.92)', margin: '0 0 6px' }}>
+              Outil gratuit
             </p>
             <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 500, fontSize: '0.95rem', color: '#fff', margin: 0 }}>
               Simulateur budget — combien ça coûte vraiment d&apos;étudier en France ?
@@ -120,7 +120,7 @@ export default function BlogPage() {
             background: 'linear-gradient(135deg,#014DF8,#4d8fff)',
             borderRadius: 8, textDecoration: 'none',
             fontFamily: 'var(--font-montserrat)', fontWeight: 700,
-            fontSize: '0.65rem', letterSpacing: '0.12em', textTransform: 'uppercase',
+            fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase',
             color: '#fff', whiteSpace: 'nowrap', flexShrink: 0,
             boxShadow: '0 2px 12px rgba(1,77,248,0.25)',
           }}>
@@ -139,7 +139,7 @@ export default function BlogPage() {
           marginBottom: 'clamp(20px,3vw,36px)',
         }}>
           <div>
-            <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.75)', margin: '0 0 6px' }}>
+            <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.92)', margin: '0 0 6px' }}>
               Ressource gratuite
             </p>
             <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 500, fontSize: '0.95rem', color: '#fff', margin: 0 }}>
@@ -154,7 +154,7 @@ export default function BlogPage() {
             textDecoration: 'none',
             fontFamily: 'var(--font-montserrat)',
             fontWeight: 700,
-            fontSize: '0.65rem',
+            fontSize: '0.6875rem',
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
             color: '#fff',

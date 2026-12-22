@@ -141,10 +141,10 @@ export default function FaqBudgetPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <div style={{ background: '#010510', minHeight: '100vh', padding: 'clamp(60px,8vw,100px) clamp(16px,5vw,64px)' }}>
+      <main style={{ background: '#010510', minHeight: '100vh', padding: 'clamp(100px,9vw,128px) clamp(16px,5vw,64px) clamp(60px,8vw,100px)' }}>
         <div style={{ maxWidth: 860, margin: '0 auto' }}>
 
-          <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.75)', marginBottom: 14 }}>
+          <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.92)', marginBottom: 14 }}>
             FAQ — Budget étudiant
           </p>
 
@@ -152,7 +152,7 @@ export default function FaqBudgetPage() {
             Budget étudiant étranger en France : chiffres réels 2026
           </h1>
 
-          <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '16px', color: 'rgba(255,255,255,0.6)', lineHeight: 1.75, margin: '0 0 56px', maxWidth: 640 }}>
+          <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '16px', color: 'rgba(255,255,255,0.72)', lineHeight: 1.75, margin: '0 0 56px', maxWidth: 640 }}>
             {"891,80 €/mois pour le visa depuis décembre 2026 (877,50 € d’août à novembre 2026, 615 € avant août 2026), CAF, CSS, droits d'inscription, CVEC — 20 questions avec des chiffres réels et des sources officielles vérifiées pour 2026."}
           </p>
 
@@ -186,7 +186,7 @@ export default function FaqBudgetPage() {
                 { label: 'Tous les guides blog Dalili', href: '/blog' },
               ].map(link => (
                 <li key={link.href}>
-                  <Link href={link.href} style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '14px', color: 'rgba(77,143,255,0.85)', textDecoration: 'none' }}>
+                  <Link href={link.href} style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '14px', color: 'rgba(77,143,255,0.92)', textDecoration: 'none' }}>
                     → {link.label}
                   </Link>
                 </li>
@@ -195,7 +195,7 @@ export default function FaqBudgetPage() {
           </div>
 
         </div>
-      </div>
+      </main>
     </>
   );
 }
