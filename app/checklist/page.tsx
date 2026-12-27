@@ -222,7 +222,7 @@ export default function ChecklistPage() {
         <div style={{ position: 'absolute', top: '35vh', right: '-10vw', width: '45vw', height: '45vh', background: 'radial-gradient(ellipse at center, rgba(77,143,255,0.06) 0%, transparent 70%)', borderRadius: '50%' }} />
       </div>
 
-      <main id="main-content" style={{ position: 'relative', zIndex: 1, paddingTop: 96, paddingBottom: 120, minHeight: '100vh' }}>
+      <main style={{ position: 'relative', zIndex: 1, paddingTop: 96, paddingBottom: 120, minHeight: '100vh' }}>
         <div style={{ maxWidth: 1120, margin: '0 auto', padding: '0 clamp(16px,4vw,40px)' }}>
 
           {/* Breadcrumb */}
@@ -230,10 +230,10 @@ export default function ChecklistPage() {
             {[{ label: 'Accueil', href: '/' }, { label: 'Checklist', href: null }].map((item, i, arr) => (
               <span key={i} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 {item.href
-                  ? <Link href={item.href} style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.5)', textDecoration: 'none' }}>{item.label}</Link>
-                  : <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)' }}>{item.label}</span>
+                  ? <Link href={item.href} style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.92)', textDecoration: 'none' }}>{item.label}</Link>
+                  : <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)' }}>{item.label}</span>
                 }
-                {i < arr.length - 1 && <span style={{ color: 'rgba(255,255,255,0.92)', fontSize: '0.55rem' }}>›</span>}
+                {i < arr.length - 1 && <span style={{ color: 'rgba(255,255,255,0.92)', fontSize: '0.6875rem' }}>›</span>}
               </span>
             ))}
           </nav>
@@ -243,7 +243,7 @@ export default function ChecklistPage() {
             <div>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, marginBottom: 24, padding: '6px 18px', border: '1px solid rgba(1,77,248,0.35)', borderRadius: 100, background: 'rgba(1,77,248,0.08)' }}>
                 <span style={{ width: 6, height: 6, borderRadius: 3, background: '#4d8fff', display: 'inline-block', flexShrink: 0 }} />
-                <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.9)' }}>
+                <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.9)' }}>
                   PDF Gratuit — Mis à jour juin 2026
                 </span>
               </div>
@@ -294,26 +294,26 @@ export default function ChecklistPage() {
                 <div style={{ padding: '13px 15px 10px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
                     <div style={{ width: 5, height: 5, borderRadius: 3, background: '#014DF8' }} />
-                    <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 900, fontSize: '0.6rem', color: '#fff', letterSpacing: '0.15em' }}>DALILI</span>
-                    <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.45rem', color: 'rgba(77,143,255,0.5)', marginLeft: 3 }}>dalili.study</span>
+                    <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 900, fontSize: '0.6875rem', color: '#fff', letterSpacing: '0.12em' }}>DALILI</span>
+                    <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', color: 'rgba(77,143,255,0.92)', marginLeft: 3 }}>dalili.study</span>
                   </div>
-                  <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.48rem', fontWeight: 600, color: 'rgba(77,143,255,0.5)' }}>1 / 3</span>
+                  <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600, color: 'rgba(77,143,255,0.92)' }}>1 / 3</span>
                 </div>
                 <div style={{ padding: '13px 15px 16px' }}>
-                  <div style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.42rem', fontWeight: 700, letterSpacing: '0.2em', color: 'rgba(77,143,255,0.55)', marginBottom: 3, textTransform: 'uppercase' }}>Partie 1 de 3</div>
+                  <div style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', color: 'rgba(77,143,255,0.92)', marginBottom: 3, textTransform: 'uppercase' }}>Partie 1 de 3</div>
                   <div style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.3rem', color: '#fff', letterSpacing: '0.04em', lineHeight: 1.1, marginBottom: 11 }}>AVANT LE{'\n'}DEPART ✈️</div>
                   {['Dossier Campus France', 'Visa VLS-TS obtenu', 'Logement réservé', 'Compte bancaire en ligne', 'Budget 3 mois préparé'].map((item, i) => (
                     <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '5px 7px', marginBottom: 3, background: '#0d1527', borderRadius: 3, border: '1px solid #1a2540' }}>
                       <div style={{ width: 8, height: 8, borderRadius: 2, border: '1.5px solid #014DF8', background: '#0a1535', flexShrink: 0 }} />
-                      <div style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.45rem', color: 'rgba(153,168,204,0.8)' }}>{item}</div>
+                      <div style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.6875rem', color: 'rgba(153,168,204,0.8)' }}>{item}</div>
                     </div>
                   ))}
-                  <div style={{ marginTop: 9, textAlign: 'center', fontFamily: 'var(--font-montserrat)', fontSize: '0.4rem', fontWeight: 700, letterSpacing: '0.14em', color: 'rgba(77,143,255,0.35)', textTransform: 'uppercase' }}>+ 27 autres démarches</div>
+                  <div style={{ marginTop: 9, textAlign: 'center', fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', color: 'rgba(77,143,255,0.92)', textTransform: 'uppercase' }}>+ 27 autres démarches</div>
                 </div>
                 <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(255,255,255,0.025) 0%, transparent 50%)', pointerEvents: 'none' }} />
               </div>
               <div style={{ textAlign: 'center', marginTop: 12 }}>
-                <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.65rem', color: 'rgba(255,255,255,0.92)' }}>Format A4 · Imprimable · Partageable</span>
+                <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.6875rem', color: 'rgba(255,255,255,0.92)' }}>Format A4 · Imprimable · Partageable</span>
               </div>
             </div>
           </div>
@@ -321,7 +321,7 @@ export default function ChecklistPage() {
           {/* ── CHECKLIST PHASES ── */}
           <section aria-label="Contenu de la checklist" style={{ marginBottom: 'clamp(72px,8vw,110px)' }}>
             <div style={{ marginBottom: 'clamp(32px,4vw,52px)' }}>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)' }}>Contenu du PDF</span>
+              <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)' }}>Contenu du PDF</span>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(40px,5vw,60px)' }}>
@@ -333,9 +333,9 @@ export default function ChecklistPage() {
                     </div>
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 3 }}>
-                        <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.53rem', fontWeight: 700, letterSpacing: '0.2em', color: `rgba(${phase.accent},0.55)`, textTransform: 'uppercase' }}>Phase {phase.num}</span>
+                        <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', color: 'rgba(255,255,255,0.82)', textTransform: 'uppercase' }}>Phase {phase.num}</span>
                         <span style={{ width: 1, height: 10, background: `rgba(${phase.accent},0.2)`, display: 'inline-block' }} />
-                        <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.68rem', color: 'rgba(255,255,255,0.92)' }}>{phase.subtitle}</span>
+                        <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.6875rem', color: 'rgba(255,255,255,0.92)' }}>{phase.subtitle}</span>
                       </div>
                       <h2 style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(1.4rem,2.8vw,2.2rem)', letterSpacing: '0.04em', color: '#fff', margin: 0, lineHeight: 1 }}>
                         {phase.title}
@@ -352,7 +352,7 @@ export default function ChecklistPage() {
                           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8, flexWrap: 'wrap' }}>
                             <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.83rem', fontWeight: 500, color: 'rgba(255,255,255,0.92)', lineHeight: 1.45, flex: 1 }}>{item.text}</span>
                             {item.urgent && (
-                              <span style={{ flexShrink: 0, padding: '2px 7px', background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.28)', borderRadius: 4, fontFamily: 'var(--font-montserrat)', fontSize: '0.48rem', fontWeight: 700, letterSpacing: '0.12em', color: '#ef4444', textTransform: 'uppercase', alignSelf: 'flex-start', marginTop: 1 }}>
+                              <span style={{ flexShrink: 0, padding: '2px 7px', background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.28)', borderRadius: 4, fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', color: '#ef4444', textTransform: 'uppercase', alignSelf: 'flex-start', marginTop: 1 }}>
                                 Urgent
                               </span>
                             )}
@@ -385,7 +385,7 @@ export default function ChecklistPage() {
           {/* ── FAQ ── */}
           <section aria-labelledby="faq-heading" style={{ marginBottom: 'clamp(72px,8vw,110px)' }}>
             <div style={{ marginBottom: 'clamp(28px,4vw,44px)' }}>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)', display: 'block', marginBottom: 8 }}>Réponses</span>
+              <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)', display: 'block', marginBottom: 8 }}>Réponses</span>
               <h2 id="faq-heading" style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(1.8rem,4vw,3rem)', letterSpacing: '0.04em', color: '#fff', margin: 0, lineHeight: 1 }}>
                 Questions fréquentes
               </h2>
@@ -410,8 +410,8 @@ export default function ChecklistPage() {
               display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap',
             }}>
               <div>
-                <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.55rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#4d8fff', margin: '0 0 6px' }}>
-                  🧮 Outil gratuit
+                <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff', margin: '0 0 6px' }}>
+                  Outil gratuit
                 </p>
                 <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 600, fontSize: '0.95rem', color: '#fff', margin: '0 0 4px' }}>
                   Simulateur budget — combien ça coûte selon ta ville ?
@@ -425,7 +425,7 @@ export default function ChecklistPage() {
                 padding: '11px 22px', borderRadius: 10,
                 background: 'linear-gradient(135deg,#014DF8,#4d8fff)',
                 fontFamily: 'var(--font-montserrat)', fontWeight: 700,
-                fontSize: '0.65rem', letterSpacing: '0.1em', textTransform: 'uppercase',
+                fontSize: '0.6875rem', letterSpacing: '0.1em', textTransform: 'uppercase',
                 color: '#fff', textDecoration: 'none',
                 boxShadow: '0 3px 12px rgba(1,77,248,0.28)',
                 whiteSpace: 'nowrap',
@@ -438,7 +438,7 @@ export default function ChecklistPage() {
           {/* ── RELATED GUIDES ── */}
           <section aria-labelledby="related-heading">
             <div style={{ marginBottom: 22 }}>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)', display: 'block', marginBottom: 6 }}>Guides complémentaires</span>
+              <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)', display: 'block', marginBottom: 6 }}>Guides complémentaires</span>
               <h2 id="related-heading" style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(1.4rem,2.5vw,2rem)', letterSpacing: '0.04em', color: '#fff', margin: 0, lineHeight: 1 }}>
                 Approfondir tes démarches
               </h2>

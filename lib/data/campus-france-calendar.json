@@ -1,20 +1,24 @@
 {
   "rentreeLabel": "rentrée de septembre 2027",
   "academicYear": "2027-2028",
-  "verifiedAt": "2026-11-30",
+  "verifiedAt": "2026-12-21",
   "opening": "2026-10-01",
   "arrivalWindow": {
     "from": "2027-08-15",
     "to": "2027-09-30"
   },
   "national": {
-    "dapDeadline": "2026-12-15",
-    "institutionsAnswer": "2027-04-30",
-    "studentChoice": "2027-05-31",
+    "dapDeadline": "2027-01-15",
+    "institutionsAnswer": "2027-05-14",
+    "studentChoice": "2027-06-07",
+    "usual": {
+      "dapDeadline": "2026-12-15",
+      "institutionsAnswer": "2027-04-30",
+      "studentChoice": "2027-05-31"
+    },
     "source": {
-      "url": "https://www.campusfrance.org/fr/procedure-etudes-en-france",
-      "label": "Campus France — procédure « Études en France »",
-      "pageUpdated": "2026-09-28"
+      "url": "https://www.enseignementsup-recherche.gouv.fr/fr/dossier-blanc-demande-d-admission-prealable-dap-pour-une-premiere-inscription-dans-une-universite-46452",
+      "label": "Ministère de l’Enseignement supérieur — demande d’admission préalable (DAP) 2027-2028"
     }
   },
   "countries": [
@@ -22,9 +26,9 @@
       "key": "maroc",
       "label": "Maroc",
       "published": true,
-      "dapDeadline": "2026-12-15",
-      "dapNote": "à 23h59, heure marocaine ; Licence 1, PASS/L.AS, ENSA (DAP jaune) et 1re année de BUT",
-      "otherDeadline": "2026-12-15",
+      "dapDeadline": "2027-01-15",
+      "dapNote": "date prolongée (15/12/2026 au départ) ; à 23h59, heure marocaine ; Licence 1, licence portail santé, école d’architecture (ENSA, DAP jaune) et 1re année de BUT",
+      "otherDeadline": "2027-01-15",
       "otherNote": "même fenêtre pour les formations connectées (L2, L3, Master, Polytech, certaines écoles)",
       "notes": [
         "Les formations hors plateforme (BTS, CPGE, concours) : procédure pré-consulaire au plus tard un mois avant le départ."
@@ -33,11 +37,11 @@
         {
           "url": "https://www.maroc.campusfrance.org/calendrier-de-la-procedure-de-candidature-20262027",
           "label": "Campus France Maroc — calendrier de candidature",
-          "pageUpdated": "2026-11-12"
+          "pageUpdated": "2026-12-16"
         },
         {
           "url": "https://www.maroc.campusfrance.org/vous-avez-un-dossier-de-candidature-sur-etudes-en-france-depuis-102026",
-          "label": "Campus France Maroc — choix définitif avant le 31 mai 2027"
+          "label": "Campus France Maroc — choix définitif avant le 7 juin 2027"
         }
       ]
     },
@@ -45,28 +49,32 @@
       "key": "algerie",
       "label": "Algérie",
       "published": true,
-      "dapDeadline": "2026-12-15",
-      "dapNote": "Licence 1 (DAP blanche) et écoles d’architecture (DAP jaune)",
-      "otherDeadline": "2026-12-22",
-      "otherNote": "date reportée (annonce du 10/11/2026) : L2, L3, licence pro, Master, BUT, écoles de commerce et d’ingénieurs",
-      "interview": "2027-03-15",
+      "dapDeadline": "2027-01-15",
+      "dapNote": "date reportée (annonce du 15/12/2026) ; Licence 1 (DAP blanche) et écoles d’architecture (DAP jaune)",
+      "otherDeadline": "2027-01-15",
+      "otherNote": "date reportée (annonce du 15/12/2026) : L2, L3, licence pro, Master, BUT, écoles de commerce et d’ingénieurs",
+      "interview": "2027-03-31",
       "notes": [
         "Paiement en ligne des frais dans les 48 heures suivant la soumission du dossier.",
         "Entretien en présentiel dans l'un des 5 Espaces Campus France : Alger, Oran, Constantine, Annaba, Tlemcen."
       ],
       "sources": [
         {
-          "url": "https://www.algerie.campusfrance.org/campagne-etudes-en-france-2027",
-          "label": "Campus France Algérie — campagne Études en France 2027",
-          "pageUpdated": "2026-11-09"
-        },
-        {
           "url": "https://www.algerie.campusfrance.org/le-calendrier-de-la-procedure",
           "label": "Campus France Algérie — calendrier de la procédure"
         },
         {
+          "url": "https://www.algerie.campusfrance.org/report-de-date-limite-campagne-2027",
+          "label": "Campus France Algérie — report de la date limite",
+          "pageUpdated": "2026-12-15"
+        },
+        {
           "url": "https://www.algerie.campusfrance.org/horaires-d-attention-au-public",
           "label": "Campus France Algérie — espaces Campus France"
+        },
+        {
+          "url": "https://www.algerie.campusfrance.org/system/files/medias/documents/2026-12/Calendrier%202027%20CF_compressed.pdf",
+          "label": "Campus France Algérie — nouveau calendrier des procédures (PDF)"
         }
       ]
     },
@@ -74,10 +82,10 @@
       "key": "tunisie",
       "label": "Tunisie",
       "published": true,
-      "dapDeadline": "2026-12-11",
-      "dapNote": "Licence 1 (DAP blanche) ; si tu candidates aussi hors DAP, tout ton dossier doit être déposé avant le 11 décembre",
-      "otherDeadline": "2026-12-18",
-      "otherNote": "Master, mastère (hors DAP)",
+      "dapDeadline": "2027-01-08",
+      "dapNote": "date prolongée (11/12/2026 au départ) ; Licence 1 (DAP blanche) ; dossier déposé et payé au plus tard ce jour-là",
+      "otherDeadline": "2027-01-08",
+      "otherNote": "date prolongée (18/12/2026 au départ) ; Master, mastère (hors DAP)",
       "otherSourceIndex": 1,
       "interview": "2027-03-15",
       "fee": "400 TND",
@@ -108,8 +116,10 @@
       "dapNote": "toutes les formations connectées à la plateforme ; frais à payer jusqu’au 19/12/2026",
       "otherDeadline": "2026-12-15",
       "otherNote": "formations connectées ; formations non connectées : dépôt avec la lettre d’admission du 1er avril au 15 juillet 2027",
+      "studentChoice": "2027-05-31",
       "notes": [
         "Entretien : à réserver dans les 7 jours suivant le courriel d’autorisation.",
+        "Le ministère de l’Enseignement supérieur a porté la date nationale de la DAP au 15/01/2027, mais la page de Campus France Sénégal affiche toujours le 15/12/2026 (relevé le 21/12/2026) : si tu n’as pas déposé, écris à ton espace Campus France avant de renoncer.",
         "Campagne visa : du 15 mai au 27 août 2027."
       ],
       "sources": [
@@ -129,9 +139,12 @@
       "otherDeadline": "2027-02-01",
       "otherNote": "HDAP : L2, L3, BUT, licence pro, Master, diplôme d’ingénieur",
       "interview": "2027-03-01",
+      "institutionsAnswer": "2027-04-30",
+      "studentChoice": "2027-05-31",
       "notes": [
         "Entretien pédagogique entre le 12/10/2026 et le 01/03/2027.",
-        "Frais de procédure à régler auprès de TLS entre le 05/10/2026 et le 16/02/2027."
+        "Frais de procédure à régler auprès de TLS entre le 05/10/2026 et le 16/02/2027.",
+        "Le ministère de l’Enseignement supérieur a porté la date nationale de la DAP au 15/01/2027, mais la page de Campus France Cameroun affiche toujours le 15/12/2026 (relevé le 21/12/2026) : si tu n’as pas déposé, écris à ton espace Campus France avant de renoncer."
       ],
       "sources": [
         {
@@ -144,12 +157,17 @@
       "key": "liban",
       "label": "Liban",
       "published": true,
-      "dapDeadline": "2026-12-15",
-      "dapNote": "Licence 1 et écoles d’architecture",
+      "dapDeadline": "2027-01-15",
+      "dapNote": "date prolongée (15/12/2026 au départ) ; Licence 1 et écoles d’architecture (de la 1re à la 5e année)",
       "otherDeadline": "2027-01-31",
+      "otherSourceIndex": 1,
       "otherNote": "BUT, L2, L3, Master 1 et 2, écoles d’ingénieurs, de commerce et d’art connectées",
       "fee": "320 €",
       "sources": [
+        {
+          "url": "https://www.liban.campusfrance.org/",
+          "label": "Campus France Liban — prolongation annoncée en page d’accueil"
+        },
         {
           "url": "https://www.liban.campusfrance.org/les-procedures-pour-s-inscrire-en-france",
           "label": "Campus France Liban — procédures",
@@ -162,7 +180,7 @@
       "label": "Côte d'Ivoire",
       "published": false,
       "notes": [
-        "Calendrier de la campagne 2027 non publié par Campus France Côte d’Ivoire au 30/11/2026 : surveille la page officielle."
+        "Calendrier de la campagne 2027 non publié par Campus France Côte d’Ivoire au 21/12/2026 : surveille la page officielle."
       ],
       "sources": [
         {

@@ -67,9 +67,9 @@ export default function SearchableVillesGrid({ cities }: Props) {
       {/* Result count */}
       {q && (
         <p style={{
-          fontFamily: 'var(--font-montserrat)', fontSize: '0.6rem', fontWeight: 600,
-          letterSpacing: '0.14em', textTransform: 'uppercase',
-          color: filtered.length > 0 ? `rgba(${ACCENT.rgb},0.8)` : 'rgba(239,68,68,0.7)',
+          fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600,
+          letterSpacing: '0.12em', textTransform: 'uppercase',
+          color: filtered.length > 0 ? `rgba(${ACCENT.rgb},0.92)` : 'rgba(239,68,68,0.7)',
           marginBottom: 24,
         }}>
           {filtered.length > 0
@@ -96,7 +96,7 @@ export default function SearchableVillesGrid({ cities }: Props) {
                   {city.thumbnail ? (
                     <Image src={city.thumbnail} alt={`Étudier à ${city.name}`} fill sizes="(max-width:768px) 100vw, (max-width:1200px) 50vw, 33vw" style={{ objectFit: 'cover' }} placeholder={BLUR_DATA[city.thumbnail] ? 'blur' : 'empty'} blurDataURL={BLUR_DATA[city.thumbnail]} priority={idx < 3} loading={idx < 3 ? 'eager' : 'lazy'} />
                   ) : (
-                    <div aria-hidden="true" style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: `radial-gradient(ellipse at 30% 40%, rgba(${ACCENT.rgb},0.22) 0%, rgba(1,4,16,0.95) 70%)`, fontFamily: 'var(--font-bebas)', fontSize: 'clamp(2.4rem,5vw,3.4rem)', letterSpacing: '0.06em', color: `rgba(${ACCENT.rgb},0.55)` }}>
+                    <div aria-hidden="true" style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: `radial-gradient(ellipse at 30% 40%, rgba(${ACCENT.rgb},0.22) 0%, rgba(1,4,16,0.95) 70%)`, fontFamily: 'var(--font-bebas)', fontSize: 'clamp(2.4rem,5vw,3.4rem)', letterSpacing: '0.06em', color: `rgba(${ACCENT.rgb},0.92)` }}>
                       {city.name}
                     </div>
                   )}
@@ -106,22 +106,22 @@ export default function SearchableVillesGrid({ cities }: Props) {
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 14 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 10px', border: `1px solid rgba(${ACCENT.rgb},0.3)`, borderRadius: 100, background: `rgba(${ACCENT.rgb},0.08)` }}>
                       <div style={{ width: 4, height: 4, borderRadius: '50%', background: ACCENT.hex, flexShrink: 0 }} />
-                      <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.5rem', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: ACCENT.hex }}>Ville</span>
+                      <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: ACCENT.hex }}>Ville</span>
                     </div>
                     <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 800, fontSize: '0.82rem', color: '#10B981' }}>
-                      {city.monthlyBudgetMin}€<span style={{ fontWeight: 400, fontSize: '0.58rem', color: 'rgba(255,255,255,0.78)' }}>/mois</span>
+                      {city.monthlyBudgetMin}€<span style={{ fontWeight: 400, fontSize: '0.6875rem', color: 'rgba(255,255,255,0.78)' }}>/mois</span>
                     </span>
                   </div>
                   <h2 style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(1.8rem,3vw,2.4rem)', lineHeight: 0.95, letterSpacing: '0.03em', color: '#fff', margin: '0 0 10px' }}>{city.name}</h2>
                   <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: '0.875rem', lineHeight: 1.65, color: 'rgba(255,255,255,0.85)', margin: '0 0 auto', paddingBottom: 18, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' } as React.CSSProperties}>{city.tagline}</p>
                   <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 16 }}>
                     {[`${(city.students / 1000).toFixed(0)}k étudiants`, city.region].map(tag => (
-                      <span key={tag} style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.46rem', fontWeight: 600, letterSpacing: '0.1em', color: 'rgba(255,255,255,0.92)', padding: '3px 8px', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 6 }}>{tag}</span>
+                      <span key={tag} style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.1em', color: 'rgba(255,255,255,0.92)', padding: '3px 8px', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 6 }}>{tag}</span>
                     ))}
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: 14, borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-                    <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.52rem', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)' }}>CROUS · {city.costCrous.split('–')[0].trim()}</span>
-                    <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: ACCENT.hex }}>Explorer →</span>
+                    <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)' }}>CROUS · {city.costCrous.split('–')[0].trim()}</span>
+                    <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: ACCENT.hex }}>Explorer →</span>
                   </div>
                 </div>
               </article>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { REGULATORY_FIGURES, getTierAt, formatTierValue, describeAdjacentTier } from '@/lib/data/regulatory-figures';
 import { DEFAULT_OG_IMAGE, organizationRef } from '@/lib/seo';
+import ScrollRegion from '@/components/ScrollRegion';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dalili.study';
 
@@ -78,30 +79,30 @@ const BORDEAUX_BREAKDOWN = [
 ];
 
 const s = {
-  page:        { background: '#010510', minHeight: '100vh', padding: 'clamp(60px,8vw,100px) clamp(16px,5vw,64px)' } as React.CSSProperties,
+  page:        { background: '#010510', minHeight: '100vh', padding: 'clamp(100px,9vw,128px) clamp(16px,5vw,64px) clamp(60px,8vw,100px)' } as React.CSSProperties,
   inner:       { maxWidth: 900, margin: '0 auto' } as React.CSSProperties,
-  eyebrow:     { fontFamily: 'var(--font-montserrat)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase' as const, color: 'rgba(77,143,255,0.75)', marginBottom: 14 } as React.CSSProperties,
+  eyebrow:     { fontFamily: 'var(--font-montserrat)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase' as const, color: 'rgba(77,143,255,0.92)', marginBottom: 14 } as React.CSSProperties,
   h1:          { fontFamily: 'var(--font-montserrat)', fontWeight: 900, fontSize: 'clamp(24px,4vw,44px)', color: '#ffffff', margin: '0 0 14px', lineHeight: 1.1, letterSpacing: '-0.01em' } as React.CSSProperties,
-  lead:        { fontFamily: 'var(--font-dm-sans)', fontSize: '15px', color: 'rgba(255,255,255,0.55)', lineHeight: 1.75, margin: '0 0 64px', maxWidth: 600 } as React.CSSProperties,
+  lead:        { fontFamily: 'var(--font-dm-sans)', fontSize: '15px', color: 'rgba(255,255,255,0.72)', lineHeight: 1.75, margin: '0 0 64px', maxWidth: 600 } as React.CSSProperties,
   sectionTitle:{ fontFamily: 'var(--font-montserrat)', fontWeight: 800, fontSize: '13px', letterSpacing: '0.2em', textTransform: 'uppercase' as const, color: '#4d8fff', margin: '56px 0 20px' } as React.CSSProperties,
   statGrid:    { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(240px,100%),1fr))', gap: 14, marginBottom: 8 } as React.CSSProperties,
   statCard:    { background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 14, padding: '20px 22px' } as React.CSSProperties,
   statVal:     { fontFamily: 'var(--font-montserrat)', fontWeight: 800, fontSize: 28, color: '#ffffff', lineHeight: 1, marginBottom: 6 } as React.CSSProperties,
-  statLabel:   { fontFamily: 'var(--font-dm-sans)', fontSize: 13, color: 'rgba(255,255,255,0.55)', lineHeight: 1.5, margin: 0 } as React.CSSProperties,
-  statSource:  { fontFamily: 'var(--font-dm-sans)', fontSize: 11, color: 'rgba(255,255,255,0.65)', marginTop: 8 } as React.CSSProperties,
+  statLabel:   { fontFamily: 'var(--font-dm-sans)', fontSize: 13, color: 'rgba(255,255,255,0.72)', lineHeight: 1.5, margin: 0 } as React.CSSProperties,
+  statSource:  { fontFamily: 'var(--font-dm-sans)', fontSize: 11, color: 'rgba(255,255,255,0.72)', marginTop: 8 } as React.CSSProperties,
   table:       { width: '100%', borderCollapse: 'collapse' as const, marginTop: 4 } as React.CSSProperties,
-  th:          { fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase' as const, color: 'rgba(255,255,255,0.4)', padding: '10px 14px', textAlign: 'left' as const, borderBottom: '1px solid rgba(255,255,255,0.07)' } as React.CSSProperties,
+  th:          { fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase' as const, color: 'rgba(255,255,255,0.72)', padding: '10px 14px', textAlign: 'left' as const, borderBottom: '1px solid rgba(255,255,255,0.07)' } as React.CSSProperties,
   thNet:       { fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase' as const, color: 'rgba(34,197,94,0.7)', padding: '10px 14px', textAlign: 'left' as const, borderBottom: '1px solid rgba(255,255,255,0.07)' } as React.CSSProperties,
   td:          { fontFamily: 'var(--font-dm-sans)', fontSize: 14, color: 'rgba(255,255,255,0.75)', padding: '12px 14px', borderBottom: '1px solid rgba(255,255,255,0.04)' } as React.CSSProperties,
   tdNet:       { fontFamily: 'var(--font-dm-sans)', fontSize: 14, fontWeight: 700, color: '#22c55e', padding: '12px 14px', borderBottom: '1px solid rgba(255,255,255,0.04)' } as React.CSSProperties,
-  note:        { fontFamily: 'var(--font-dm-sans)', fontSize: 12, color: 'rgba(255,255,255,0.3)', marginTop: 12 } as React.CSSProperties,
+  note:        { fontFamily: 'var(--font-dm-sans)', fontSize: 12, color: 'rgba(255,255,255,0.72)', marginTop: 12 } as React.CSSProperties,
 };
 
 export default function StatsPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetSchema) }} />
-      <div style={s.page}>
+      <main style={s.page}>
         <div style={s.inner}>
           <p style={s.eyebrow}>Données officielles · Mise à jour juin 2026</p>
           <h1 style={s.h1}>Statistiques — Études en France pour étudiants étrangers 2026</h1>
@@ -188,7 +189,7 @@ export default function StatsPage() {
           <p style={{ ...s.note, marginTop: 0, marginBottom: 16, fontSize: 13, color: 'rgba(255,255,255,0.82)' }}>
             Décomposition poste par poste pour un étudiant en CROUS avec les aides étudiantes, en supposant l&apos;éligibilité à la CAF (boursier sur critères sociaux, apprenti, en professionnalisation ou salarié depuis le 1er juillet 2026 — <a href="/blog/reforme-apl-etudiant-etranger-2026" style={{ color: 'inherit', textDecoration: 'underline' }}>détail</a>).
           </p>
-          <div style={{ overflowX: 'auto', marginBottom: 8 }}>
+          <ScrollRegion label="Budget détaillé à Bordeaux" style={{ marginBottom: 8 }}>
             <table style={s.table}>
               <thead>
                 <tr>
@@ -200,7 +201,7 @@ export default function StatsPage() {
               <tbody>
                 {BORDEAUX_BREAKDOWN.map((row, i) => (
                   <tr key={i}>
-                    <td style={{ ...s.td, color: 'rgba(255,255,255,0.6)' }}>{row.poste}</td>
+                    <td style={{ ...s.td, color: 'rgba(255,255,255,0.72)' }}>{row.poste}</td>
                     <td style={s.td}>{row.brut}</td>
                     <td style={{ ...s.td, color: row.netColor ?? 'rgba(255,255,255,0.75)' }}>{row.net}</td>
                   </tr>
@@ -212,7 +213,7 @@ export default function StatsPage() {
                 </tr>
               </tbody>
             </table>
-          </div>
+          </ScrollRegion>
           <div style={{ background: 'rgba(245,158,11,0.07)', border: '1px solid rgba(245,158,11,0.2)', borderRadius: 12, padding: '14px 18px', marginTop: 16 }}>
             <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 13, color: 'rgba(255,255,255,0.72)', margin: 0, lineHeight: 1.7 }}>
               <strong style={{ color: '#f59e0b' }}>⚠️ Important :</strong> Le consulat exige <strong style={{ color: '#fff' }}>{formatTierValue(compteBloqueNow)} de ressources prouvables</strong>{compteBloqueAdjacent ? ` (${compteBloqueAdjacent})` : ''} — pas ce montant de dépenses.
@@ -225,7 +226,7 @@ export default function StatsPage() {
           <p style={{ ...s.note, marginTop: 0, marginBottom: 16, fontSize: 13, color: 'rgba(255,255,255,0.82)' }}>
             Budget BRUT = avant aides. Budget sans APL = après repas RU à 1 €, transport étudiant réduit et CSS, mais sans aide au logement (cas de la plupart des étudiants hors UE depuis juillet 2026). Budget NET = après CAF (si éligible — voir condition ci-dessous), repas RU à 1 € (tous les étudiants depuis le 4 mai 2026), transport étudiant réduit, CSS (santé gratuite).
           </p>
-          <div style={{ overflowX: 'auto' }}>
+          <ScrollRegion label="Budget mensuel par ville">
             <table style={s.table}>
               <thead>
                 <tr>
@@ -233,7 +234,7 @@ export default function StatsPage() {
                   <th style={s.th}>Budget BRUT</th>
                   <th style={s.th}>Budget sans APL</th>
                   <th style={s.thNet}>Budget NET si éligible CAF ✓</th>
-                  <th style={{ ...s.th, color: 'rgba(34,197,94,0.5)' }}>CAF estimée</th>
+                  <th style={{ ...s.th, color: 'rgba(34,197,94,0.92)' }}>CAF estimée</th>
                   <th style={s.th}>Étudiants</th>
                 </tr>
               </thead>
@@ -250,7 +251,7 @@ export default function StatsPage() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollRegion>
           <p style={s.note}>
             * Budget NET calculé en CROUS avec CAF, repas RU à 1 € (depuis le 4 mai 2026, remplace l&apos;ancien tarif de 3,30 €) et abonnement transport réduit.
             Depuis le 1er juillet 2026, la CAF/APL n&apos;est plus accessible de droit commun aux étudiants hors UE/EEE/Suisse : elle est réservée aux boursiers sur critères sociaux, apprentis, en professionnalisation ou salariés (<a href="/blog/reforme-apl-etudiant-etranger-2026" style={{ color: 'inherit', textDecoration: 'underline' }}>détail</a>). Si tu n&apos;es pas éligible, ton budget réel est la colonne « Budget sans APL ». Montant réel calculé sur caf.fr.
@@ -262,7 +263,7 @@ export default function StatsPage() {
 
           <div style={{ height: 1, background: 'rgba(255,255,255,0.06)', margin: '64px 0 0' }} />
         </div>
-      </div>
+      </main>
     </>
   );
 }

@@ -14,6 +14,7 @@ import RelatedArticles from '@/components/blog/RelatedArticles';
 import { BLUR_DATA } from '@/lib/blur-data';
 import mdxComponents from '@/components/blog/MdxComponents';
 import { DEFAULT_OG_IMAGE, organizationRef } from '@/lib/seo';
+import ScrollRegion from '@/components/ScrollRegion';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dalili.study';
 
@@ -121,7 +122,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 function SectionLabel({ children, id }: { children: React.ReactNode; id?: string }) {
   return (
     <h2 id={id} style={{ display: 'inline-flex', margin: '0 0 12px', padding: '4px 14px', border: '1px solid rgba(239,179,112,0.22)', borderRadius: 100, background: 'rgba(239,179,112,0.05)', scrollMarginTop: 100 }}>
-      <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.56rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(239,179,112,0.7)' }}>{children}</span>
+      <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(239,179,112,0.92)' }}>{children}</span>
     </h2>
   );
 }
@@ -211,10 +212,10 @@ export default async function VillePage({ params }: { params: { slug: string } }
             {[{ label: 'Accueil', href: '/' }, { label: 'Villes', href: '/villes' }, { label: `Étudier à ${city.name}`, href: null }].map((item, i, arr) => (
               <span key={i} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 {item.href
-                  ? <Link href={item.href} style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.58rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(239,179,112,0.6)', textDecoration: 'none' }}>{item.label}</Link>
-                  : <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.58rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.9)' }}>{item.label}</span>
+                  ? <Link href={item.href} style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(239,179,112,0.92)', textDecoration: 'none' }}>{item.label}</Link>
+                  : <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.9)' }}>{item.label}</span>
                 }
-                {i < arr.length - 1 && <span style={{ color: 'rgba(255,255,255,0.92)', fontSize: '0.6rem' }}>›</span>}
+                {i < arr.length - 1 && <span style={{ color: 'rgba(255,255,255,0.92)', fontSize: '0.6875rem' }}>›</span>}
               </span>
             ))}
           </nav>
@@ -222,7 +223,7 @@ export default async function VillePage({ params }: { params: { slug: string } }
           {/* Header */}
           <div style={{ marginBottom: 56 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 12 }}>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: '#EFB370', padding: '4px 12px', border: '1px solid rgba(239,179,112,0.3)', borderRadius: 100, background: 'rgba(239,179,112,0.08)' }}>{city.region}</span>
+              <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#EFB370', padding: '4px 12px', border: '1px solid rgba(239,179,112,0.3)', borderRadius: 100, background: 'rgba(239,179,112,0.08)' }}>{city.region}</span>
               <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.875rem', color: 'rgba(255,255,255,0.88)' }}>{city.students.toLocaleString('fr-FR')} étudiants</span>
             </div>
 
@@ -254,7 +255,7 @@ export default async function VillePage({ params }: { params: { slug: string } }
 
           {/* ── Sur cette page ── */}
           <nav aria-label="Sur cette page" style={{ marginBottom: 56, padding: '18px 22px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 16 }}>
-            <div style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.5)', marginBottom: 12 }}>
+            <div style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.72)', marginBottom: 12 }}>
               Sur cette page
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 20px' }}>
@@ -267,7 +268,7 @@ export default async function VillePage({ params }: { params: { slug: string } }
                 { href: '#avis-dalili', label: 'Avis Dalili' },
                 { href: '#liens-officiels', label: 'Liens officiels' },
               ].map(link => (
-                <a key={link.href} href={link.href} style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.82rem', fontWeight: 500, color: 'rgba(239,179,112,0.85)', textDecoration: 'none' }}>
+                <a key={link.href} href={link.href} style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.82rem', fontWeight: 500, color: 'rgba(239,179,112,0.92)', textDecoration: 'none' }}>
                   {link.label}
                 </a>
               ))}
@@ -277,12 +278,12 @@ export default async function VillePage({ params }: { params: { slug: string } }
           {/* ── Coût de la vie ── */}
           <section style={{ marginBottom: 56 }}>
             <SectionLabel id="cout-de-la-vie">Coût de la vie à {city.name}</SectionLabel>
-            <div style={{ overflowX: 'auto', marginTop: 8 }}>
+            <ScrollRegion label={`Coût de la vie à ${city.name}`} style={{ marginTop: 8 }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: 'var(--font-dm-sans)', minWidth: 480 }}>
                 <thead>
                   <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
                     {['Chambre CROUS', 'Studio privé', 'Colocation', 'Transport', 'Budget mensuel moyen'].map(h => (
-                      <th key={h} style={{ padding: '10px 8px', textAlign: 'left', fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.48rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.88)' }}>{h}</th>
+                      <th key={h} style={{ padding: '10px 8px', textAlign: 'left', fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.88)' }}>{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -294,7 +295,7 @@ export default async function VillePage({ params }: { params: { slug: string } }
                   </tr>
                 </tbody>
               </table>
-            </div>
+            </ScrollRegion>
           </section>
 
           {/* ── Universités ── */}
@@ -383,7 +384,7 @@ export default async function VillePage({ params }: { params: { slug: string } }
             <SectionLabel id="avantages-inconvenients">Avantages et inconvénients d&apos;étudier à {city.name}</SectionLabel>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px,100%), 1fr))', gap: 16, marginTop: 12 }}>
               <div style={{ padding: 24, background: 'rgba(16,185,129,0.04)', border: '1px solid rgba(16,185,129,0.14)', borderRadius: 16 }}>
-                <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: '#10B981', margin: '0 0 14px' }}>✅ Avantages</p>
+                <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#10B981', margin: '0 0 14px' }}>✅ Avantages</p>
                 <ul style={{ margin: 0, paddingLeft: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 10 }}>
                   {city.pros.map((pro, i) => (
                     <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
@@ -394,7 +395,7 @@ export default async function VillePage({ params }: { params: { slug: string } }
                 </ul>
               </div>
               <div style={{ padding: 24, background: 'rgba(244,63,94,0.04)', border: '1px solid rgba(244,63,94,0.14)', borderRadius: 16 }}>
-                <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: '#F43F5E', margin: '0 0 14px' }}>❌ Inconvénients</p>
+                <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#F43F5E', margin: '0 0 14px' }}>❌ Inconvénients</p>
                 <ul style={{ margin: 0, paddingLeft: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 10 }}>
                   {city.cons.map((con, i) => (
                     <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
@@ -410,7 +411,7 @@ export default async function VillePage({ params }: { params: { slug: string } }
           {/* ── Avis Dalili (from lib/cities.ts data) ── */}
           <section style={{ marginBottom: 56 }}>
             <div style={{ padding: 'clamp(24px,3vw,36px)', background: 'rgba(239,179,112,0.05)', border: '1px solid rgba(239,179,112,0.2)', borderRadius: 20 }}>
-              <h2 id="avis-dalili" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#EFB370', margin: '0 0 16px', scrollMarginTop: 100 }}>★ Avis Dalili sur {city.name}</h2>
+              <h2 id="avis-dalili" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#EFB370', margin: '0 0 16px', scrollMarginTop: 100 }}>★ Avis Dalili sur {city.name}</h2>
               <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: '1rem', color: 'rgba(255,255,255,0.78)', lineHeight: 1.75, margin: 0 }}>{city.avis}</p>
             </div>
           </section>
@@ -460,8 +461,8 @@ export default async function VillePage({ params }: { params: { slug: string } }
             display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20, flexWrap: 'wrap',
           }}>
             <div>
-              <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.58rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#4d8fff', margin: '0 0 8px' }}>
-                🧮 Outil gratuit
+              <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff', margin: '0 0 8px' }}>
+                Outil gratuit
               </p>
               <h3 style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(1.2rem,2.5vw,1.6rem)', letterSpacing: '0.04em', color: '#fff', margin: '0 0 6px' }}>
                 Calcule ton budget à {city.name}
@@ -489,7 +490,7 @@ export default async function VillePage({ params }: { params: { slug: string } }
 
           {/* Back */}
           <div style={{ marginTop: 40 }}>
-            <Link href="/villes" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 600, fontSize: '0.65rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(239,179,112,0.6)', textDecoration: 'none' }}>
+            <Link href="/villes" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 600, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(239,179,112,0.92)', textDecoration: 'none' }}>
               ← Toutes les villes
             </Link>
           </div>

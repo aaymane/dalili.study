@@ -121,8 +121,8 @@ export default function PartnersSection() {
             }}>
               <span style={{
                 fontFamily: 'var(--font-montserrat)',
-                fontSize: '0.6rem', fontWeight: 700,
-                letterSpacing: '0.24em', textTransform: 'uppercase',
+                fontSize: '0.6875rem', fontWeight: 700,
+                letterSpacing: '0.12em', textTransform: 'uppercase',
                 color: 'rgba(255,255,255,0.92)',
               }}>Partenaires recommandés</span>
             </div>
@@ -189,9 +189,9 @@ export default function PartnersSection() {
               }} />
               <span style={{
                 fontFamily: 'var(--font-montserrat)',
-                fontSize: '0.55rem', fontWeight: 700,
-                letterSpacing: '0.16em', textTransform: 'uppercase',
-                color: `rgba(${c.rgb},0.8)`,
+                fontSize: '0.6875rem', fontWeight: 700,
+                letterSpacing: '0.12em', textTransform: 'uppercase',
+                color: `rgba(${c.rgb},0.92)`,
               }}>{c.label}</span>
             </div>
           ))}
@@ -290,8 +290,8 @@ export default function PartnersSection() {
                   }}>
                     <span style={{
                       fontFamily: 'var(--font-montserrat)',
-                      fontSize: '0.5rem', fontWeight: 700,
-                      letterSpacing: '0.14em', textTransform: 'uppercase',
+                      fontSize: '0.6875rem', fontWeight: 700,
+                      letterSpacing: '0.12em', textTransform: 'uppercase',
                       color: `rgba(${cat.rgb},0.88)`,
                       display: 'block', lineHeight: 1,
                     }}>{p.category}</span>
@@ -301,7 +301,7 @@ export default function PartnersSection() {
                 {/* ── Tagline ── */}
                 <div style={{
                   fontFamily: 'var(--font-montserrat)',
-                  fontSize: '0.68rem', fontWeight: 600,
+                  fontSize: '0.6875rem', fontWeight: 600,
                   letterSpacing: '0.04em',
                   color: 'rgba(255,255,255,0.90)',
                   marginBottom: 10,
@@ -336,15 +336,15 @@ export default function PartnersSection() {
                 }}>
                   <span style={{
                     fontFamily: 'var(--font-montserrat)',
-                    fontSize: '0.58rem', fontWeight: 700,
+                    fontSize: '0.6875rem', fontWeight: 700,
                     letterSpacing: '0.12em', textTransform: 'uppercase',
-                    color: `rgba(${cat.rgb},0.65)`,
+                    color: `rgba(${cat.rgb},0.92)`,
                   }}>
                     {p.cta}
                   </span>
                   <span style={{
-                    fontSize: '0.65rem',
-                    color: `rgba(${cat.rgb},0.5)`,
+                    fontSize: '0.6875rem',
+                    color: `rgba(${cat.rgb},0.92)`,
                     marginTop: '0.5px',
                   }}>→</span>
                 </div>

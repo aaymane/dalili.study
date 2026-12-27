@@ -105,9 +105,11 @@ export default function SearchableBlogGrid({ posts, featured, clusterKeys }: Pro
                 background: `rgba(${def.accentRgb},0.07)`,
                 textDecoration: 'none',
                 fontFamily: 'var(--font-montserrat)',
-                fontSize: '0.52rem', fontWeight: 700,
-                letterSpacing: '0.16em', textTransform: 'uppercase',
-                color: def.color,
+                fontSize: '0.6875rem', fontWeight: 700,
+                letterSpacing: '0.12em', textTransform: 'uppercase',
+                // Texte clair, couleur du thème sur la pastille : les rouges Maroc et Tunisie
+                // n'atteignent pas le contraste minimal sur fond sombre.
+                color: 'rgba(255,255,255,0.92)',
               }}>
                 <div style={{ width: 5, height: 5, borderRadius: '50%', background: def.color, boxShadow: `0 0 6px ${def.color}`, flexShrink: 0 }} />
                 {def.label}
@@ -121,9 +123,9 @@ export default function SearchableBlogGrid({ posts, featured, clusterKeys }: Pro
       {q && (
         <p style={{
           fontFamily: 'var(--font-montserrat)',
-          fontSize: '0.6rem', fontWeight: 600,
-          letterSpacing: '0.14em', textTransform: 'uppercase',
-          color: filtered.length > 0 ? 'rgba(77,143,255,0.7)' : 'rgba(239,68,68,0.7)',
+          fontSize: '0.6875rem', fontWeight: 600,
+          letterSpacing: '0.12em', textTransform: 'uppercase',
+          color: filtered.length > 0 ? 'rgba(77,143,255,0.92)' : 'rgba(239,68,68,0.7)',
           marginBottom: 24,
         }}>
           {filtered.length > 0
@@ -137,7 +139,7 @@ export default function SearchableBlogGrid({ posts, featured, clusterKeys }: Pro
         <div style={{ marginBottom: 'clamp(24px,4vw,48px)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 28 }}>
             <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.06)' }} />
-            <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.55rem', fontWeight: 700, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)', whiteSpace: 'nowrap' }}>Guides essentiels</span>
+            <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)', whiteSpace: 'nowrap' }}>Guides essentiels</span>
             <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.06)' }} />
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(340px,100%), 1fr))', gap: 'clamp(14px,2vw,22px)' }}>
@@ -162,13 +164,13 @@ export default function SearchableBlogGrid({ posts, featured, clusterKeys }: Pro
                     )}
                     <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '4px 12px', marginBottom: 16, border: `1px solid rgba(${cat.accentRgb},0.35)`, borderRadius: 100, background: `rgba(${cat.accentRgb},0.09)`, alignSelf: 'flex-start' }}>
                       <div style={{ width: 4, height: 4, borderRadius: '50%', background: cat.accent }} />
-                      <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.48rem', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: cat.accent }}>Guide essentiel</span>
+                      <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: cat.accent }}>Guide essentiel</span>
                     </div>
                     <h2 style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(1.6rem,2.8vw,2.2rem)', lineHeight: 1.0, letterSpacing: '0.03em', color: '#fff', margin: '0 0 12px' }}>{post.title}</h2>
                     <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: '0.875rem', lineHeight: 1.72, color: 'rgba(255,255,255,0.85)', margin: '0 0 auto', paddingBottom: 20 }}>{post.excerpt}</p>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: 14, borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-                      <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.52rem', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)' }}>{post.readTime} de lecture</span>
-                      <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: cat.accent }}>Lire →</span>
+                      <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)' }}>{post.readTime} de lecture</span>
+                      <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: cat.accent }}>Lire →</span>
                     </div>
                   </article>
                 </Link>
@@ -205,15 +207,15 @@ export default function SearchableBlogGrid({ posts, featured, clusterKeys }: Pro
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 18 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 10px', border: `1px solid rgba(${cat.accentRgb},0.3)`, borderRadius: 100, background: `rgba(${cat.accentRgb},0.08)` }}>
                       <div style={{ width: 4, height: 4, borderRadius: '50%', background: cat.accent, flexShrink: 0 }} />
-                      <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.5rem', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: cat.accent }}>{post.category}</span>
+                      <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: cat.accent }}>{post.category}</span>
                     </div>
-                    <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.5rem', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)' }}>{post.readTime} de lecture</span>
+                    <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)' }}>{post.readTime} de lecture</span>
                   </div>
                   <h2 style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(1.5rem,2.5vw,2rem)', lineHeight: 1.0, letterSpacing: '0.03em', color: '#fff', margin: '0 0 12px' }}>{post.title}</h2>
                   <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: '0.875rem', lineHeight: 1.72, color: 'rgba(255,255,255,0.92)', margin: '0 0 auto', paddingBottom: 20, display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' } as React.CSSProperties}>{post.excerpt}</p>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: 16, borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-                    <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.52rem', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)' }}>{formatDate(post.date)}</span>
-                    <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: cat.accent }}>Lire l&apos;article →</span>
+                    <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)' }}>{formatDate(post.date)}</span>
+                    <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: cat.accent }}>Lire l&apos;article →</span>
                   </div>
                 </article>
               </Link>

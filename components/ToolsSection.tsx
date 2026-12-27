@@ -143,14 +143,14 @@ export default function ToolsSection() {
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#4d8fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
             </svg>
-            <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.58rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#4d8fff' }}>
+            <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff' }}>
               Outils gratuits
             </span>
           </div>
           <h2 style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(2rem,5vw,3.2rem)', letterSpacing: '0.04em', color: '#ffffff', margin: '0 0 14px', lineHeight: 1.05 }}>
             Prépare ta rentrée<br />{' '}avec les bons outils
           </h2>
-          <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 'clamp(0.9rem,1.6vw,1rem)', color: 'rgba(255,255,255,0.5)', maxWidth: 560, margin: '0 auto', lineHeight: 1.7 }}>
+          <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 'clamp(0.9rem,1.6vw,1rem)', color: 'rgba(255,255,255,0.72)', maxWidth: 560, margin: '0 auto', lineHeight: 1.7 }}>
             Simulateur de budget, calendrier personnalisé, comparateur de villes, et un assistant IA gratuit et sans inscription qui répond en français, arabe et darija à partir de nos guides vérifiés.
           </p>
         </div>
@@ -178,7 +178,7 @@ export default function ToolsSection() {
 
                 {/* Tag + badge */}
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
-                  <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.58rem', letterSpacing: '0.18em', color: 'rgba(255,255,255,0.3)' }}>
+                  <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', color: 'rgba(255,255,255,0.72)' }}>
                     {tool.tag}
                   </span>
                   <span style={{
@@ -188,10 +188,10 @@ export default function ToolsSection() {
                     border:      `1px solid rgba(${ACCENT_RGB[tool.accent]},${tool.live ? '0.3' : '0.1'})`,
                     fontFamily:  'var(--font-montserrat)',
                     fontWeight:  700,
-                    fontSize:    '0.52rem',
+                    fontSize:    '0.6875rem',
                     letterSpacing: '0.12em',
                     textTransform: 'uppercase' as const,
-                    color:        tool.live ? tool.accent : 'rgba(255,255,255,0.35)',
+                    color:        tool.live ? tool.accent : 'rgba(255,255,255,0.72)',
                   }}>
                     {tool.live ? 'Disponible' : 'Bientôt'}
                   </span>
@@ -216,7 +216,7 @@ export default function ToolsSection() {
                 </h3>
 
                 {/* Description */}
-                <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.87rem', color: 'rgba(255,255,255,0.55)', margin: '0 0 20px', lineHeight: 1.7, flex: 1 }}>
+                <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.87rem', color: 'rgba(255,255,255,0.72)', margin: '0 0 20px', lineHeight: 1.7, flex: 1 }}>
                   {tool.desc}
                 </p>
 
@@ -227,7 +227,7 @@ export default function ToolsSection() {
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={tool.accent} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <polyline points="20 6 9 17 4 12" />
                       </svg>
-                      <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.82rem', color: 'rgba(255,255,255,0.65)' }}>{pt}</span>
+                      <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.82rem', color: 'rgba(255,255,255,0.72)' }}>{pt}</span>
                     </div>
                   ))}
                 </div>
@@ -251,7 +251,7 @@ export default function ToolsSection() {
                     fontSize:     '0.72rem',
                     letterSpacing: '0.08em',
                     textTransform: 'uppercase' as const,
-                    color:         tool.live ? (tool.accent === '#014DF8' ? '#ffffff' : '#050914') : 'rgba(255,255,255,0.35)',
+                    color:         tool.live ? (tool.accent === '#014DF8' ? '#ffffff' : '#050914') : 'rgba(255,255,255,0.72)',
                     textDecoration: 'none',
                     pointerEvents:  tool.live ? 'auto' : 'none',
                   }}

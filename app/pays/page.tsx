@@ -67,20 +67,20 @@ export default function PaysHubPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <main id="main-content" style={{ paddingTop: 100, paddingBottom: 120, minHeight: '100vh' }}>
+      <main style={{ paddingTop: 100, paddingBottom: 120, minHeight: '100vh' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 clamp(16px,2vw,32px)' }}>
 
           {/* Fil d'Ariane */}
           <nav aria-label="Fil d'Ariane" style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 40, flexWrap: 'wrap' }}>
-            <Link href="/" style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.58rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: `rgba(${BLUE},0.6)`, textDecoration: 'none' }}>Accueil</Link>
-            <span aria-hidden="true" style={{ color: 'rgba(255,255,255,0.92)', fontSize: '0.6rem' }}>›</span>
-            <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.58rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.9)' }}>Pays</span>
+            <Link href="/" style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: `rgba(${BLUE},0.92)`, textDecoration: 'none' }}>Accueil</Link>
+            <span aria-hidden="true" style={{ color: 'rgba(255,255,255,0.92)', fontSize: '0.6875rem' }}>›</span>
+            <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.9)' }}>Pays</span>
           </nav>
 
           {/* En-tête */}
           <header style={{ marginBottom: 56 }}>
             <div style={{ display: 'inline-flex', marginBottom: 16, padding: '5px 16px', border: '1px solid rgba(1,77,248,0.28)', borderRadius: 100, background: 'rgba(1,77,248,0.06)' }}>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: `rgba(${BLUE},0.85)`, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: `rgba(${BLUE},0.85)`, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                 <MapPin size={11} strokeWidth={2.5} aria-hidden="true" /> {countries.length} pays couverts
               </span>
             </div>
@@ -122,7 +122,7 @@ export default function PaysHubPage() {
                       <li key={g.href}><Link href={g.href} className="pays-hub-link">{g.title}</Link></li>
                     ))}
                   </ul>
-                  <Link href={c.path} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 18, fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.62rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#4d8fff', textDecoration: 'none' }}>
+                  <Link href={c.path} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 18, fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff', textDecoration: 'none' }}>
                     Voir le parcours <ArrowRight size={12} strokeWidth={2.5} aria-hidden="true" />
                   </Link>
                 </li>

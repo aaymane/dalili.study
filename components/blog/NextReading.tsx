@@ -14,9 +14,9 @@ export default function NextReading({ articles }: Props) {
         <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.06)' }} />
         <span style={{
           fontFamily: 'var(--font-montserrat)',
-          fontSize: '0.55rem', fontWeight: 700,
-          letterSpacing: '0.24em', textTransform: 'uppercase',
-          color: 'rgba(255,255,255,0.6)',
+          fontSize: '0.6875rem', fontWeight: 700,
+          letterSpacing: '0.12em', textTransform: 'uppercase',
+          color: 'rgba(255,255,255,0.72)',
           whiteSpace: 'nowrap',
         }}>À lire ensuite</span>
         <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.06)' }} />
@@ -56,8 +56,8 @@ export default function NextReading({ articles }: Props) {
                   }} />
                   <span style={{
                     fontFamily: 'var(--font-montserrat)',
-                    fontSize: '0.48rem', fontWeight: 700,
-                    letterSpacing: '0.16em', textTransform: 'uppercase',
+                    fontSize: '0.6875rem', fontWeight: 700,
+                    letterSpacing: '0.12em', textTransform: 'uppercase',
                     color: cat.accent,
                   }}>{post.category}</span>
                 </div>
@@ -70,8 +70,8 @@ export default function NextReading({ articles }: Props) {
                 }}>{post.title}</p>
                 <span style={{
                   fontFamily: 'var(--font-montserrat)',
-                  fontSize: '0.5rem', fontWeight: 700,
-                  letterSpacing: '0.14em', textTransform: 'uppercase',
+                  fontSize: '0.6875rem', fontWeight: 700,
+                  letterSpacing: '0.12em', textTransform: 'uppercase',
                   color: cat.accent,
                 }}>Lire →</span>
               </div>

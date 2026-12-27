@@ -144,7 +144,7 @@ const markdownComponents: Components = {
     </pre>
   ),
   blockquote: ({ children }) => (
-    <blockquote style={{ borderLeft: '2px solid rgba(255,255,255,0.2)', paddingLeft: 10, margin: '6px 0', color: 'rgba(255,255,255,0.65)', fontStyle: 'italic' }}>
+    <blockquote style={{ borderLeft: '2px solid rgba(255,255,255,0.2)', paddingLeft: 10, margin: '6px 0', color: 'rgba(255,255,255,0.72)', fontStyle: 'italic' }}>
       {children}
     </blockquote>
   ),
@@ -376,7 +376,7 @@ export default function AssistantPanel({ closing, onClose, onClosed, originRef }
               <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.92rem', color: '#fff' }}>
                 Assistant Dalili
               </p>
-              <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.74rem', color: 'rgba(255,255,255,0.55)' }}>
+              <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.74rem', color: 'rgba(255,255,255,0.72)' }}>
                 Réponses basées uniquement sur nos guides vérifiés
               </p>
             </div>
@@ -390,7 +390,7 @@ export default function AssistantPanel({ closing, onClose, onClosed, originRef }
               <div className="flex flex-col gap-2">
                 <p
                   data-stagger
-                  style={{ ...rank(2), fontFamily: 'var(--font-dm-sans)', fontSize: '0.82rem', color: 'rgba(255,255,255,0.6)', marginBottom: 4 }}
+                  style={{ ...rank(2), fontFamily: 'var(--font-dm-sans)', fontSize: '0.82rem', color: 'rgba(255,255,255,0.72)', marginBottom: 4 }}
                 >
                   Pose une question sur le visa, le budget, le logement ou tes démarches. Quelques idées :
                 </p>
@@ -427,7 +427,7 @@ export default function AssistantPanel({ closing, onClose, onClosed, originRef }
                       }}
                     >
                       {m.pending ? (
-                        <span className="flex items-center gap-2" style={{ color: 'rgba(255,255,255,0.55)' }}>
+                        <span className="flex items-center gap-2" style={{ color: 'rgba(255,255,255,0.72)' }}>
                           <span className="assistant-dots" aria-hidden>
                             <i />
                             <i />

@@ -68,9 +68,9 @@ export default function SearchableUniversitesGrid({ unis }: Props) {
       {/* Result count */}
       {q && (
         <p style={{
-          fontFamily: 'var(--font-montserrat)', fontSize: '0.6rem', fontWeight: 600,
-          letterSpacing: '0.14em', textTransform: 'uppercase',
-          color: filtered.length > 0 ? `rgba(${ACCENT.rgb},0.8)` : 'rgba(239,68,68,0.7)',
+          fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600,
+          letterSpacing: '0.12em', textTransform: 'uppercase',
+          color: filtered.length > 0 ? `rgba(${ACCENT.rgb},0.92)` : 'rgba(239,68,68,0.7)',
           marginBottom: 24,
         }}>
           {filtered.length > 0
@@ -101,9 +101,9 @@ export default function SearchableUniversitesGrid({ unis }: Props) {
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 14 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 10px', border: `1px solid rgba(${ACCENT.rgb},0.3)`, borderRadius: 100, background: `rgba(${ACCENT.rgb},0.08)` }}>
                       <div style={{ width: 4, height: 4, borderRadius: '50%', background: ACCENT.hex, flexShrink: 0 }} />
-                      <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.5rem', fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: ACCENT.hex }}>{uni.city}</span>
+                      <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: ACCENT.hex }}>{uni.city}</span>
                     </div>
-                    <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.5rem', fontWeight: 600, letterSpacing: '0.1em', color: 'rgba(255,255,255,0.78)' }}>{uni.type}</span>
+                    <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.1em', color: 'rgba(255,255,255,0.78)' }}>{uni.type}</span>
                   </div>
                   <h2 style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(1.5rem,2.5vw,2rem)', lineHeight: 1.0, letterSpacing: '0.03em', color: '#fff', margin: '0 0 10px' }}>{uni.name}</h2>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 'auto', paddingBottom: 16 }}>
@@ -114,16 +114,16 @@ export default function SearchableUniversitesGrid({ unis }: Props) {
                       { label: 'CROUS', value: uni.costCrous.split('–')[0].trim() },
                     ].map(stat => (
                       <div key={stat.label} style={{ padding: '8px 10px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 8 }}>
-                        <div style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.44rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)', marginBottom: 3 }}>{stat.label}</div>
+                        <div style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)', marginBottom: 3 }}>{stat.label}</div>
                         <div style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 800, fontSize: '0.82rem', color: '#fff' }}>{stat.value}</div>
                       </div>
                     ))}
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: 14, borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-                    <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.52rem', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)' }}>
+                    <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)' }}>
                       {(uni.internationalStudents / uni.students * 100).toFixed(0)}% étrangers
                     </span>
-                    <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: ACCENT.hex }}>Voir le guide →</span>
+                    <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: ACCENT.hex }}>Voir le guide →</span>
                   </div>
                 </div>
               </article>

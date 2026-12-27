@@ -84,7 +84,7 @@ test('batches', () => {
 
 // ── Métadonnées et calendrier (sprint 5) ──
 import fs from 'node:fs';
-import { metadataPatch, expandCalendarComponents } from './lib/embeddings-sync.mjs';
+import { metadataPatch, expandCalendarComponents, formatDateFr } from './lib/embeddings-sync.mjs';
 
 test('métadonnées : un titre ou une ancre périmés donnent une mise à jour sans recalcul du vecteur', () => {
   const plan = planPageSync(
@@ -102,16 +102,18 @@ test('métadonnées : rien à faire quand tout est à jour (dates Date ou texte)
 });
 
 test('calendrier : les composants deviennent du texte avec les dates officielles', () => {
+  // Dates lues dans la source unique : une prolongation annoncée par un bureau ne casse pas le test.
   const cal = JSON.parse(fs.readFileSync(new URL('../lib/data/campus-france-calendar.json', import.meta.url), 'utf8'));
+  const day = (key, field) => formatDateFr(cal.countries.find(c => c.key === key)[field]);
   const box = expandCalendarComponents('Intro\n\n<CampusFranceDeadlines country="tunisie" />\n\n## Suite', cal);
   assert.match(box, /Dates limites Campus France Tunisie/);
-  assert.match(box, /11 décembre 2026/);
-  assert.match(box, /18 décembre 2026/);
-  assert.match(box, /15 mars 2027/);
+  for (const field of ['dapDeadline', 'otherDeadline', 'interview']) assert.ok(box.includes(day('tunisie', field)), `tunisie.${field} absent`);
   assert.match(box, /Sousse/);
   assert.doesNotMatch(box, /<CampusFranceDeadlines/);
   const table = expandCalendarComponents('<CampusFranceCalendar />', cal);
-  assert.match(table, /Algérie : Licence 1 \(DAP\) jusqu'au 15 décembre 2026[^\n]*autres niveaux[^\n]*22 décembre 2026/);
+  const algerie = table.split('\n').find(l => l.includes('Algérie : '));
+  assert.ok(algerie.includes(`Licence 1 (DAP) jusqu'au ${day('algerie', 'dapDeadline')}`));
+  assert.match(algerie, new RegExp(`autres niveaux[^\\n]*${day('algerie', 'otherDeadline')}`));
   assert.match(table, /Côte d'Ivoire : calendrier rentrée de septembre 2027 non publié/);
   assert.match(table, /31 mai 2027/);
   assert.equal(expandCalendarComponents('<CampusFranceDeadlines country="inconnu" />', cal), '<CampusFranceDeadlines country="inconnu" />');

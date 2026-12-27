@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, Fragment } from 'react';
 import { loadGsap } from '@/lib/lazy-gsap';
 import dynamic from 'next/dynamic';
 import DALILIPhones from './DALILIPhones';
+import HeroPromise from './HeroPromise';
 
 const PlaneCinematic = dynamic(() => import('./PlaneCinematic'), { ssr: false, loading: () => null });
 const ParisSkyline   = dynamic(() => import('./ParisSkyline'),   { ssr: false });
@@ -31,8 +32,12 @@ const LINES = [
   { text: 'FRANCE.', color: '#014df8',               size: 'clamp(4.6rem,min(12vw,calc(20vh - max(0px,12vw - 20vh))),14rem)',    ls: '0.01em' },
 ];
 
-export default function HeroSection({ revealed = false }) {
+export default function HeroSection({ revealed = false, intro = 'skipped' }) {
   const [isMobile, setIsMobile] = useState(null);
+  // false tant que GSAP n'a pas posé l'état initial (voir .hero-prehydrate dans globals.css) :
+  // d'ici là, la promesse est lisible seule, sans le titre géant ni les téléphones.
+  const [staged, setStaged]     = useState(false);
+  const promiseRef        = useRef(null);
   const sectionRef        = useRef(null);
   const planeRef          = useRef(null);
   const textRef           = useRef(null);
@@ -78,6 +83,7 @@ export default function HeroSection({ revealed = false }) {
       // Desktop badge starts hidden. Mobile badge (heroBadgeRef) is shown via CSS,
       // starts visible, and fades with phones via scroll trigger in revealed effect.
       if (!mobile && heroBadgeRef.current) gsap.set(heroBadgeRef.current, { opacity: 0, y: 10 });
+      setStaged(true);
     });
 
     return () => { cancelled = true; };
@@ -104,6 +110,7 @@ export default function HeroSection({ revealed = false }) {
 
     loadGsap().then(({ gsap }) => {
       if (cancelled) return;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       if (!mobile) {
         // 1. Plane swoops in from off-screen (1.7s entrance)
@@ -111,7 +118,7 @@ export default function HeroSection({ revealed = false }) {
           xPercent: -50, yPercent: -50,
           x: W * 0.26, y: -H * 0.18,
           rotate: 5, opacity: 1,
-          duration: 1.7, ease: 'power3.out',
+          duration: reduced ? 0 : 1.7, ease: 'power3.out',
           onComplete: () => {
             gsap.to(plane, {
               xPercent: -50, yPercent: -50,
@@ -139,6 +146,22 @@ export default function HeroSection({ revealed = false }) {
       }
 
       const ctx = gsap.context(() => {
+
+        // Promesse du premier écran : elle s'efface dès les premiers pixels de défilement,
+        // avant que le titre n'arrive. autoAlpha la retire aussi du clavier une fois invisible.
+        if (promiseRef.current) {
+          gsap.to(promiseRef.current, {
+            autoAlpha: 0, y: reduced ? 0 : -28,
+            ease: 'none',
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: section,
+              start: `top top-=${Math.round(H * 0.02)}`,
+              end:   `top top-=${Math.round(H * (mobile ? 0.17 : 0.22))}`,
+              scrub: true,
+            },
+          });
+        }
 
         // Text container fades in
         gsap.fromTo(text,
@@ -320,7 +343,7 @@ export default function HeroSection({ revealed = false }) {
   return (
     <section
       ref={sectionRef}
-      className="hero-section"
+      className={staged ? 'hero-section' : 'hero-section hero-prehydrate'}
       style={{ position: 'relative', height: '420vh' /* overridden by JS on mobile */ }}
     >
       <div className="hero-sticky-inner" style={{
@@ -440,6 +463,11 @@ export default function HeroSection({ revealed = false }) {
         </div>
         </div>{/* /hero-text-offset */}
 
+        {/* ── Promesse : ce que fait Dalili et où commencer, lisible sans défiler ── */}
+        <div ref={promiseRef} className="hero-promise" data-in={intro === 'playing' ? 'false' : intro === 'played' ? 'true' : undefined}>
+          <HeroPromise />
+        </div>
+
         {/* ── "Bientôt disponible" badge above the left card column ── */}
         <div
           ref={heroBadgeRef}
@@ -464,9 +492,9 @@ export default function HeroSection({ revealed = false }) {
             }} />
             <span style={{
               fontFamily: 'var(--font-montserrat)',
-              fontSize: '0.52rem', fontWeight: 700,
-              letterSpacing: '0.18em', textTransform: 'uppercase',
-              color: 'rgba(77,143,255,0.85)',
+              fontSize: '0.6875rem', fontWeight: 700,
+              letterSpacing: '0.12em', textTransform: 'uppercase',
+              color: 'rgba(77,143,255,0.92)',
               whiteSpace: 'nowrap',
             }}>✦ Bientôt disponible</span>
           </div>
@@ -474,7 +502,7 @@ export default function HeroSection({ revealed = false }) {
 
         {/* ── Phone mockup — replaces card column; hero-chip-wrap keeps scroll-fade ── */}
         <div className="hero-chip-wrap hero-phones-wrap" aria-hidden="true">
-          <DALILIPhones revealed={revealed} />
+          <DALILIPhones revealed={revealed} entrance={intro !== 'skipped'} />
         </div>
 
         {/* Paris skyline — fades out on scroll before text appears (no overlap ever) */}

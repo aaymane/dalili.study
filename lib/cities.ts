@@ -85,7 +85,7 @@ export const CITIES: Record<string, City> = {
     ],
     avis: "Bordeaux est la destination idéale pour les étudiants maghrébins qui veulent un cadre de vie exceptionnel sans payer le prix de Paris. La ville est jeune, ouverte, bien connectée. Pour réussir votre installation : faites le DSE CROUS en janvier, préparez DossierFacile dès votre admission et abonnez-vous au TBM avant même d'arriver.",
     crousUrl: 'https://www.crous-bordeaux.fr',
-    prefectureUrl: 'https://www.gironde.gouv.fr/Prefectures-et-sous-prefectures/Prefecture',
+    prefectureUrl: 'https://www.gironde.gouv.fr',
     transportUrl: 'https://www.infotbm.com',
     transportName: 'TBM (Tramway + Bus)',
     cafUrl: 'https://www.caf.fr/allocataires/caf-de-la-gironde',
@@ -209,7 +209,7 @@ export const CITIES: Record<string, City> = {
     prefectureUrl: 'https://www.loire-atlantique.gouv.fr',
     transportUrl: 'https://www.tan.fr',
     transportName: 'TAN (Tramway, Bus, BusWay)',
-    cafUrl: 'https://www.caf.fr/allocataires/caf-de-la-loire-atlantique',
+    cafUrl: 'https://www.caf.fr/allocataires/caf-de-loire-atlantique',
     relatedArticles: [
       { slug: 'budget-mensuel-etudiant-etranger-france-2026', title: 'Budget mensuel étudiant étranger 2026' },
     ],
@@ -842,7 +842,7 @@ export const CITIES: Record<string, City> = {
       "Moins d'offres dans les secteurs Finance / Luxe / Marketing international",
     ],
     avis: "Clermont-Ferrand est notre recommandation absolue pour les étudiants avec un budget très serré. 500€/mois tout compris, c'est possible ici — nulle part ailleurs en France. Michelin est un employeur mondial qui recrute massivement sur le campus. L'UCA a le label IdEx — ce n'est pas une université de second rang. Si tu es en mécanique, chimie, matériaux ou informatique industrielle, c'est une pépite méconnue.",
-    crousUrl: 'https://www.crous-clermont-ferrand.fr',
+    crousUrl: 'https://www.crous-clermont.fr',
     prefectureUrl: 'https://www.puy-de-dome.gouv.fr',
     transportUrl: 'https://www.t2c.fr',
     transportName: 'T2C (Tramway + Bus)',
@@ -875,7 +875,7 @@ export const CITIES: Record<string, City> = {
     universities: [
       { name: 'Université de Bourgogne', slug: 'universite-bourgogne' },
       { name: 'BSB (Burgundy School of Business)', url: 'https://www.bsb-education.com' },
-      { name: 'AgroSup Dijon', url: 'https://www.institut-agro-dijon.fr' },
+      { name: 'AgroSup Dijon', url: 'https://institut-agro-dijon.fr' },
     ],
     neighborhoods: [
       {
@@ -905,7 +905,7 @@ export const CITIES: Record<string, City> = {
       "Hiver froid et continental (gel possible de décembre à février)",
     ],
     avis: "Dijon est une perle méconnue. Budget parmi les plus bas de France, université reconnue en droit, sciences et agronomie, centre historique classé UNESCO et gastronomie incomparable. Si tu vises des études de droit ou d'agronomie avec un budget limité, Dijon mérite vraiment d'être dans ta liste. À 1h35 de Paris, tu n'es jamais loin de la capitale pour tes opportunités professionnelles.",
-    crousUrl: 'https://www.crous-besancon.fr',
+    crousUrl: 'https://www.crous-bfc.fr',
     prefectureUrl: 'https://www.cote-dor.gouv.fr',
     transportUrl: 'https://www.divia.fr',
     transportName: 'Divia (Tramway + Bus)',

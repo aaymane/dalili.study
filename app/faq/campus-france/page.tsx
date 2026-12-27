@@ -27,7 +27,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Comment créer son dossier sur la plateforme EduFrance ?",
-    a: "Étapes : 1) Créer un compte sur la plateforme EduFrance (pastel.diplomatie.gouv.fr) via l'espace Campus France de votre pays. 2) Compléter le profil académique (notes, diplômes, relevés). 3) Sélectionner les formations (max 12). 4) Payer les frais CEF. 5) Prendre rendez-vous pour l'entretien. Délai total avant l'entretien : 3 à 6 semaines.",
+    a: "Étapes : 1) Créer un compte sur la plateforme Études en France (etudesenfrance.diplomatie.gouv.fr) via l'espace Campus France de votre pays. 2) Compléter le profil académique (notes, diplômes, relevés). 3) Sélectionner les formations (max 12). 4) Payer les frais CEF. 5) Prendre rendez-vous pour l'entretien. Délai total avant l'entretien : 3 à 6 semaines.",
     source: "campusfrance.org",
   },
   {
@@ -47,7 +47,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Que signifie un avis favorable ou défavorable Campus France ?",
-    a: "Avis favorable : le dossier est transmis au consulat et vous pouvez déposer votre dossier de visa. Avis défavorable : Campus France recommande au consulat de ne pas accorder le visa. Cependant, cet avis n'est que consultatif — le consul décide souverainement. Un recours gracieux auprès de Campus France est possible.",
+    a: "Avis favorable : le dossier est transmis au consulat et vous pouvez déposer votre dossier de visa. Avis défavorable : Campus France recommande au consulat de ne pas accorder le visa. Cependant, cet avis n'est que consultatif — le consul décide souverainement. Vous pouvez demander les motifs de l'avis à votre bureau Campus France.",
     source: "campusfrance.org",
   },
   {
@@ -57,8 +57,8 @@ const FAQ_ITEMS = [
   },
   {
     q: "L'avis défavorable Campus France peut-il être contesté ?",
-    a: "Oui. Deux voies : 1) Recours gracieux : envoyer une lettre motivée au directeur de Campus France local dans les 2 mois. Joindre des pièces complémentaires (preuves financières, lettre d'établissement, etc.). 2) Recours au consul directement pour exposer sa situation. Le taux de révision après recours est d'environ 15-20 %.",
-    source: "campusfrance.org",
+    a: "L'avis de Campus France est consultatif : la décision de visa revient au consulat. Écrivez à votre bureau Campus France pour connaître les motifs et signaler une erreur, avec des pièces complémentaires (preuves financières, lettre d'établissement). Si le visa est ensuite refusé, vous avez 30 jours pour saisir la commission de recours (CRRV), à Nantes. Aucun taux de réussite officiel n'est publié.",
+    source: "service-public.gouv.fr (F16162), lu le 21/12/2026",
   },
   {
     q: "Les notes académiques influencent-elles l'avis Campus France ?",
@@ -82,7 +82,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Quelle est la différence entre Parcoursup et Campus France ?",
-    a: "Campus France gère les candidatures des étudiants ÉTRANGERS via la procédure CEF. Parcoursup est la plateforme pour les bacheliers français (et résidents) en Terminale et post-bac. Les étudiants étrangers en Terminale en France passent par Parcoursup comme les Français. Les étudiants depuis l'étranger passent par Campus France.",
+    a: "Avec un bac étranger, une première année de licence se demande par la DAP (demande d'admission préalable), sur la plateforme Études en France de Campus France si vous vivez dans un pays qui en relève. Parcoursup sert aux titulaires d'un bac français ou européen, et à tous les candidats aux BTS, CPGE, DCG et écoles qui y recrutent. Pour la rentrée 2027, les vœux Parcoursup vont du 18 janvier au 11 mars, alors que la DAP ferme le 8 ou le 15 janvier dans les pays qui ont prolongé.",
     source: "Ministère de l'Enseignement Supérieur",
   },
   {
@@ -136,10 +136,10 @@ export default function FaqCampusFrancePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <div style={{ background: '#010510', minHeight: '100vh', padding: 'clamp(60px,8vw,100px) clamp(16px,5vw,64px)' }}>
+      <main style={{ background: '#010510', minHeight: '100vh', padding: 'clamp(100px,9vw,128px) clamp(16px,5vw,64px) clamp(60px,8vw,100px)' }}>
         <div style={{ maxWidth: 860, margin: '0 auto' }}>
 
-          <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.75)', marginBottom: 14 }}>
+          <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.92)', marginBottom: 14 }}>
             FAQ — Campus France
           </p>
 
@@ -147,7 +147,7 @@ export default function FaqCampusFrancePage() {
             Campus France : guide complet procédure CEF 2026
           </h1>
 
-          <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '16px', color: 'rgba(255,255,255,0.6)', lineHeight: 1.75, margin: '0 0 56px', maxWidth: 640 }}>
+          <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '16px', color: 'rgba(255,255,255,0.72)', lineHeight: 1.75, margin: '0 0 56px', maxWidth: 640 }}>
             {"Procédure CEF, dossier EduFrance, entretien, avis favorable ou défavorable, recours — 20 questions pour maîtriser Campus France en 2026."}
           </p>
 
@@ -181,7 +181,7 @@ export default function FaqCampusFrancePage() {
                 { label: 'Universités françaises — guide complet', href: '/universites' },
               ].map(link => (
                 <li key={link.href}>
-                  <Link href={link.href} style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '14px', color: 'rgba(77,143,255,0.85)', textDecoration: 'none' }}>
+                  <Link href={link.href} style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '14px', color: 'rgba(77,143,255,0.92)', textDecoration: 'none' }}>
                     → {link.label}
                   </Link>
                 </li>
@@ -190,7 +190,7 @@ export default function FaqCampusFrancePage() {
           </div>
 
         </div>
-      </div>
+      </main>
     </>
   );
 }

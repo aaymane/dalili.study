@@ -1,11 +1,13 @@
 'use client';
 
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import LenisProvider from './LenisProvider';
 import HeroSection from './HeroSection';
 
 const INTRO_KEY = 'dalili_intro_done';
+/** Au-delà de ce délai avant hydratation, l'intro ferait attendre un visiteur déjà ralenti. */
+const INTRO_MAX_START_MS = 1500;
 
 function SectionDivider() {
   return (
@@ -72,20 +74,27 @@ interface HomePageProps {
 
 export default function ClientHomePage({ guidesCount, universitesCount, villesCount, guidesUpdatedLabel }: HomePageProps) {
   const [revealed, setRevealed] = useState(false);
-  const [skipIntro, setSkipIntro] = useState(false);
+  const [intro, setIntro] = useState<'pending' | 'playing' | 'played' | 'skipped'>('pending');
+  const coverRef = useRef<HTMLDivElement>(null);
 
   // Skip intro animation on back-navigation / soft re-renders.
-  // Only show it once per browser session (clears on tab close / hard refresh).
+  // Only show it once per browser session (clears on tab close / hard refresh),
+  // and never when the page took too long to become interactive (slow network or phone)
+  // or when the cover has already started to fade: the intro would hide a page being read.
   useEffect(() => {
-    if (sessionStorage.getItem(INTRO_KEY)) {
+    const uncovered = coverRef.current !== null && getComputedStyle(coverRef.current).opacity !== '1';
+    if (sessionStorage.getItem(INTRO_KEY) || uncovered || performance.now() > INTRO_MAX_START_MS) {
       setRevealed(true);
-      setSkipIntro(true);
+      setIntro('skipped');
+    } else {
+      setIntro('playing');
     }
   }, []);
 
   const handleRevealComplete = useCallback(() => {
     sessionStorage.setItem(INTRO_KEY, '1');
     setRevealed(true);
+    setIntro('played');
   }, []);
 
   return (
@@ -95,26 +104,30 @@ export default function ClientHomePage({ guidesCount, universitesCount, villesCo
           is still loading. `revealed` starts false on both server and client, so this
           renders immediately and unmounts the instant IntroAnimation calls onComplete
           (or the skip-intro effect fires for a returning visitor), handing off seamlessly
-          to whichever is already covering the screen at that point. */}
+          to whichever is already covering the screen at that point.
+          The CSS class fades it out on its own when JavaScript is late or never runs, so a
+          slow phone reads the hero promise right away; once the intro plays, it stays put. */}
       {!revealed && (
         <div
+          ref={coverRef}
           aria-hidden="true"
-          style={{ position: 'fixed', inset: 0, zIndex: 9998, background: '#040d1e' }}
+          className="dalili-intro-cover"
+          style={{ position: 'fixed', inset: 0, zIndex: 9998, background: '#040d1e', animation: intro === 'playing' ? 'none' : undefined }}
         />
       )}
 
-      {!skipIntro && <IntroAnimation onComplete={handleRevealComplete} />}
+      {intro !== 'skipped' && <IntroAnimation onComplete={handleRevealComplete} />}
 
       {/* Lenis enabled only after logo reveal (avoids freeze/conflict) */}
       <LenisProvider enabled={revealed}>
-        <main id="main-content" style={{ position: 'relative', zIndex: 2 }}>
+        <main style={{ position: 'relative', zIndex: 2 }}>
           {/* Rendered immediately (not opacity-gated behind `revealed`) so the hero —
               including its priority image, the page's LCP element — can paint as soon as
               it's ready instead of waiting for the intro to finish. The intro's own opaque
               fixed overlay covers it in the meantime, so nothing changes visually. */}
-          <HeroSection revealed={revealed} />
+          <HeroSection revealed={revealed} intro={intro} />
 
-          <div style={{
+          <div className={revealed ? undefined : 'dalili-late-reveal'} style={{
             opacity: revealed ? 1 : 0,
             transition: 'opacity 0.45s ease',
             minHeight: '100vh',

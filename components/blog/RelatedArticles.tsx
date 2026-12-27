@@ -21,11 +21,11 @@ export default function RelatedArticles({ articles }: { articles: RelatedArticle
     >
       <p style={{
         fontFamily: 'var(--font-montserrat)',
-        fontSize: '0.58rem',
+        fontSize: '0.6875rem',
         fontWeight: 700,
-        letterSpacing: '0.18em',
+        letterSpacing: '0.12em',
         textTransform: 'uppercase',
-        color: 'rgba(77,143,255,0.7)',
+        color: 'rgba(77,143,255,0.92)',
         margin: '0 0 14px',
       }}>
         Tu pourrais aussi avoir besoin de…

@@ -106,7 +106,10 @@ export default function RootLayout({
         <PublicOnly>
           <Navbar />
         </PublicOnly>
-        {children}
+        {/* Cible unique du lien d'évitement : les pages n'ont pas à poser cet id. */}
+        <div id="main-content" tabIndex={-1} style={{ outline: 'none' }}>
+          {children}
+        </div>
         <PublicOnly>
           <SiteFooter />
           <AssistantWidget />

@@ -2,6 +2,7 @@
 // Styles the rendered MDX prose to match the site's dark cinematic aesthetic
 
 import RelatedArticles from './RelatedArticles';
+import ScrollRegion from '../ScrollRegion';
 
 const ACCENT = '#4d8fff';
 const ACCENT_BRIGHT = '#014DF8';
@@ -208,13 +209,13 @@ const mdxComponents = {
   ),
 
   table: ({ children }) => (
-    <div style={{ overflowX: 'auto', margin: '1.5em 0' }}>
+    <ScrollRegion label="Tableau, à faire défiler si besoin" style={{ margin: '1.5em 0' }}>
       <table style={{
         width: '100%', borderCollapse: 'collapse',
         fontFamily: 'var(--font-dm-sans)',
         fontSize: '0.88rem',
       }}>{children}</table>
-    </div>
+    </ScrollRegion>
   ),
 
   thead: ({ children }) => <thead>{children}</thead>,
@@ -224,9 +225,9 @@ const mdxComponents = {
     <th style={{
       padding: '10px 16px', textAlign: 'left',
       fontFamily: 'var(--font-montserrat)',
-      fontSize: '0.6rem', fontWeight: 700,
-      letterSpacing: '0.16em', textTransform: 'uppercase',
-      color: 'rgba(77,143,255,0.85)',
+      fontSize: '0.6875rem', fontWeight: 700,
+      letterSpacing: '0.12em', textTransform: 'uppercase',
+      color: 'rgba(77,143,255,0.92)',
       borderBottom: '1px solid rgba(1,77,248,0.25)',
       background: 'rgba(1,77,248,0.05)',
     }}>{children}</th>
@@ -234,7 +235,7 @@ const mdxComponents = {
 
   td: ({ children }) => (
     <td style={{
-      padding: '10px 16px',
+      padding: '10px 16px', minWidth: 118, verticalAlign: 'top',
       color: 'rgba(255,255,255,0.92)',
       fontWeight: 400,
       borderBottom: '1px solid rgba(255,255,255,0.05)',

@@ -61,7 +61,7 @@
   border-radius: 100px;
   background: rgba(1, 77, 248, 0.08);
   font-family: var(--font-montserrat);
-  font-size: 0.62rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.24em;
   text-transform: uppercase;
@@ -114,6 +114,8 @@
 }
 .body a {
   color: var(--pt-accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* ── Boutons ──────────────────────────────────────────────────────────────── */
@@ -259,7 +261,7 @@
   gap: 12px;
   padding: 0 6px 10px;
   font-family: var(--font-montserrat);
-  font-size: 0.6rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -417,7 +419,7 @@
 }
 .kindMoment {
   font-family: var(--font-montserrat);
-  font-size: 0.66rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -512,7 +514,7 @@
 }
 .stepTime {
   font-family: var(--font-montserrat);
-  font-size: 0.62rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -610,7 +612,7 @@
 .card :global(.pt-kinds) legend {
   padding: 0;
   font-family: var(--font-montserrat);
-  font-size: 0.66rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -655,7 +657,7 @@
 }
 .card :global(.pt-field) input::placeholder,
 .card :global(.pt-field) textarea::placeholder {
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.72);
 }
 .card :global(.pt-field) input:not([type='radio']):not([type='checkbox']):focus,
 .card :global(.pt-field) textarea:focus {
@@ -838,7 +840,7 @@
   padding: 0;
   list-style: none;
   font-family: var(--font-montserrat);
-  font-size: 0.62rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;

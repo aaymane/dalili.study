@@ -72,6 +72,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
   const { frontmatter: fm, content: mdxSource } = post;
   const cat      = CATEGORY_COLORS[fm.category] ?? CATEGORY_COLORS.Visa;
   const headings = extractHeadings(mdxSource);
+  const mainHeadings = headings.filter(h => h.level === 2);
 
   const related         = getRelatedPosts(params.slug, 3);
   const clusterSlug     = CLUSTER_MAP[params.slug];
@@ -204,23 +205,23 @@ export default async function ArticlePage({ params }: { params: { slug: string }
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 28 }}>
               <Link href="/" style={{
                 fontFamily: 'var(--font-montserrat)',
-                fontSize: '0.55rem', fontWeight: 700,
-                letterSpacing: '0.16em', textTransform: 'uppercase',
+                fontSize: '0.6875rem', fontWeight: 700,
+                letterSpacing: '0.12em', textTransform: 'uppercase',
                 color: 'rgba(255,255,255,0.9)', textDecoration: 'none',
               }}>Accueil</Link>
-              <span style={{ color: 'rgba(255,255,255,0.92)', fontSize: '0.65rem' }}>/</span>
+              <span style={{ color: 'rgba(255,255,255,0.92)', fontSize: '0.6875rem' }}>/</span>
               <Link href="/blog" style={{
                 fontFamily: 'var(--font-montserrat)',
-                fontSize: '0.55rem', fontWeight: 700,
-                letterSpacing: '0.16em', textTransform: 'uppercase',
+                fontSize: '0.6875rem', fontWeight: 700,
+                letterSpacing: '0.12em', textTransform: 'uppercase',
                 color: 'rgba(255,255,255,0.9)', textDecoration: 'none',
               }}>Blog</Link>
-              <span style={{ color: 'rgba(255,255,255,0.92)', fontSize: '0.65rem' }}>/</span>
+              <span style={{ color: 'rgba(255,255,255,0.92)', fontSize: '0.6875rem' }}>/</span>
               <span style={{
                 fontFamily: 'var(--font-montserrat)',
-                fontSize: '0.55rem', fontWeight: 700,
-                letterSpacing: '0.16em', textTransform: 'uppercase',
-                color: `rgba(${cat.accentRgb},0.7)`,
+                fontSize: '0.6875rem', fontWeight: 700,
+                letterSpacing: '0.12em', textTransform: 'uppercase',
+                color: `rgba(${cat.accentRgb},0.92)`,
               }}>{fm.category}</span>
             </div>
 
@@ -237,8 +238,8 @@ export default async function ArticlePage({ params }: { params: { slug: string }
               }} />
               <span style={{
                 fontFamily: 'var(--font-montserrat)',
-                fontSize: '0.55rem', fontWeight: 700,
-                letterSpacing: '0.18em', textTransform: 'uppercase',
+                fontSize: '0.6875rem', fontWeight: 700,
+                letterSpacing: '0.12em', textTransform: 'uppercase',
                 color: cat.accent,
               }}>{fm.category}</span>
             </div>
@@ -271,21 +272,21 @@ export default async function ArticlePage({ params }: { params: { slug: string }
             }}>
               <span style={{
                 fontFamily: 'var(--font-montserrat)',
-                fontSize: '0.58rem', fontWeight: 600,
+                fontSize: '0.6875rem', fontWeight: 600,
                 letterSpacing: '0.1em', textTransform: 'uppercase',
                 color: 'rgba(255,255,255,0.78)',
               }}>{fm.author}</span>
               <span style={{ color: 'rgba(255,255,255,0.92)' }}>·</span>
               <span style={{
                 fontFamily: 'var(--font-montserrat)',
-                fontSize: '0.58rem', fontWeight: 600,
+                fontSize: '0.6875rem', fontWeight: 600,
                 letterSpacing: '0.1em', textTransform: 'uppercase',
                 color: 'rgba(255,255,255,0.78)',
               }}>{formatDate(fm.date)}</span>
               <span style={{ color: 'rgba(255,255,255,0.92)' }}>·</span>
               <span style={{
                 fontFamily: 'var(--font-montserrat)',
-                fontSize: '0.58rem', fontWeight: 700,
+                fontSize: '0.6875rem', fontWeight: 700,
                 letterSpacing: '0.1em', textTransform: 'uppercase',
                 color: cat.accent,
               }}>{fm.readTime} de lecture</span>
@@ -294,7 +295,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
                   <span style={{ color: 'rgba(255,255,255,0.92)' }}>·</span>
                   <span style={{
                     fontFamily: 'var(--font-montserrat)',
-                    fontSize: '0.58rem', fontWeight: 600,
+                    fontSize: '0.6875rem', fontWeight: 600,
                     letterSpacing: '0.08em', textTransform: 'uppercase',
                     color: 'rgba(255,255,255,0.78)',
                   }}>Mis à jour le {formatDate(fm.updatedDate)}</span>
@@ -345,13 +346,24 @@ export default async function ArticlePage({ params }: { params: { slug: string }
         >
           {/* Article body */}
           <article className="article-prose">
+            {mainHeadings.length > 2 && (
+              <details className="blog-toc-mobile">
+                <summary>Sur cette page</summary>
+                <ol>
+                  {mainHeadings.map(({ id, text }) => (
+                    <li key={id}><a href={`#${id}`}>{text}</a></li>
+                  ))}
+                </ol>
+              </details>
+            )}
             {content}
             <ToolCTA tools={articleTools} />
             <ClusterLinks currentSlug={params.slug} articles={clusterArticles} />
           </article>
 
           {/* Sidebar */}
-          <aside className="blog-toc-sidebar">
+          {/* Pleine hauteur : sans cela, le sommaire « sticky » n'a pas de course et disparaît au défilement. */}
+          <aside className="blog-toc-sidebar" style={{ alignSelf: 'stretch' }}>
             <TableOfContents headings={headings} />
           </aside>
         </div>
@@ -369,8 +381,8 @@ export default async function ArticlePage({ params }: { params: { slug: string }
               <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.06)' }} />
               <span style={{
                 fontFamily: 'var(--font-montserrat)',
-                fontSize: '0.58rem', fontWeight: 700,
-                letterSpacing: '0.22em', textTransform: 'uppercase',
+                fontSize: '0.6875rem', fontWeight: 700,
+                letterSpacing: '0.12em', textTransform: 'uppercase',
                 color: 'rgba(255,255,255,0.9)',
                 whiteSpace: 'nowrap',
               }}>Articles similaires</span>
@@ -429,14 +441,14 @@ export default async function ArticlePage({ params }: { params: { slug: string }
                           }} />
                           <span style={{
                             fontFamily: 'var(--font-montserrat)',
-                            fontSize: '0.5rem', fontWeight: 700,
-                            letterSpacing: '0.16em', textTransform: 'uppercase',
+                            fontSize: '0.6875rem', fontWeight: 700,
+                            letterSpacing: '0.12em', textTransform: 'uppercase',
                             color: rcat.accent,
                           }}>{rpost.category}</span>
                         </div>
                         <span style={{
                           fontFamily: 'var(--font-montserrat)',
-                          fontSize: '0.5rem', fontWeight: 600,
+                          fontSize: '0.6875rem', fontWeight: 600,
                           letterSpacing: '0.1em', textTransform: 'uppercase',
                           color: 'rgba(255,255,255,0.92)',
                         }}>{rpost.readTime} de lecture</span>
@@ -470,13 +482,13 @@ export default async function ArticlePage({ params }: { params: { slug: string }
                       }}>
                         <span style={{
                           fontFamily: 'var(--font-montserrat)',
-                          fontSize: '0.52rem', fontWeight: 600,
+                          fontSize: '0.6875rem', fontWeight: 600,
                           letterSpacing: '0.1em', textTransform: 'uppercase',
                           color: 'rgba(255,255,255,0.92)',
                         }}>{formatDate(rpost.date)}</span>
                         <span style={{
                           fontFamily: 'var(--font-montserrat)',
-                          fontSize: '0.58rem', fontWeight: 700,
+                          fontSize: '0.6875rem', fontWeight: 700,
                           letterSpacing: '0.12em', textTransform: 'uppercase',
                           color: rcat.accent,
                         }}>Lire l&apos;article →</span>
@@ -500,8 +512,8 @@ export default async function ArticlePage({ params }: { params: { slug: string }
           <div style={{ textAlign: 'center', marginTop: 32 }}>
             <Link href="/blog" style={{
               fontFamily: 'var(--font-montserrat)',
-              fontSize: '0.6rem', fontWeight: 700,
-              letterSpacing: '0.18em', textTransform: 'uppercase',
+              fontSize: '0.6875rem', fontWeight: 700,
+              letterSpacing: '0.12em', textTransform: 'uppercase',
               color: 'rgba(255,255,255,0.92)', textDecoration: 'none',
             }}>
               ← Tous les articles

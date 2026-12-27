@@ -9,7 +9,9 @@
 //  - une date absente de la page officielle du pays n'est PAS inventée : on affiche la règle
 //    nationale ou « non publié » (`published: false`) ;
 //  - à revérifier à chaque mise à jour des pages Campus France (les reports sont fréquents :
-//    l'Algérie a reporté sa date hors DAP au 22/12/2026 le 10/11/2026) ;
+//    en décembre 2026, le Maroc, l'Algérie, la Tunisie, le Liban et le ministère ont prolongé) ;
+//  - quand le ministère et un bureau pays affichent des dates différentes, la date du bureau reste
+//    celle du pays et l'écart est signalé dans `notes` ;
 //  - les dates reprises EN TEXTE (FAQ et introduction de content/blog/campus-france-calendrier-2026-2027.mdx,
 //    FAQ de app/calendrier/page.tsx, guides pays) doivent être mises à jour en même temps que le JSON ;
 //  - après modification : `npm run contract:check` (aucune étape du parcours après une date limite)
@@ -40,11 +42,21 @@ export interface CountryCampaign {
   otherSourceIndex?: number;
   /** Entretien Campus France : date limite (ISO). */
   interview?: string;
+  /** Réponse des établissements, si le bureau du pays affiche une date différente de la règle nationale (ISO). */
+  institutionsAnswer?: string;
+  /** Choix définitif du candidat, si le bureau du pays affiche une date différente de la règle nationale (ISO). */
+  studentChoice?: string;
   /** Frais de dossier tels qu'affichés par la page officielle. */
   fee?: string;
   /** Particularités utiles (texte court, factuel). */
   notes?: string[];
   sources: OfficialSource[];
+}
+
+export interface NationalDates {
+  dapDeadline: string;
+  institutionsAnswer: string;
+  studentChoice: string;
 }
 
 export interface Campaign {
@@ -59,8 +71,11 @@ export interface Campaign {
    * l'ouverture et avant la date limite officielle la plus précoce. Hors fenêtre : dates indicatives.
    */
   arrivalWindow: { from: string; to: string };
-  /** Règles nationales (campusfrance.org). */
-  national: { dapDeadline: string; institutionsAnswer: string; studentChoice: string; source: OfficialSource };
+  /**
+   * Dates nationales de la campagne (ministère de l'Enseignement supérieur). `usual` : dates fixées
+   * avant prolongation, seules valables pour estimer une campagne future.
+   */
+  national: NationalDates & { usual: NationalDates; source: OfficialSource };
   countries: CountryCampaign[];
 }
 

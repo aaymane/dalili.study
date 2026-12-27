@@ -13,7 +13,7 @@ const styles = {
   page: {
     background: '#010510',
     minHeight: '100vh',
-    padding: '80px 24px',
+    padding: '104px 24px 80px',
   } as React.CSSProperties,
   inner: {
     maxWidth: 800,
@@ -30,7 +30,7 @@ const styles = {
   subtitle: {
     fontFamily: 'var(--font-dm-sans)',
     fontSize: '0.82rem',
-    color: 'rgba(255,255,255,0.4)',
+    color: 'rgba(255,255,255,0.72)',
     marginBottom: 56,
     lineHeight: 1.6,
   } as React.CSSProperties,
@@ -65,7 +65,7 @@ const styles = {
 
 export default function MentionsLegalesPage() {
   return (
-    <div style={styles.page}>
+    <main style={styles.page}>
       <div style={styles.inner}>
         <h1 style={styles.h1}>Mentions légales</h1>
         <p style={styles.subtitle}>{"Conformément à la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique."}</p>
@@ -102,6 +102,6 @@ export default function MentionsLegalesPage() {
 
         <div style={styles.divider} />
       </div>
-    </div>
+    </main>
   );
 }

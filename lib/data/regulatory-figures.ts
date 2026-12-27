@@ -89,7 +89,7 @@ export const REGULATORY_FIGURES = {
         unit: '€/an',
         validFrom: '2025-09-01',
         validUntil: '2026-09-01',
-        source: 'https://www.campusfrance.org/fr/les-frais-de-scolarite',
+        source: 'https://www.campusfrance.org/fr/cout-etudes-superieures-france-frais-inscription',
         sourceLabel: 'MESR / Campus France 2025-2026',
       },
       {
@@ -110,7 +110,7 @@ export const REGULATORY_FIGURES = {
         unit: '€/an',
         validFrom: '2025-09-01',
         validUntil: '2026-09-01',
-        source: 'https://www.campusfrance.org/fr/les-frais-de-scolarite',
+        source: 'https://www.campusfrance.org/fr/cout-etudes-superieures-france-frais-inscription',
         sourceLabel: 'MESR / Campus France 2025-2026',
       },
       {
@@ -131,7 +131,7 @@ export const REGULATORY_FIGURES = {
         unit: '€/an',
         validFrom: '2025-09-01',
         validUntil: '2026-09-01',
-        source: 'https://www.campusfrance.org/fr/les-frais-de-scolarite',
+        source: 'https://www.campusfrance.org/fr/cout-etudes-superieures-france-frais-inscription',
         sourceLabel: 'MESR / Campus France 2025-2026',
       },
       {

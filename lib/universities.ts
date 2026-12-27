@@ -215,7 +215,7 @@ export const UNIVERSITIES: Record<string, University> = {
     tuitionLicence: 2902,
     tuitionMaster: 3950,
     popularPrograms: [
-      'Médecine et pharmacie (PASS)',
+      'Médecine et pharmacie',
       'Sciences et technologies',
       'Biologie et sciences de la vie',
       'Sciences de la Terre et planétologie',
@@ -627,7 +627,7 @@ export const UNIVERSITIES: Record<string, University> = {
     ],
     avis: "L'UCA est notre recommandation absolue pour le budget ultra-serré. 500€/mois tout compris, c'est unique en France. Michelin présent sur campus = débouchés directs en mécanique, chimie et matériaux. Le label IdEx garantit un niveau académique supérieur à sa réputation. Avis Dalili : 3,5/5.",
     websiteUrl: 'https://www.uca.fr',
-    crousUrl: 'https://www.crous-clermont-ferrand.fr',
+    crousUrl: 'https://www.crous-clermont.fr',
     campusFranceUrl: 'https://www.campusfrance.org',
     relatedArticles: [
       { slug: 'budget-mensuel-etudiant-etranger-france-2026', title: 'Budget mensuel étudiant étranger 2026' },
@@ -675,7 +675,7 @@ export const UNIVERSITIES: Record<string, University> = {
     ],
     avis: "L'Université de Bourgogne est une pépite méconnue pour les étudiants en droit et agronomie. Son droit viti-vinicole est une spécialité mondiale unique. Budget parmi les plus bas de France et cadre de vie exceptionnel. Avis Dalili : 3,5/5.",
     websiteUrl: 'https://www.u-bourgogne.fr',
-    crousUrl: 'https://www.crous-besancon.fr',
+    crousUrl: 'https://www.crous-bfc.fr',
     campusFranceUrl: 'https://www.campusfrance.org',
     relatedArticles: [
       { slug: 'budget-mensuel-etudiant-etranger-france-2026', title: 'Budget mensuel étudiant étranger 2026' },

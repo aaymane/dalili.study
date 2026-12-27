@@ -31,8 +31,8 @@ export default function ClusterLinks({ currentSlug, articles }: Props) {
         }} />
         <span style={{
           fontFamily: 'var(--font-montserrat)',
-          fontSize: '0.52rem', fontWeight: 700,
-          letterSpacing: '0.22em', textTransform: 'uppercase',
+          fontSize: '0.6875rem', fontWeight: 700,
+          letterSpacing: '0.12em', textTransform: 'uppercase',
           color: def.color,
         }}>Cluster — {def.label}</span>
       </div>
@@ -40,7 +40,7 @@ export default function ClusterLinks({ currentSlug, articles }: Props) {
       <p style={{
         fontFamily: 'var(--font-dm-sans)',
         fontSize: '0.82rem', fontWeight: 400,
-        color: 'rgba(255,255,255,0.65)',
+        color: 'rgba(255,255,255,0.72)',
         margin: '0 0 20px', lineHeight: 1.6,
       }}>{def.description}</p>
 
@@ -55,7 +55,7 @@ export default function ClusterLinks({ currentSlug, articles }: Props) {
               color: 'rgba(255,255,255,0.85)',
               transition: 'color 0.2s',
             }}>
-              <span style={{ color: `rgba(${def.accentRgb},0.6)`, fontSize: '0.7rem' }}>→</span>
+              <span style={{ color: `rgba(${def.accentRgb},0.92)`, fontSize: '0.7rem' }}>→</span>
               Guide complet : étudier en France {depuis(pillar.label)}
             </Link>
           </li>
@@ -67,10 +67,10 @@ export default function ClusterLinks({ currentSlug, articles }: Props) {
               textDecoration: 'none',
               fontFamily: 'var(--font-dm-sans)',
               fontSize: '0.88rem', fontWeight: 400,
-              color: 'rgba(255,255,255,0.65)',
+              color: 'rgba(255,255,255,0.72)',
               transition: 'color 0.2s',
             }}>
-              <span style={{ color: `rgba(${def.accentRgb},0.6)`, fontSize: '0.7rem' }}>→</span>
+              <span style={{ color: `rgba(${def.accentRgb},0.92)`, fontSize: '0.7rem' }}>→</span>
               {post.title}
             </Link>
           </li>

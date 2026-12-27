@@ -95,9 +95,9 @@ export default function TestimonialsSection({ guidesCount, villesCount }) {
           }}>
             <span style={{
               fontFamily: 'var(--font-montserrat)',
-              fontSize: '0.6rem', fontWeight: 700,
-              letterSpacing: '0.24em', textTransform: 'uppercase',
-              color: 'rgba(77,143,255,0.85)',
+              fontSize: '0.6875rem', fontWeight: 700,
+              letterSpacing: '0.12em', textTransform: 'uppercase',
+              color: 'rgba(77,143,255,0.92)',
             }}>Ils ont fait confiance à Dalili</span>
           </div>
 
@@ -298,7 +298,7 @@ export default function TestimonialsSection({ guidesCount, villesCount }) {
                   borderRadius: 100,
                   background: 'rgba(255,255,255,0.04)',
                   fontFamily: 'var(--font-montserrat)',
-                  fontSize: '0.6rem', fontWeight: 600,
+                  fontSize: '0.6875rem', fontWeight: 600,
                   color: 'rgba(255,255,255,0.82)',
                   letterSpacing: '0.06em',
                 }}>
@@ -351,8 +351,8 @@ export default function TestimonialsSection({ guidesCount, villesCount }) {
               </span>
               <span style={{
                 fontFamily: 'var(--font-montserrat)',
-                fontSize: '0.52rem', fontWeight: 700,
-                letterSpacing: '0.2em', textTransform: 'uppercase',
+                fontSize: '0.6875rem', fontWeight: 700,
+                letterSpacing: '0.12em', textTransform: 'uppercase',
                 color: 'rgba(255,255,255,0.92)',
               }}>
                 {stat.label}
@@ -371,8 +371,8 @@ export default function TestimonialsSection({ guidesCount, villesCount }) {
             textAlign: 'center',
             marginTop: 'clamp(18px,2.5vw,28px)',
             fontFamily: 'var(--font-dm-sans)',
-            fontSize: '0.68rem',
-            color: 'rgba(255,255,255,0.65)',
+            fontSize: '0.6875rem',
+            color: 'rgba(255,255,255,0.72)',
             lineHeight: 1.7,
           }}
         >

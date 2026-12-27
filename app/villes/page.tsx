@@ -45,14 +45,14 @@ export default function VillesPage() {
           {/* Header */}
           <div style={{ marginBottom: 'clamp(48px,8vw,80px)' }}>
             <Link href="/" style={{
-              display: 'inline-flex', alignItems: 'center', gap: 6,
-              fontFamily: 'var(--font-montserrat)', fontSize: '0.58rem', fontWeight: 700,
-              letterSpacing: '0.18em', textTransform: 'uppercase',
-              color: `rgba(${ACCENT.rgb},0.7)`, textDecoration: 'none', marginBottom: 28,
+              display: 'flex', width: 'fit-content', alignItems: 'center', gap: 6,
+              fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700,
+              letterSpacing: '0.12em', textTransform: 'uppercase',
+              color: `rgba(${ACCENT.rgb},0.92)`, textDecoration: 'none', marginBottom: 28,
             }}>← Retour à l&apos;accueil</Link>
 
             <div style={{ display: 'inline-flex', marginBottom: 20, padding: '5px 16px', border: `1px solid rgba(${ACCENT.rgb},0.3)`, borderRadius: 100, background: `rgba(${ACCENT.rgb},0.06)` }}>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.24em', textTransform: 'uppercase', color: `rgba(${ACCENT.rgb},0.85)` }}>
+              <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: `rgba(${ACCENT.rgb},0.92)` }}>
                 {cities.length} villes couvertes
               </span>
             </div>
@@ -71,7 +71,7 @@ export default function VillesPage() {
           <SearchableVillesGrid cities={cities} />
 
           <p style={{ marginTop: 48, textAlign: 'center', fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: '0.875rem', color: 'rgba(255,255,255,0.9)' }}>
-            Guides mis à jour en juin 2026 — <Link href="/blog" style={{ color: `rgba(239,179,112,0.6)`, textDecoration: 'none' }}>consulter tous les guides</Link>
+            Pour aller plus loin : <Link href="/blog" style={{ color: '#EFB370', textDecoration: 'underline', textUnderlineOffset: 3 }}>consulter tous les guides</Link>
           </p>
         </div>
       </main>

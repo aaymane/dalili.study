@@ -196,7 +196,10 @@ export function genererCalendrier(pays: string, rentree: string): CalendrierStep
     const [y, m] = iso.split('-').map(Number);
     return `${MONTHS_FR[m - 1]} ${y}`;
   };
-  const N = CAMPAIGN_2027.national;
+  // Campagne en cours : dates nationales prolongées ; campagnes suivantes : dates habituelles.
+  const N = yearShift === 0 ? CAMPAIGN_2027.national : CAMPAIGN_2027.national.usual;
+  const answer = (exact && campaign?.institutionsAnswer) || shift(N.institutionsAnswer);
+  const choice = (exact && campaign?.studentChoice) || shift(N.studentChoice);
   const indicatif = exact ? '' : ' (date indicative : vérifie le calendrier officiel du bureau Campus France de ton pays, publié chaque année vers septembre)';
   const source = exact && campaign ? ` Source : ${campaign.sources[0].label}, relevé le ${formatDateFr(CAMPAIGN_2027.verifiedAt)}.` : '';
   const dap = exact && campaign?.dapDeadline ? campaign.dapDeadline : shift(N.dapDeadline);
@@ -244,15 +247,15 @@ export function genererCalendrier(pays: string, rentree: string): CalendrierStep
       lien: { label: 'Préparer l’entretien Campus France', url: info.cfLink },
     },
     {
-      mois: monthOf(shift(N.institutionsAnswer)),
+      mois: monthOf(answer),
       action: 'Recevoir les réponses des établissements',
-      description: `Les établissements répondent au plus tard le ${formatDateFr(shift(N.institutionsAnswer))}.`,
+      description: `Les établissements répondent au plus tard le ${formatDateFr(answer)}.`,
       urgence: 'vert',
     },
     {
-      mois: monthOf(shift(N.studentChoice)),
+      mois: monthOf(choice),
       action: 'Confirmer ton choix définitif',
-      description: `Au plus tard le ${formatDateFr(shift(N.studentChoice))} sur la plateforme. Sans réponse à cette date, la place est considérée comme refusée.`,
+      description: `Au plus tard le ${formatDateFr(choice)} sur la plateforme. Sans réponse à cette date, la place est considérée comme refusée.`,
       urgence: 'rouge',
       lien: calendrierLien,
     },
