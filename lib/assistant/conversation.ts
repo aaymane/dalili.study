@@ -15,6 +15,7 @@
 //      generation call still gets the original message plus full history.
 
 import Anthropic from '@anthropic-ai/sdk';
+import { expandWithGlossary } from '@/lib/assistant/retrieval-hints';
 
 export interface HistoryMessage {
   role: 'user' | 'assistant';
@@ -26,7 +27,7 @@ export interface HistoryMessage {
 const MAX_HISTORY_MESSAGES = 6;
 // Mirrors MAX_QUESTION_LENGTH in route.ts — a longer "user" turn can only be forged.
 const MAX_USER_CHARS = 300;
-// Answers are capped at 800 tokens; this keeps them whole in practice while
+// Answers are capped at 1 000 tokens; this keeps them whole in practice while
 // bounding what a forged history can push into the generation call.
 const MAX_ASSISTANT_CHARS = 4000;
 // In the condense prompt, the gist of a previous answer is enough.
@@ -42,6 +43,18 @@ const META_OPENING = /^(ce|le|ton|votre|cet|ce dernier) (dernier )?(message|text
 const META_WORDS = /reformul|moteur de recherche|question autonome|ne concerne pas|hors sujet|hors-sujet/i;
 
 /** True when the condensed text has the shape of one standalone question, not a comment about the message. */
+const DEFINITION_RE = /^(?:c['’ ]?est quoi|cest quoi|c quoi|qu['’ ]?est[- ]ce que c['’ ]?est|qu['’ ]?est[- ]ce qu['’ ]?(?:un|une|le|la|l['’])|que veut dire|que signifie|[çc]a veut dire quoi|d[ée]finition|what is|what's|what does)\b/i;
+
+/**
+ * "C'est quoi le compte bloqué ?", "que veut dire apostille" — a definition of a lexicon term needs
+ * no context from the conversation (audit P7: condensing it with the previous topic picked the
+ * wrong guide). Anything else, even short, may be a follow-up and is still condensed.
+ */
+export function isSelfContainedDefinition(question: string): boolean {
+  const q = question.trim();
+  return DEFINITION_RE.test(q) && expandWithGlossary(q) !== q;
+}
+
 export function isStandaloneQuery(text: string): boolean {
   const t = text.trim().replace(/^["«»“”\s]+|["«»“”\s]+$/g, '');
   if (!t || t.length > MAX_CONDENSED_CHARS) return false;

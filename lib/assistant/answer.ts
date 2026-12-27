@@ -17,10 +17,13 @@
 //   sources  { sources: [{title,url,category,slug}] }
 //   actions  { actions: [{type:'step',stepId,title}] }  — from cited guides (the site panel ignores it)
 //   flags    { flags: ['legal'|'stress'|'complex'|'distress'] }
-//   fallback { message, suggestions, queryId }    — refusal, no generation
-//   error    { message }
+//   fallback { message, suggestions, queryId }    — refusal, no generation; also sent when Claude
+//                                                    cannot be reached before any text (see below)
+//   error    { message }                          — generation failed after text was already shown
 // Greetings and thanks (lib/assistant/small-talk.ts) get meta + one text event,
 // no sources: a fixed reply, logged with model = 'small-talk'.
+// Claude unreachable (no credit, outage, overload) before any visible text: the guides found above
+// the relevance gate are offered with a fixed message, logged with model = 'unavailable'.
 
 import crypto from 'crypto';
 import Anthropic from '@anthropic-ai/sdk';
@@ -28,10 +31,11 @@ import { supabaseAdmin } from '@/lib/supabase-admin';
 import type { CountryCode } from '@/lib/content/guides';
 import { embedQueries } from '@/lib/assistant/voyage';
 import { buildSystemPrompt, extractAndValidateSources, type RetrievedChunk } from '@/lib/assistant/system-prompt';
-import { detectLanguage, fallbackMessage, translateToFrench } from '@/lib/assistant/language';
-import { condenseQuestion, type HistoryMessage } from '@/lib/assistant/conversation';
+import { detectLanguage, translateToFrench, type DetectedLanguage } from '@/lib/assistant/language';
+import { condenseQuestion, isSelfContainedDefinition, type HistoryMessage } from '@/lib/assistant/conversation';
 import { redactPersonalData } from '@/lib/assistant/redact';
-import { expandWithGlossary, rankForCountry } from '@/lib/assistant/retrieval-hints';
+import { expandForRetrieval, expandForStep, rankForCountry, rankForStep, stepFromQuestion, stepGuides } from '@/lib/assistant/retrieval-hints';
+import { classifyFallback, fallbackReply, truncationNotice, unavailableReply } from '@/lib/assistant/clarify';
 import { detectDistress, parseModelFlags, type AssistantFlag } from '@/lib/assistant/flags';
 import { ZERO_USAGE, addUsage, usageOf, type Usage } from '@/lib/assistant/cost';
 import { actionsFromSources } from '@/lib/assistant/actions';
@@ -61,11 +65,17 @@ const MATCH_COUNT = 6;
 // Wider net when a country filter will drop other countries' guides.
 const MATCH_COUNT_WITH_COUNTRY = 12;
 export const MAX_QUESTION_LENGTH = 300;
-const MAX_ANSWER_TOKENS = 800;
+// 800 until 07/12/2026: 3 of 88 real answers and 2 of 9 replayed answers hit it, were cut mid-sentence
+// and lost their SOURCES_USED line (median answer: 316 tokens). 1 000 keeps the cost of a long answer
+// under a tenth of a cent more; truncationNotice below handles the rare answer that still overruns.
+const MAX_ANSWER_TOKENS = 1000;
 
 // Configurable without touching code if quality needs a quick swap.
 // On Vercel, changing it still requires a redeploy (env vars aren't hot-reloaded).
 const MODEL = process.env.ASSISTANT_MODEL || 'claude-haiku-4-5';
+// assistant_queries.model when Claude could not be reached: `where model = 'unavailable'` measures an outage.
+const UNAVAILABLE_MODEL = 'unavailable';
+const GENERATION_ERROR = 'Erreur pendant la génération de la réponse.';
 
 export type Channel = 'site' | 'app';
 
@@ -91,14 +101,25 @@ interface MatchedChunk extends RetrievedChunk {
 const NDJSON_HEADERS = { 'Content-Type': 'application/x-ndjson; charset=utf-8' };
 const line = (obj: unknown) => JSON.stringify(obj) + '\n';
 
-/** Unions several result sets, keeping each chunk's best similarity. */
-function mergeMatches(resultSets: MatchedChunk[][]): MatchedChunk[] {
-  const best = new Map<string, MatchedChunk>();
-  for (const chunk of resultSets.flat()) {
-    const existing = best.get(chunk.id);
-    if (!existing || chunk.similarity > existing.similarity) best.set(chunk.id, chunk);
+/**
+ * Merges ranked result sets by taking turns (1st of each, then 2nd of each…), one entry per chunk with
+ * its best similarity. A follow-up is searched twice, rewritten and raw. Merging by similarity alone let
+ * the raw message win: "et en Tunisie ?" scores 0.75+ on generic Tunisia passages, above every passage
+ * holding the fee asked about (0.74), so the assistant refused (21/12/2026). The first of each set always
+ * stays, so the relevance gate still sees the best similarity of both.
+ */
+function interleaveMatches<T extends { id: string; similarity: number }>(resultSets: T[][]): T[] {
+  const best = new Map<string, T>();
+  const longest = Math.max(0, ...resultSets.map(set => set.length));
+  for (let rank = 0; rank < longest; rank++) {
+    for (const set of resultSets) {
+      const chunk = set[rank];
+      if (!chunk) continue;
+      const existing = best.get(chunk.id);
+      if (!existing || chunk.similarity > existing.similarity) best.set(chunk.id, chunk); // a Map keeps the first position
+    }
   }
-  return Array.from(best.values()).sort((a, b) => b.similarity - a.similarity);
+  return Array.from(best.values());
 }
 
 const sourceRef = (c: MatchedChunk) => ({ title: c.title, url: c.url, category: c.category, slug: c.slug });
@@ -107,6 +128,18 @@ const sourceRef = (c: MatchedChunk) => ({ title: c.title, url: c.url, category: 
 function nearestGuides(chunks: MatchedChunk[], max = 3) {
   const seen = new Set<string>();
   return chunks.filter(c => !seen.has(c.slug) && seen.add(c.slug)).slice(0, max).map(sourceRef);
+}
+
+/**
+ * Event sent when generation fails. Before any visible text, the guides found above the relevance
+ * gate are still the right ones: offer them (fallback event, already rendered by the site and the
+ * app, contract unchanged) instead of a dead end. Once text is on screen, an error is all that is left.
+ * 07/12-10/12/2026: with the Anthropic credit used up, every real question got the error.
+ */
+function generationFailure(textSent: boolean, chunks: MatchedChunk[], lang: DetectedLanguage, queryId: string) {
+  return textSent
+    ? { type: 'error', message: GENERATION_ERROR }
+    : { type: 'fallback', message: unavailableReply(lang), suggestions: nearestGuides(chunks), queryId };
 }
 
 // Columns added by the 20261020000200_assistant_app migration. If the site is
@@ -168,13 +201,15 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
   const queryId = crypto.randomUUID();
   const lang = detectLanguage(question);
 
-  // ── Small talk: greeting, thanks, "j'ai une question" — fixed reply, no retrieval, no Claude ──
+  // ── Small talk: greeting, thanks, "j'ai une question", "d'où viennent tes infos ?", frustration —
+  //    fixed reply, no retrieval, no Claude ──
   const smallTalk = detectSmallTalk(question, lang);
   if (smallTalk) {
     await logQuery({
       id: queryId,
       question: redactPersonalData(question),
-      retrieval_query: null,
+      // Intention de la réponse fixe (greeting, thanks, provenance, frustration), pour la suivre sans migration.
+      retrieval_query: `${SMALL_TALK_MODEL}:${smallTalk.intent}`,
       retrieved_chunk_ids: [],
       top_similarity: null,
       fallback_triggered: false,
@@ -197,8 +232,13 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
   // ── Retrieval ──────────────────────────────────────────────────────────
   // Corpus is French-only: follow-ups are condensed into a standalone French
   // query, other non-French questions are translated (retrieval only).
-  let retrievalQuery = question;
-  if (history.length > 0) {
+  // App button "Explique-moi : <step>": the step's own description carries the search (audit P9).
+  const step = stepFromQuestion(question);
+  const stepQuery = step ? expandForStep(question, step) : null;
+  let retrievalQuery = stepQuery ?? question;
+  // "C'est quoi le compte bloqué ?" stands on its own: condensing it with the previous topic (a
+  // scholarship) sent retrieval to the wrong guide (audit P7). Only definitions of lexicon terms.
+  if (history.length > 0 && !stepQuery && !isSelfContainedDefinition(question)) {
     try {
       retrievalQuery = await condenseQuestion(history, question, track);
     } catch (err) {
@@ -212,11 +252,12 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
       logError('Question translation failed, embedding original text', err);
     }
   }
-  const searchQuery = expandWithGlossary(retrievalQuery);
+  const searchQuery = expandForRetrieval(retrievalQuery);
 
-  const embedTexts = history.length > 0 && retrievalQuery !== question ? [searchQuery, question] : [searchQuery];
+  const embedTexts = history.length > 0 && retrievalQuery !== question ? [searchQuery, expandForRetrieval(question)] : [searchQuery];
   const embeddings = await embedQueries(embedTexts);
-  const matchCount = country ? MATCH_COUNT_WITH_COUNTRY : MATCH_COUNT;
+  // More candidates when they will be filtered (country) or reordered (step guides).
+  const matchCount = country || stepQuery ? MATCH_COUNT_WITH_COUNTRY : MATCH_COUNT;
   const results = await Promise.all(
     embeddings.map(query_embedding => supabaseAdmin.rpc('match_content_chunks', { query_embedding, match_count: matchCount }))
   );
@@ -226,8 +267,12 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
     return new Response(JSON.stringify({ error: 'Erreur serveur, réessaie dans un instant.' }), { status: 500 });
   }
 
-  const chunks = rankForCountry(mergeMatches(results.map(r => (r.data ?? []) as MatchedChunk[])), country).slice(0, MATCH_COUNT);
-  const topSimilarity = chunks[0]?.similarity ?? 0;
+  const ranked = interleaveMatches(
+    results.map(r => rankForCountry([...((r.data ?? []) as MatchedChunk[])].sort((a, b) => b.similarity - a.similarity), country))
+  );
+  const chunks = (step ? rankForStep(ranked, stepGuides(step, country)) : ranked).slice(0, MATCH_COUNT);
+  // Best similarity, not the first chunk's: rankForStep may put a curated guide first.
+  const topSimilarity = chunks.reduce((max, c) => Math.max(max, c.similarity), 0);
   const distress = detectDistress(question);
 
   const baseLog = {
@@ -244,6 +289,9 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
 
   // ── Guardrail #1: relevance gate — Claude is never called below this line ──
   if (chunks.length === 0 || topSimilarity < RELEVANCE_THRESHOLD) {
+    // Refusal text depends on the message's shape (vague, profile, out of scope…): still no Claude call.
+    const suggestions = nearestGuides(chunks);
+    const refusalText = fallbackReply(classifyFallback(question), lang, { country, hasSuggestion: suggestions.length > 0 });
     await logQuery({
       ...baseLog,
       fallback_triggered: true,
@@ -255,7 +303,7 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
     const body =
       line({ type: 'meta', queryId, lang }) +
       (distress ? line({ type: 'flags', flags: ['distress'] }) : '') +
-      line({ type: 'fallback', message: fallbackMessage(lang), suggestions: nearestGuides(chunks), queryId });
+      line({ type: 'fallback', message: refusalText, suggestions, queryId });
     return new Response(body, { headers: NDJSON_HEADERS });
   }
 
@@ -266,7 +314,11 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
 
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
-      const send = (obj: unknown) => controller.enqueue(encoder.encode(line(obj)));
+      let textSent = false;
+      const send = (obj: { type: string; [key: string]: unknown }) => {
+        if (obj.type === 'text') textSent = true;
+        controller.enqueue(encoder.encode(line(obj)));
+      };
       send({ type: 'meta', queryId, lang });
       let fullText = '';
       try {
@@ -291,8 +343,13 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
         const flags: AssistantFlag[] = parseModelFlags(fullText);
         if (distress) flags.push('distress');
 
-        if (!input.stream) send({ type: 'text', delta: answer });
-        const cited = nearestGuides(sources as MatchedChunk[], sources.length);
+        // Cut by the length limit: the model never wrote its SOURCES_USED line. Close the text
+        // honestly and point to the guides it was answering from (all above the relevance gate).
+        const truncated = final.stop_reason === 'max_tokens';
+        const notice = truncated ? truncationNotice(lang) : '';
+        if (!input.stream) send({ type: 'text', delta: answer + notice });
+        else if (notice) send({ type: 'text', delta: notice });
+        const cited = truncated && sources.length === 0 ? nearestGuides(chunks, 2) : nearestGuides(sources as MatchedChunk[], sources.length);
         send({ type: 'sources', sources: cited });
         // Deterministic actions: the cited guides → the journey steps that point to them.
         // Sent on both channels (the app in demo mode uses the public route); the site panel ignores it.
@@ -310,7 +367,19 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
         });
       } catch (err) {
         logError('Assistant generation failed', err);
-        send({ type: 'error', message: 'Erreur pendant la génération de la réponse.' });
+        const failure = generationFailure(textSent, chunks, lang, queryId);
+        send(failure);
+        if (failure.type === 'fallback') {
+          // Not a refusal (the guides exist): fallback_triggered stays false, out of the content-gap list.
+          await logQuery({
+            ...baseLog,
+            fallback_triggered: false,
+            model: UNAVAILABLE_MODEL,
+            input_tokens: usage.inputTokens,
+            output_tokens: usage.outputTokens,
+            cost_usd: usage.costUsd,
+          });
+        }
       } finally {
         await input.onUsage?.(usage).catch(err => logError('Usage tracking failed', err));
         controller.close();
@@ -321,4 +390,4 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
   return new Response(stream, { headers: NDJSON_HEADERS });
 }
 
-export const __test = { createTailHolder };
+export const __test = { createTailHolder, generationFailure, interleaveMatches };

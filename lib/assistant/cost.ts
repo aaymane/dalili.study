@@ -5,6 +5,7 @@ import type Anthropic from '@anthropic-ai/sdk';
 
 const PRICES: Record<string, { input: number; output: number }> = {
   'claude-haiku-4-5': { input: 1, output: 5 },
+  'claude-haiku-5-5': { input: 0.1, output: 0.5 }, // prompts up to 100K tokens (ours are ~3K)
   'claude-sonnet-4-5': { input: 3, output: 15 },
 };
 
