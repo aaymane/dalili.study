@@ -80,3 +80,9 @@ Branche : `fix/dates-campus-france-prolongees`, partie de `main` (6e45b6f).
 3. **Conservation des questions** posées à l'assistant : aucune durée fixée. Proposition : 12 mois, puis suppression (écriture Supabase à autoriser).
 4. Texte de confidentialité à relire.
 5. Sous-titre de l'accueil « par des étudiants qui sont passés par là » : à confirmer.
+
+## 6. Suivi : suppression du middleware (27/12/2026, branche `perf/suppression-middleware`)
+- **Constat (Vercel, 30 jours au 27/12)** : transfert d'origine 8,98 Go sur 10 Go, CPU actif 3 h 04 sur 4 h (offre gratuite, limites glissantes sur 30 jours). Le middleware représente 2 h 29, soit 81 % du CPU.
+- **Cause** : `middleware.ts` créait un client Supabase devant chaque page, sans jamais lire de session. Le site n'a pas de compte visiteur.
+- **Changement** : `middleware.ts` et `utils/supabase/middleware.ts` supprimés. Aucune page, URL, redirection ou route d'API modifiée.
+- **À mesurer après la mise en production** : CPU et transfert d'origine par jour (référence : environ 4 min 40 s et 280 Mo par jour en décembre). L'effet sur le transfert d'origine est probable, pas prouvé.

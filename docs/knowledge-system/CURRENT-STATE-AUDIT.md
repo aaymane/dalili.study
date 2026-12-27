@@ -186,7 +186,7 @@
 
 ---
 
-## Fichiers racine (`middleware.ts`, `next.config.mjs`, `vercel.json`, `tailwind.config.ts`, `app/globals.css`, `package.json`)
+## Fichiers racine (`next.config.mjs`, `vercel.json`, `tailwind.config.ts`, `app/globals.css`, `package.json`)
 
 **Rôle actuel** : configuration Next.js, sécurité/performance, redirections, design system visuel, dépendances.
 
