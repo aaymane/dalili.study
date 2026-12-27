@@ -107,7 +107,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Comment renouveler son titre de séjour étudiant ?",
-    a: "Au plus tôt 4 mois et au plus tard 2 mois avant l'expiration, uniquement en ligne (service-public.gouv.fr, vérifié le 01/12/2026 ; hors délai, 180 € de droit de régularisation en plus) : 1) Accéder au portail ANEF (administration-etrangers-en-france.interieur.gouv.fr). 2) Soumettre dossier de renouvellement : justificatif d'inscription, relevés de notes, justificatifs financiers, justificatif de domicile, photos. 3) Payer les timbres fiscaux : 100 € pour une carte étudiant d'un an, 150 € pour une carte pluriannuelle (service-public.gouv.fr). Le récépissé délivré par ANEF autorise à rester en France pendant l'instruction.",
+    a: "Au plus tôt 4 mois et au plus tard 2 mois avant l'expiration, uniquement en ligne (service-public.gouv.fr, vérifié le 01/12/2026 ; hors délai, 180 € de droit de régularisation en plus) : 1) Accéder au portail ANEF (administration-etrangers-en-france.interieur.gouv.fr). 2) Soumettre dossier de renouvellement : justificatif d'inscription, relevés de notes, justificatifs financiers, justificatif de domicile, code e-photo (photo agréée). 3) Payer les timbres fiscaux : 100 € pour une carte étudiant d'un an, 150 € pour une carte pluriannuelle (service-public.gouv.fr). Le dépôt donne une attestation de dépôt, qui ne prouve pas la régularité du séjour ; si ton titre expire pendant l'instruction, l'ANEF délivre une attestation de prolongation d'instruction qui, avec ton ancien titre, te permet de rester en France (ministère de l'Intérieur).",
     source: "ANEF / Ministère de l'Intérieur",
   },
   {

@@ -37,7 +37,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Peut-on travailler avec un visa étudiant en France ?",
-    a: "Oui. Les étudiants non-européens peuvent travailler jusqu'à 964 heures par an (60 % du temps plein légal de 1 607 h). Exception : les étudiants algériens sont limités à 50 % (soit 803 h/an) en vertu de l'accord franco-algérien de 1968.",
+    a: "Oui. Les étudiants non-européens peuvent travailler jusqu'à 964 heures par an (60 % du temps plein légal de 1 607 h). Exception : un étudiant algérien a besoin d'une autorisation de travail demandée par l'employeur, puis peut travailler au maximum 50 % de la durée annuelle de travail de sa branche, soit environ 803 h/an (accord franco-algérien de 1968 ; service-public.gouv.fr, F2713).",
     source: "Service-public.fr",
   },
   {
