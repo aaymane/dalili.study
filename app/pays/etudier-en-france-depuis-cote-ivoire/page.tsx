@@ -40,7 +40,7 @@ const faqJsonLd = {
       name: 'Comment s\'inscrire à Campus France depuis la Côte d\'Ivoire ?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Pour s\'inscrire à Campus France depuis la Côte d\'Ivoire, rendez-vous sur cotedivoire.campusfrance.org. La procédure CEF est obligatoire : créez votre dossier en ligne, soumettez vos documents et passez l\'entretien au bureau de Campus France Abidjan (Cocody).',
+        text: 'Pour s\'inscrire à Campus France depuis la Côte d\'Ivoire, rendez-vous sur ivoire.campusfrance.org. La procédure CEF est obligatoire : créez votre dossier en ligne, soumettez vos documents et passez l\'entretien au bureau de Campus France Abidjan (Cocody).',
       },
     },
     {
@@ -123,7 +123,7 @@ export default function CoteIvoirePage() {
                 <Row label="Campus France Abidjan" value="7 rue des Bougainvilliers, Cocody — +225 27 22 54 87 50" />
                 <Row label="Email Campus France CI" value="campusfrance@institutfrancais.ci" />
                 <Row label="Frais dossier CEF" value="80 000 FCFA (non remboursables)" />
-                <Row label="Site officiel Campus France CI" value="cotedivoire.campusfrance.org" />
+                <Row label="Site officiel Campus France CI" value="ivoire.campusfrance.org" />
               </tbody>
             </table>
           </section>

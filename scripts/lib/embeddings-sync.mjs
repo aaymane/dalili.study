@@ -165,6 +165,12 @@ function nationalLine(cal) {
   return `Dans tous les pays de la procédure, la plateforme Études en France a ouvert le ${formatDateFr(cal.opening)}. Pour la Licence 1 (DAP), le ministère de l'Enseignement supérieur a porté la date nationale au ${formatDateFr(n.dapDeadline)} ; les universités répondent au plus tard le ${formatDateFr(n.institutionsAnswer)} et l'étudiant confirme son choix définitif au plus tard le ${formatDateFr(n.studentChoice)} (sans réponse, la place est considérée comme refusée).${exceptions} Dates relevées sur les sites officiels le ${formatDateFr(cal.verifiedAt)}.`;
 }
 
+function paymentLine(c) {
+  const p = c.payment;
+  const due = p.payBy ? ` Dernier jour pour payer : ${formatDateFr(p.payBy)}${p.payByNote ? ` (${p.payByNote})` : ''}.` : '';
+  return `- ${c.label} : ${p.amount}${p.detail ? ` (${p.detail})` : ''}. Comment payer : ${p.how}. Quand payer : ${p.when}.${due}${p.refund ? ` ${p.refund}.` : ''}`;
+}
+
 /**
  * Remplace <CampusFranceCalendar /> et <CampusFranceDeadlines country="…" /> par leur texte (mêmes
  * données que l'affichage), pour que l'assistant connaisse les dates limites pays par pays : sans
@@ -172,6 +178,8 @@ function nationalLine(cal) {
  */
 export function expandCalendarComponents(body, cal) {
   return body
+    .replace(/<CampusFranceFees\s*\/>/g, () =>
+      [`Frais de dossier Campus France et moyens de paiement pour la ${cal.rentreeLabel}, pays par pays :`, ...cal.countries.filter(c => c.payment).map(paymentLine), '', `Relevé sur les sites officiels le ${formatDateFr(cal.paymentsVerifiedAt)}.`].join('\n'))
     .replace(/<CampusFranceCalendar\s*\/>/g, () =>
       [`Dates limites Campus France pour la ${cal.rentreeLabel}, pays par pays :`, ...cal.countries.map(c => `- ${countryLine(c, cal)}`), '', nationalLine(cal)].join('\n'))
     .replace(/<CampusFranceDeadlines\s+country="([^"]+)"\s*\/>/g, (whole, key) => {

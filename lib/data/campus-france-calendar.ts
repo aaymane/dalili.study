@@ -26,6 +26,21 @@ export interface OfficialSource {
   pageUpdated?: string;
 }
 
+/** Frais de dossier et façon de les payer, d'après la page officielle du bureau (`source`). */
+export interface CampaignPayment {
+  amount: string;
+  /** Ce que couvre le montant, ou la réserve à signaler (page ancienne, campagne non précisée). */
+  detail?: string;
+  how: string;
+  when: string;
+  /** Dernier jour pour payer, si le bureau en publie un (ISO). */
+  payBy?: string;
+  payByNote?: string;
+  /** Absent : la page officielle ne dit rien du remboursement. */
+  refund?: string;
+  source: OfficialSource;
+}
+
 export interface CountryCampaign {
   /** Clé de PAYS_INFO / CLUSTER_MAP. */
   key: string;
@@ -48,6 +63,7 @@ export interface CountryCampaign {
   studentChoice?: string;
   /** Frais de dossier tels qu'affichés par la page officielle. */
   fee?: string;
+  payment?: CampaignPayment;
   /** Particularités utiles (texte court, factuel). */
   notes?: string[];
   sources: OfficialSource[];
@@ -63,6 +79,8 @@ export interface Campaign {
   rentreeLabel: string;
   academicYear: string;
   verifiedAt: string;
+  /** Relevé des frais et moyens de paiement (`countries[].payment`), distinct de celui des dates. */
+  paymentsVerifiedAt: string;
   /** Ouverture de la plateforme Études en France (identique dans tous les pays relevés). */
   opening: string;
   /**

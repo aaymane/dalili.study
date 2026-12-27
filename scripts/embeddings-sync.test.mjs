@@ -118,3 +118,16 @@ test('calendrier : les composants deviennent du texte avec les dates officielles
   assert.match(table, /31 mai 2027/);
   assert.equal(expandCalendarComponents('<CampusFranceDeadlines country="inconnu" />', cal), '<CampusFranceDeadlines country="inconnu" />');
 });
+
+test('frais Campus France : montant, moyen et date de paiement de chaque pays deviennent du texte', () => {
+  const cal = JSON.parse(fs.readFileSync(new URL('../lib/data/campus-france-calendar.json', import.meta.url), 'utf8'));
+  const text = expandCalendarComponents('<CampusFranceFees />', cal);
+  assert.doesNotMatch(text, /<CampusFranceFees|undefined/);
+  for (const c of cal.countries) {
+    const line = text.split('\n').find(l => l.startsWith(`- ${c.label} : `));
+    assert.ok(line?.includes(c.payment.amount) && line.includes(c.payment.how), `${c.key} absent`);
+    if (c.payment.payBy) assert.ok(line.includes(formatDateFr(c.payment.payBy)));
+    // Le montant court du tableau des dates et le détail du paiement ne doivent jamais diverger.
+    if (c.fee) assert.equal(c.fee, c.payment.amount);
+  }
+});

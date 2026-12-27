@@ -2,6 +2,7 @@
   "rentreeLabel": "rentrée de septembre 2027",
   "academicYear": "2027-2028",
   "verifiedAt": "2026-12-21",
+  "paymentsVerifiedAt": "2026-12-27",
   "opening": "2026-10-01",
   "arrivalWindow": {
     "from": "2027-08-15",
@@ -43,7 +44,19 @@
           "url": "https://www.maroc.campusfrance.org/vous-avez-un-dossier-de-candidature-sur-etudes-en-france-depuis-102026",
           "label": "Campus France Maroc — choix définitif avant le 7 juin 2027"
         }
-      ]
+      ],
+      "payment": {
+        "amount": "1 900 MAD",
+        "how": "En ligne, par carte bancaire",
+        "when": "À payer avant la même date limite que le dossier (23h59, heure marocaine)",
+        "payBy": "2027-01-15",
+        "refund": "Non remboursables",
+        "detail": "un paiement par compte, valable d’octobre 2026 à septembre 2027",
+        "source": {
+          "url": "https://www.maroc.campusfrance.org/les-frais-de-dossier-de-campus-france",
+          "label": "Frais de dossier"
+        }
+      }
     },
     {
       "key": "algerie",
@@ -76,7 +89,19 @@
           "url": "https://www.algerie.campusfrance.org/system/files/medias/documents/2026-12/Calendrier%202027%20CF_compressed.pdf",
           "label": "Campus France Algérie — nouveau calendrier des procédures (PDF)"
         }
-      ]
+      ],
+      "payment": {
+        "amount": "20 000 DZD",
+        "how": "En ligne, sur le site de paiement de l’Institut français d’Algérie",
+        "when": "Dans les 48 heures après avoir soumis le dossier",
+        "refund": "Non remboursables",
+        "detail": "page mise à jour le 27 juillet 2025, campagne non précisée",
+        "source": {
+          "url": "https://www.algerie.campusfrance.org/action-3-je-paie-mes-frais-de-dossier",
+          "label": "Je paie mes frais de dossier",
+          "pageUpdated": "2025-07-27"
+        }
+      }
     },
     {
       "key": "tunisie",
@@ -106,7 +131,17 @@
       "notes": [
         "Entretien en présentiel dans un Espace Campus France : Tunis, Sousse ou Sfax.",
         "Rendez-vous d'entretien manqué : 100 TND pour en obtenir un nouveau."
-      ]
+      ],
+      "payment": {
+        "amount": "400 TND",
+        "how": "En ligne, ou par carte bancaire à l’Espace Campus France ; chèque suspendu",
+        "when": "Après avoir soumis le dossier en ligne, avant la date limite",
+        "payBy": "2027-01-08",
+        "source": {
+          "url": "https://www.tunisie.campusfrance.org/proceder-au-paiement-des-frais-de-dossier",
+          "label": "Paiement des frais de dossier"
+        }
+      }
     },
     {
       "key": "senegal",
@@ -128,7 +163,21 @@
           "label": "Campus France Sénégal — calendrier rentrée 2027-2028",
           "pageUpdated": "2026-10-01"
         }
-      ]
+      ],
+      "payment": {
+        "amount": "85 000 FCFA",
+        "how": "En agence SUNU Bank, avec la demande de paiement, une pièce d’identité et ton numéro « SN »",
+        "when": "Seulement après avoir reçu la demande de paiement par courriel",
+        "payBy": "2026-12-19",
+        "payByNote": "formations connectées ; formations non connectées : 20 juillet 2027",
+        "refund": "Non remboursables",
+        "detail": "FAQ mise à jour le 30 septembre 2025, campagne non précisée",
+        "source": {
+          "url": "https://www.senegal.campusfrance.org/les-questions-frequemment-posees",
+          "label": "Questions fréquentes",
+          "pageUpdated": "2025-09-30"
+        }
+      }
     },
     {
       "key": "cameroun",
@@ -151,7 +200,20 @@
           "url": "https://www.cameroun.campusfrance.org/fr/calendriers-de-la-campagne-de-candidature-2027-2028",
           "label": "Campus France Cameroun — calendriers 2027-2028"
         }
-      ]
+      ],
+      "payment": {
+        "amount": "101 000 FCFA",
+        "how": "Chez TLS, sur rendez-vous, avec l’autorisation de paiement imprimée",
+        "when": "Après avoir reçu l’autorisation de paiement par courriel",
+        "payBy": "2027-02-16",
+        "refund": "Non remboursables",
+        "detail": "85 000 de procédure et 16 000 de service TLS",
+        "source": {
+          "url": "https://www.cameroun.campusfrance.org/fr/comment-obtenir-une-autorisation-de-paiement-des-frais-de-procedure-0",
+          "label": "Autorisation de paiement",
+          "pageUpdated": "2026-10-23"
+        }
+      }
     },
     {
       "key": "liban",
@@ -173,7 +235,17 @@
           "label": "Campus France Liban — procédures",
           "pageUpdated": "2026-09-30"
         }
-      ]
+      ],
+      "payment": {
+        "amount": "320 €",
+        "how": "Moyen de paiement non précisé sur le site officiel",
+        "when": "Date non précisée : règle-les avant la date limite de dépôt",
+        "source": {
+          "url": "https://www.liban.campusfrance.org/poursuivre-ses-etudes-en-1ere-annee-universitaire-apres-un-bac-libanais-ou-dans-un-cycle-d",
+          "label": "Procédure Licence 1",
+          "pageUpdated": "2026-10-26"
+        }
+      }
     },
     {
       "key": "cote-ivoire",
@@ -187,7 +259,18 @@
           "url": "https://www.ivoire.campusfrance.org/procedure-etudes-en-france",
           "label": "Campus France Côte d’Ivoire — procédure Études en France"
         }
-      ]
+      ],
+      "payment": {
+        "amount": "80 000 FCFA",
+        "how": "En agence Société Générale Côte d’Ivoire, avec le message de paiement de ton compte",
+        "when": "Date non publiée pour 2027",
+        "refund": "Non remboursables",
+        "detail": "campagne non précisée ; formule avec ateliers à 110 000",
+        "source": {
+          "url": "https://www.ivoire.campusfrance.org/je-veux-m-inscrire-en-licence-1-a-l-universite",
+          "label": "S’inscrire en Licence 1"
+        }
+      }
     }
   ]
 }
