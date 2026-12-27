@@ -750,3 +750,13 @@ Le fondateur a relevé une incohérence sur les délais de recours contre une OQ
 - Fichiers fusionnés automatiquement et modifiés par les deux PR (checklist, FAQ arrivée et visa, stats, guides école privée, informatique, visa Algérie) relus : aucune contradiction.
 - Taxe de validation du VLS-TS, occurrences oubliées : note de l'étape « Validation VLS-TS » de `/checklist` (« environ 50 € ») et tableau récapitulatif de `visa-etudiant-france-senegal-2026` (« 50€ », alors que le même article indique 100 € plus haut) → 100 € depuis le 01/05/2026, d'après `taxeValidationVlsTs` (`lib/data/regulatory-figures.ts`, F2231).
 - Point « signalé, non modifié » de l'entrée précédente sur `contester-refus-visa-campus-france` (« 15-25 % », procédure CRRV et délais) : traité par la PR #32 le 21/12/2026.
+
+## 2026-12-27 — Calendrier : frais et paiement par pays (branche `seo/calendrier-frais-paiement`)
+- **Pourquoi** : GSC, 28 jours au 25/12 : requêtes « paiement / frais campus france » 2 326 impressions, 2 clics ; « paiement campus france » 642 impressions, position 9,2, 0 clic. L'article ne donnait que les montants de la Tunisie et du Liban.
+- **Ajouté** (`/blog/campus-france-calendrier-2026-2027`) : section « Paiement Campus France : combien, où et quand payer ? », tableau de 7 pays (`components/blog/CampusFranceFees.tsx`), 2 questions de FAQ (moyens de paiement, remboursement). Données : `payment` et `paymentsVerifiedAt` dans `lib/data/campus-france-calendar.json` (ajout seulement), reprises en texte pour l'assistant.
+- **Titre avant** : « Campus France 2026-2027 : dates limites par pays (rentrée 2027) ». **Après** : « Calendrier Campus France 2027 : dates limites et frais par pays ». Description réécrite. URL inchangée.
+- **Remplacé** : la réponse FAQ sur les frais, qui renvoyait au site officiel pour 5 pays, donne maintenant les 7 montants. Aucune autre information retirée.
+- **Côte d'Ivoire** (guide et page pays) : `cotedivoire.campusfrance.org`, qui ne répond plus, remplacé par `ivoire.campusfrance.org` ; « à payer en ligne ou sur place » remplacé par le moyen publié (agence Société Générale) ; `sn.campusfrance.org`, qui ne répond plus, remplacé par le montant du Sénégal.
+- **Réserves** : campagne non précisée sur les pages officielles d'Algérie, du Sénégal et de Côte d'Ivoire ; moyen de paiement non publié au Liban.
+- **À revoir le 06/01/2027** : le guide Maroc cite aussi le paiement en agence Crédit du Maroc, que la page officielle des frais ne mentionne pas au 27/12/2026.
+- **Relecture** : 24/01/2027.
