@@ -760,3 +760,12 @@ Le fondateur a relevé une incohérence sur les délais de recours contre une OQ
 - **Réserves** : campagne non précisée sur les pages officielles d'Algérie, du Sénégal et de Côte d'Ivoire ; moyen de paiement non publié au Liban.
 - **À revoir le 06/01/2027** : le guide Maroc cite aussi le paiement en agence Crédit du Maroc, que la page officielle des frais ne mentionne pas au 27/12/2026.
 - **Relecture** : 24/01/2027.
+
+## 2026-12-27 — Guide Maroc : paiement et fiabilité (branche `seo/guide-maroc-fiabilite`)
+- **Référence avant** (GSC, 28/11 au 25/12, `/blog/campusfrance-maroc-guide-complet`) : 36 clics, 17 800 impressions, CTR 0,2 %, position 7,8. « paiement campus france » 639 impressions, 0 clic, position 9,2 ; « paiement campus france maroc » 248, 0 clic, 9,2 ; « campus france maroc inscription » 174, 2 clics, 9 ; « campus france maroc » 5 084, 9 clics, 6,7. Les impressions baissent depuis le pic d'avant le 15/12, position stable. Modifié avant le bilan du 06/01 (accord du fondateur) : comparer surtout les positions et le CTR par requête.
+- **Titre avant** : « Campus France Maroc 2027 : inscription, frais et entretien ». **Après** : « Campus France Maroc 2027 : inscription, paiement, entretien ».
+- **Sources lues le 27/12/2026** : pages frais, soumission et paiement, panier de formations, informations personnelles, entretien, réponses, dispenses de maroc.campusfrance.org ; guide de candidature et dépliant PDF de décembre 2026.
+- **Ajouté** : section paiement en 4 étapes, dispenses de paiement, tableau des vœux par formation, prise de rendez-vous, lien vers les frais des autres pays, 2 questions de FAQ.
+- **Corrigé car faux** : « 12 établissements » devient 7 vœux au maximum, dont 3 en Licence 1 (6 pages : guide Maroc, FAQ Campus France, FAQ visa, page pays Maroc, guide Côte d'Ivoire, Lille) ; convocation reçue par email (l'étudiant réserve lui-même, sous 15 jours) ; TCF obligatoire pour soumettre (convocation ou reçu acceptés) ; relevés « des 3 dernières années » (chaque année depuis le bac) ; traduction non certifiée acceptée (traducteur assermenté exigé) ; « EduFrance » remplacé par « Études en France ».
+- **Retiré car introuvable à la source** : paiement en agence Crédit du Maroc, entretien de 20 à 30 minutes, convocation en 2 à 6 semaines, avis défavorable motivé envoyé à l'étudiant, CV obligatoire, « une quarantaine de pays », délais d'avis de la FAQ, « ~85 % d'avis favorables » (`/stats`, estimation sans source).
+- **Relecture** : 06/01 puis 24/01/2027.

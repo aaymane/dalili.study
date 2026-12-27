@@ -6,7 +6,7 @@ const SITE_URL = 'https://dalili.study';
 
 export const metadata: Metadata = {
   title: 'Campus France : guide complet procédure CEF 2026',
-  description: "Tout comprendre sur la procédure Campus France CEF 2026 : dossier EduFrance, entretien, avis favorable/défavorable, recours, pays concernés. Sources officielles.",
+  description: "Tout comprendre sur la procédure Campus France CEF 2026 : dossier Études en France, entretien, avis favorable/défavorable, recours, pays concernés. Sources officielles.",
   alternates: { canonical: `${SITE_URL}/faq/campus-france` },
   robots: { index: true, follow: true },
   openGraph: {
@@ -26,14 +26,14 @@ const FAQ_ITEMS = [
     source: "campusfrance.org",
   },
   {
-    q: "Comment créer son dossier sur la plateforme EduFrance ?",
-    a: "Étapes : 1) Créer un compte sur la plateforme Études en France (etudesenfrance.diplomatie.gouv.fr) via l'espace Campus France de votre pays. 2) Compléter le profil académique (notes, diplômes, relevés). 3) Sélectionner les formations (max 12). 4) Payer les frais CEF. 5) Prendre rendez-vous pour l'entretien. Délai total avant l'entretien : 3 à 6 semaines.",
+    q: "Comment créer son dossier sur la plateforme Études en France ?",
+    a: "Étapes : 1) Créer un compte sur la plateforme Études en France (etudesenfrance.diplomatie.gouv.fr) via l'espace Campus France de votre pays. 2) Compléter le profil académique (notes, diplômes, relevés). 3) Sélectionner les formations (7 au maximum, dont 3 en Licence 1). 4) Soumettre le dossier et payer les frais, dans l'ordre demandé par votre pays. 5) Passer l'entretien. Au Maroc, il doit avoir lieu dans les 15 jours après le message qui autorise à réserver un créneau.",
     source: "campusfrance.org",
   },
   {
     q: "Combien de formations peut-on choisir sur Campus France ?",
-    a: "Maximum 12 formations par dossier. Recommandations : choisir des formations cohérentes avec le parcours académique et le projet professionnel. Varier les niveaux de sélectivité (établissements très sélectifs + établissements plus accessibles). Les IUT, BTS et Licence Pro comptent comme des formations distinctes.",
-    source: "campusfrance.org",
+    a: "7 formations au maximum par dossier, dont 3 en Licence 1 : c'est la règle affichée par Campus France Maroc et Tunisie ; Campus France Côte d'Ivoire indique aussi 7 choix au maximum. Au Maroc, 2 écoles d'architecture au maximum. Recommandations : choisir des formations cohérentes avec le parcours académique et le projet professionnel. Varier les niveaux de sélectivité (établissements très sélectifs + établissements plus accessibles). Les candidatures hors plateforme (BTS, CPGE sur Parcoursup) ne comptent pas.",
+    source: "maroc.campusfrance.org, tunisie.campusfrance.org, ivoire.campusfrance.org, lus le 27/12/2026",
   },
   {
     q: "Comment se déroule l'entretien Campus France ?",
@@ -52,8 +52,8 @@ const FAQ_ITEMS = [
   },
   {
     q: "Quel est le délai entre l'entretien et l'avis Campus France ?",
-    a: "Généralement 2 à 6 semaines après l'entretien selon le volume de dossiers. En période de pointe (mars-juin), le délai peut s'allonger à 8 semaines. Campus France communique l'avis par email. Si l'avis tarde, contacter directement le bureau Campus France local.",
-    source: "campusfrance.org",
+    a: "Aucun délai national n'est publié. Au Maroc, Campus France n'envoie pas de mail juste après l'entretien : un message de finalisation arrive dans la messagerie du compte quand le dossier est traité. L'avis est consultatif, les établissements et les consulats décident. En cas de doute, écrivez à votre bureau Campus France.",
+    source: "maroc.campusfrance.org (entretien de candidature), lu le 27/12/2026",
   },
   {
     q: "L'avis défavorable Campus France peut-il être contesté ?",
@@ -148,7 +148,7 @@ export default function FaqCampusFrancePage() {
           </h1>
 
           <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '16px', color: 'rgba(255,255,255,0.72)', lineHeight: 1.75, margin: '0 0 56px', maxWidth: 640 }}>
-            {"Procédure CEF, dossier EduFrance, entretien, avis favorable ou défavorable, recours — 20 questions pour maîtriser Campus France en 2026."}
+            {"Procédure CEF, dossier Études en France, entretien, avis favorable ou défavorable, recours — 20 questions pour maîtriser Campus France en 2026."}
           </p>
 
           {FAQ_ITEMS.map((item, i) => (
