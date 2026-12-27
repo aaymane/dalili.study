@@ -40,7 +40,7 @@ const faqJsonLd = {
       name: 'Comment s\'inscrire à Campus France depuis la Tunisie ?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Pour s\'inscrire à Campus France depuis la Tunisie, rendez-vous sur tunisie.campusfrance.org. La Tunisie est soumise à la procédure CEF obligatoire. L\'entretien se déroule à Tunis ou à Sfax. Les frais de dossier CEF sont d\'environ 70 TND.',
+        text: 'Pour s\'inscrire à Campus France depuis la Tunisie, créez un compte sur la plateforme Études en France (etudesenfrance.diplomatie.gouv.fr). Pour la rentrée de septembre 2027, la date limite est le 8 janvier 2027 pour tous les niveaux. Les frais de dossier sont de 400 TND, à payer en ligne ou par carte à l\'Espace Campus France après avoir soumis le dossier. L\'entretien se passe à Tunis, Sousse ou Sfax, au plus tard le 15 mars 2027.',
       },
     },
     {
@@ -48,7 +48,7 @@ const faqJsonLd = {
       name: 'Quels documents faut-il pour le visa étudiant depuis la Tunisie ?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Pour le visa étudiant France depuis la Tunisie, il faut : un passeport valide, l\'attestation Campus France Tunis favorable, le baccalauréat tunisien, les relevés de notes, une lettre d\'admission d\'un établissement français, des justificatifs de ressources, une assurance voyage et les frais de visa (50 €).',
+        text: 'Pour le visa étudiant France depuis la Tunisie, il faut : un passeport valide, l\'accord préalable d\'inscription visé par Campus France, le baccalauréat tunisien, les relevés de notes, une lettre d\'admission d\'un établissement français, des justificatifs de ressources, une assurance voyage et les frais de visa. Le rendez-vous chez TLScontact est fixé par l\'Espace Campus France.',
       },
     },
     {
@@ -123,9 +123,10 @@ export default function TunisiePage() {
             </div>
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <tbody>
-                <Row label="Campus France Tunis" value="20-22 avenue de Paris, 1000 Tunis — campusfrance.tunisie@institutfrancais-tunisie.com" />
+                <Row label="Campus France Tunis" value="20-22 avenue de Paris, 1080 Tunis — (+216) 31 325 220 — campusfrance.tunisie@institutfrancais-tunisie.com" />
+                <Row label="Campus France Sousse" value="15 rue Hamed el Ghazali, 4002 Sousse — 73 200 660" />
                 <Row label="Campus France Sfax" value="9 avenue Habib Bourguiba, 3000 Sfax — (+216) 74 224 745" />
-                <Row label="Frais dossier CEF" value="400 DT (paiement en ligne uniquement depuis janv. 2025)" />
+                <Row label="Frais dossier CEF" value="400 TND, en ligne ou par carte à l'Espace Campus France (chèque suspendu)" />
                 <Row label="Site officiel Campus France Tunisie" value="tunisie.campusfrance.org" />
                 <Row label="Visa France (TLScontact)" value="fr.tlscontact.com/tn/tun/" />
               </tbody>
@@ -165,7 +166,7 @@ export default function TunisiePage() {
                 'Passeport valide (au moins 18 mois de validité restante)',
                 'Lettre d\'admission de l\'établissement français',
                 'Justificatifs de ressources (relevés bancaires 3 mois — 891,80 €/mois depuis le 1er décembre 2026, 877,50 €/mois d’août à novembre 2026, 615 €/mois avant août 2026)',
-                'Attestation Campus France (avis favorable)',
+                'Accord préalable d\'inscription visé par Campus France',
                 'Assurance voyage couvrant les 3 premiers mois',
                 'Photos d\'identité biométriques récentes',
                 'Formulaire de demande de visa France-Visas (en ligne)',
@@ -188,8 +189,8 @@ export default function TunisiePage() {
                 { mois: 'Octobre–Nov.', action: 'Candidater aux masters et grandes écoles' },
                 { mois: 'Déc.–Janvier', action: 'Soumettre, payer et déposer le dossier Études en France avant le 8 janvier 2027 (tous niveaux, date prolongée)' },
                 { mois: 'Janv.–Mars', action: 'Vœux Parcoursup du 18 janvier au 11 mars, seulement pour les BTS, CPGE et certaines écoles' },
-                { mois: 'Fév.–Mars', action: 'Entretien Campus France, attendre avis' },
-                { mois: 'Avril–Mai', action: 'Dépôt dossier visa TLScontact' },
+                { mois: 'Fév.–Mars', action: 'Entretien Campus France, au plus tard le 15 mars' },
+                { mois: 'Avril–Mai', action: 'Choix définitif, puis visa : Campus France fixe le rendez-vous TLScontact' },
                 { mois: 'Juin', action: 'Obtention visa (prévoir délais majorés en été)' },
                 { mois: 'Juillet–Août', action: 'Logement, compte bancaire en ligne' },
                 { mois: 'Septembre', action: 'Arrivée en France, valider OFII dans les 3 mois' },
