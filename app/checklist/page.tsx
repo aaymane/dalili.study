@@ -129,7 +129,7 @@ const PHASES = [
     subtitle: 'Semaine 1 à mois 3 — priorités absolues',
     accent: '1,77,248',
     items: [
-      { text: 'Validation VLS-TS sur ANEF dans les 3 MOIS', note: 'administration-etrangers-en-france.interieur.gouv.fr · environ 50€', urgent: true },
+      { text: 'Validation VLS-TS sur ANEF dans les 3 MOIS', note: 'administration-etrangers-en-france.interieur.gouv.fr · taxe de 100 € depuis le 1er mai 2026', urgent: true },
       { text: "Inscription à l'Assurance Maladie sur ameli.fr", note: "Section : Étudiants étrangers — envoie les documents en ligne", urgent: true },
       { text: "Inscription définitive à l'université", note: "Apporte : lettre d'admission, passeport, photos, justificatif logement", urgent: false },
       { text: `Paiement CVEC (${formatTierValue(cvecNow)}) sur messervices.etudiant.gouv.fr`, note: "Obligatoire pour s'inscrire — génère une attestation immédiate", urgent: true },

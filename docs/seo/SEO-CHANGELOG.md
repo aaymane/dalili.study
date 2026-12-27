@@ -744,3 +744,9 @@ Le fondateur a relevé une incohérence sur les délais de recours contre une OQ
   - procédure CRRV et délais.
 - `app/faq/visa-etudiant-france`, réponse « avis Campus France contestable » : traitée par GRO-020.
 - `ofii-validation-visa-etudiant-france-guide` : « récépissé de validation », visite médicale OFII pour les étudiants.
+
+## 2026-12-22 — Fusion de `main` dans `fix/titre-sejour-ephoto` (PR #28, après la PR #32)
+- Seul conflit, `litige-universite-etudiant-etranger.mdx`, résolu sans perte : date de mise à jour du 21/12/2026 ; ligne « Diplôme non reconnu » de la PR #32 (attestation ENIC-NARIC en appui, sans obligation pour l'université, 4 à 6 mois) ; ligne « Titre de séjour non renouvelé » de la PR #28 (tribunal administratif, 1 mois avec OQTF, 7 jours ou 48 h selon les cas).
+- Fichiers fusionnés automatiquement et modifiés par les deux PR (checklist, FAQ arrivée et visa, stats, guides école privée, informatique, visa Algérie) relus : aucune contradiction.
+- Taxe de validation du VLS-TS, occurrences oubliées : note de l'étape « Validation VLS-TS » de `/checklist` (« environ 50 € ») et tableau récapitulatif de `visa-etudiant-france-senegal-2026` (« 50€ », alors que le même article indique 100 € plus haut) → 100 € depuis le 01/05/2026, d'après `taxeValidationVlsTs` (`lib/data/regulatory-figures.ts`, F2231).
+- Point « signalé, non modifié » de l'entrée précédente sur `contester-refus-visa-campus-france` (« 15-25 % », procédure CRRV et délais) : traité par la PR #32 le 21/12/2026.
