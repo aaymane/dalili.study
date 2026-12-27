@@ -779,3 +779,14 @@ Le fondateur a relevé une incohérence sur les délais de recours contre une OQ
 - **Non tranché** : frais de visa. Les pages officielles accessibles donnent 99 € ou 50 € selon le pays ; France-Visas refuse la lecture automatique. Les guides Tunisie le disent. Les autres pages pays affichent encore 50 € ou 99 € : à vérifier à la main.
 - **Guide TCF Maroc** : la « règle des 3 mois » devient un conseil, car le reçu ou la convocation suffisent.
 - **Relecture** : 09/01/2027 (après la date limite), puis 24/01/2027.
+
+## 2026-12-27 — Algérie : guide, visa, page pays vérifiés ; faux témoignages retirés (branche `seo/guide-algerie-fiabilite`)
+- **Référence avant** (GSC, 28 derniers jours) : guide Campus France Algérie 11 clics, 2 420 impressions, position 8,7 ; guide visa Algérie 12 clics, 1 420 impressions, position 7,5 ; article témoignages 15 clics, 928 impressions, position 7,2.
+- **Sources lues le 27/12/2026** : Campus France Algérie (paiement, entretien, hors DAP, DAP, tests, calendrier, grille des frais 2026, procédure consulaire), France-Visas (page Algérie, grille des frais), service-public.gouv.fr (F2215, F2713).
+- **Témoignages** : les quatre récits n'étaient pas réels (confirmé par le fondateur). Ils sont remplacés par des conseils sourcés, à la même adresse. Conservé : 50 % de travail, alternance (conditions exactes ajoutées), choix de la ville, licence portail santé. Retiré : prénoms, citations, montants et dates inventés, conseils de virement non sourcés.
+- **Corrigé car faux** : VFS Global (c'est Capago) ; test de français « si disponible » (B1 obligatoire, convocation refusée) ; validation du VLS-TS (certificat de résidence à demander, sauf mention contraire sur la vignette) ; « plus de 100 000 inscrits, 1er pays d'origine » ; entretien « sans exception » (dispenses publiées) ; avis favorable ou défavorable avec recours auprès de Campus France.
+- **Ajouté** : ne pas payer deux fois après une correction, tarif réduit et gratuité, liste officielle des pièces du visa, adresses Capago, délais officiels.
+- **Retiré car introuvable à la source** : délais « terrain », passeport valable 18 mois, assurance de 30 000 €, écarts de budget de 150 à 250 €.
+- **Frais de visa, tous pays** : 50 € avec la procédure Études en France, 99 € sinon (grille France-Visas). Corrigé dans les guides Tunisie, Maroc, Liban, Cameroun, Côte d'Ivoire, le guide visa général et la source de `regulatory-figures.ts`.
+- **Contradictions officielles signalées** : choix définitif au 31 mai ou au 7 juin ; ressources à 615 € sur la page Algérie de France-Visas, alors que 891,80 € s'appliquent.
+- **Relecture** : 16/01/2027 (après la date limite).
