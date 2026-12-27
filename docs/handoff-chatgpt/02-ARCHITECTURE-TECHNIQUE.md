@@ -40,8 +40,7 @@ dalili-next/
 ├── public/                  # Assets statiques, sitemap.xml/robots.txt statiques (legacy — voir note), images
 ├── scripts/                 # scripts/generateFavicon.mjs — seul script du repo
 ├── supabase/                # schema.sql — schéma de la table waitlist
-├── utils/supabase/          # Clients Supabase (browser/server/middleware)
-├── middleware.ts            # Middleware Next.js — uniquement pour Supabase SSR
+├── utils/supabase/          # Clients Supabase SSR (browser/server), non utilisés à ce jour
 ├── next.config.mjs
 ├── tailwind.config.ts
 ├── tsconfig.json
@@ -126,7 +125,7 @@ images: {
 
 ## Middleware et Supabase SSR
 
-`middleware.ts` délègue entièrement à `utils/supabase/middleware.ts` (`createClient(request)`), sur toutes les routes sauf assets statiques (matcher exclut `_next/static`, `_next/image`, `favicon.ico`, extensions d'image/police). Ce middleware sert uniquement à rafraîchir la session Supabase SSR — il n'y a **pas d'authentification utilisateur** sur le site public (pas de login, pas de compte utilisateur). Son seul rôle pratique actuel est de préparer le terrain pour une éventuelle authentification future, ou pour l'accès admin.
+**Pas de middleware depuis le 27/12/2026.** L'ancien `middleware.ts` s'exécutait devant chaque page pour une session Supabase que le site n'a pas (aucun compte visiteur), et consommait 81 % du CPU Vercel. Aucune route n'en dépend : l'admin vérifie `x-admin-token` (`lib/admin-auth.ts`), l'app envoie son propre jeton (`lib/assistant/app-auth.ts`). Si un espace connecté est ajouté un jour, écrire un middleware dont le `matcher` ne couvre que ces pages.
 
 ## Approche de style — hybride, à connaître avant de toucher au design
 
