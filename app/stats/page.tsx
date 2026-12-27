@@ -121,7 +121,7 @@ export default function StatsPage() {
               { val: '8-14 sem.', label: "Délai visa depuis le Maroc (été)", source: 'Consulat France Maroc 2025-2026' },
               { val: '6-10 sem.', label: "Délai visa depuis l'Algérie", source: 'Consulat France Algérie 2025-2026' },
               { val: '3-6 sem.', label: "Délai visa depuis le Sénégal", source: 'Consulat France Dakar 2025-2026' },
-              { val: '~85 %', label: "Taux d'avis favorable Campus France Maroc", source: 'Estimation Dalili 2025' },
+              { val: '7', label: "Vœux au maximum par dossier Études en France (Maroc)", source: 'Campus France Maroc, 27/12/2026' },
             ].map((stat, i) => (
               <div key={i} style={s.statCard}>
                 <div style={s.statVal}>{stat.val}</div>

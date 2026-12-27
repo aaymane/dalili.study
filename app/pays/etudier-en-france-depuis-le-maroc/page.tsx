@@ -40,7 +40,7 @@ const faqJsonLd = {
       name: 'Comment s\'inscrire à Campus France depuis le Maroc ?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Pour s\'inscrire à Campus France depuis le Maroc, rendez-vous sur maroc.campusfrance.org et créez un compte EduFrance. Remplissez votre dossier en ligne avec votre projet d\'études, vos relevés de notes et choisissez jusqu\'à 12 établissements. Les frais de dossier sont de 1 900 MAD.',
+        text: 'Pour s\'inscrire à Campus France depuis le Maroc, créez un compte sur la plateforme Études en France (etudesenfrance.diplomatie.gouv.fr). Remplissez votre dossier en ligne avec votre projet d\'études, vos relevés de notes et choisissez 7 formations au maximum, dont 3 en Licence 1. Les frais de dossier sont de 1 900 MAD, à payer en ligne par carte.',
       },
     },
     {

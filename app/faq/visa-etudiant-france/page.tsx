@@ -62,7 +62,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Comment choisir ses établissements sur Campus France ?",
-    a: "La plateforme EduFrance permet de sélectionner jusqu'à 12 formations. Conseil : choisir des établissements publics reconnus par le MESR. Inclure des formations à différents niveaux de sélectivité. Renseigner ses notes et son parcours avec précision. L'entretien Campus France porte sur la cohérence du projet.",
+    a: "La plateforme Études en France permet de sélectionner 7 formations au maximum, dont 3 en Licence 1. Conseil : choisir des établissements publics reconnus par le MESR. Inclure des formations à différents niveaux de sélectivité. Renseigner ses notes et son parcours avec précision. L'entretien Campus France porte sur la cohérence du projet.",
     source: "campusfrance.org",
   },
   {
@@ -102,7 +102,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Puis-je demander un visa avant d'avoir mon admission définitive ?",
-    a: "Non. Le visa étudiant nécessite une lettre d'admission d'un établissement reconnu par l'État. Pour les pays CEF, l'avis favorable Campus France (qui intervient après la fin de la procédure EduFrance) est également nécessaire avant le dépôt du dossier au consulat.",
+    a: "Non. Le visa étudiant nécessite une lettre d'admission d'un établissement reconnu par l'État. Pour les pays CEF, l'avis favorable Campus France (qui intervient après la fin de la procédure Études en France) est également nécessaire avant le dépôt du dossier au consulat.",
     source: "france-visas.gouv.fr",
   },
   {
