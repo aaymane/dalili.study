@@ -10,12 +10,12 @@ import { CHECKLIST_COUNT } from '@/lib/data/arrival-checklist';
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dalili.study';
 
 export const metadata: Metadata = {
-  title: 'Étudier en France depuis la Côte d\'Ivoire : guide complet 2026',
-  description: 'Tout savoir pour venir étudier en France depuis la Côte d\'Ivoire : Campus France Abidjan, visa étudiant, délais, bourses et démarches.',
+  title: 'Étudier en France depuis la Côte d\'Ivoire : guide rentrée 2027',
+  description: 'Rentrée 2027 depuis la Côte d\'Ivoire : dates Campus France, bureaux d\'Abidjan et de Bouaké, 80 000 FCFA de frais, visa chez VFS et bourses.',
   alternates: { canonical: `${SITE_URL}/pays/etudier-en-france-depuis-cote-ivoire` },
   openGraph: {
-    title: 'Étudier en France depuis la Côte d\'Ivoire 2026 | Dalili',
-    description: 'Guide complet Campus France Abidjan, visa étudiant, délais réels et bourses pour étudiants ivoiriens.',
+    title: 'Étudier en France depuis la Côte d\'Ivoire 2027 | Dalili',
+    description: 'Dates, bureaux Campus France, frais, visa et bourses pour les étudiants ivoiriens.',
     url: `${SITE_URL}/pays/etudier-en-france-depuis-cote-ivoire`,
     siteName: 'Dalili', type: 'article',
     images: [DEFAULT_OG_IMAGE],
@@ -41,7 +41,7 @@ const faqJsonLd = {
       name: 'Comment s\'inscrire à Campus France depuis la Côte d\'Ivoire ?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Pour s\'inscrire à Campus France depuis la Côte d\'Ivoire, rendez-vous sur ivoire.campusfrance.org. La procédure CEF est obligatoire : créez votre dossier en ligne, soumettez vos documents et passez l\'entretien au bureau de Campus France Abidjan (Cocody).',
+        text: 'Crée ton compte Études en France depuis ivoire.campusfrance.org, choisis tes formations et soumets ton dossier. Après l\'autorisation de paiement, règle 80 000 FCFA en agence Société Générale Côte d\'Ivoire. Passe ensuite l\'entretien à Abidjan ou à Bouaké. Les dates 2027 ne sont pas publiées au 28 décembre 2026 : dépose sans attendre.',
       },
     },
     {
@@ -49,7 +49,7 @@ const faqJsonLd = {
       name: 'Quels documents faut-il pour le visa étudiant depuis la Côte d\'Ivoire ?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Pour le visa étudiant France depuis la Côte d\'Ivoire, il faut : un passeport valide, l\'attestation Campus France Abidjan favorable, le baccalauréat ivoirien, les relevés de notes post-bac, une lettre d\'admission française, des justificatifs de ressources financières et les frais de visa (50 €).',
+        text: 'Il faut en général : le formulaire et le récépissé France-Visas, une photo, un passeport valable 3 mois après la fin du visa, l\'attestation Campus France, le dernier diplôme, un justificatif de ressources (891,80 € par mois) et un justificatif d\'hébergement. La liste exacte s\'affiche sur France-Visas. Le visa coûte 50 €, plus 19 000 FCFA de service VFS Global.',
       },
     },
     {
@@ -57,7 +57,7 @@ const faqJsonLd = {
       name: 'Combien de temps dure la procédure Campus France Côte d\'Ivoire ?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'La procédure Campus France Côte d\'Ivoire dure en général 6 à 12 semaines : 3 à 6 semaines pour le dossier CEF et l\'entretien à Abidjan, puis 3 à 6 semaines pour l\'instruction consulaire au Consulat général de France à Abidjan.',
+        text: 'De plusieurs mois à presque un an. L\'an dernier, les dossiers ouvraient le 1er octobre et les établissements répondaient au plus tard le 30 avril. Pour le visa, France-Visas demande de prévoir au moins 1 mois entre le dépôt et le départ.',
       },
     },
   ],
@@ -101,7 +101,7 @@ export default function CoteIvoirePage() {
               Étudier en France<br /><span style={{ color: 'rgba(255,255,255,0.88)' }}>depuis la Côte d&apos;Ivoire.</span>
             </h1>
             <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: '1rem', color: 'rgba(255,255,255,0.92)', lineHeight: 1.75, margin: 0, maxWidth: 580 }}>
-              La France est la première destination internationale des étudiants ivoiriens. La procédure CEF via Campus France Abidjan est obligatoire avant le visa.
+              Campus France Côte d&apos;Ivoire n&apos;a pas encore publié ses dates 2027 : dépose ton dossier sans attendre. Tu peux passer l&apos;entretien à Abidjan ou à Bouaké, puis demander ton visa chez VFS Global.
             </p>
           </div>
 
@@ -121,48 +121,48 @@ export default function CoteIvoirePage() {
             </div>
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <tbody>
-                <Row label="Campus France Abidjan" value="7 rue des Bougainvilliers, Cocody — +225 27 22 54 87 50" />
-                <Row label="Email Campus France CI" value="campusfrance@institutfrancais.ci" />
-                <Row label="Frais dossier CEF" value="80 000 FCFA (non remboursables)" />
-                <Row label="Site officiel Campus France CI" value="ivoire.campusfrance.org" />
+                <Row label="Campus France Abidjan" value="7 rue des Bougainvilliers, Cocody-Danga — +225 27 22 54 87 50" />
+                <Row label="Campus France Bouaké" value="Université Alassane Ouattara, Campus 1 — +225 07 88 79 89 54" />
+                <Row label="Email" value="campusfrance@institutfrancais.ci" />
+                <Row label="Frais de dossier" value="80 000 FCFA en agence Société Générale, non remboursables" />
+                <Row label="Dépôt du visa" value="VFS Global, centre commercial HLM, rue des Carrossiers, Zone 3, Abidjan" />
+                <Row label="Frais de visa" value="50 €, plus 19 000 FCFA de service VFS" />
               </tbody>
             </table>
           </section>
 
           <section style={{ marginBottom: 48 }}>
             <div style={{ display: 'inline-flex', marginBottom: 16, padding: '4px 14px', border: '1px solid rgba(77,143,255,0.22)', borderRadius: 100, background: 'rgba(77,143,255,0.05)' }}>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.92)' }}>Délais réels 2025–2026</span>
-            </div>
-            <div style={{ padding: 24, background: 'rgba(245,158,11,0.05)', border: '1px solid rgba(245,158,11,0.15)', borderRadius: 16, marginBottom: 16 }}>
-              <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.875rem', color: 'rgba(255,255,255,0.92)', lineHeight: 1.75, margin: 0 }}>
-                <strong style={{ color: '#F59E0B' }}>⚠️ Attention :</strong> Le délai total de la procédure depuis Abidjan est de <strong style={{ color: '#fff' }}>8 à 18 semaines</strong> selon la période. Commence les démarches <strong style={{ color: '#fff' }}>5 à 6 mois</strong> avant ta rentrée prévue.
-              </p>
+              <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.92)' }}>Repères de la rentrée 2026</span>
             </div>
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <tbody>
-                <Row label="Dossier + entretien Campus France Abidjan" value="4–8 semaines" />
-                <Row label="Rendez-vous et traitement visa consulaire" value="4–10 semaines supplémentaires" />
-                <Row label="Total Campus France + visa" value="8–18 semaines" />
-                <Row label="Validation OFII à l'arrivée en France" value="Dans les 3 mois (en ligne : administration-etrangers-en-france.interieur.gouv.fr)" />
+                <Row label="Licence 1, architecture" value="6 décembre 2025" />
+                <Row label="BUT, L2, L3, masters" value="22 janvier 2026" />
+                <Row label="Rendez-vous d'entretien" value="6 mars 2026" />
+                <Row label="Choix définitif" value="31 mai 2026" />
               </tbody>
             </table>
+            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.875rem', color: 'rgba(255,255,255,0.92)', lineHeight: 1.75, margin: '16px 0 0' }}>
+              Ces dates sont celles de l&apos;an dernier. Celles de 2027 n&apos;étaient pas publiées au 28 décembre 2026. Détail des étapes et des pièces :{' '}
+              <Link href="/blog/etudier-en-france-depuis-cote-ivoire" style={{ color: '#4d8fff', fontWeight: 600, textDecoration: 'underline' }}>
+                guide Côte d&apos;Ivoire →
+              </Link>
+            </p>
           </section>
 
           <section style={{ marginBottom: 48 }}>
             <div style={{ display: 'inline-flex', marginBottom: 16, padding: '4px 14px', border: '1px solid rgba(77,143,255,0.22)', borderRadius: 100, background: 'rgba(77,143,255,0.05)' }}>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.92)' }}>Documents requis</span>
+              <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.92)' }}>Pièces du visa</span>
             </div>
             <ul style={{ margin: 0, paddingLeft: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 10 }}>
               {[
-                'Baccalauréat ivoirien (relevé de notes + attestation de réussite DENA ou DEANS)',
-                'Relevés de notes post-bac (toutes les années universitaires)',
-                'Acte de naissance (extrait ANASUR, traduit si nécessaire)',
-                'Passeport valide (au moins 18 mois de validité restante recommandés)',
-                'Lettre d\'admission de l\'établissement français',
-                'Justificatifs de ressources (891,80 €/mois minimum depuis le 1er décembre 2026, 877,50 €/mois d’août à novembre 2026, 615 €/mois avant août 2026)',
-                'Attestation Campus France (avis favorable)',
-                'Assurance santé pour les 3 premiers mois',
-                'Photos d\'identité biométriques récentes',
+                'Formulaire et récépissé France-Visas, avec une photo d\'identité',
+                'Passeport de moins de 10 ans, avec 2 pages vierges, valable 3 mois après la fin du visa',
+                'Attestation Campus France, quittance de paiement et dernier diplôme',
+                'Justificatif de ressources : 891,80 € par mois depuis le 1er décembre 2026',
+                'Justificatif d\'hébergement ou lettre expliquant comment tu comptes te loger',
+                'Les autres pièces de ta liste France-Visas, donnée à la fin de ta demande',
               ].map((doc, i) => (
                 <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 12, padding: '12px 0', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
                   <span style={{ color: '#4d8fff', flexShrink: 0, fontWeight: 700 }}>→</span>
@@ -205,7 +205,7 @@ export default function CoteIvoirePage() {
           </div>
 
           <RelatedArticles articles={[
-            { slug: 'etudier-en-france-depuis-cote-ivoire', title: 'Étudier en France depuis la Côte d\'Ivoire : guide complet 2026' },
+            { slug: 'etudier-en-france-depuis-cote-ivoire', title: 'Côte d\'Ivoire 2027 : dates, frais, pièces et visa' },
             { slug: 'bourses-etudes-etudiants-etrangers-france-2026', title: 'Bourses études étudiants étrangers France 2026' },
             { slug: 'reforme-apl-etudiant-etranger-2026', title: 'Réforme APL 2026 : qui est concerné et comment vérifier ta situation' },
           ]} />

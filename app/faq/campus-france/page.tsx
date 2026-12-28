@@ -72,7 +72,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Campus France est-il différent selon les pays ?",
-    a: "Oui. Chaque pays a son propre espace Campus France avec des spécificités locales : Maroc (Casablanca, Rabat, Marrakech), Algérie (Alger, Oran, Constantine, Annaba), Sénégal (Dakar), Côte d'Ivoire (Abidjan), Cameroun (Yaoundé, Douala). Les frais, délais et procédures peuvent légèrement varier.",
+    a: "Oui. Chaque pays a son propre espace Campus France avec des spécificités locales : Maroc (Casablanca, Rabat, Marrakech), Algérie (Alger, Oran, Constantine, Annaba), Sénégal (Dakar, Saint-Louis, Kaolack, Ziguinchor), Côte d'Ivoire (Abidjan, Bouaké), Cameroun (Yaoundé, Douala). Les frais, délais et procédures peuvent légèrement varier.",
     source: "campusfrance.org par pays",
   },
   {
