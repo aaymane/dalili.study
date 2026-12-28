@@ -1,7 +1,7 @@
 {
   "rentreeLabel": "rentrée de septembre 2027",
   "academicYear": "2027-2028",
-  "verifiedAt": "2026-12-21",
+  "verifiedAt": "2026-12-28",
   "paymentsVerifiedAt": "2026-12-27",
   "opening": "2026-10-01",
   "arrivalWindow": {
@@ -147,17 +147,22 @@
       "key": "senegal",
       "label": "Sénégal",
       "published": true,
-      "dapDeadline": "2026-12-15",
-      "dapNote": "toutes les formations connectées à la plateforme ; frais à payer jusqu’au 19/12/2026",
-      "otherDeadline": "2026-12-15",
+      "dapDeadline": "2027-01-15",
+      "dapNote": "toutes les formations connectées à la plateforme ; date à confirmer, le calendrier du bureau affiche encore le 15/12/2026",
+      "otherDeadline": "2027-01-15",
       "otherNote": "formations connectées ; formations non connectées : dépôt avec la lettre d’admission du 1er avril au 15 juillet 2027",
       "studentChoice": "2027-05-31",
       "notes": [
         "Entretien : à réserver dans les 7 jours suivant le courriel d’autorisation.",
-        "Le ministère de l’Enseignement supérieur a porté la date nationale de la DAP au 15/01/2027, mais la page de Campus France Sénégal affiche toujours le 15/12/2026 (relevé le 21/12/2026) : si tu n’as pas déposé, écris à ton espace Campus France avant de renoncer.",
+        "Deux dates officielles se contredisent : la page « Check-list de l’étudiant » de Campus France Sénégal (mise à jour le 20/11/2026) annonce la clôture au 15/01/2027 et les paiements jusqu’au 20/01/2027 ; son calendrier (mis à jour le 01/10/2026) affiche toujours les 15 et 19/12/2026. Dépose sans attendre et demande une confirmation écrite à Campus France.",
         "Campagne visa : du 15 mai au 27 août 2027."
       ],
       "sources": [
+        {
+          "url": "https://www.senegal.campusfrance.org/check-list-de-l-etudiant",
+          "label": "Campus France Sénégal — check-list de l’étudiant",
+          "pageUpdated": "2026-11-20"
+        },
         {
           "url": "https://www.senegal.campusfrance.org/calendrier-de-la-procedure-rentree-2027-2028",
           "label": "Campus France Sénégal — calendrier rentrée 2027-2028",
@@ -168,8 +173,8 @@
         "amount": "85 000 FCFA",
         "how": "En agence SUNU Bank, avec la demande de paiement, une pièce d’identité et ton numéro « SN »",
         "when": "Seulement après avoir reçu la demande de paiement par courriel",
-        "payBy": "2026-12-19",
-        "payByNote": "formations connectées ; formations non connectées : 20 juillet 2027",
+        "payBy": "2027-01-20",
+        "payByNote": "formations connectées, date à confirmer (19/12/2026 sur le calendrier du bureau) ; formations non connectées : 20 juillet 2027",
         "refund": "Non remboursables",
         "detail": "FAQ mise à jour le 30 septembre 2025, campagne non précisée",
         "source": {
@@ -193,7 +198,7 @@
       "notes": [
         "Entretien pédagogique entre le 12/10/2026 et le 01/03/2027.",
         "Frais de procédure à régler auprès de TLS entre le 05/10/2026 et le 16/02/2027.",
-        "Le ministère de l’Enseignement supérieur a porté la date nationale de la DAP au 15/01/2027, mais la page de Campus France Cameroun affiche toujours le 15/12/2026 (relevé le 21/12/2026) : si tu n’as pas déposé, écris à ton espace Campus France avant de renoncer."
+        "Le ministère de l’Enseignement supérieur a porté la date nationale de la DAP au 15/01/2027, mais la page de Campus France Cameroun affiche toujours le 15/12/2026 (relevé le 28/12/2026) : si tu n’as pas déposé, écris à ton espace Campus France avant de renoncer."
       ],
       "sources": [
         {
@@ -252,7 +257,7 @@
       "label": "Côte d'Ivoire",
       "published": false,
       "notes": [
-        "Calendrier de la campagne 2027 non publié par Campus France Côte d’Ivoire au 21/12/2026 : surveille la page officielle."
+        "Calendrier de la campagne 2027 non publié par Campus France Côte d’Ivoire au 28/12/2026 : surveille la page officielle."
       ],
       "sources": [
         {

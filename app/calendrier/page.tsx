@@ -36,12 +36,12 @@ const FAQ: FaqItem[] = [
   {
     question: 'Quand commencer les démarches Campus France ?',
     answer:
-      'Dès le mois d\'octobre de l\'année qui précède la rentrée : la plateforme Études en France ouvre le 1er octobre. Pour la rentrée de septembre 2027, plusieurs pays ont prolongé leur campagne : la Tunisie jusqu\'au 8 janvier 2027, le Maroc et l\'Algérie jusqu\'au 15 janvier 2027, pour tous les niveaux. Au Liban, la Licence 1 est prolongée jusqu\'au 15 janvier et les autres niveaux restent ouverts jusqu\'au 31 janvier ; au Cameroun, les autres niveaux restent ouverts jusqu\'au 1er février. Au Sénégal, et au Cameroun pour la Licence 1, la date affichée est le 15 décembre 2026 : le ministère ayant porté la date nationale de la Licence 1 au 15 janvier 2027, écris à ton espace Campus France avant de renoncer. Passe ton test de français le plus tôt possible : au Maroc, le reçu de paiement ou la convocation au test suffisent pour déposer le dossier. Dates relevées sur les sites officiels de Campus France le 21 décembre 2026.',
+      'Dès le mois d\'octobre de l\'année qui précède la rentrée : la plateforme Études en France ouvre le 1er octobre. Pour la rentrée de septembre 2027, plusieurs pays ont prolongé leur campagne : la Tunisie jusqu\'au 8 janvier 2027, le Maroc et l\'Algérie jusqu\'au 15 janvier 2027, pour tous les niveaux. Au Liban, la Licence 1 est prolongée jusqu\'au 15 janvier et les autres niveaux restent ouverts jusqu\'au 31 janvier ; au Cameroun, les autres niveaux restent ouverts jusqu\'au 1er février. Au Sénégal, Campus France annonce le 15 janvier sur sa page la plus récente, mais son calendrier affiche encore le 15 décembre 2026 : dépose sans attendre et fais confirmer. Au Cameroun, pour la Licence 1, la date affichée est le 15 décembre 2026 : le ministère ayant porté la date nationale de la Licence 1 au 15 janvier 2027, écris à ton espace Campus France avant de renoncer. Passe ton test de français le plus tôt possible : au Maroc, le reçu de paiement ou la convocation au test suffisent pour déposer le dossier. Dates relevées sur les sites officiels de Campus France le 28 décembre 2026.',
   },
   {
     question: 'Combien de temps prend le traitement du visa étudiant France ?',
     answer:
-      'Le traitement du visa étudiant pour la France prend généralement 3 à 6 semaines après l\'avis favorable de Campus France. Pour les pays d\'Afrique subsaharienne (Sénégal, Côte d\'Ivoire, Cameroun), prévoir 4 à 8 semaines. Il est conseillé de ne pas acheter son billet d\'avion avant d\'avoir le visa en main.',
+      'Il dépend du pays et de la période. Pour un long séjour depuis le Sénégal ou le Cameroun, France-Visas conseille de déposer la demande au moins 1 mois avant le départ. Il est conseillé de ne pas acheter son billet d\'avion avant d\'avoir le visa en main.',
   },
   {
     question: 'Qu\'est-ce que l\'OFII et pourquoi est-ce obligatoire ?',
@@ -128,7 +128,7 @@ export default function CalendrierPage() {
               Sélectionne ton pays et ta rentrée. On génère ton planning mois par mois avec exactement quoi faire et quand.
             </p>
             <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.78rem', color: 'rgba(255,255,255,0.72)', margin: 0 }}>
-              {PAYS_COUNT} pays · {RENTREES_COUNT} rentrées · Dates officielles 2027 relevées le 21/12/2026 · Gratuit
+              {PAYS_COUNT} pays · {RENTREES_COUNT} rentrées · Dates officielles 2027 relevées le 28/12/2026 · Gratuit
             </p>
           </div>
 
