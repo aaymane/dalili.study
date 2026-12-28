@@ -196,7 +196,7 @@ export default function JourneySection() {
             margin: '0 auto',
             lineHeight: 1.75,
           }}>
-            De la demande de visa jusqu&apos;à ton premier mentor —
+            De la demande de visa à ton installation en France —
             chaque étape guidée, simplifiée, dans l&apos;ordre.
           </p>
         </motion.div>

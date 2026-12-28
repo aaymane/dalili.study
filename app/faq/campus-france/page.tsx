@@ -43,7 +43,7 @@ const FAQ_ITEMS = [
   {
     q: "Quelles questions sont posées à l'entretien Campus France ?",
     a: "Questions fréquentes : 1) Pourquoi la France et pas votre pays ? 2) Pourquoi cette formation ? 3) Quel est votre projet professionnel ? 4) Comment vous financez vos études ? 5) Avez-vous de la famille en France ? 6) Connaissez-vous la ville où vous allez étudier ? 7) Quels sont vos points forts/faibles ? Préparer des réponses claires et cohérentes.",
-    source: "Retours d'expérience Dalili 2025-2026",
+    source: "liste indicative préparée par Dalili, non officielle",
   },
   {
     q: "Que signifie un avis favorable ou défavorable Campus France ?",

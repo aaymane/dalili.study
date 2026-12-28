@@ -158,7 +158,7 @@ const PHASES = [
       { text: 'Visite médicale OFII passée (si convoqué par courrier)', note: 'Obligatoire pour les VLS-TS. Gratuit. Convocation par l\'OFII.', urgent: false },
       { text: 'Mutuelle complémentaire souscrite (facultatif mais recommandé)', note: 'Complémentaire santé solidaire (CSS) gratuite si revenus < 9 720€/an', urgent: false },
       { text: "Découverte des associations étudiantes du campus", note: null, urgent: false },
-      { text: 'Contact établi avec la communauté DALILI de ta ville', note: null, urgent: false },
+      { text: 'Contact établi avec une association d\'étudiants de ton pays', note: null, urgent: false },
     ],
   },
 ];

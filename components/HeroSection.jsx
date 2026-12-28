@@ -458,7 +458,7 @@ export default function HeroSection({ revealed = false, intro = 'skipped' }) {
           >
             Guides pratiques, démarches administratives et conseils
             <span className="hero-br"><br /></span>
-            {' '}— par des étudiants qui sont passés par là.
+            {' '}— avec les sources officielles.
           </p>
         </div>
         </div>{/* /hero-text-offset */}

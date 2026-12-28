@@ -231,16 +231,16 @@ export default function AboutPage() {
             <h2 className="ap-h2">Sources officielles uniquement</h2>
 
             <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 'clamp(14px,1.2vw,16px)', color: 'rgba(255,255,255,0.75)', lineHeight: 1.8, margin: '0 0 16px' }}>
-              {"Chaque information publiée sur Dalili est vérifiée sur les sources officielles avant publication. Nous citons systématiquement nos sources."}
+              {"Les montants et les dates de nos guides s'appuient sur les sites officiels. Nous citons la source, nous relisons les guides régulièrement et nous corrigeons les erreurs qu'on nous signale."}
             </p>
             <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 'clamp(14px,1.2vw,16px)', color: 'rgba(255,255,255,0.75)', lineHeight: 1.8, margin: '0 0 16px' }}>
               {"Sources de référence : Campus France, Ministère de l'Enseignement Supérieur, Service-public.fr, CAF.fr, Ameli.fr, france-visas.gouv.fr, ANEF, CNOUS, consulats français par pays."}
             </p>
             <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 'clamp(14px,1.2vw,16px)', color: 'rgba(255,255,255,0.75)', lineHeight: 1.8, margin: '0 0 24px' }}>
-              {"Nous documentons également la réalité terrain — délais réels, difficultés pratiques, situations atypiques — en nous appuyant sur les retours d'expérience des utilisateurs Dalili."}
+              {"Quand une information officielle n'est pas publiée, ou quand deux sources se contredisent, nous l'écrivons au lieu de deviner."}
             </p>
             <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 13, color: 'rgba(255,255,255,0.75)', lineHeight: 1.6, margin: 0 }}>
-              Dernière mise à jour : juin 2026
+              Dernière mise à jour : décembre 2026
             </p>
           </div>
 

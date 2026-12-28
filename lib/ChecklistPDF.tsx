@@ -503,8 +503,8 @@ export function ChecklistPDF() {
             note="BDE, associations culturelles, sportives — essentiel pour s'intégrer"
           />
           <Item
-            text="Contact établi avec la communauté DALILI de ta ville"
-            note="Des étudiants qui sont passés par là répondent à tes questions"
+            text="Contact établi avec une association d'étudiants de ton pays"
+            note="Pour poser tes questions à des étudiants déjà sur place"
           />
         </View>
 
@@ -514,8 +514,8 @@ export function ChecklistPDF() {
             Tu as des questions sur ces démarches ?
           </Text>
           <Text style={S.ctaText}>
-            Rejoins la communauté DALILI — des étudiants qui sont passés par là
-            répondent à tes questions, gratuitement, dans ta langue.
+            Pose-les à l&apos;assistant Dalili : il répond gratuitement, à partir de nos
+            guides, et cite ses sources.
           </Text>
           <Text style={S.ctaUrl}>dalili.study</Text>
         </View>
