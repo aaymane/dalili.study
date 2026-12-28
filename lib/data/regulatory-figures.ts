@@ -297,6 +297,19 @@ export const REGULATORY_FIGURES = {
       },
     ],
   },
+  plafondC2sGratuite: {
+    id: 'plafond-c2s-gratuite',
+    label: 'Plafond de ressources de la complémentaire santé solidaire gratuite (une personne seule, métropole)',
+    tiers: [
+      {
+        value: 10421,
+        unit: '€/an',
+        validFrom: '2026-04-01',
+        source: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F10027',
+        sourceLabel: 'Service-public.fr — page vérifiée par l’administration le 1er juillet 2026, relue le 28/12/2026',
+      },
+    ],
+  },
   smicHoraire: {
     id: 'smic-horaire',
     label: 'SMIC horaire brut (métropole)',

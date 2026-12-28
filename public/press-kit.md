@@ -29,7 +29,7 @@ Créée en 2025 par Aymane Amri, Dalili documente l'intégralité du parcours é
 | Logement CROUS (hors Paris) | 120-200 €/mois | CROUS 2025-2026 |
 | APL/CAF moyenne | 80-220 €/mois | CAF.fr |
 | CVEC 2025-2026 | 105 € (unique) | CNOUS |
-| CSS gratuite si revenus < | 9 720 €/an | Ameli.fr |
+| CSS gratuite si revenus de | 10 421 €/an au plus | Service-public.fr (F10027) |
 | Budget minimum province (tout compris) | 500-700 €/mois | OVE 2025 |
 | Budget minimum Paris (tout compris) | 900-1 200 €/mois | OVE 2025 |
 

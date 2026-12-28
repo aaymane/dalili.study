@@ -97,7 +97,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Faut-il une assurance santé pour le visa ?",
-    a: "Une attestation d'assurance couvrant les soins médicaux en France est recommandée pour le dossier visa. Une fois en France, les étudiants s'inscrivent à l'Assurance Maladie et bénéficient de la Sécurité Sociale Étudiante. La CSS (Complémentaire Santé Solidaire) est gratuite pour les revenus < 9 720 €/an.",
+    a: "Une attestation d'assurance couvrant les soins médicaux en France est recommandée pour le dossier visa. Une fois en France, les étudiants s'inscrivent à l'Assurance Maladie et bénéficient de la Sécurité Sociale Étudiante. La CSS (Complémentaire Santé Solidaire) est gratuite pour les revenus < 10 421 €/an.",
     source: "Ameli.fr",
   },
   {
