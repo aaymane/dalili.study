@@ -46,7 +46,8 @@ export interface JourneyStep {
 // (champ `official`, ajouté par lib/content/api.ts › buildJourney). Invariants vérifiés en CI par
 // scripts/check-content-contract.mjs : aucune échéance de ces étapes après la date limite officielle
 // la plus précoce, pour toute arrivée dans la fenêtre de la rentrée (CAMPAIGN_2027.arrivalWindow).
-export const JOURNEY_VERSION = '2026-12-01';
+// 2026-12-28 : étape `tcf`, dispense ajoutée (notice officielle de la DAP 2027-2028, cerfa 50845#26, p. 5 et 7).
+export const JOURNEY_VERSION = '2026-12-28';
 
 export const JOURNEY: JourneyStep[] = [
   {
@@ -83,12 +84,13 @@ export const JOURNEY: JourneyStep[] = [
     tags: ['TCF'],
     title: 'Prouve ton niveau de français',
     window: '11 mois avant, avant ta candidature',
-    oneLiner: "Le TCF est un test officiel de français. C'est ta preuve que tu peux suivre des cours en France.",
-    why: "Campus France et la plupart des formations te le demandent, sauf dispense (le guide de ton pays les liste). Quand il est exigé, ton dossier n'avance pas sans lui.",
+    oneLiner: "Le TCF est un test officiel de français. Vérifie d'abord si on te le demande : tu en es peut-être dispensé.",
+    why: "Pour une licence 1, tu en es dispensé si tu es sénégalais ou ivoirien, si tes études secondaires au Cameroun étaient surtout en français, ou si tu as un DELF B2 ou un DALF. Au Maroc, en Algérie et en Tunisie, Campus France demande un test, avec ses propres dispenses. Pour les autres niveaux, chaque formation décide.",
     minutes: 10,
-    brief: 'Avant tout, il te faut un niveau de français officiel. On le fait ensemble : {minutes} min aujourd’hui pour trouver ta session.',
+    brief: 'Avant tout, vérifie si on te demande un test de français. {minutes} min aujourd’hui pour le savoir et, si besoin, trouver ta session.',
     howTo: [
-      { title: 'Choisis ta session', detail: 'Inscris-toi au TCF (ou DELF/DALF) dans un centre agréé de ton pays.' },
+      { title: 'Vérifie si tu en es dispensé', detail: 'Lis le guide de ton pays et la fiche de ta formation. Si rien n’est écrit, demande à l’établissement par email avant de payer.' },
+      { title: 'Choisis ta session', detail: 'Si on te le demande, inscris-toi au TCF (ou DELF/DALF) dans un centre agréé de ton pays.' },
       { title: 'Entraîne-toi', detail: 'Fais 2 ou 3 tests blancs : compréhension, expression écrite et orale.' },
       { title: 'Garde ton attestation', detail: 'Tu la joindras à ton dossier Campus France.' },
     ],
@@ -100,6 +102,8 @@ export const JOURNEY: JourneyStep[] = [
       MA: ['tcf-maroc-2026-guide-complet', 'calendrier-tcf-maroc-2026-dates-sessions', 'comment-preparer-tcf-30-jours-etudiant-maroc'],
       TN: ['tcf-tunisie-centres-dates-2026'],
       SN: ['tcf-senegal-dakar-guide-2026'],
+      CI: ['etudier-en-france-depuis-cote-ivoire', 'delf-dalf-vs-tcf-etudiant-etranger-france'],
+      CM: ['etudier-en-france-depuis-cameroun', 'delf-dalf-vs-tcf-etudiant-etranger-france'],
     },
     figures: [{ kind: 'figure', id: 'tcfMaroc', label: 'Prix du TCF', countries: ['MA'] }],
     reviewed: true,
@@ -171,10 +175,10 @@ export const JOURNEY: JourneyStep[] = [
     brief: 'Ton dossier Campus France, c’est le cœur de ta candidature. {minutes} min aujourd’hui pour avancer.',
     howTo: [
       { title: 'Crée ton compte', detail: 'Sur la plateforme « Études en France » de ton pays.' },
-      { title: 'Remplis et paie le dossier', detail: 'Diplômes, relevés de notes, TCF, lettre de motivation. Avant la date limite de ton pays et de ton niveau : la licence 1 ferme la première.' },
+      { title: 'Remplis et paie le dossier', detail: 'Diplômes, relevés de notes, test de français s’il est demandé, lettre de motivation. Avant la date limite de ton pays et de ton niveau : la licence 1 ferme la première.' },
       { title: "Passe l'entretien", detail: "Campus France te convoque pour un entretien. Prépare ton projet." },
     ],
-    needs: ['Diplômes et relevés de notes', 'Attestation TCF', 'Lettre de motivation', 'CV'],
+    needs: ['Diplômes et relevés de notes', 'Attestation de français, si elle est demandée', 'Lettre de motivation', 'CV'],
     action: { label: 'Ouvrir Études en France', url: 'https://pastel.diplomatie.gouv.fr/etudesenfrance/' },
     terms: ['Campus France', 'EEF', 'CEF'],
     guides: {

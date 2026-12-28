@@ -854,3 +854,8 @@ Le fondateur a relevé une incohérence sur les délais de recours contre une OQ
 - **Reporté** : dispense dans le guide Campus France Sénégal, le guide Côte d'Ivoire et `/faq/visa-etudiant-france` (qui annonçait à tort « 677 = C1 » ; le C1 va de 500 à 599).
 - **À faire** : étape « TCF » du parcours (`lib/content/journey.ts`, lue par l'app), présentée comme commune à tous les pays.
 - **Relecture** : 21/01/2027 (nouvelles sessions).
+
+## 2026-12-28 — Parcours : dispense du test de français (branche `fix/parcours-dispense-tcf`)
+- `lib/content/journey.ts`, étape `tcf` (lue par l'app via `journey.json`) : le test n'est plus présenté comme demandé à tous. Dispenses de la notice officielle de la DAP 2027-2028 (Sénégal, Côte d'Ivoire, études secondaires en français, DELF B2 ou DALF) ; règles propres du Maroc, de l'Algérie et de la Tunisie rappelées. Nouvelle première action « Vérifie si tu en es dispensé ».
+- Étape `campus-france` : attestation de français « si elle est demandée ». Guides Côte d'Ivoire et Cameroun ajoutés à l'étape `tcf`.
+- Contrat : aucune clé renommée ni supprimée, aucune échéance modifiée ; `JOURNEY_VERSION` 2026-12-28. `tcfRequired` par pays était déjà juste. Accord du fondateur : 28/12/2026.
