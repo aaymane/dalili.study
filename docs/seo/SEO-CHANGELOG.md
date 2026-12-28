@@ -811,3 +811,13 @@ Le fondateur a relevé une incohérence sur les délais de recours contre une OQ
 - **Visite médicale** : quatre guides la disaient obligatoire pour les étudiants. L'article R. 431-18 du CESEDA (en vigueur depuis le 16/06/2025) les en dispense. Retirés : contenu de l'examen et « carnet de santé OFII ». Gardé : que faire en cas de convocation.
 - **Retiré** : « Dalili aide à trouver des stages » (service inexistant).
 - **Non vérifié** : la règle de visite médicale pour les étudiants algériens (accord de 1968), signalée comme telle dans le guide.
+
+## 2026-12-28 — Cameroun : ce qui reste ouvert après le 15 décembre (branche `fix/cameroun-fiabilite`)
+- **Constat** : le guide et la page pays mettaient en tête la date limite passée de la Licence 1, sans dire quoi faire ensuite.
+- **Ajouté** : formations encore ouvertes (BUT et bac+2 et plus avant le 01/02/2027, Parcoursup du 18/01 au 01/04, CampusArt jusqu'au 28/02), procédure pré-consulaire, autorisation de paiement imprimée, originaux gardés jusqu'à l'entretien, 72 heures pour prendre rendez-vous, un seul rendez-vous de visa, nombre de choix (3, 2 ou 7), numéro unique 686 133 333, dépôt du visa à Garoua, frais de service du visa 41 €, dispenses des boursiers.
+- **Corrigé car faux** : TCF-DAP à « environ 150 € » avec « B2 minimum » (71 000 FCFA, sans niveau publié) ; CPGE par Campus France (Parcoursup, puis procédure pré-consulaire) ; « environ 8 000 étudiants » (10 880 en 2023-2024, 10ᵉ pays) ; BGF attribuée au gouvernement camerounais ; « seul pays francophone » à deux systèmes ; frais payés « Yaoundé ou Douala au choix ».
+- **Retiré, introuvable à la source** : délais de 6 à 12 semaines, de 4 et de 5 mois ; casier judiciaire et acte de naissance (absents des listes officielles) ; tableau d'équivalences du GCE par nombre de matières ; « 75 % du territoire » ; adresse de l'ambassade (le dépôt se fait chez TLScontact) ; aides des régions sans précision.
+- **Contradictions officielles signalées** : DAP au 15/01/2027 (ministère) ou au 15/12/2026 (Campus France Cameroun) ; ressources à 877 € dans la liste locale, 891,80 € depuis le 01/12/2026.
+- **Checklist** : « 28 points » remplacé par le nombre réel (32) sur quatre pages pays et les images de partage.
+- **Sources lues le 28/12/2026** : Campus France Cameroun (calendrier, procédure, paiement, pré-consulaire, boursiers, pièges, contacts, listes de pièces), France-Visas Cameroun, chiffres clés Campus France 2025. Page des tarifs de TLScontact non lue (contrôle anti-robot).
+- **Relecture** : 18/01/2027 (ouverture de Parcoursup), puis 02/02/2027.
