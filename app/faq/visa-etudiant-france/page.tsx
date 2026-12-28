@@ -72,8 +72,8 @@ const FAQ_ITEMS = [
   },
   {
     q: "Quel diplôme de langue est requis pour une formation en français ?",
-    a: "Pour les étudiants dont le français n'est pas la langue maternelle : DELF B2 minimum pour la Licence, TCF score ≥ 677 (niveau C1) pour certains Masters sélectifs. De nombreuses universités acceptent aussi un DALF C1. Les diplômés de lycées francophones sont souvent exemptés.",
-    source: "Ministère de l'Enseignement Supérieur",
+    a: "Pour une première année de licence, le TCF tout public avec expression écrite est demandé, sauf dispense : diplôme DELF B2 ou DALF, études secondaires en grande partie en français, ou nationalité d'un pays où le français est la seule langue officielle (Sénégal, Côte d'Ivoire, Mali, Bénin, Togo…). Pour les autres niveaux, chaque établissement fixe le niveau demandé. Certains bureaux Campus France, comme ceux du Maroc, d'Algérie et de Tunisie, ont leurs propres règles.",
+    source: "Notice officielle de la DAP 2027-2028, ministère de l'Enseignement supérieur, lue le 28/12/2026",
   },
   {
     q: "Peut-on renouveler son visa étudiant en restant en France ?",
