@@ -4,17 +4,18 @@ import RelatedArticles from '@/components/blog/RelatedArticles';
 import { MapPin, FileText } from 'lucide-react';
 import { DEFAULT_OG_IMAGE } from '@/lib/seo';
 import { CampusFranceDeadlines } from '@/components/blog/CampusFranceCalendar';
+import { CHECKLIST_COUNT } from '@/lib/data/arrival-checklist';
 import ToolCTA from '@/components/blog/ToolCTA';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dalili.study';
 
 export const metadata: Metadata = {
-  title: 'Étudier en France depuis le Sénégal : guide complet 2026',
-  description: 'Guide pour étudier en France depuis le Sénégal : Campus France Dakar, visa étudiant, délais réels, documents, bourses et démarches à l\'arrivée.',
+  title: 'Étudier en France depuis le Sénégal : guide rentrée 2027',
+  description: 'Rentrée 2027 depuis le Sénégal : dates Campus France, qui peut candidater, 85 000 FCFA de frais, dépôt du visa chez VFS à Dakar et bourses.',
   alternates: { canonical: `${SITE_URL}/pays/etudier-en-france-depuis-senegal` },
   openGraph: {
-    title: 'Étudier en France depuis le Sénégal 2026 | Dalili',
-    description: 'Campus France Dakar, visa, délais réels et toutes les démarches pour les étudiants sénégalais en France.',
+    title: 'Étudier en France depuis le Sénégal 2027 | Dalili',
+    description: 'Dates Campus France, conditions, frais, visa et bourses pour les étudiants sénégalais.',
     url: `${SITE_URL}/pays/etudier-en-france-depuis-senegal`,
     siteName: 'Dalili', type: 'article',
     images: [DEFAULT_OG_IMAGE],
@@ -40,7 +41,7 @@ const faqJsonLd = {
       name: 'Comment s\'inscrire à Campus France depuis le Sénégal ?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Pour s\'inscrire à Campus France depuis le Sénégal, rendez-vous sur senegal.campusfrance.org et créez votre dossier CEF. L\'entretien se déroule à Dakar. La procédure CEF est obligatoire avant tout dépôt de visa.',
+        text: 'Pour s\'inscrire à Campus France depuis le Sénégal, crée ton dossier sur etudesenfrance.diplomatie.gouv.fr, choisis 1 à 7 formations connectées et soumets-le. Campus France Sénégal annonce une clôture au 15 janvier 2027 sur sa page la plus récente, mais son calendrier affiche encore le 15 décembre 2026 : dépose sans attendre. Les frais de 85 000 FCFA se paient en agence SUNU Bank, après la demande de paiement. L\'entretien, s\'il est demandé, a lieu à Dakar, Saint-Louis, Kaolack ou Ziguinchor.',
       },
     },
     {
@@ -48,7 +49,7 @@ const faqJsonLd = {
       name: 'Quels documents faut-il pour le visa étudiant depuis le Sénégal ?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Pour le visa étudiant France depuis le Sénégal, il faut : un passeport valide, l\'attestation Campus France Sénégal favorable, le baccalauréat sénégalais, les relevés de notes, une lettre d\'admission d\'un établissement français, des justificatifs de ressources (891,80 €/mois minimum depuis le 1er décembre 2026, 877,50 €/mois d’août à novembre 2026, 615 €/mois avant août 2026) et le paiement des frais de visa (50 €).',
+        text: 'Pour le visa étudiant France depuis le Sénégal, il faut en général : le formulaire et le récépissé France-Visas, une photo, un passeport valable 3 mois après la fin du visa, l\'accord préalable d\'inscription de Campus France, le dernier diplôme, un justificatif de ressources (891,80 € par mois) et un justificatif d\'hébergement. La liste exacte est donnée par France-Visas à la fin de la demande. Le visa coûte 50 €, plus 15 000 FCFA de service VFS Global.',
       },
     },
     {
@@ -56,7 +57,7 @@ const faqJsonLd = {
       name: 'Combien de temps dure la procédure Campus France Sénégal ?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'La procédure Campus France Sénégal dure en général 6 à 12 semaines : 3 à 5 semaines pour le dossier et l\'entretien CEF à Dakar, puis 3 à 7 semaines pour l\'instruction consulaire. Il est recommandé de commencer 6 mois avant la rentrée souhaitée.',
+        text: 'De plusieurs mois à presque un an. Pour la rentrée de septembre 2027, les dossiers ouvrent le 1er octobre 2026, tu confirmes ton choix au plus tard le 31 mai 2027 et la campagne visa va du 15 mai au 27 août 2027. France-Visas conseille de déposer ta demande au moins 1 mois avant le départ.',
       },
     },
   ],
@@ -102,7 +103,7 @@ export default function SenegalPage() {
               Étudier en France<br /><span style={{ color: 'rgba(255,255,255,0.88)' }}>depuis le Sénégal.</span>
             </h1>
             <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: '1rem', color: 'rgba(255,255,255,0.92)', lineHeight: 1.75, margin: 0, maxWidth: 580 }}>
-              La France et le Sénégal partagent des liens historiques forts dans l&apos;enseignement supérieur. La procédure Campus France Dakar est bien rodée — mais les délais réels restent plus longs que l&apos;officiel. Voici ce qu&apos;il faut savoir.
+              Pour la rentrée 2027, Campus France Sénégal annonce une clôture au 15 janvier sur sa page la plus récente. Son calendrier affiche encore le 15 décembre : dépose ton dossier sans attendre. Le visa se demande ensuite chez VFS Global, à Dakar.
             </p>
           </div>
 
@@ -123,31 +124,28 @@ export default function SenegalPage() {
             </div>
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <tbody>
-                <Row label="Campus France Sénégal (Dakar)" value="2, place de l'Indépendance, Dakar — +221 33 889 44 20" />
-                <Row label="Ambassade de France à Dakar" value="1 rue El Hadj Amadou Assane Ndoye, Dakar" />
-                <Row label="Consulat général de France à Dakar" value="1 rue El Hadj Amadou Assane Ndoye, Dakar — +221 33 839 51 00" />
-                <Row label="Site Campus France Sénégal" value="senegal.campusfrance.org" />
+                <Row label="Campus France Dakar" value="Km 1, avenue Cheikh Anta Diop, en face du commissariat du 4e arrondissement" />
+                <Row label="Autres antennes" value="Saint-Louis, Kaolack et Ziguinchor" />
+                <Row label="Frais de dossier" value="85 000 FCFA en agence SUNU Bank, non remboursables" />
+                <Row label="Dépôt du visa" value="VFS Global, immeuble ATRYUM, Km 8, route de Ouakam, Dakar" />
+                <Row label="Téléphone VFS" value="+221 33 860 60 06" />
+                <Row label="Frais de visa" value="50 €, plus 15 000 FCFA de service VFS" />
               </tbody>
             </table>
           </section>
 
-          {/* Délais réels */}
+          {/* Conditions officielles */}
           <section style={{ marginBottom: 48 }}>
             <div style={{ display: 'inline-flex', marginBottom: 16, padding: '4px 14px', border: '1px solid rgba(77,143,255,0.22)', borderRadius: 100, background: 'rgba(77,143,255,0.05)' }}>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.92)' }}>Délais réels 2025–2026</span>
-            </div>
-            <div style={{ padding: 24, background: 'rgba(245,158,11,0.05)', border: '1px solid rgba(245,158,11,0.15)', borderRadius: 16, marginBottom: 16 }}>
-              <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.875rem', color: 'rgba(255,255,255,0.92)', lineHeight: 1.75, margin: 0 }}>
-                <strong style={{ color: '#F59E0B' }}>⚠️ Note terrain :</strong> Les délais au Sénégal sont généralement plus courts qu&apos;au Maghreb, mais la période juin–août voit les délais exploser. Comptez <strong style={{ color: '#fff' }}>3 à 5 semaines hors été, 6 à 10 semaines entre juin et août</strong>.
-              </p>
+              <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.92)' }}>Qui peut candidater</span>
             </div>
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <tbody>
-                <Row label="Dossier Campus France Sénégal" value="2–4 semaines" />
-                <Row label="Instruction consulaire (Consulat Dakar)" value="2–4 semaines après dépôt biométrie" />
-                <Row label="Total estimé (hors été)" value="3–5 semaines" />
-                <Row label="Total estimé (juin–août)" value="6–10 semaines" />
-                <Row label="Validation OFII à l'arrivée en France" value="Dans les 3 mois (en ligne : administration-etrangers-en-france.interieur.gouv.fr)" />
+                <Row label="Bac 2026 ou 2027, une reprise au plus" value="1re année" />
+                <Row label="BTS, DUT ou DISEP terminé" value="3e année" />
+                <Row label="Licence terminée" value="Master" />
+                <Row label="En L2 cette année" value="Non éligible, sauf échange entre universités" />
+                <Row label="Études dans le privé au Sénégal" value="Formation accréditée par l'ANAQ-Sup obligatoire" />
               </tbody>
             </table>
           </section>
@@ -158,9 +156,9 @@ export default function SenegalPage() {
               <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.92)' }}>Bourses pour étudiants sénégalais</span>
             </div>
             <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.875rem', color: 'rgba(255,255,255,0.92)', lineHeight: 1.75, margin: 0 }}>
-              Bourse Eiffel, bourses du gouvernement français (BGF), ANAQ-Sup, programme Major (AUF) : plusieurs dispositifs existent pour financer tes études en France. Détail des critères et démarches dans notre guide visa :{' '}
-              <Link href="/blog/visa-etudiant-france-senegal-2026" style={{ color: '#4d8fff', fontWeight: 600, textDecoration: 'underline' }}>
-                Visa étudiant France Sénégal : bourses et procédure →
+              Les bourses de master France-Sénégal sont ouvertes jusqu&apos;au 29 janvier 2027 à 12 h GMT. Il existe aussi la bourse Eiffel et la bourse de l&apos;État sénégalais. Conditions et montants :{' '}
+              <Link href="/blog/bourses-etudiants-senegalais-france-2026" style={{ color: '#4d8fff', fontWeight: 600, textDecoration: 'underline' }}>
+                Bourses pour étudiants sénégalais →
               </Link>
             </p>
           </section>
@@ -168,20 +166,16 @@ export default function SenegalPage() {
           {/* Documents */}
           <section style={{ marginBottom: 48 }}>
             <div style={{ display: 'inline-flex', marginBottom: 16, padding: '4px 14px', border: '1px solid rgba(77,143,255,0.22)', borderRadius: 100, background: 'rgba(77,143,255,0.05)' }}>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.92)' }}>Documents requis</span>
+              <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.92)' }}>Pièces du visa</span>
             </div>
             <ul style={{ margin: 0, paddingLeft: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 10 }}>
               {[
-                'Passeport valide (au moins 18 mois restants recommandés)',
-                'Baccalauréat sénégalais ou équivalent (relevé de notes + attestation)',
-                'Relevés de notes de toutes les années post-bac',
-                'Dossier Campus France Sénégal complété (pays CEF)',
-                'Attestation d\'admission dans un établissement français',
-                'Justificatif de ressources suffisantes (891,80 €/mois minimum depuis le 1er décembre 2026, 877,50 €/mois d’août à novembre 2026, 615 €/mois avant août 2026)',
-                'Assurance voyage couvrant toute la durée du visa',
-                'Formulaire France-Visas rempli en ligne',
-                'Photos d\'identité biométriques récentes',
-                'Reçu de paiement frais consulaires (50 €)',
+                'Formulaire et récépissé France-Visas, avec une photo d\'identité',
+                'Passeport de moins de 10 ans, avec 2 pages vierges, valable 3 mois après la fin du visa',
+                'Accord préalable d\'inscription de Campus France et dernier diplôme',
+                'Justificatif de ressources : 891,80 € par mois depuis le 1er décembre 2026',
+                'Justificatif d\'hébergement ou lettre expliquant comment tu comptes te loger',
+                'Les autres pièces de ta liste France-Visas, donnée à la fin de ta demande',
               ].map((doc, i) => (
                 <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 12, padding: '12px 0', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
                   <span style={{ color: '#4d8fff', flexShrink: 0, fontWeight: 700 }}>→</span>
@@ -194,17 +188,16 @@ export default function SenegalPage() {
           {/* Calendrier */}
           <section style={{ marginBottom: 48 }}>
             <div style={{ display: 'inline-flex', marginBottom: 16, padding: '4px 14px', border: '1px solid rgba(77,143,255,0.22)', borderRadius: 100, background: 'rgba(77,143,255,0.05)' }}>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.92)' }}>Calendrier recommandé</span>
+              <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.92)' }}>Calendrier de la rentrée 2027</span>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
               {[
-                { mois: 'Novembre–Décembre', action: 'Créer le dossier Campus France Sénégal, candidatures aux établissements' },
-                { mois: 'Janvier–Février', action: 'Compléter le dossier CEF, entretien Campus France si requis' },
-                { mois: 'Mars–Avril', action: 'Admissions définitives, prendre RDV consulaire à Dakar' },
-                { mois: 'Avril–Mai', action: 'Dépôt du dossier visa au Consulat de Dakar (biométrie incluse)' },
-                { mois: 'Mai–Juin', action: 'Obtention du visa VLS-TS étudiant' },
-                { mois: 'Juillet–Août', action: 'Logement (CROUS, Studapart), compte bancaire en ligne, préparation départ' },
-                { mois: 'Septembre', action: 'Arrivée en France, validation OFII dans les 3 mois' },
+                { mois: '15 janvier', action: 'Clôture des formations connectées selon la page la plus récente (à confirmer), paiement jusqu\'au 20 janvier' },
+                { mois: '29 janvier', action: 'Clôture des bourses de master France-Sénégal, à 12 h GMT' },
+                { mois: '1er avril', action: 'Ouverture des dossiers pour les formations non connectées, jusqu\'au 15 juillet' },
+                { mois: '31 mai', action: 'Dernier jour pour confirmer ton choix de formation' },
+                { mois: '15 mai – 27 août', action: 'Campagne visa étudiant, dépôt chez VFS Global à Dakar' },
+                { mois: 'Septembre', action: 'Arrivée en France, puis validation du visa en ligne dans les 3 mois' },
               ].map((step, i) => (
                 <div key={i} style={{ display: 'flex', gap: 20, padding: '14px 0', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
                   <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.7rem', color: '#4d8fff', flexShrink: 0, width: 130 }}>{step.mois}</span>
@@ -243,7 +236,7 @@ export default function SenegalPage() {
             <div>
               <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.92)', margin: '0 0 6px' }}>Ressource gratuite</p>
               <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 500, fontSize: '0.95rem', color: '#fff', margin: '0 0 4px', display: 'flex', alignItems: 'center', gap: 7 }}><FileText size={15} strokeWidth={2} color="#4d8fff" /> Checklist Complète Arrivée en France 2026</p>
-              <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.8rem', color: 'rgba(255,255,255,0.92)', margin: 0 }}>32 points essentiels avant et après ton arrivée — PDF gratuit</p>
+              <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.8rem', color: 'rgba(255,255,255,0.92)', margin: 0 }}>{CHECKLIST_COUNT} points essentiels avant et après ton arrivée — PDF gratuit</p>
             </div>
             <Link href="/checklist" data-cta="checklist" data-cta-location="pays" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 22px', background: '#014DF8', borderRadius: 8, textDecoration: 'none', fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#fff', whiteSpace: 'nowrap', flexShrink: 0 }}>
               Télécharger PDF →
@@ -251,7 +244,8 @@ export default function SenegalPage() {
           </div>
 
           <RelatedArticles articles={[
-            { slug: 'visa-etudiant-france-senegal-2026', title: 'Visa étudiant France depuis le Sénégal : guide complet 2026' },
+            { slug: 'visa-etudiant-france-senegal-2026', title: 'Visa étudiant depuis le Sénégal 2027 : dossier, frais, VFS' },
+            { slug: 'campusfrance-senegal-guide-inscription-dakar', title: 'Campus France Sénégal 2027 : dates, frais, éligibilité' },
             { slug: 'visa-etudiant-france-tout-savoir-avant-partir', title: 'Visa étudiant France : tout ce qu\'il faut savoir avant de partir' },
             { slug: 'budget-mensuel-etudiant-etranger-france-2026', title: 'Budget étudiant étranger en France 2026' },
             { slug: 'reforme-apl-etudiant-etranger-2026', title: 'Réforme APL 2026 : qui est concerné et comment vérifier ta situation' },

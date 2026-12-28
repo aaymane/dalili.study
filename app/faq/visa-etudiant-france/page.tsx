@@ -22,8 +22,8 @@ export const metadata: Metadata = {
 const FAQ_ITEMS = [
   {
     q: "Combien de temps pour obtenir un visa étudiant France ?",
-    a: "Entre 3 et 14 semaines selon le pays. Depuis le Maroc : 8 à 14 semaines en été, 4 à 8 semaines hors saison. Depuis l'Algérie : 6 à 10 semaines. Depuis le Sénégal : 3 à 6 semaines. Ces délais incluent la procédure Campus France et l'instruction du dossier au consulat.",
-    source: "Consulats français 2025-2026",
+    a: "Il n'existe pas de durée unique : elle dépend du pays, de la période et de ton dossier. Pour un long séjour depuis le Sénégal ou le Cameroun, France-Visas conseille de déposer ta demande au moins 1 mois avant le départ. La vérification d'un acte d'état civil peut ajouter plusieurs mois. La procédure Campus France vient avant et commence en octobre pour une rentrée en septembre.",
+    source: "france-visas.gouv.fr (pages Sénégal et Cameroun), lu le 28/12/2026",
   },
   {
     q: "Combien d'argent faut-il pour le visa étudiant France ?",
