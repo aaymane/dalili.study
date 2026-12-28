@@ -845,3 +845,12 @@ Le fondateur a relevé une incohérence sur les délais de recours contre une OQ
 - **Contradictions officielles signalées** : 30 jours (calendrier d'octobre 2025) ou 45 jours (page de mars 2025) avant la rentrée pour les écoles non connectées, 45 conseillés ; 615 € affichés par le bureau (ancien montant, 891,80 €).
 - **Retiré, introuvable à la source** : délais « 3 à 5 mois », « 8 à 18 semaines » et « 6 à 12 semaines » ; attestation DENA ou DEANS, extrait ANASUR, casier judiciaire, assurance santé de 3 mois ; « première destination », bourses de la région Île-de-France et d'Auvergne-Rhône-Alpes, « aide à la mobilité » de Campus France. Tableau comparatif Maroc et Sénégal retiré : chiffres faux ou sans source, chaque pays a son guide.
 - **Relecture** : 04/01/2027 (publication des dates 2027), puis 18/01/2027.
+
+## 2026-12-28 — TCF Sénégal : dispense, prix et sessions vérifiés (branche `fix/tcf-senegal-dispense`)
+- **Erreur majeure corrigée** : le guide disait que le TCF est nécessaire aux Sénégalais, « francophonie ou non ». La notice officielle de la DAP 2027-2028 (cerfa 50845#26, p. 5 et 7) dispense les ressortissants des pays où le français est langue officielle à titre exclusif ; le Sénégal et la Côte d'Ivoire y figurent. Exception propre à Campus France Sénégal : bac arabe L-AR, niveau B2.
+- **Prix corrigés** : TCF tout public complet 150 000 FCFA (« 50 000 à 60 000 »), TCF Canada 150 000 (« 60 000 à 70 000 »), DELF B2 100 000 (« 60 000 à 70 000 »). Relevés dans Chrome sur ifs.sn le 28/12/2026 (prix chargés par script, invisibles avec curl).
+- **Centre corrigé** : « Alliance Française de Dakar, 3 rue Parchappe, affrancaise.sn » remplacée par l'Institut français du Sénégal, qui vend les sessions ; Kaolack ajouté.
+- **Retiré, introuvable à la source** : sessions tous les deux mois, résultats en 15 jours, B2 minimum pour la plupart des formations et C1 pour les grandes écoles, affirmations sur les points faibles des Sénégalais.
+- **Reporté** : dispense dans le guide Campus France Sénégal, le guide Côte d'Ivoire et `/faq/visa-etudiant-france` (qui annonçait à tort « 677 = C1 » ; le C1 va de 500 à 599).
+- **À faire** : étape « TCF » du parcours (`lib/content/journey.ts`, lue par l'app), présentée comme commune à tous les pays.
+- **Relecture** : 21/01/2027 (nouvelles sessions).
