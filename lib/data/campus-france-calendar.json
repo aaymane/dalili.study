@@ -257,7 +257,8 @@
       "label": "Côte d'Ivoire",
       "published": false,
       "notes": [
-        "Calendrier de la campagne 2027 non publié par Campus France Côte d’Ivoire au 28/12/2026 : surveille la page officielle."
+        "Calendrier de la campagne 2027 non publié par Campus France Côte d’Ivoire au 28/12/2026 : dépose sans attendre et demande la date au bureau.",
+        "Repère, rentrée 2026 : clôture le 06/12/2025 pour la Licence 1 et l’architecture, le 22/01/2026 pour les autres niveaux."
       ],
       "sources": [
         {
@@ -270,7 +271,7 @@
         "how": "En agence Société Générale Côte d’Ivoire, avec le message de paiement de ton compte",
         "when": "Date non publiée pour 2027",
         "refund": "Non remboursables",
-        "detail": "campagne non précisée ; formule avec ateliers à 110 000",
+        "detail": "montant de la campagne 2025-2026 ; formule avec ateliers à 110 000",
         "source": {
           "url": "https://www.ivoire.campusfrance.org/je-veux-m-inscrire-en-licence-1-a-l-universite",
           "label": "S’inscrire en Licence 1"
