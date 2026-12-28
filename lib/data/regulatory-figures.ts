@@ -252,14 +252,14 @@ export const REGULATORY_FIGURES = {
   },
   fraisConsulairesVisaLongSejour: {
     id: 'frais-consulaires-visa-long-sejour',
-    label: 'Frais consulaires du visa long séjour études (hors frais du prestataire VFS/TLS)',
+    label: 'Frais du visa long séjour études, tarif plein (50 € avec la procédure Études en France ; hors frais du prestataire)',
     tiers: [
       {
         value: 99,
         unit: '€',
         validFrom: '2025-01-01',
-        source: 'https://france-visas.gouv.fr',
-        sourceLabel: 'France-Visas — page exacte à préciser par l’équipe',
+        source: 'https://france-visas.gouv.fr/documents/d/france-visas/frais-de-visa-francais',
+        sourceLabel: 'France-Visas — grille « Frais de visa » (99 €, réduit à 50 € si le dossier est examiné par un Centre pour les études en France), relevée le 27/12/2026',
       },
     ],
   },

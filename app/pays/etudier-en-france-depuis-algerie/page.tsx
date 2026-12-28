@@ -10,11 +10,11 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dalili.study';
 
 export const metadata: Metadata = {
   title: 'Étudier en France depuis l\'Algérie : guide complet 2026',
-  description: 'Guide complet pour étudier en France depuis l\'Algérie : Campus France Algérie, visa étudiant, délais réels, Accords de 1968, documents requis et démarches.',
+  description: 'Guide complet pour étudier en France depuis l\'Algérie : Campus France Algérie, visa étudiant, délais officiels, Accords de 1968, documents requis et démarches.',
   alternates: { canonical: `${SITE_URL}/pays/etudier-en-france-depuis-algerie` },
   openGraph: {
     title: 'Étudier en France depuis l\'Algérie 2026 | Dalili',
-    description: 'Campus France Algérie, visa, délais réels et démarches pour les étudiants algériens en France.',
+    description: 'Campus France Algérie, visa, délais officiels et démarches pour les étudiants algériens en France.',
     url: `${SITE_URL}/pays/etudier-en-france-depuis-algerie`,
     siteName: 'Dalili', type: 'article',
     images: [DEFAULT_OG_IMAGE],
@@ -40,7 +40,7 @@ const faqJsonLd = {
       name: 'Comment s\'inscrire à Campus France depuis l\'Algérie ?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Pour s\'inscrire à Campus France depuis l\'Algérie, créez votre dossier Études en France sur algerie.campusfrance.org. Pour la rentrée de septembre 2027, la date limite est le 15 janvier 2027 pour tous les niveaux (date reportée par Campus France Algérie le 15 décembre 2026). Les frais se paient en ligne dans les 48 heures après la soumission : la page officielle de paiement indique 20 000 DZD (à vérifier au moment de payer). L\'entretien a lieu en présentiel dans l\'un des 5 Espaces Campus France (Alger, Oran, Constantine, Annaba, Tlemcen), au plus tard le 31 mars 2027.',
+        text: 'Pour s\'inscrire à Campus France depuis l\'Algérie, passez d\'abord un test de français (B1 minimum, une convocation n\'est pas acceptée), puis créez votre dossier Études en France. Pour la rentrée de septembre 2027, la date limite est le 15 janvier 2027 pour tous les niveaux (date reportée par Campus France Algérie le 15 décembre 2026). Les frais se paient en ligne dans les 48 heures après la soumission : 20 000 DZD, avec un tarif réduit ou la gratuité pour certains profils. L\'entretien a lieu en présentiel dans l\'un des 5 Espaces Campus France (Alger, Oran, Constantine, Annaba, Tlemcen), au plus tard le 31 mars 2027.',
       },
     },
     {
@@ -48,7 +48,7 @@ const faqJsonLd = {
       name: 'Quels documents faut-il pour le visa étudiant depuis l\'Algérie ?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Pour le visa étudiant France depuis l\'Algérie, il faut : un passeport valide, l\'attestation Campus France CEF favorable, le baccalauréat algérien traduit en français, les relevés de notes, une lettre d\'admission, des justificatifs de ressources et les frais de visa (50 €). Les documents en arabe doivent être traduits par un traducteur assermenté.',
+        text: 'Pour le visa étudiant France depuis l\'Algérie, il faut : un passeport valide, l\'email de fin de procédure Campus France, l\'attestation de préinscription, un justificatif d\'hébergement, des justificatifs de ressources (891,80 € par mois) et deux photos. Les frais de visa sont de 50 €, plus l\'équivalent de 29 € de service. Le dossier se dépose chez Capago, à Alger, Oran, Annaba ou Constantine.',
       },
     },
     {
@@ -56,7 +56,7 @@ const faqJsonLd = {
       name: 'Combien de temps dure la procédure visa étudiant depuis l\'Algérie ?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'La procédure depuis l\'Algérie dure en général 8 à 14 semaines : 4 à 6 semaines pour Campus France CEF, puis 4 à 8 semaines de délai VFS Global pour le visa consulaire. En été, les délais peuvent atteindre 16 semaines. Il est recommandé de commencer en novembre pour une rentrée en septembre.',
+        text: 'Il faut presque un an entre la candidature et la rentrée : dossier avant le 15 janvier 2027, entretien au plus tard le 31 mars, réponses jusqu\'au 14 mai. Pour le visa, France-Visas annonce environ 1 mois pour obtenir un rendez-vous, parfois plus de juin à novembre, et conseille 1 mois entre le dépôt et le départ.',
       },
     },
   ],
@@ -121,7 +121,7 @@ export default function AlgeriePage() {
             <div style={{ padding: 24, background: 'rgba(77,143,255,0.06)', border: '1px solid rgba(77,143,255,0.2)', borderRadius: 16 }}>
               <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff', marginBottom: 8 }}>Accords franco-algériens de 1968</p>
               <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.875rem', color: 'rgba(255,255,255,0.92)', lineHeight: 1.75, margin: 0 }}>
-                Les ressortissants algériens ne sont pas soumis au droit commun des étrangers en France. Ils bénéficient du régime des Accords de 1968 pour le titre de séjour : le document qui vous sera délivré après un VLS-TS étudiant est un <strong style={{ color: '#fff' }}>certificat de résidence</strong> (et non un titre de séjour classique). Les démarches OFII restent obligatoires à l&apos;arrivée.
+                Les ressortissants algériens ne sont pas soumis au droit commun des étrangers en France. Ils bénéficient du régime des Accords de 1968 pour le titre de séjour : sauf mention contraire sur votre visa, vous devez demander en ligne un <strong style={{ color: '#fff' }}>certificat de résidence « étudiant »</strong> à votre arrivée (150 € pour la première délivrance, service-public.gouv.fr, fiche F2215).
               </p>
             </div>
           </section>
@@ -137,7 +137,7 @@ export default function AlgeriePage() {
                 <Row label="Autres Espaces Campus France" value="Oran, Constantine, Annaba, Tlemcen (antennes de l'Institut français)" />
                 <Row label="Ambassade de France à Alger" value="25 chemin Abdelkader Gadouche, Hydra, Alger" />
                 <Row label="Consulat de France à Oran" value="8 rue Lotfi, Oran" />
-                <Row label="VFS Global (biométrie visa)" value="Alger, Oran, Constantine, Annaba, Sidi Bel Abbès, Tizi Ouzou, Ouargla" />
+                <Row label="Capago (dépôt du visa)" value="Alger, Oran, Annaba, Constantine — fr-dz.capago.eu" />
                 <Row label="Site Campus France Algérie" value="algerie.campusfrance.org" />
               </tbody>
             </table>
@@ -149,7 +149,7 @@ export default function AlgeriePage() {
               <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.92)' }}>Procédure et délais</span>
             </div>
             <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.875rem', color: 'rgba(255,255,255,0.92)', lineHeight: 1.75, margin: 0 }}>
-              La procédure Campus France Algérie + RDV VFS Global + instruction consulaire est l&apos;une des plus longues des pays du Maghreb. Notre guide dédié détaille le calendrier semaine par semaine, les adresses VFS par ville et les 5 erreurs qui font rater la rentrée :{' '}
+              Le visa se dépose chez Capago, après l&apos;email de fin de procédure Campus France. Notre guide détaille les pièces, les frais, les adresses et les délais officiels :{' '}
               <Link href="/blog/visa-etudiant-france-algerie-2026" style={{ color: '#4d8fff', fontWeight: 600, textDecoration: 'underline' }}>
                 Dossier visa étudiant France Algérie : procédure et délais →
               </Link>
@@ -163,17 +163,18 @@ export default function AlgeriePage() {
             </div>
             <ul style={{ margin: 0, paddingLeft: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 10 }}>
               {[
-                'Passeport valide (minimum 18 mois restants recommandés)',
+                'Passeport valide, avec la copie des 5 premières pages',
                 'Baccalauréat algérien (relevé de notes officiel + attestation)',
                 'Relevés de notes de toutes les années post-bac',
-                'Dossier Campus France complété et validé (Algérie = pays CEF obligatoire)',
+                'Attestation de français, B1 minimum, avant de soumettre le dossier Campus France',
+                'Email de fin de procédure Campus France',
                 'Attestation d\'admission ou d\'inscription dans un établissement français',
                 'Justificatif de ressources : 891,80 €/mois minimum depuis le 1er décembre 2026, 877,50 €/mois d’août à novembre 2026, 615 €/mois avant août 2026 (relevés bancaires ou attestation de prise en charge)',
                 'Justificatif de logement (CROUS, bail, attestation d\'hébergement)',
-                'Assurance voyage (minimum 30 000 €, durée du séjour)',
-                'Formulaire France-Visas (rempli en ligne avant le RDV VFS)',
-                'Reçu de paiement des frais de visa (50 €) + frais VFS (~30 €)',
-                'Photos d\'identité biométriques (normes françaises)',
+                'Formulaire France-Visas (rempli en ligne avant le rendez-vous Capago)',
+                'Frais de visa (50 €) et service Capago (équivalent de 29 €)',
+                '2 photos d\'identité aux normes OACI',
+                'Extrait d\'acte de naissance avec filiation, traduit : pour le certificat de résidence en France',
               ].map((doc, i) => (
                 <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 12, padding: '12px 0', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
                   <span style={{ color: '#4d8fff', flexShrink: 0, fontWeight: 700 }}>→</span>
@@ -192,12 +193,12 @@ export default function AlgeriePage() {
               {[
                 { mois: 'Octobre–Novembre', action: 'Créer son compte Études en France sur algerie.campusfrance.org et compléter le dossier (plateforme ouverte le 1er octobre)' },
                 { mois: 'Décembre–Janvier', action: 'Soumettre le dossier avant le 15 janvier 2027 (tous niveaux, date reportée), puis payer les frais dans les 48 heures' },
-                { mois: 'Janvier–Mars', action: 'Entretien Campus France en présentiel, au plus tard le 31 mars (préparation essentielle), suivi des candidatures' },
-                { mois: 'Mars', action: 'Admission définitive, prendre le plus tôt possible un RDV VFS Global' },
-                { mois: 'Avril–Mai', action: 'RDV VFS Global (biométrie + dépôt dossier visa)' },
-                { mois: 'Mai–Juin', action: 'Instruction consulaire, obtention visa VLS-TS' },
+                { mois: 'Janvier–Mars', action: 'Entretien Campus France en présentiel, au plus tard le 31 mars (aucun retard toléré)' },
+                { mois: 'Avril–Mai', action: 'Réponses des établissements (jusqu\'au 14 mai), puis choix définitif au plus tôt' },
+                { mois: 'Mai–Juin', action: 'Email de fin de procédure Campus France, puis rendez-vous Capago' },
+                { mois: 'Juin–Juillet', action: 'Dépôt du dossier de visa, au moins un mois avant le départ' },
                 { mois: 'Juillet–Août', action: 'Recherche logement (CROUS, Studapart), ouverture compte bancaire en ligne' },
-                { mois: 'Septembre', action: 'Arrivée en France, valider le VLS-TS sur ANEF dans les 3 mois' },
+                { mois: 'Septembre', action: 'Arrivée en France, demander le certificat de résidence « étudiant » en ligne' },
               ].map((step, i) => (
                 <div key={i} style={{ display: 'flex', gap: 20, padding: '14px 0', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
                   <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.7rem', color: '#4d8fff', flexShrink: 0, width: 130 }}>{step.mois}</span>
@@ -231,8 +232,8 @@ export default function AlgeriePage() {
               {[
                 { label: 'Campus France Algérie', url: 'https://algerie.campusfrance.org' },
                 { label: 'France-Visas — demande de visa en ligne', url: 'https://france-visas.gouv.fr' },
-                { label: 'VFS Global Algérie — prise de RDV biométrie', url: 'https://www.vfsglobal.com/France/Algeria' },
-                { label: 'ANEF — validation VLS-TS et titre de séjour', url: 'https://administration-etrangers-en-france.interieur.gouv.fr' },
+                { label: 'Capago Algérie — rendez-vous de visa', url: 'https://fr-dz.capago.eu/' },
+                { label: 'ANEF — demande de certificat de résidence', url: 'https://administration-etrangers-en-france.interieur.gouv.fr' },
                 { label: 'Service-Public.fr — toutes les démarches', url: 'https://www.service-public.fr' },
                 { label: 'CROUS — logement étudiant en France', url: 'https://www.crous.fr' },
               ].map(link => (
