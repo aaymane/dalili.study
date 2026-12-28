@@ -4,6 +4,7 @@ import { FAQ_ITEMS } from '@/lib/faq-data';
 import { getAllPosts } from '@/lib/blog';
 import { getSiteStats } from '@/lib/data/site-stats';
 import { DEFAULT_OPEN_GRAPH } from '@/lib/seo';
+import { CAMPAIGN_2027 } from '@/lib/data/campus-france-calendar';
 
 // Self-referencing canonical with trailing slash — GSC was reporting
 // "Duplicate, Google chose different canonical" partly because the root
@@ -50,6 +51,8 @@ export default function Home() {
         universitesCount={universitesCount}
         villesCount={villesCount}
         guidesUpdatedLabel={guidesUpdatedLabel}
+        calendarCountries={CAMPAIGN_2027.countries.filter((country) => country.published).length}
+        calendarVerifiedAt={CAMPAIGN_2027.verifiedAt}
       />
     </>
   );
