@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { CHECKLIST_COUNT } from '@/lib/data/arrival-checklist';
 
 // Runtime Node (par défaut) : l'image n'a aucun paramètre, Next.js la génère une seule fois au build
 // et la sert en statique. En « edge », elle était recalculée à chaque requête et téléchargeait
@@ -82,7 +83,7 @@ export default function OgImage() {
 
         {/* Sub copy */}
         <p style={{ fontFamily: 'sans-serif', fontSize: 20, color: 'rgba(255,255,255,0.45)', textAlign: 'center', margin: '0 0 32px' }}>
-          28 points essentiels · Visa · CAF · Logement · Sécurité sociale
+          {`${CHECKLIST_COUNT} points essentiels · Visa · CAF · Logement · Sécurité sociale`}
         </p>
 
         {/* Pills */}

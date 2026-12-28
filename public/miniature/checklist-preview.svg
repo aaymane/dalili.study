@@ -47,7 +47,7 @@
   <rect x="480" y="380" width="240" height="1" fill="rgba(255,255,255,0.1)"/>
 
   <!-- Sub copy -->
-  <text x="600" y="414" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="rgba(255,255,255,0.45)" text-anchor="middle">28 points essentiels · Visa · CAF · Logement · Sécurité sociale</text>
+  <text x="600" y="414" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="rgba(255,255,255,0.45)" text-anchor="middle">32 points essentiels · Visa · CAF · Logement · Sécurité sociale</text>
 
   <!-- Three section pills -->
   <rect x="170" y="450" width="220" height="36" rx="18" fill="rgba(77,143,255,0.1)" stroke="rgba(77,143,255,0.25)" stroke-width="1"/>
