@@ -805,3 +805,9 @@ Le fondateur a relevé une incohérence sur les délais de recours contre une OQ
 - **Retiré, faute de source** : délais « 2 à 8 semaines » (numéro de sécurité sociale), « 2 à 4 semaines » (carte Vitale), « 2 à 3 mois » (CAF), « 10-14 semaines en été », assurance « 30 000 € », visite médicale « obligatoire » (remplacée par « si tu reçois une convocation »), marques de banques, d'opérateurs et de sites de logement.
 - **PDF** : caractères cassés dans les titres, page 4 presque vide et textes trop pâles corrigés.
 - **À vérifier** : le guide OFII affirme que la visite médicale est obligatoire pour les étudiants ; aucune source officielle trouvée.
+
+## 2026-12-28 — Visa stagiaire et visite médicale : deux erreurs corrigées (branche `fix/visa-stagiaire-visite-medicale`)
+- **Stage depuis l'étranger** : le guide stage et l'assistant annonçaient un visa « étudiant » pour un stage de 3 à 6 mois. C'est un VLS-TS « stagiaire » quand on est inscrit hors de France (service-public.gouv.fr F17312, vérifiée le 01/12/2026). Nouvelle section : durée, validation de la convention par l'administration (2 mois avant, refus sans réponse sous 30 jours), pièces, 615 €/mois, prolongation. Les deux questions de FAQ concernées sont corrigées.
+- **Visite médicale** : quatre guides la disaient obligatoire pour les étudiants. L'article R. 431-18 du CESEDA (en vigueur depuis le 16/06/2025) les en dispense. Retirés : contenu de l'examen et « carnet de santé OFII ». Gardé : que faire en cas de convocation.
+- **Retiré** : « Dalili aide à trouver des stages » (service inexistant).
+- **Non vérifié** : la règle de visite médicale pour les étudiants algériens (accord de 1968), signalée comme telle dans le guide.
