@@ -92,7 +92,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Comment demander la CSS (Complémentaire Santé Solidaire) ?",
-    a: "Conditions : ressources < 9 720 €/an (2025). Démarche : 1) Être déjà inscrit à l'Assurance Maladie et avoir un numéro de SS. 2) Faire la demande sur ameli.fr, à la CPAM ou via un formulaire papier Cerfa n°12621. 3) Fournir justificatifs de ressources. Délai d'attribution : 4-8 semaines. La CSS est renouvelable annuellement.",
+    a: "Conditions : ressources de 10 421 €/an au plus pour une personne seule (service-public.gouv.fr, relu le 28/12/2026). Démarche : 1) Être déjà inscrit à l'Assurance Maladie et avoir un numéro de SS. 2) Faire la demande sur ameli.fr, à la CPAM ou via un formulaire papier Cerfa n°12621. 3) Fournir justificatifs de ressources. Délai d'attribution : 4-8 semaines. La CSS est renouvelable annuellement.",
     source: "Ameli.fr 2026",
   },
   {

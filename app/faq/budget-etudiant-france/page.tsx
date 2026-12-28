@@ -32,7 +32,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Combien coûte réellement la vie étudiante en France ?",
-    a: "Budget mensuel réaliste, pour un étudiant éligible à l'APL (voir conditions ci-dessous) : Loyer (CROUS après APL) : 50-200 €. Loyer (privé après APL) : 300-700 €. Sans APL, ajouter 80 à 250 € à ces montants. Alimentation : 150-250 €. Transports : 20-50 € (carte étudiant réduite). Santé : 0-20 € (CSS gratuite si revenus < 9 720 €/an). Loisirs : 50-100 €. Total avec CROUS et APL : 450-700 €/mois en province.",
+    a: "Budget mensuel réaliste, pour un étudiant éligible à l'APL (voir conditions ci-dessous) : Loyer (CROUS après APL) : 50-200 €. Loyer (privé après APL) : 300-700 €. Sans APL, ajouter 80 à 250 € à ces montants. Alimentation : 150-250 €. Transports : 20-50 € (carte étudiant réduite). Santé : 0-20 € (CSS gratuite si revenus < 10 421 €/an). Loisirs : 50-100 €. Total avec CROUS et APL : 450-700 €/mois en province.",
     source: "Observatoire de la vie étudiante (OVE) 2025",
   },
   {
@@ -47,7 +47,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "La CSS est-elle vraiment gratuite pour les étudiants ?",
-    a: "Oui. La Complémentaire Santé Solidaire (CSS) est gratuite pour les personnes dont les ressources sont inférieures à 9 720 €/an (environ 810 €/mois) selon les seuils 2025. Elle couvre les consultations, médicaments, soins dentaires et optique à 100 %. La demande se fait sur ameli.fr ou en CPAM.",
+    a: "Oui. La Complémentaire Santé Solidaire (CSS) est gratuite pour les personnes dont les ressources sont de 10 421 €/an au plus pour une personne seule (environ 868 €/mois ; service-public.gouv.fr, relu le 28/12/2026). Elle couvre les consultations, médicaments, soins dentaires et optique à 100 %. La demande se fait sur ameli.fr ou en CPAM.",
     source: "Ameli.fr 2025",
   },
   {
@@ -107,7 +107,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Que couvre la Sécurité Sociale étudiante en France ?",
-    a: "La Sécurité Sociale rembourse : 70 % des consultations médicament (avec médecin traitant). 80 % des actes chirurgicaux. 65 % des médicaments de base. 100 % des soins en ALD (maladies longue durée). La CSS (complémentaire) couvre les 30 % restants pour les étudiants éligibles (revenus < 9 720 €/an).",
+    a: "La Sécurité Sociale rembourse : 70 % des consultations médicament (avec médecin traitant). 80 % des actes chirurgicaux. 65 % des médicaments de base. 100 % des soins en ALD (maladies longue durée). La CSS (complémentaire) couvre les 30 % restants pour les étudiants éligibles (revenus < 10 421 €/an).",
     source: "Ameli.fr 2026",
   },
   {

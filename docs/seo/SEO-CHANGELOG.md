@@ -797,3 +797,11 @@ Le fondateur a relevé une incohérence sur les délais de recours contre une OQ
 - **Retiré aussi** : rappels automatiques et contrôle du dossier CAF, mise en relation avec des hôtes, « par des étudiants qui sont passés par là » (accueil), « premier mentor » (parcours), mot-clé et description « mentors », communauté Dalili dans la checklist et son PDF, « retours d'expérience des utilisateurs » (À propos), source « Retours d'expérience Dalili » (FAQ Campus France).
 - **Conservé** : « Mentors bientôt » sur l'accueil et dans le guide lettre de motivation. Aucune démarche, aucun montant et aucune date n'ont été retirés.
 - **Non modifié** : l'étape « Parle à un mentor » de `lib/content/journey.ts`, lue par l'application.
+
+## 2026-12-28 — Checklist d'arrivée : page et PDF sur une seule source (branche `fix/checklist-pdf`)
+- **Cause** : la page `/checklist` et son PDF recopiaient chacun leur liste, avec des écarts. Les 32 démarches sont maintenant dans `lib/data/arrival-checklist.ts`, sources et date de relecture comprises.
+- **Corrigé (service-public.gouv.fr, relu le 28/12/2026)** : taxe de validation du visa 100 € dans le PDF (il annonçait 50 €) ; plafond de la complémentaire santé solidaire gratuite 10 421 €/an au lieu de 9 720 € (checklist, trois FAQ, `/stats`, dossier de presse) ; passeport valable 3 mois après la fin du visa, délivré depuis moins de 10 ans, au lieu de « 18 mois de validité » ; renouvellement entre 4 et 2 mois avant la fin du visa ; CVEC sur cvec.etudiant.gouv.fr ; Sécurité sociale sur etudiant-etranger.ameli.fr ; carte Avantage Jeune 30 % au lieu de 60 % (sncf-connect.com).
+- **Budget** : 3 mois au minimum exigé pour le visa (2 675,40 €) au lieu de « 1 500 € recommandé », sans source.
+- **Retiré, faute de source** : délais « 2 à 8 semaines » (numéro de sécurité sociale), « 2 à 4 semaines » (carte Vitale), « 2 à 3 mois » (CAF), « 10-14 semaines en été », assurance « 30 000 € », visite médicale « obligatoire » (remplacée par « si tu reçois une convocation »), marques de banques, d'opérateurs et de sites de logement.
+- **PDF** : caractères cassés dans les titres, page 4 presque vide et textes trop pâles corrigés.
+- **À vérifier** : le guide OFII affirme que la visite médicale est obligatoire pour les étudiants ; aucune source officielle trouvée.

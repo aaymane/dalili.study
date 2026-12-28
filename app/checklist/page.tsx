@@ -2,21 +2,21 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Plane, Home, ClipboardList, CreditCard, Banknote, BookOpen, MapPin } from 'lucide-react';
 import DownloadBtn from '@/components/checklist/DownloadBtn';
-import { REGULATORY_FIGURES, getTierAt, formatTierValue } from '@/lib/data/regulatory-figures';
+import { CHECKLIST_COUNT, CHECKLIST_PHASES, CHECKLIST_VERIFIED_AT } from '@/lib/data/arrival-checklist';
+import { formatDateFr } from '@/lib/data/campus-france-calendar';
 import { organizationRef } from '@/lib/seo';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dalili.study';
-const cvecNow = getTierAt(REGULATORY_FIGURES.cvec);
 
 export const metadata: Metadata = {
   title: 'Checklist arrivée en France 2026 — PDF gratuit étudiant international',
   description:
-    'Télécharge la checklist complète pour ton arrivée en France : 32 points essentiels — visa VLS-TS, ANEF, CAF, Assurance Maladie, logement, banque. PDF gratuit mis à jour juin 2026.',
+    `Télécharge la checklist de ton arrivée en France : ${CHECKLIST_COUNT} démarches dans l'ordre, du visa à la carte Vitale. PDF gratuit, vérifié le ${formatDateFr(CHECKLIST_VERIFIED_AT)}.`,
   alternates: { canonical: `${SITE_URL}/checklist` },
   openGraph: {
     title: 'Checklist arrivée en France 2026 — PDF gratuit | Dalili',
     description:
-      'La checklist complète pour les étudiants internationaux en France : 32 démarches essentielles organisées en 3 étapes. PDF gratuit, imprimable, partageable.',
+      `La checklist complète pour les étudiants internationaux en France : ${CHECKLIST_COUNT} démarches essentielles organisées en 3 étapes. PDF gratuit, imprimable, partageable.`,
     url: `${SITE_URL}/checklist`,
     siteName: 'Dalili',
     type: 'website',
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Checklist arrivée en France 2026 — PDF gratuit | Dalili',
     description:
-      '32 démarches essentielles pour ton arrivée en France. Visa, CAF, Ameli, banque, logement. PDF gratuit.',
+      `${CHECKLIST_COUNT} démarches essentielles pour ton arrivée en France. Visa, CAF, Ameli, banque, logement. PDF gratuit.`,
   },
 };
 
@@ -45,11 +45,11 @@ const jsonLd = [
     applicationCategory: 'EducationalApplication',
     operatingSystem: 'All',
     description:
-      "Checklist PDF complète pour les étudiants internationaux arrivant en France. 32 démarches essentielles en 3 phases : avant le départ, à l'arrivée, dans les 3 premiers mois.",
+      `Checklist PDF complète pour les étudiants internationaux arrivant en France. ${CHECKLIST_COUNT} démarches essentielles en 3 phases : avant le départ, à l'arrivée, dans les 3 premiers mois.`,
     url: `${SITE_URL}/checklist`,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', availability: 'https://schema.org/InStock' },
     author: organizationRef,
-    dateModified: '2026-06-18',
+    dateModified: CHECKLIST_VERIFIED_AT,
     inLanguage: 'fr',
   },
   {
@@ -61,7 +61,7 @@ const jsonLd = [
         name: "Qu'est-ce que la checklist arrivée en France ?",
         acceptedAnswer: {
           '@type': 'Answer',
-          text: "La checklist arrivée en France de Dalili est un PDF gratuit de 3 pages qui liste les 32 démarches essentielles pour les étudiants internationaux : préparation avant le départ (Campus France, visa VLS-TS, logement), démarches à l'arrivée (validation ANEF, Assurance Maladie, CAF) et suivi dans les 3 premiers mois (Carte Vitale, OFII, titre de séjour).",
+          text: `La checklist arrivée en France de Dalili est un PDF gratuit de 3 pages qui liste les ${CHECKLIST_COUNT} démarches essentielles pour les étudiants internationaux : préparation avant le départ (Campus France, visa VLS-TS, logement), démarches à l'arrivée (validation ANEF, Assurance Maladie, CAF) et suivi dans les 3 premiers mois (Carte Vitale, OFII, titre de séjour).`,
         },
       },
       {
@@ -93,75 +93,27 @@ const jsonLd = [
         name: 'Combien de temps pour recevoir la Carte Vitale ?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: "Après inscription à l'Assurance Maladie sur ameli.fr, tu reçois ton numéro de sécurité sociale sous 2 à 8 semaines. La Carte Vitale arrive 2 à 4 semaines après.",
+          text: "Il n'y a pas de délai garanti. Après ton inscription sur etudiant-etranger.ameli.fr, tu reçois d'abord un numéro provisoire avec une attestation de droits. Quand ton numéro devient définitif, tu crées ton compte ameli et tu commandes ta carte Vitale. En attendant, présente ton attestation : le professionnel de santé te remet une feuille de soins à envoyer à ta CPAM.",
         },
       },
     ],
   },
 ];
 
-const PHASES = [
-  {
-    num: '01',
-    Icon: Plane,
-    title: 'Avant le départ',
-    subtitle: '4 mois minimum avant ton vol',
-    accent: '77,143,255',
-    items: [
-      { text: 'Dossier Campus France soumis et entretien passé', note: null, urgent: false },
-      { text: 'Avis Campus France favorable reçu', note: null, urgent: false },
-      { text: "Lettre d'admission officielle de l'établissement reçue", note: null, urgent: false },
-      { text: 'Visa VLS-TS obtenu au consulat français', note: 'À valider sur ANEF dans les 3 mois après arrivée', urgent: true },
-      { text: 'Passeport valide (min 18 mois de validité restants)', note: null, urgent: false },
-      { text: 'Traductions certifiées : acte de naissance + diplômes', note: null, urgent: false },
-      { text: 'Assurance voyage souscrite (min 30 000€ couverture)', note: null, urgent: false },
-      { text: 'Logement réservé (CROUS / Studapart / HousingAnywhere)', note: 'Commence 4-5 mois avant — les places CROUS partent vite', urgent: false },
-      { text: 'Compte bancaire en ligne ouvert (Revolut ou Wise)', note: "IBAN instantané, zéro frais à l'étranger", urgent: false },
-      { text: 'SIM française commandée en ligne (Free, Bouygues)', note: null, urgent: false },
-      { text: "Billet d'avion acheté", note: "Attends le visa avant l'achat", urgent: false },
-      { text: 'Budget 3 premiers mois préparé (min 1 500€ recommandé)', note: 'Loyer + dépôt + alimentation + transport + frais admin', urgent: false },
-    ],
-  },
-  {
-    num: '02',
-    Icon: Home,
-    title: "À l'arrivée en France",
-    subtitle: 'Semaine 1 à mois 3 — priorités absolues',
-    accent: '1,77,248',
-    items: [
-      { text: 'Validation VLS-TS sur ANEF dans les 3 MOIS', note: 'administration-etrangers-en-france.interieur.gouv.fr · taxe de 100 € depuis le 1er mai 2026', urgent: true },
-      { text: "Inscription à l'Assurance Maladie sur ameli.fr", note: "Section : Étudiants étrangers — envoie les documents en ligne", urgent: true },
-      { text: "Inscription définitive à l'université", note: "Apporte : lettre d'admission, passeport, photos, justificatif logement", urgent: false },
-      { text: `Paiement CVEC (${formatTierValue(cvecNow)}) sur messervices.etudiant.gouv.fr`, note: "Obligatoire pour s'inscrire — génère une attestation immédiate", urgent: true },
-      { text: 'Si éligible (boursier critères sociaux, apprenti, pro. ou salarié) : demande APL/CAF dès le 1er jour', note: 'Réforme juillet 2026 : plus automatique pour les hors UE/EEE/Suisse — vérifier avant. Non rétroactive au-delà du dépôt', urgent: true },
-      { text: 'Ouverture compte bancaire traditionnel (BNP, SG, Crédit Agricole)', note: 'Nécessaire pour la CAF et les virements de loyer', urgent: false },
-      { text: "Choix d'un médecin traitant sur doctolib.fr", note: 'Recommandé pour optimiser les remboursements spécialistes — déclarer sur ameli.fr', urgent: false },
-      { text: 'Abonnement transport local (Navigo Paris / TBM Bordeaux / TCL Lyon)', note: 'Tarif étudiant sur présentation de la carte étudiante', urgent: false },
-      { text: 'Connexion internet souscrite (Bouygues, Free, SFR)', note: null, urgent: false },
-      { text: 'Carte jeune SNCF si tu voyages en France', note: "49€/an → jusqu'à 60% de réduction sur les TGV", urgent: false },
-      { text: 'Inscription bibliothèque universitaire (BU) — gratuit', note: null, urgent: false },
-    ],
-  },
-  {
-    num: '03',
-    Icon: ClipboardList,
-    title: 'Dans les 3 premiers mois',
-    subtitle: 'Consolide ta situation administrative',
-    accent: '16,185,129',
-    items: [
-      { text: 'Numéro de sécurité sociale reçu (ameli.fr)', note: 'Délai habituel : 2-8 semaines. Vérifie ton espace Ameli régulièrement.', urgent: false },
-      { text: 'Carte Vitale commandée sur ameli.fr', note: 'Tiers payant chez le médecin — plus besoin d\'avancer les frais', urgent: false },
-      { text: 'Demande CSS (Complémentaire Santé Solidaire) sur ameli.fr', note: 'Gratuite si revenus < 9 720€/an — couvre le ticket modérateur → zéro reste à charge chez le médecin', urgent: false },
-      { text: 'Premiers remboursements CAF/APL reçus', note: 'Délai : 2-3 mois après la demande. Vérifie sur caf.fr', urgent: false },
-      { text: 'RIB transmis à tous les organismes (CAF, bourse, employeur)', note: null, urgent: false },
-      { text: 'Renouvellement titre de séjour planifié (si séjour > 1 an)', note: "Via ANEF — commence 4 mois avant l'expiration du VLS-TS", urgent: true },
-      { text: 'Visite médicale OFII passée (si convoqué par courrier)', note: 'Obligatoire pour les VLS-TS. Gratuit. Convocation par l\'OFII.', urgent: false },
-      { text: 'Mutuelle complémentaire souscrite (facultatif mais recommandé)', note: 'Complémentaire santé solidaire (CSS) gratuite si revenus < 9 720€/an', urgent: false },
-      { text: "Découverte des associations étudiantes du campus", note: null, urgent: false },
-      { text: 'Contact établi avec une association d\'étudiants de ton pays', note: null, urgent: false },
-    ],
-  },
+// Icône et couleur de chaque phase ; le contenu vient de lib/data/arrival-checklist.ts.
+const PHASE_STYLES = [
+  { Icon: Plane, accent: '77,143,255' },
+  { Icon: Home, accent: '1,77,248' },
+  { Icon: ClipboardList, accent: '16,185,129' },
 ];
+
+const PHASES = CHECKLIST_PHASES.map((phase, i) => ({
+  num: String(i + 1).padStart(2, '0'),
+  title: phase.title,
+  subtitle: phase.subtitle,
+  items: phase.sections.flatMap((section) => section.items),
+  ...PHASE_STYLES[i],
+}));
 
 const RELATED = [
   { href: '/blog/visa-etudiant-france-maroc-2026', label: 'Guide complet visa étudiant France depuis le Maroc 2026', Icon: MapPin },
@@ -174,7 +126,7 @@ const RELATED = [
 const FAQ_ITEMS = [
   {
     q: "Qu'est-ce que la checklist arrivée en France ?",
-    a: "La checklist arrivée en France de Dalili est un PDF gratuit de 3 pages qui liste les 32 démarches essentielles pour les étudiants internationaux : préparation avant le départ (Campus France, visa VLS-TS, logement), démarches à l'arrivée (validation ANEF, Assurance Maladie, CAF) et suivi dans les 3 premiers mois (Carte Vitale, OFII, titre de séjour).",
+    a: `La checklist arrivée en France de Dalili est un PDF gratuit de 3 pages qui liste les ${CHECKLIST_COUNT} démarches essentielles pour les étudiants internationaux : préparation avant le départ (Campus France, visa VLS-TS, logement), démarches à l'arrivée (validation ANEF, Assurance Maladie, CAF) et suivi dans les 3 premiers mois (Carte Vitale, OFII, titre de séjour).`,
   },
   {
     q: 'La checklist est-elle gratuite ?',
@@ -190,7 +142,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Combien de temps pour recevoir la Carte Vitale ?',
-    a: "Après inscription à l'Assurance Maladie sur ameli.fr, tu reçois ton numéro de sécurité sociale sous 2 à 8 semaines. La Carte Vitale arrive 2 à 4 semaines après. En attendant, une attestation papier suffit pour le tiers payant chez le médecin.",
+    a: "Il n'y a pas de délai garanti. Après ton inscription sur etudiant-etranger.ameli.fr, tu reçois d'abord un numéro provisoire avec une attestation de droits. Quand ton numéro devient définitif, tu crées ton compte ameli et tu commandes ta carte Vitale. En attendant, présente ton attestation : le professionnel de santé te remet une feuille de soins à envoyer à ta CPAM.",
   },
 ];
 
@@ -244,7 +196,7 @@ export default function ChecklistPage() {
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, marginBottom: 24, padding: '6px 18px', border: '1px solid rgba(1,77,248,0.35)', borderRadius: 100, background: 'rgba(1,77,248,0.08)' }}>
                 <span style={{ width: 6, height: 6, borderRadius: 3, background: '#4d8fff', display: 'inline-block', flexShrink: 0 }} />
                 <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.9)' }}>
-                  PDF Gratuit — Mis à jour juin 2026
+                  PDF gratuit, vérifié le {formatDateFr(CHECKLIST_VERIFIED_AT)}
                 </span>
               </div>
 
@@ -255,13 +207,13 @@ export default function ChecklistPage() {
               </h1>
 
               <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: 'clamp(0.88rem,1.2vw,1.02rem)', color: 'rgba(255,255,255,0.92)', maxWidth: 540, lineHeight: 1.8, margin: '0 0 clamp(28px,4vw,44px)' }}>
-                Les 32 démarches essentielles pour ton arrivée en France, organisées en 3 phases. Visa VLS-TS, ANEF, CAF, Assurance Maladie, banque. Imprime, coche, avance.
+                Les {CHECKLIST_COUNT} démarches essentielles pour ton arrivée en France, organisées en 3 phases. Visa VLS-TS, ANEF, CAF, Assurance Maladie, banque. Imprime, coche, avance.
               </p>
 
               {/* Stats */}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 'clamp(28px,4vw,44px)' }}>
                 {[
-                  { v: '32', l: 'démarches' },
+                  { v: String(CHECKLIST_COUNT), l: 'démarches' },
                   { v: '3', l: 'phases' },
                   { v: '100%', l: 'gratuit' },
                 ].map(s => (
@@ -300,15 +252,15 @@ export default function ChecklistPage() {
                   <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600, color: 'rgba(77,143,255,0.92)' }}>1 / 3</span>
                 </div>
                 <div style={{ padding: '13px 15px 16px' }}>
-                  <div style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', color: 'rgba(77,143,255,0.92)', marginBottom: 3, textTransform: 'uppercase' }}>Partie 1 de 3</div>
-                  <div style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.3rem', color: '#fff', letterSpacing: '0.04em', lineHeight: 1.1, marginBottom: 11 }}>AVANT LE{'\n'}DEPART ✈️</div>
-                  {['Dossier Campus France', 'Visa VLS-TS obtenu', 'Logement réservé', 'Compte bancaire en ligne', 'Budget 3 mois préparé'].map((item, i) => (
+                  <div style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', color: 'rgba(77,143,255,0.92)', marginBottom: 3, textTransform: 'uppercase' }}>Phase 1 sur 3</div>
+                  <div style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.3rem', color: '#fff', letterSpacing: '0.04em', lineHeight: 1.1, marginBottom: 11 }}>{PHASES[0].title}</div>
+                  {['Dossier Campus France', 'Visa étudiant obtenu', 'Passeport valable', 'Logement réservé', 'Budget de 3 mois prêt'].map((item, i) => (
                     <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '5px 7px', marginBottom: 3, background: '#0d1527', borderRadius: 3, border: '1px solid #1a2540' }}>
                       <div style={{ width: 8, height: 8, borderRadius: 2, border: '1.5px solid #014DF8', background: '#0a1535', flexShrink: 0 }} />
                       <div style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.6875rem', color: 'rgba(153,168,204,0.8)' }}>{item}</div>
                     </div>
                   ))}
-                  <div style={{ marginTop: 9, textAlign: 'center', fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', color: 'rgba(77,143,255,0.92)', textTransform: 'uppercase' }}>+ 27 autres démarches</div>
+                  <div style={{ marginTop: 9, textAlign: 'center', fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', color: 'rgba(77,143,255,0.92)', textTransform: 'uppercase' }}>+ {CHECKLIST_COUNT - 5} autres démarches</div>
                 </div>
                 <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(255,255,255,0.025) 0%, transparent 50%)', pointerEvents: 'none' }} />
               </div>
@@ -374,7 +326,7 @@ export default function ChecklistPage() {
               Télécharge la checklist complète
             </p>
             <p style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(1.3rem,2.8vw,2rem)', letterSpacing: '0.04em', color: '#014DF8', margin: '0 0 24px', lineHeight: 1 }}>
-              3 pages · 32 points · 100% gratuit
+              3 pages · {CHECKLIST_COUNT} démarches · gratuit
             </p>
             <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: '0.86rem', color: 'rgba(255,255,255,0.90)', margin: '0 0 30px', maxWidth: 460, marginLeft: 'auto', marginRight: 'auto' }}>
               Partage ce PDF dans tes groupes WhatsApp, Facebook et Discord — aide les autres étudiants à ne rien oublier.
