@@ -6,7 +6,7 @@ import { FileText } from 'lucide-react';
 import CookieSettingsButton from '@/components/CookieSettingsButton';
 
 const ROW1_ITEMS = [
-  'DALILI', '✦', 'TON GUIDE EN FRANCE', '✦', 'MENTORS', '✦',
+  'DALILI', '✦', 'TON GUIDE EN FRANCE', '✦', 'SOURCES OFFICIELLES', '✦',
   'COMMUNAUTÉ', '✦', 'DÉMARCHES', '✦',
 ];
 

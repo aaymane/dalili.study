@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s | Dalili",
   },
   description:
-    "Dalili accompagne les étudiants internationaux à leur arrivée en France : visa, logement, CAF, budget, universités, mentors et démarches simplifiées.",
+    "Dalili accompagne les étudiants internationaux à leur arrivée en France : visa, logement, CAF, budget, universités et démarches expliquées, avec leurs sources officielles.",
   keywords: [
     "Dalili",
     "étudiants internationaux France",
@@ -33,7 +33,6 @@ export const metadata: Metadata = {
     "visa étudiant France",
     "application étudiant",
     "CAF CROUS étudiant",
-    "mentor étudiant Paris",
     "arrivée France étudiant",
   ],
   authors: [{ name: "Dalili" }],

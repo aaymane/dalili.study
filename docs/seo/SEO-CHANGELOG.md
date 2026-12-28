@@ -796,3 +796,10 @@ Le fondateur a relevé une incohérence sur les délais de recours contre une OQ
 - **Frais de visa, tous pays** : 50 € avec la procédure Études en France, 99 € sinon (grille France-Visas). Corrigé dans les guides Tunisie, Maroc, Liban, Cameroun, Côte d'Ivoire, le guide visa général et la source de `regulatory-figures.ts`.
 - **Contradictions officielles signalées** : choix définitif au 31 mai ou au 7 juin ; ressources à 615 € sur la page Algérie de France-Visas, alors que 891,80 € s'appliquent.
 - **Relecture** : 16/01/2027 (après la date limite).
+
+## 2026-12-28 — Mentors, hôtes et communauté : promesses non tenues retirées (branche `fix/promesses-mentors`)
+- **Constat** : 47 guides sont corrigés ; la plupart disaient « Dalili te connecte avec des mentors / des étudiants / des hôtes » alors qu'aucun mentor n'est encore disponible (confirmé par le fondateur le 28/12/2026).
+- **Remplacé** : le bloc « Ce que fait Dalili » décrit maintenant ce qui existe : guides, assistant, calendrier, simulateur de budget, comparateur de villes, checklist et fiches universités.
+- **Retiré aussi** : rappels automatiques et contrôle du dossier CAF, mise en relation avec des hôtes, « par des étudiants qui sont passés par là » (accueil), « premier mentor » (parcours), mot-clé et description « mentors », communauté Dalili dans la checklist et son PDF, « retours d'expérience des utilisateurs » (À propos), source « Retours d'expérience Dalili » (FAQ Campus France).
+- **Conservé** : « Mentors bientôt » sur l'accueil et dans le guide lettre de motivation. Aucune démarche, aucun montant et aucune date n'ont été retirés.
+- **Non modifié** : l'étape « Parle à un mentor » de `lib/content/journey.ts`, lue par l'application.
