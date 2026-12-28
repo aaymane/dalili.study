@@ -57,7 +57,7 @@ const IntroAnimation  = dynamic(() => import('./IntroAnimation'),  { ssr: false 
 const ProblemSection  = dynamic(() => import('./ProblemSection'));
 const JourneySection  = dynamic(() => import('./JourneySection'));
 const FeaturesSection       = dynamic(() => import('./FeaturesSection'));
-const TestimonialsSection   = dynamic(() => import('./TestimonialsSection'));
+const TrustSection          = dynamic(() => import('./TrustSection'));
 const PartnersSection       = dynamic(() => import('./PartnersSection'));
 const ToolsSection          = dynamic(() => import('./ToolsSection'));
 const FAQSection            = dynamic(() => import('./FAQSection'));
@@ -70,9 +70,13 @@ interface HomePageProps {
   villesCount: number;
   /** e.g. "juillet 2026" — derived from the most recently updated blog post. */
   guidesUpdatedLabel?: string;
+  /** Pays aux dates Campus France publiées (lib/data/campus-france-calendar.ts). */
+  calendarCountries: number;
+  /** Dernier relevé du calendrier Campus France (AAAA-MM-JJ). */
+  calendarVerifiedAt: string;
 }
 
-export default function ClientHomePage({ guidesCount, universitesCount, villesCount, guidesUpdatedLabel }: HomePageProps) {
+export default function ClientHomePage({ guidesCount, universitesCount, villesCount, guidesUpdatedLabel, calendarCountries, calendarVerifiedAt }: HomePageProps) {
   const [revealed, setRevealed] = useState(false);
   const [intro, setIntro] = useState<'pending' | 'playing' | 'played' | 'skipped'>('pending');
   const coverRef = useRef<HTMLDivElement>(null);
@@ -164,7 +168,7 @@ export default function ClientHomePage({ guidesCount, universitesCount, villesCo
             <SectionDivider />
             <FeaturesSection guidesCount={guidesCount} guidesUpdatedLabel={guidesUpdatedLabel} />
             <SectionDivider />
-            <TestimonialsSection guidesCount={guidesCount} villesCount={villesCount} />
+            <TrustSection calendarCountries={calendarCountries} calendarVerifiedAt={calendarVerifiedAt} />
             <SectionDivider />
             <PartnersSection />
             <SectionDivider />

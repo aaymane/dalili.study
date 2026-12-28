@@ -770,6 +770,12 @@ Le fondateur a relevé une incohérence sur les délais de recours contre une OQ
 - **Retiré car introuvable à la source** : paiement en agence Crédit du Maroc, entretien de 20 à 30 minutes, convocation en 2 à 6 semaines, avis défavorable motivé envoyé à l'étudiant, CV obligatoire, « une quarantaine de pays », délais d'avis de la FAQ, « ~85 % d'avis favorables » (`/stats`, estimation sans source).
 - **Relecture** : 06/01 puis 24/01/2027.
 
+## 2026-12-27 — Accueil : faux témoignages remplacés par des preuves (branche `feat/accueil-preuves-sources`)
+- **Retiré** : les trois avis de la page d'accueil (prénoms, universités, citations) et la mention « Témoignages représentatifs de nos utilisateurs ». Ils n'étaient pas réels (confirmé par le fondateur).
+- **Ajouté** : bloc « On te montre la source » (`components/TrustSection.tsx`) : ressources du visa, heures de travail et pays suivis dans le calendrier, chacun avec sa source officielle et sa date de relecture. Les valeurs viennent de `regulatory-figures.ts` et de `campus-france-calendar.json` ; les dates de relecture de Service Public sont à mettre à jour dans le composant après chaque vérification.
+- **Conservé** : gratuité et mention des liens affiliés.
+- **Règle** : aucun avis, prénom ou nombre d'utilisateurs sans preuve.
+
 ## 2026-12-27 — Tunisie : trois guides et la page pays vérifiés à la source (branche `seo/guide-tunisie-fiabilite`)
 - **Référence avant** (GSC, 28/11 au 25/12) : guide Campus France Tunisie 14 clics, 4 570 impressions, CTR 0,3 %, position 8,1 (« campus france tunisie » 2 206 impressions, 3 clics, 8,2) ; guide visa Tunisie 13 clics, 898 impressions, CTR 1,4 %, position 6,2. Titres et descriptions inchangés.
 - **Sources lues le 27/12/2026** sur tunisie.campusfrance.org : calendrier, Licence 1, Masters, paiement, conditions générales de vente, entretien, certifications, après l'admission, adresses des trois Espaces, fermetures de fin d'année.
