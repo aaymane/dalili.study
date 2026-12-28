@@ -446,209 +446,163 @@ body {
   50%       { transform: translateY(-8px); }
 }
 
-/* ── "Bientôt disponible" badge ──────────────────────────────────
-   Mobile:  bottom-centered, absolute, z-10.
-   Tablet:  left-column, below phones.
-   Desktop: left-column, below phones.                           */
-.hero-cards-badge {
-  display: none;
-  position: absolute;
-  z-index: 10;
-  pointer-events: none;
-  user-select: none;
+/* ── Premier écran de l'accueil : pays → billet (components/HeroSection, BoardingPass) ── */
+.hero-section {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: 78px 16px 32px;
 }
-@media (max-width: 767px) {
-  .hero-cards-badge {
-    display: flex !important;
-    left: 50%;
-    top: auto;
-    bottom: 20px;
-    width: auto;
-    transform: translateX(-50%);
-  }
-}
-@media (min-width: 768px) {
-  /* width matches the phone cluster's own footprint (left half of the
-     420px .hero-phones-wrap), not the full wrapper — the two-phone stack
-     is left-weighted inside its wrapper (translateX(95%-width) positioning),
-     so centering across the full 420px pushed the badge visibly right of
-     the phones. */
-  .hero-cards-badge {
-    display: flex;
-    justify-content: center;
-    left: 24px;
-    width: 210px;
-    top: calc(50% + 282px);
-  }
-}
-@media (min-width: 1024px) {
-  .hero-cards-badge {
-    width: 264px;
-    top: calc(50% + 332px);
-  }
-}
-
-/* ── Promesse du premier écran ───────────────────────────────────
-   Mobile : au-dessus des téléphones. Tablette et ordinateur : dans
-   l'espace libre entre le téléphone et l'avion.                  */
-.hero-promise {
-  position: absolute;
-  z-index: 11;
-  left: 20px;
-  right: 20px;
-  top: 88px;
-  text-align: center;
-}
-.hero-promise__title {
-  margin: 0 0 10px;
+.hero-content { position: relative; z-index: 5; width: 100%; max-width: 1180px; margin: 0 auto; }
+.hero-grid { display: grid; gap: 18px; }
+.hero-title {
+  margin: 0 0 8px;
   font-family: var(--font-bebas);
-  font-size: clamp(2.1rem, 10vw, 2.7rem);
-  line-height: 0.98;
-  letter-spacing: 0.02em;
+  font-weight: 400;
+  font-size: clamp(2.3rem, 11vw, 3rem);
+  line-height: 0.96;
+  letter-spacing: 0.015em;
   text-wrap: balance;
   color: #fff;
 }
-.hero-promise__text {
+.hero-text {
   max-width: 34em;
-  margin: 0 auto 16px;
+  margin: 0 0 16px;
   font-family: var(--font-dm-sans);
-  font-size: 0.94rem;
-  line-height: 1.55;
-  color: rgba(255,255,255,0.84);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+  color: rgba(255,255,255,0.86);
 }
-.hero-promise__actions {
+.hero-countries { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.hero-country {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 3px;
+  min-height: 58px;
+  padding: 6px 2px;
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 12px;
+  background: rgba(8,20,44,0.86);
+  font-family: var(--font-dm-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  color: #fff;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.3s cubic-bezier(.16,1,.3,1);
 }
-.hero-promise__cta {
+.hero-country > span { font-size: 1.25rem; line-height: 1; }
+.hero-country:active { transform: scale(0.95); }
+.hero-country[aria-pressed='true'] { background: #014df8; border-color: #6d9cff; }
+.hero-country:focus-visible, .pass a:focus-visible, .pass button:focus-visible { outline: 3px solid #4d8fff; outline-offset: 2px; }
+
+.pass {
+  --ink: #071534;
+  display: grid;
+  border-radius: 18px;
+  color: var(--ink);
+  font-family: var(--font-dm-sans);
+  filter: drop-shadow(0 22px 40px rgba(0,0,0,0.45));
+}
+.pass-main, .pass-stub { background: #f3f6ff; }
+.pass-main { padding: 16px 18px 14px; border-radius: 18px 18px 0 0; }
+/* Encoches et pointillés : la ligne de déchirure du billet. */
+.pass-stub {
+  position: relative;
+  min-height: 132px;
+  padding: 14px 18px 16px;
+  border-radius: 0 0 18px 18px;
+  -webkit-mask: radial-gradient(circle 9px at 0 0, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 9px at 0 0, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat;
+}
+.pass-stub::before { content: ''; position: absolute; top: 0; left: 16px; right: 16px; border-top: 2px dashed rgba(7,21,52,0.24); }
+.pass-route { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 10px; }
+.pass-city { display: grid; font-weight: 700; font-size: 1.12rem; line-height: 1.25; white-space: nowrap; }
+.pass-city small { font-weight: 500; font-size: 0.75rem; color: rgba(7,21,52,0.68); }
+.pass-city--to { text-align: right; }
+.pass-plane { width: 24px; height: 24px; color: #014df8; }
+.pass[data-filled='true'] .pass-plane { animation: pass-plane 0.8s cubic-bezier(.16,1,.3,1); }
+@keyframes pass-plane { from { transform: translateX(-46px); opacity: 0; } }
+.pass-count { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px; min-height: 84px; }
+.pass-count strong { font-family: var(--font-bebas); font-weight: 400; font-size: 3.7rem; line-height: 1; letter-spacing: 0.01em; color: #014df8; white-space: nowrap; }
+.pass[data-filled='false'] .pass-count strong { color: rgba(7,21,52,0.3); }
+.pass-count p { margin: 0; font-size: 0.94rem; font-weight: 600; line-height: 1.35; text-wrap: pretty; }
+.pass-flap { display: inline-block; perspective: 300px; }
+.pass-flap > span { display: inline-block; transform-origin: 50% 0; animation: pass-flap 0.42s cubic-bezier(.16,1,.3,1) backwards; }
+@keyframes pass-flap { from { transform: rotateX(-88deg); opacity: 0; } }
+.pass-levels { display: grid; grid-template-columns: 1fr 1.25fr; gap: 12px; margin: 0; padding-top: 10px; border-top: 1px solid rgba(7,21,52,0.12); }
+.pass-levels dt { font-size: 0.75rem; color: rgba(7,21,52,0.68); }
+.pass-levels dd { margin: 0; font-size: 0.94rem; font-weight: 700; }
+.pass-levels em { font-style: normal; font-weight: 500; }
+.pass-source { margin: 0 0 12px; font-size: 0.78rem; line-height: 1.45; color: rgba(7,21,52,0.78); }
+.pass-source a { color: #0140cf; text-decoration: underline; text-underline-offset: 2px; }
+.pass-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pass-cta {
+  flex: 1 1 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 46px;
-  padding: 0 18px;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  font-family: var(--font-montserrat);
-  font-size: 0.8rem;
+  padding: 0 14px;
+  border: 1.5px solid rgba(7,21,52,0.3);
+  border-radius: 11px;
+  background: transparent;
+  font-family: var(--font-dm-sans);
+  font-size: 0.92rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--ink);
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s cubic-bezier(0.2,0.8,0.2,1);
+  transition: background-color 0.2s, transform 0.3s cubic-bezier(.16,1,.3,1);
 }
-.hero-promise__cta--main { background: #014df8; box-shadow: 0 10px 30px rgba(1,77,248,0.38); }
-.hero-promise__cta--soft { background: rgba(4,13,30,0.72); border-color: rgba(77,143,255,0.42); }
-.hero-promise__cta:active { transform: scale(0.97); }
-.hero-promise__cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.pass-cta--main { background: #014df8; border-color: #014df8; color: #fff; }
+.pass-cta:active { transform: scale(0.97); }
 @media (hover: hover) {
-  .hero-promise__cta--main:hover { background: #1f63ff; }
-  .hero-promise__cta--soft:hover { background: rgba(1,77,248,0.22); border-color: rgba(77,143,255,0.7); }
+  .hero-country:not([aria-pressed='true']):hover { border-color: #4d8fff; background: rgba(1,77,248,0.26); }
+  .pass-cta:hover { background: rgba(1,77,248,0.1); }
+  .pass-cta--main:hover { background: #003fd1; }
 }
-/* Entrée : les lignes montent l'une après l'autre quand l'intro s'efface. */
-.hero-promise[data-in='false'] > * > * { opacity: 0; }
-.hero-promise[data-in='true'] > * > * { animation: hero-promise-in 0.7s cubic-bezier(0.2,0.8,0.2,1) backwards; }
-.hero-promise[data-in='true'] > * > *:nth-child(2) { animation-delay: 0.09s; }
-.hero-promise[data-in='true'] > * > *:nth-child(3) { animation-delay: 0.18s; }
-@keyframes hero-promise-in { from { opacity: 0; transform: translateY(18px); } }
-@media (prefers-reduced-motion: reduce) {
-  .hero-promise[data-in='true'] > * > * { animation: none; }
-}
-@media (max-width: 767px) {
-  .hero-promise__actions { flex-wrap: nowrap; }
-  .hero-promise__cta { flex: 1 1 0; padding: 0 8px; font-size: 0.78rem; }
-}
-@media (min-width: 768px) {
-  .hero-promise {
-    left: clamp(270px, 30vw, 560px);
-    right: auto;
-    top: auto;
-    bottom: clamp(88px, 17vh, 190px);
-    width: min(460px, calc(100vw - 300px));
-    text-align: left;
-  }
-  .hero-promise__title { font-size: clamp(2.4rem, 3.6vw, 3.4rem); }
-  .hero-promise__text { margin-left: 0; font-size: 1rem; }
-  .hero-promise__actions { justify-content: flex-start; }
-}
-/* Écran bas (portable avec barres du navigateur) : titre sur une ligne, sous l'avion. */
-@media (min-width: 768px) and (max-height: 760px) {
-  .hero-promise { width: min(560px, calc(100vw - 300px)); bottom: clamp(56px, 13vh, 100px); }
-  .hero-promise__title { font-size: 2.2rem; }
-}
-/* Avant la mise en scène par GSAP : la promesse seule, lisible dès le premier affichage. */
-.hero-prehydrate .hero-text-wrap { opacity: 0; }
-/* Sans JavaScript, rien ne ferait jamais venir le titre : c'est lui qui s'affiche. */
-@media (scripting: none) {
-  .hero-prehydrate .hero-text-wrap { opacity: 1; }
-  .hero-prehydrate .hero-promise { display: none; }
-}
-@media (scripting: none) and (max-width: 767px) {
-  .hero-prehydrate .hero-phones-wrap { display: none; }
-}
+/* Lu par les lecteurs d'écran, invisible à l'écran. */
+.pass-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Entrée quand l'intro s'efface : le texte, puis le billet. */
+.hero-content[data-in='false'] .hero-grid > * { opacity: 0; }
+.hero-content[data-in='true'] .hero-grid > * { animation: hero-in 0.7s cubic-bezier(.16,1,.3,1) backwards; }
+.hero-content[data-in='true'] .hero-grid > .pass { animation-delay: 0.1s; }
+@keyframes hero-in { from { opacity: 0; transform: translateY(22px); } }
 
-/* ── Phone mockup wrapper ────────────────────────────────────────
-   Mobile  (<768):  full viewport — phones centered inside.
-   Tablet  (768-1023): absolutely positioned 420px left column.
-   Desktop (1024+):    480px left column.                        */
-.hero-phones-wrap {
-  /* Mobile default: full sticky viewport so phones can be centered */
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  z-index: 5;
-  pointer-events: none;
+.hero-flight, .hero-skyline { display: none; }
+@media (max-width: 389px) {
+  .hero-text { font-size: 0.92rem; margin-bottom: 12px; }
+  .hero-country { font-size: 0.72rem; letter-spacing: -0.01em; }
+  .hero-grid { gap: 14px; }
+  .pass-count p { font-size: 0.88rem; }
 }
 @media (min-width: 768px) {
-  .hero-phones-wrap {
-    position: absolute;
-    top: 50%;
-    bottom: auto;
-    left: 24px;
-    right: auto;
-    transform: translateY(-50%);
-    width: 420px;
-    height: auto;
-    z-index: 8;
-    margin: 0;
-    pointer-events: none;
-  }
+  .hero-section { align-items: center; padding: 96px 32px 48px; }
+  .hero-text { font-size: 1.1rem; margin-bottom: 22px; }
+  .hero-title { font-size: clamp(3.4rem, 7vw, 5.6rem); margin-bottom: 14px; }
+  .pass { max-width: 520px; }
 }
 @media (min-width: 1024px) {
-  .hero-phones-wrap {
-    width: 480px;
-  }
+  .hero-section { min-height: max(100svh, 640px); max-height: 1100px; }
+  .hero-grid { grid-template-columns: minmax(0, 1.08fr) minmax(400px, 0.92fr); align-items: end; gap: clamp(36px, 5vw, 80px); }
+  .hero-countries { max-width: 520px; }
+  .hero-country { min-height: 64px; font-size: 0.82rem; }
+  .pass { margin-top: clamp(130px, 25vh, 250px); }
+  .hero-skyline { display: block; }
+  .hero-flight { display: block; position: absolute; z-index: 4; right: 2vw; top: clamp(40px, 7vh, 80px); width: clamp(420px, 44vw, 700px); aspect-ratio: 1.6; pointer-events: none; will-change: transform; }
+  .hero-plane { width: 100%; height: 100%; opacity: 0; }
 }
-
-/* Float keyframe — desktop stacked phones, translateY only */
-@keyframes phoneFloat {
-  0%, 100% { transform: translateY(0px);   }
-  50%       { transform: translateY(-14px); }
-}
-
-/* Scroll-fade selector — no positioning (phones-wrap handles it) */
-.hero-chip-wrap {
-  pointer-events: none;
-}
-
-/* Desktop: tight vertical left column — stacked with 20px gap */
-@media (min-width: 768px) {
-  .hero-chip-wrap-0 { left: 40px; top: 35%; }
-  .hero-chip-wrap-1 { left: 40px; top: calc(35% + 140px); }
-  .hero-chip-wrap-2 { left: 40px; top: calc(35% + 280px); }
-}
-
-/* Mobile: alternating right-left-right diagonal */
-@media (max-width: 767px) {
-  .hero-chip-wrap-0 { left: auto; right: 3%; top: 44%; }
-  .hero-chip-wrap-1 { left: 3%;              top: 59%; }
-  .hero-chip-wrap-2 { left: auto; right: 3%; top: 73%; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-content .hero-grid > *, .pass-flap > span, .pass[data-filled='true'] .pass-plane { animation: none !important; }
 }
 
 /* ─── Card shimmer sweep ──────────────────────────────────────── */
@@ -773,36 +727,6 @@ input[type="email"]:focus {
   /* ── Navbar ──────────────────────────────────────────────── */
   .navbar     { padding: 0 20px !important; height: 64px !important; }
   .navbar-cta { padding: 10px 18px !important; font-size: 0.74rem !important; letter-spacing: 0.04em !important; }
-
-  /* ── Hero section height — set here (not via JS) so it's correct on first
-       paint. Setting it in a useEffect caused a ~0.2 CLS: the section rendered
-       at its 420vh desktop default, then jumped to 200vh once JS ran. ── */
-  .hero-section { height: 200vh !important; }
-
-  /* ── Hero plane — hidden on mobile (phones replace it) ─────── */
-  .hero-plane-wrap { display: none !important; }
-
-  /* ── Hero sticky inner — flex centered on mobile ── */
-  .hero-sticky-inner { display: flex; align-items: center; justify-content: center; }
-
-  /* ── Hero text — centered in flex container ── */
-  .hero-text-offset {
-    position: relative !important;
-    top: auto;
-    left: auto;
-    right: auto;
-    width: 100% !important;
-    transform: none;
-    z-index: 10;
-    pointer-events: none;
-    text-align: center;
-    padding: 0 24px;
-  }
-  .hero-text-wrap  { padding: 0 !important; }
-  .hero-badge      { padding: 6px 14px !important; margin-bottom: 18px !important; max-width: 90vw !important; }
-  .hero-badge-text { font-size: 0.6875rem !important; letter-spacing: 0.12em !important; }
-  .hero-subtitle   { font-size: 0.84rem !important; line-height: 1.65 !important; }
-  .hero-br         { display: none; }   /* remove <br> on mobile — text wraps naturally */
 
   /* ── Features ────────────────────────────────────────────── */
   .features-section { padding: 56px 16px 48px !important; }
@@ -1011,8 +935,20 @@ input[type="email"]:focus {
     left: 12px;
     right: 12px;
     width: auto;
-    bottom: calc(max(20px, env(safe-area-inset-bottom)) + 68px);
+    bottom: max(12px, env(safe-area-inset-bottom));
+    padding: 12px 14px;
   }
+  /* Le bouton de l'assistant garde sa place, à droite des deux choix. */
+  .consent-banner__actions { margin-right: 62px; }
+  .consent-banner__title { margin-bottom: 3px; }
+  .consent-banner__text { margin-bottom: 10px; font-size: 0.8rem; line-height: 1.42; }
+}
+/* Écran large ou paysage : une barre basse, qui laisse lire la page au-dessus. */
+@media (min-width: 700px) {
+  .consent-banner { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; align-items: center; width: min(800px, calc(100vw - 116px)); padding: 12px 18px; }
+  .consent-banner__title, .consent-banner__text, .consent-banner__current { grid-column: 1; margin: 0; }
+  .consent-banner__actions { grid-column: 2; grid-row: 1 / span 3; }
+  .consent-banner__actions button { padding: 0 18px; }
 }
 @keyframes consentIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .consent-banner { animation: none; } }

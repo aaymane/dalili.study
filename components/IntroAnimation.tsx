@@ -57,10 +57,10 @@ function FlyingShape({
       initial={{ x: ix, y: iy, rotate: ir, scale: 1.85, opacity: 0 }}
       animate={{ x: 0,  y: 0,  rotate: 0,  scale: 1,    opacity: 1 }}
       transition={{
-        x:       { duration: 0.72, delay, ease: SNAP },
-        y:       { duration: 0.72, delay, ease: SNAP },
-        rotate:  { duration: 0.72, delay, ease: SNAP },
-        scale:   { duration: 0.68, delay, ease: EXPO_OUT },
+        x:       { duration: 0.54, delay, ease: SNAP },
+        y:       { duration: 0.54, delay, ease: SNAP },
+        rotate:  { duration: 0.54, delay, ease: SNAP },
+        scale:   { duration: 0.5, delay, ease: EXPO_OUT },
         opacity: { duration: 0.22, delay },
       }}
     >
@@ -103,6 +103,14 @@ export default function IntroAnimation({ onComplete }: { onComplete: () => void 
     setSizes(computeSizes());
     setShow(true);
 
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      cb.current();
+      setShow(false);
+    };
+
     const T = [
       setTimeout(() => {
         setPhase('impact');
@@ -117,12 +125,15 @@ export default function IntroAnimation({ onComplete }: { onComplete: () => void 
           scale: [1, 1.08, 0.95, 1.03, 1],
           transition: { duration: 0.55, times: [0, 0.18, 0.45, 0.70, 1], ease: 'easeOut' },
         });
-      }, 620),
-      setTimeout(() => setPhase('logo'),   860),
-      setTimeout(() => setPhase('text'),  1020),
-      setTimeout(() => { cb.current(); setShow(false); }, 2100),
+      }, 460),
+      setTimeout(() => setPhase('logo'),   600),
+      setTimeout(() => setPhase('text'),  680),
+      setTimeout(finish, 1250),
     ];
-    return () => T.forEach(clearTimeout);
+    // Un geste du visiteur passe l'intro tout de suite.
+    const gestures = ['pointerdown', 'wheel', 'touchmove', 'keydown'] as const;
+    gestures.forEach((name) => window.addEventListener(name, finish, { passive: true }));
+    return () => { T.forEach(clearTimeout); gestures.forEach((name) => window.removeEventListener(name, finish)); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -134,7 +145,7 @@ export default function IntroAnimation({ onComplete }: { onComplete: () => void 
       {show && (
         <motion.div
           key="dalili-intro"
-          exit={{ opacity: 0, scale: 1.016, transition: { duration: 0.65, ease: EXIT_EASE } }}
+          exit={{ opacity: 0, scale: 1.016, transition: { duration: 0.4, ease: EXIT_EASE } }}
           style={{
             position: 'fixed', inset: 0, zIndex: 9999,
             background: '#040d1e',

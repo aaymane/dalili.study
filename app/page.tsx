@@ -3,6 +3,7 @@ import ClientHomePage from '@/components/ClientHomePage';
 import { FAQ_ITEMS } from '@/lib/faq-data';
 import { getAllPosts } from '@/lib/blog';
 import { getSiteStats } from '@/lib/data/site-stats';
+import { getHomeDeadlines } from '@/lib/home-deadlines';
 import { DEFAULT_OPEN_GRAPH } from '@/lib/seo';
 import { CAMPAIGN_2027 } from '@/lib/data/campus-france-calendar';
 
@@ -53,6 +54,8 @@ export default function Home() {
         guidesUpdatedLabel={guidesUpdatedLabel}
         calendarCountries={CAMPAIGN_2027.countries.filter((country) => country.published).length}
         calendarVerifiedAt={CAMPAIGN_2027.verifiedAt}
+        deadlines={getHomeDeadlines()}
+        rentreeLabel={CAMPAIGN_2027.rentreeLabel}
       />
     </>
   );

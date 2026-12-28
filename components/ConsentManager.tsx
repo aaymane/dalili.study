@@ -92,8 +92,8 @@ export default function ConsentManager({ gaId }: { gaId?: string }) {
         <section ref={bannerRef} tabIndex={-1} className="consent-banner" aria-labelledby="consent-title">
           <p id="consent-title" className="consent-banner__title">Mesure d’audience</p>
           <p className="consent-banner__text">
-            Avec ton accord, Google Analytics dépose des cookies pour compter les visites et nous aider à améliorer
-            Dalili. Aucune publicité. Refuser ne limite pas ton accès, et tu peux changer d’avis en bas de page.{' '}
+            Avec ton accord, Google Analytics dépose des cookies pour compter les visites. Aucune publicité. Refuser
+            ne limite pas ton accès, et tu peux changer d’avis en bas de page.{' '}
             <Link href="/confidentialite#cookies" prefetch={false}>En savoir plus</Link>
           </p>
           {choice && (

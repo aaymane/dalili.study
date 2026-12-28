@@ -859,3 +859,12 @@ Le fondateur a relevé une incohérence sur les délais de recours contre une OQ
 - `lib/content/journey.ts`, étape `tcf` (lue par l'app via `journey.json`) : le test n'est plus présenté comme demandé à tous. Dispenses de la notice officielle de la DAP 2027-2028 (Sénégal, Côte d'Ivoire, études secondaires en français, DELF B2 ou DALF) ; règles propres du Maroc, de l'Algérie et de la Tunisie rappelées. Nouvelle première action « Vérifie si tu en es dispensé ».
 - Étape `campus-france` : attestation de français « si elle est demandée ». Guides Côte d'Ivoire et Cameroun ajoutés à l'étape `tcf`.
 - Contrat : aucune clé renommée ni supprimée, aucune échéance modifiée ; `JOURNEY_VERSION` 2026-12-28. `tcfRequired` par pays était déjà juste. Accord du fondateur : 28/12/2026.
+
+## 2026-12-28 — Accueil : premier écran « billet » (branche `feat/accueil-billet`)
+- **Avant (mesuré en ligne)** : page visible après environ 4,2 s sur ordinateur à la première visite (intro du logo) ; section d'ouverture de 3 780 px sur ordinateur et 1 688 px sur téléphone, presque vide au défilement ; aucun outil utilisable au premier écran.
+- **Après** : un seul écran. Le visiteur choisit son pays, un billet affiche la date limite officielle, les jours restants, la source et la date du relevé, puis mène au guide et au calendrier. Données : `campus-france-calendar.json` par `lib/home-deadlines.ts`, aucune date écrite dans le composant. Pays sans date publiée (Côte d'Ivoire) : « non publiée ». Sénégal : « date à confirmer ».
+- **H1** : « TON GUIDE POUR LA FRANCE. » devient « Ton guide pour étudier en France », visible sans défiler.
+- **Intro** : raccourcie de 2,1 s à 1,25 s, et passée au premier geste.
+- **Retiré** : grand titre révélé au défilement, et maquettes de l'app (« Bientôt disponible »), qui montraient des mentors alors qu'il n'y en a pas encore. `components/DALILIPhones.jsx` et ses images sont gardés, inutilisés.
+- **Bandeau de mesure d'audience** : plus compact, il ne cache plus le résultat. Refuser et Accepter gardent le même poids.
+- **Mesure** : clics `billet_pays` et `billet_guide` (emplacement = pays, aucune donnée personnelle).

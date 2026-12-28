@@ -4,6 +4,7 @@ import { useState, useCallback, useEffect, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import LenisProvider from './LenisProvider';
 import HeroSection from './HeroSection';
+import type { HomeDeadline } from '@/lib/home-deadlines';
 
 const INTRO_KEY = 'dalili_intro_done';
 /** Au-delà de ce délai avant hydratation, l'intro ferait attendre un visiteur déjà ralenti. */
@@ -74,9 +75,12 @@ interface HomePageProps {
   calendarCountries: number;
   /** Dernier relevé du calendrier Campus France (AAAA-MM-JJ). */
   calendarVerifiedAt: string;
+  /** Dates limites par pays, pour le billet du premier écran. */
+  deadlines: HomeDeadline[];
+  rentreeLabel: string;
 }
 
-export default function ClientHomePage({ guidesCount, universitesCount, villesCount, guidesUpdatedLabel, calendarCountries, calendarVerifiedAt }: HomePageProps) {
+export default function ClientHomePage({ guidesCount, universitesCount, villesCount, guidesUpdatedLabel, calendarCountries, calendarVerifiedAt, deadlines, rentreeLabel }: HomePageProps) {
   const [revealed, setRevealed] = useState(false);
   const [intro, setIntro] = useState<'pending' | 'playing' | 'played' | 'skipped'>('pending');
   const coverRef = useRef<HTMLDivElement>(null);
@@ -126,10 +130,10 @@ export default function ClientHomePage({ guidesCount, universitesCount, villesCo
       <LenisProvider enabled={revealed}>
         <main style={{ position: 'relative', zIndex: 2 }}>
           {/* Rendered immediately (not opacity-gated behind `revealed`) so the hero —
-              including its priority image, the page's LCP element — can paint as soon as
+              including its title, the page's LCP element — can paint as soon as
               it's ready instead of waiting for the intro to finish. The intro's own opaque
               fixed overlay covers it in the meantime, so nothing changes visually. */}
-          <HeroSection revealed={revealed} intro={intro} />
+          <HeroSection revealed={revealed} intro={intro} deadlines={deadlines} rentreeLabel={rentreeLabel} verifiedAt={calendarVerifiedAt} />
 
           <div className={revealed ? undefined : 'dalili-late-reveal'} style={{
             opacity: revealed ? 1 : 0,
