@@ -639,7 +639,7 @@ function ResultsPanel({
         <div style={{ marginTop: 14, textAlign: 'right' }}>
           <a href="https://www.campusfrance.org/fr/cout-etudes-superieures-france-frais-inscription" target="_blank" rel="noopener noreferrer"
             style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.9375rem', color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: 3 }}>
-            → Guide frais scolarité — Campus France ↗
+            Guide des frais de scolarité, Campus France
           </a>
         </div>
       </div>

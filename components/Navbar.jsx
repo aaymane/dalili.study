@@ -57,7 +57,12 @@ export default function Navbar() {
       const faded = Boolean(top && top.bottom < 170);
       const scene = document.querySelector('.crossing')?.getBoundingClientRect();
       const dawn = scene && scene.bottom >= 32 && -scene.top / (scene.height - window.innerHeight) > 0.4;
-      nav.dataset.tone = day || dawn || faded ? 'day' : window.scrollY > 24 ? 'night' : 'clear';
+      const light = day || dawn || faded;
+      nav.dataset.tone = light ? 'day' : window.scrollY > 24 ? 'night' : 'clear';
+      // Les bandes de Safari autour de la page suivent la barre du site.
+      const theme = document.querySelector('meta[name="theme-color"]');
+      const color = light ? '#ffffff' : '#071534';
+      if (theme && theme.content !== color) theme.content = color;
     };
     const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(read); } };
     read();

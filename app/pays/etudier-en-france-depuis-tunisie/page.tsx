@@ -119,7 +119,7 @@ export default function TunisiePage() {
             <h2 className="page-h2">Délais réels 2025–2026</h2>
             <div style={{ padding: 24, background: 'rgba(245,158,11,0.05)', border: '1px solid rgba(245,158,11,0.15)', borderRadius: 16, marginBottom: 16 }}>
               <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.9375rem', color: 'var(--ink)', lineHeight: 1.75, margin: 0 }}>
-                <strong style={{ color: 'var(--warn)' }}>⚠️ Attention :</strong> Le délai de traitement du visa étudiant depuis la Tunisie est de <strong style={{ color: 'var(--ink)' }}>15 à 45 jours via TLScontact</strong>. En période de pointe (juin–août), prévois jusqu&apos;à <strong style={{ color: 'var(--ink)' }}>9 à 19 semaines au total</strong> (CEF + visa). Commence les démarches 6 mois à l&apos;avance.
+                <strong style={{ color: 'var(--warn)' }}>Attention :</strong> Le délai de traitement du visa étudiant depuis la Tunisie est de <strong style={{ color: 'var(--ink)' }}>15 à 45 jours via TLScontact</strong>. En période de pointe (juin–août), prévois jusqu&apos;à <strong style={{ color: 'var(--ink)' }}>9 à 19 semaines au total</strong> (CEF + visa). Commence les démarches 6 mois à l&apos;avance.
               </p>
             </div>
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>

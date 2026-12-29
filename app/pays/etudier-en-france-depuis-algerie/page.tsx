@@ -185,7 +185,7 @@ export default function AlgeriePage() {
 
           {/* Restriction de travail — spécifique Algérie */}
           <section style={{ marginBottom: 48 }}>
-            <h2 className="page-h2">⚠️ Point important — Droit au travail</h2>
+            <h2 className="page-h2">Point important : le droit au travail</h2>
             <div style={{ padding: 24, background: 'rgba(239,68,68,0.04)', border: '1px solid rgba(239,68,68,0.18)', borderRadius: 16 }}>
               <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.9375rem', color: 'var(--ink)', lineHeight: 1.75, margin: 0 }}>
                 Les étudiants algériens ont un droit au travail limité à 50% du temps légal (contre 60% pour la plupart des autres nationalités), en vertu de la convention bilatérale franco-algérienne de 1968. Le détail exact en heures et l&apos;impact sur ton budget mensuel sont expliqués dans notre guide visa :{' '}

@@ -109,7 +109,7 @@ export default function BoardingPass({ deadlines, rentreeLabel, verifiedAt, sele
   return (
     <div className="hero">
       <div className="hero-lead">
-        <h1 className="hero-title">Ton guide pour étudier en&nbsp;France</h1>
+        <h1 className="hero-title">Ton guide <br className="hero-cut" />pour étudier <br className="hero-cut" />en&nbsp;France</h1>
         <p className="hero-text">Campus France, visa, logement, budget. Choisis ton pays, et ton billet affiche ta date limite.</p>
         <div className="hero-countries" role="group" aria-label="Ton pays">
           {deadlines.map((item) => (

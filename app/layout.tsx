@@ -15,7 +15,7 @@ import ConsentManager from "@/components/ConsentManager";
 import { SITE_URL, DEFAULT_OPEN_GRAPH, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
 export const viewport: Viewport = {
-  themeColor: "#014DF8",
+  themeColor: "#071534",
   width: "device-width",
   initialScale: 1,
 };
