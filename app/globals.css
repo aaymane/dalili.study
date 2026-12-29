@@ -177,7 +177,9 @@ body {
 
 /* Le décor reste collé à l'écran ; le billet défile par-dessus, puis la traversée continue. */
 .crossing { position: relative; background: #030a1f; color: #fff; font-family: var(--font-dm-sans); }
-.crossing-stage { position: sticky; top: 0; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; overflow: hidden; contain: paint; background: linear-gradient(180deg, #02071a 0, #071d4d 62%, #17409a 100%); }
+.crossing-stage { position: sticky; top: 0; height: 100vh; height: 100svh; margin-bottom: -100vh; margin-bottom: -100svh; overflow: hidden; contain: paint; background-color: #071534; }
+/* Le ciel est un calque : Safari prolonge la couleur de la scène sous sa barre, elle doit rester bleu nuit. */
+.crossing-sky { background: linear-gradient(180deg, #02071a 0, #071d4d 62%, #17409a 100%); }
 .crossing-hero { position: relative; z-index: 2; display: grid; align-items: center; min-height: 100vh; min-height: 100svh; padding: 84px 20px 32px; }
 .crossing-run { height: 150vh; height: 150svh; }
 .crossing-fill { position: absolute; inset: 0; }
@@ -186,9 +188,11 @@ body {
 .crossing-haze { position: absolute; left: 0; right: 0; bottom: 0; height: 165%; background: linear-gradient(180deg, transparent, #eaf1fd 38%); transform: translate3d(0, 100%, 0); }
 .crossing-city { opacity: 0; }
 .crossing-city img { object-fit: cover; object-position: 50% 100%; }
-/* Le haut du ciel se fond : la phrase d'arrivée s'y lit, et le logo de la photo disparaît. */
-.crossing-city::after { content: ''; position: absolute; inset: 0 0 45%; background: linear-gradient(180deg, #eaf1fd 45%, transparent); }
-@media (max-aspect-ratio: 3/4) { .crossing-city::after { inset: 0 0 62%; } }
+/* Sur téléphone, la photo continue sous la barre de Safari et s'y fond, sans bord coupé. */
+@media (max-width: 899px) {
+  .crossing-stage { height: 100lvh; margin-bottom: -100lvh; }
+  .crossing-city::after { content: ''; position: absolute; inset: auto 0 0; height: 130px; background: linear-gradient(180deg, transparent, #071534); }
+}
 .crossing-stage img { user-select: none; }
 .crossing-far img, .crossing-mid img,.crossing [data-layer] { will-change: transform, opacity; }
 .crossing-far { position: absolute; left: -10%; bottom: -4%; width: 120%; opacity: 0.55; }

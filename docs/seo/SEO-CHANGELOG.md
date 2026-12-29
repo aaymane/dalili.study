@@ -3,6 +3,14 @@
 Chaque entrée : date · ID backlog · fichiers · URL concernées · état avant (title/meta/H1/position si page à trafic) · tests réalisés · date de relecture.
 
 
+## 2026-12-29 (6) — Corrections vues sur iPhone
+
+- Accueil, photo de Paris : le voile clair du haut est retiré, la photo continue sous la barre de Safari au lieu de s'arrêter sur une bande bleue. À confirmer sur un iPhone récent.
+- Couleur du navigateur (`theme-color`) : bleu nuit sur les pages sombres, blanc sur les pages claires.
+- Flèche des liens externes dessinée : iOS remplaçait le caractère par un emoji.
+- Accueil : l'avion ne touche plus le titre sur petit téléphone, ni les boutons des pays sur tablette.
+- Emojis « 👉 » et « ⚠️ » retirés des pages universités, Algérie et Tunisie. Aucune information, aucun titre SEO ni aucune URL modifiés.
+
 ## 2026-12-29 (5) — Budget vérifié à la source, page Partenaires, page Mentorat
 - Budget : une seule source de calcul, `lib/data/cost-of-living.ts` (Campus France, mise à jour mars 2026, et Carte des loyers 2025 de l'ANIL). Accueil, simulateur, comparateur, `/stats`, 14 guides villes, 14 guides universités, FAQ, email et PDF affichent un mois complet sans aide déduite.
 - Retiré parce qu'invérifiable ou trompeur : le montant par jour après le loyer, les budgets « nets » d'aides, les lignes « T2 », « total alimentation » et « loisirs », les tableaux dont le total ne correspondait pas aux lignes, et les affirmations « moins chère de France » sans source.

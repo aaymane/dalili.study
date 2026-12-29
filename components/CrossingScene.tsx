@@ -99,6 +99,7 @@ export default function CrossingScene({ country, children }: { country: string |
     <section ref={sectionRef} className="crossing" aria-label="Ton départ">
       <div className="crossing-stage">
         <div aria-hidden="true">
+          <div className="crossing-fill crossing-sky" />
           <div data-layer="dawn" className="crossing-fill crossing-dawn" />
           <div data-layer="stars" className="crossing-fill crossing-stars" />
           <div data-layer="far" className="crossing-far">{image('nuages-loin', 1200, 300, '(max-width: 767px) 200vw, 120vw', [1200, 2400, 3840])}</div>
