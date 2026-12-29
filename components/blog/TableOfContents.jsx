@@ -47,10 +47,9 @@ export default function TableOfContents({ headings }) {
       style={{ position: 'sticky', top: 96, maxHeight: 'calc(100vh - 200px)', overflowY: 'auto', overscrollBehavior: 'contain' }}
     >
       <div style={{
-        fontFamily: 'var(--font-montserrat)',
-        fontSize: '0.6875rem', fontWeight: 700,
-        letterSpacing: '0.12em', textTransform: 'uppercase',
-        color: 'rgba(255,255,255,0.92)',
+        fontFamily: 'var(--font-dm-sans)',
+        fontSize: '0.9375rem', fontWeight: 700,
+        color: 'var(--ink)',
         marginBottom: 16,
       }}>
         Sur cette page
@@ -69,12 +68,12 @@ export default function TableOfContents({ headings }) {
                   paddingLeft: level === 3 ? 14 : 0,
                   paddingTop: 5, paddingBottom: 5,
                   fontFamily: 'var(--font-dm-sans)',
-                  fontSize: '0.8rem',
+                  fontSize: '0.9375rem',
                   fontWeight: isActive ? 600 : 400,
-                  color: isActive ? '#4d8fff' : 'rgba(255,255,255,0.75)',
+                  color: isActive ? 'var(--accent)' : 'var(--ink-soft)',
                   textDecoration: 'none',
                   lineHeight: 1.4,
-                  borderLeft: `2px solid ${isActive ? '#014DF8' : 'rgba(255,255,255,0.07)'}`,
+                  borderLeft: `2px solid ${isActive ? '#014DF8' : 'var(--line)'}`,
                   paddingLeft: level === 3 ? 18 : 12,
                   transition: 'color 0.2s, border-color 0.2s',
                 }}

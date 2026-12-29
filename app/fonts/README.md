@@ -4,10 +4,6 @@ Déclarées dans `app/fonts.ts` (PERF-004) ; variables composées dans `app/glob
 
 | Fichier | Police | Alphabet | Copyright (table `name` du fichier) |
 |---|---|---|---|
-| `montserrat-latin.woff2` | Montserrat (variable) | latin | Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat) |
-| `montserrat-latin-ext.woff2` | Montserrat (variable) | latin étendu | idem |
-| `bebas-neue-latin.woff2` | Bebas Neue | latin | Copyright 2019 The Bebas Neue Project Authors (https://github.com/dharmatype/Bebas-Neue) |
-| `bebas-neue-latin-ext.woff2` | Bebas Neue | latin étendu | idem |
 | `dm-sans-latin.woff2` | DM Sans (variable) | latin | Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts) |
 | `dm-sans-latin-ext.woff2` | DM Sans (variable) | latin étendu | idem |
 

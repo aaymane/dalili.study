@@ -24,7 +24,7 @@ export type AssistantChannel = 'site' | 'app';
 /** Outils interactifs de Dalili. */
 export type ToolId = 'budget' | 'calendrier' | 'comparateur';
 /** Origine d'une inscription à la liste d'attente (correspond aux formulaires du site). */
-export type SignupSource = 'home' | 'blog_cta' | 'about' | ToolId;
+export type SignupSource = 'home' | 'blog_cta' | 'about' | 'web' | ToolId;
 /** Nature du produit visé par un CTA, pour séparer outils, assistant, liste d'attente et contenus. */
 export type CtaType = 'tool' | 'assistant' | 'waitlist' | 'checklist' | 'content' | 'external';
 

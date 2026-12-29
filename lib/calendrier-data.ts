@@ -261,5 +261,10 @@ export function genererCalendrier(pays: string, rentree: string): CalendrierStep
     },
   ];
 
-  return [...ETUDES_EN_FRANCE, ...COMMUN_PRE_END, ...COMMUN_POST];
+  // Dans l'ordre du calendrier. Une période (« Décembre 2026 à mars 2027 ») compte pour son dernier mois.
+  const rank = (step: CalendrierStep) => {
+    const [month, year] = step.mois.split(' ').slice(-2);
+    return Number(year) * 12 + MONTHS_FR.findIndex((name) => name.toLowerCase() === month.toLowerCase());
+  };
+  return [...ETUDES_EN_FRANCE, ...COMMUN_PRE_END, ...COMMUN_POST].sort((a, b) => rank(a) - rank(b));
 }

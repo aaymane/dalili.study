@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Globe, CheckCircle2, X } from 'lucide-react';
+import { CheckCircle2, X } from 'lucide-react';
 import { trackSignupIfNew } from '@/lib/analytics';
 import { signupContext } from '@/lib/signup-context';
 
@@ -39,78 +39,18 @@ export default function WaitlistCTA() {
 
   return (
     <>
-      {/* ── CTA card ── */}
-      <div style={{
-        padding: 'clamp(28px,5vw,48px)',
-        background: 'linear-gradient(145deg, rgba(1,77,248,0.1) 0%, rgba(1,4,16,0.96) 100%)',
-        borderWidth: 1, borderStyle: 'solid',
-        borderColor: 'rgba(1,77,248,0.25)',
-        borderRadius: 22,
-        backdropFilter: 'blur(20px)',
-        WebkitBackdropFilter: 'blur(20px)',
-        boxShadow: '0 0 40px rgba(1,77,248,0.08), 0 20px 60px rgba(0,0,0,0.4)',
-        position: 'relative', overflow: 'hidden',
-        textAlign: 'center',
-      }}>
-        <div aria-hidden="true" style={{
-          position: 'absolute', top: 0, left: 0, right: 0, height: 2,
-          background: 'linear-gradient(90deg, transparent, rgba(1,77,248,0.7), rgba(77,143,255,0.9), rgba(1,77,248,0.7), transparent)',
-        }} />
-
-        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 12 }}>
-          <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'rgba(1,77,248,0.12)', border: '1px solid rgba(1,77,248,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Globe size={22} color="#4d8fff" strokeWidth={1.5} />
-          </div>
-        </div>
-
-        <h2 style={{
-          fontFamily: 'var(--font-bebas)',
-          fontWeight: 400,
-          fontSize: 'clamp(1.8rem,4vw,3rem)',
-          lineHeight: 0.95, letterSpacing: '0.04em',
-          color: '#fff', margin: '0 0 12px',
-        }}>
-          DALILI T&apos;ACCOMPAGNE{' '}<br />
-          <span style={{ color: 'rgba(255,255,255,0.92)' }}>À CHAQUE ÉTAPE.</span>
-        </h2>
-
-        <p style={{
-          fontFamily: 'var(--font-dm-sans)',
-          fontWeight: 400,
-          fontSize: 'clamp(0.85rem,1.2vw,0.97rem)',
-          lineHeight: 1.75, color: 'rgba(255,255,255,0.92)',
-          maxWidth: 440, margin: '0 auto clamp(24px,3vw,32px)',
-        }}>
-          Visa, logement, banque, CAF — Dalili guide les étudiants internationaux
-          pas à pas dans leurs démarches en France.
-        </p>
-
-        <button
-          onClick={openModal}
-          style={{
-            display: 'inline-flex', alignItems: 'center', gap: 8,
-            padding: 'clamp(12px,2vw,16px) clamp(24px,4vw,36px)',
-            background: '#014DF8',
-            border: 'none', cursor: 'pointer',
-            borderRadius: 100,
-            fontFamily: 'var(--font-montserrat)',
-            fontSize: '0.6875rem', fontWeight: 700,
-            letterSpacing: '0.12em', textTransform: 'uppercase',
-            color: '#fff',
-            boxShadow: '0 0 24px rgba(1,77,248,0.5), 0 8px 32px rgba(0,0,0,0.3)',
-            transition: 'box-shadow 0.25s, transform 0.25s',
-          }}
-        >
-          Rejoindre la waitlist Dalili →
-        </button>
-      </div>
+      <aside className="tool-cta" aria-label="Recevoir les nouveautés Dalili">
+        <p className="tool-cta-title">Dalili t’accompagne à chaque étape</p>
+        <p>Visa, logement, banque, CAF&nbsp;: on t’aide à avancer dans tes démarches, une par une.</p>
+        <button type="button" className="tool-cta-button" onClick={openModal}>Recevoir les nouveautés</button>
+      </aside>
 
       {/* ── Modal overlay ── */}
       {open && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Rejoindre la waitlist Dalili"
+          aria-label="Recevoir les nouveautés Dalili"
           onClick={e => { if (e.target === e.currentTarget) closeModal(); }}
           style={{
             position: 'fixed', inset: 0, zIndex: 9999,
@@ -143,7 +83,7 @@ export default function WaitlistCTA() {
               aria-label="Fermer"
               style={{
                 position: 'absolute', top: 16, right: 16,
-                width: 32, height: 32,
+                width: 44, height: 44,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 background: 'rgba(255,255,255,0.06)',
                 border: '1px solid rgba(255,255,255,0.1)',
@@ -161,18 +101,17 @@ export default function WaitlistCTA() {
                   <CheckCircle2 size={48} color="#22C55E" strokeWidth={1.5} />
                 </div>
                 <h3 style={{
-                  fontFamily: 'var(--font-bebas)',
-                  fontSize: 'clamp(1.8rem,4vw,2.4rem)',
-                  letterSpacing: '0.04em', lineHeight: 0.95,
+                  fontFamily: 'var(--font-dm-sans)', fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1.15,
+                  fontSize: 'clamp(1.19rem,2.64vw,1.58rem)',
                   color: '#fff', margin: '0 0 12px',
-                }}>TU ES SUR LA LISTE !</h3>
+                }}>Tu es sur la liste</h3>
                 <p style={{
                   fontFamily: 'var(--font-dm-sans)',
-                  fontSize: '0.9rem', fontWeight: 400,
+                  fontSize: '0.9375rem', fontWeight: 400,
                   color: 'rgba(255,255,255,0.92)', lineHeight: 1.7,
                   margin: 0,
                 }}>
-                  On te contacte dès que Dalili est disponible. À très vite 🇫🇷
+                  On t’écrit dès qu’il y a du nouveau. À très vite.
                 </p>
               </div>
             ) : (
@@ -189,27 +128,25 @@ export default function WaitlistCTA() {
                       background: '#4d8fff', boxShadow: '0 0 6px #4d8fff',
                     }} />
                     <span style={{
-                      fontFamily: 'var(--font-montserrat)',
-                      fontSize: '0.6875rem', fontWeight: 700,
-                      letterSpacing: '0.12em', textTransform: 'uppercase',
+                      fontFamily: 'var(--font-dm-sans)',
+                      fontSize: '0.9375rem', fontWeight: 700,
                       color: '#4d8fff',
-                    }}>Early Access</span>
+                    }}>Par email</span>
                   </div>
 
                   <h3 style={{
-                    fontFamily: 'var(--font-bebas)',
-                    fontSize: 'clamp(1.8rem,4vw,2.4rem)',
-                    letterSpacing: '0.04em', lineHeight: 0.95,
+                    fontFamily: 'var(--font-dm-sans)', fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1.15,
+                    fontSize: 'clamp(1.19rem,2.64vw,1.58rem)',
                     color: '#fff', margin: '0 0 10px',
-                  }}>REJOINS LA WAITLIST</h3>
+                  }}>Reçois les nouveautés</h3>
 
                   <p style={{
                     fontFamily: 'var(--font-dm-sans)',
-                    fontSize: '0.875rem', fontWeight: 400,
+                    fontSize: '0.9375rem', fontWeight: 400,
                     color: 'rgba(255,255,255,0.92)', lineHeight: 1.7,
                     margin: 0,
                   }}>
-                    Sois parmi les premiers à accéder à Dalili et à simplifier ton installation en France.
+                    Laisse ton email, on t’écrit quand il y a du nouveau pour ton installation en France.
                   </p>
                 </div>
 
@@ -246,7 +183,7 @@ export default function WaitlistCTA() {
                     {error && (
                       <p style={{
                         fontFamily: 'var(--font-dm-sans)',
-                        fontSize: '0.78rem', color: '#ff6b6b',
+                        fontSize: '0.9375rem', color: '#ff6b6b',
                         margin: '6px 0 0', paddingLeft: 4,
                       }}>{error}</p>
                     )}
@@ -261,15 +198,14 @@ export default function WaitlistCTA() {
                       background: status === 'loading' ? 'rgba(1,77,248,0.5)' : '#014DF8',
                       border: 'none', cursor: status === 'loading' ? 'default' : 'pointer',
                       borderRadius: 12,
-                      fontFamily: 'var(--font-montserrat)',
-                      fontSize: '0.6875rem', fontWeight: 700,
-                      letterSpacing: '0.12em', textTransform: 'uppercase',
+                      fontFamily: 'var(--font-dm-sans)',
+                      fontSize: '0.9375rem', fontWeight: 700,
                       color: '#fff',
                       boxShadow: '0 0 20px rgba(1,77,248,0.4)',
                       transition: 'background 0.2s, box-shadow 0.2s',
                     }}
                   >
-                    {status === 'loading' ? 'Envoi…' : "S'inscrire →"}
+                    {status === 'loading' ? 'Envoi…' : "M’inscrire"}
                   </button>
                 </form>
               </>

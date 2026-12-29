@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { logError } from '@/lib/log';
+import { renderAdminEmail } from '@/emails/AdminEmail';
 import { TEAM_INBOX } from '@/lib/email-addresses';
 import { isAdmin, unauthorized } from '@/lib/admin-auth';
 
@@ -47,30 +48,7 @@ export async function GET(request: NextRequest) {
         'X-Entity-Ref-ID': `test-${Date.now()}`,
         'List-Unsubscribe': '<mailto:unsubscribe@dalili.study>',
       },
-      html: `
-        <!DOCTYPE html>
-        <html lang="fr">
-        <body style="margin:0;padding:0;background:#ffffff;font-family:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">
-          <div style="max-width:540px;margin:40px auto;padding:32px;border:1px solid #e5e7eb;border-radius:8px">
-            <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid #f3f4f6">
-              <img src="https://dalili.study/images/logo-dalili.svg" width="36" height="36" alt="Dalili" />
-              <span style="font-weight:900;font-size:18px;letter-spacing:0.15em;color:#0a0a0a">DALILI</span>
-            </div>
-            <h1 style="margin:0 0 16px;font-size:22px;font-weight:700;color:#0a0a0a">Test de livraison</h1>
-            <p style="margin:0 0 12px;font-size:15px;color:#374151;line-height:1.65">
-              Cet email confirme que Resend fonctionne correctement depuis Vercel.
-            </p>
-            <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px;padding:16px;margin:20px 0">
-              <p style="margin:0;font-size:13px;color:#6b7280">Horodatage : <strong style="color:#0a0a0a">${ts}</strong></p>
-              <p style="margin:6px 0 0;font-size:13px;color:#6b7280">Environnement : <strong style="color:#0a0a0a">${process.env.NODE_ENV}</strong></p>
-            </div>
-            <p style="margin:24px 0 0;font-size:13px;color:#9ca3af">
-              Si tu regois cet email, Resend fonctionne. Verifie les spams si les autres emails n'arrivent pas.
-            </p>
-          </div>
-        </body>
-        </html>
-      `,
+      html: renderAdminEmail({ title: 'Test de livraison', rows: [['Résultat', 'Resend fonctionne depuis Vercel.'], ['Date', ts]] }),
       text: `Dalili — Test de livraison\nHorodatage: ${ts}\nEnvironnement: ${process.env.NODE_ENV}`,
     });
 

@@ -1,3 +1,4 @@
+import PageTop from '@/components/PageTop';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 const styles = {
   page: {
-    background: '#010510',
+    background: 'var(--paper)',
     minHeight: '100vh',
     padding: '104px 24px 80px',
   } as React.CSSProperties,
@@ -20,27 +21,23 @@ const styles = {
     margin: '0 auto',
   } as React.CSSProperties,
   h1: {
-    fontFamily: 'var(--font-bebas)',
-    fontWeight: 400,
-    fontSize: 'clamp(2.4rem,5vw,3rem)',
-    letterSpacing: '0.04em',
-    color: '#ffffff',
+    fontFamily: 'var(--font-dm-sans)', fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1.15,
+    fontSize: 'clamp(1.58rem,3.3vw,1.98rem)',
+    color: 'var(--ink)',
     margin: '0 0 8px',
   } as React.CSSProperties,
   subtitle: {
     fontFamily: 'var(--font-dm-sans)',
-    fontSize: '0.82rem',
-    color: 'rgba(255,255,255,0.72)',
+    fontSize: '0.9375rem',
+    color: 'var(--ink-soft)',
     marginBottom: 56,
     lineHeight: 1.6,
   } as React.CSSProperties,
   h2: {
-    fontFamily: 'var(--font-montserrat)',
+    fontFamily: 'var(--font-dm-sans)',
     fontWeight: 700,
-    fontSize: '0.72rem',
-    letterSpacing: '0.2em',
-    textTransform: 'uppercase' as const,
-    color: '#4d8fff',
+    fontSize: '0.9375rem',
+    color: 'var(--accent)',
     marginTop: 48,
     marginBottom: 16,
   } as React.CSSProperties,
@@ -48,34 +45,39 @@ const styles = {
     fontFamily: 'var(--font-dm-sans)',
     fontWeight: 400,
     fontSize: '0.95rem',
-    color: 'rgba(255,255,255,0.75)',
+    color: 'var(--ink-soft)',
     lineHeight: 1.8,
     margin: '0 0 12px',
   } as React.CSSProperties,
   divider: {
     height: 1,
-    background: 'rgba(255,255,255,0.07)',
+    background: 'var(--panel)',
     margin: '48px 0 0',
   } as React.CSSProperties,
   a: {
-    color: '#4d8fff',
+    color: 'var(--accent)',
     textDecoration: 'none',
   } as React.CSSProperties,
 };
 
 export default function MentionsLegalesPage() {
   return (
-    <main style={styles.page}>
-      <div style={styles.inner}>
-        <h1 style={styles.h1}>Mentions légales</h1>
-        <p style={styles.subtitle}>{"Conformément à la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique."}</p>
+    <main className="page">
+        <PageTop
+          crumbs={[{ label: 'Mentions légales' }]}
+          title={<>Mentions légales</>}
+          lead={<>{"Conformément à la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique."}</>}
+        />
+        <div className="day">
+        <div className="day-inner">
+
 
         <h2 style={styles.h2}>Éditeur du site</h2>
         <p style={styles.p}>
-          <strong style={{ color: 'rgba(255,255,255,0.92)' }}>Nom :</strong> Aymane Amri<br />
-          <strong style={{ color: 'rgba(255,255,255,0.92)' }}>Email :</strong>{' '}
+          <strong style={{ color: 'var(--ink)' }}>Nom :</strong> Aymane Amri<br />
+          <strong style={{ color: 'var(--ink)' }}>Email :</strong>{' '}
           <a href="mailto:bonjour@dalili.study" style={styles.a}>bonjour@dalili.study</a><br />
-          <strong style={{ color: 'rgba(255,255,255,0.92)' }}>Site :</strong>{' '}
+          <strong style={{ color: 'var(--ink)' }}>Site :</strong>{' '}
           <a href="https://dalili.study" style={styles.a}>dalili.study</a>
         </p>
 
@@ -102,6 +104,7 @@ export default function MentionsLegalesPage() {
 
         <div style={styles.divider} />
       </div>
-    </main>
+        </div>
+      </main>
   );
 }

@@ -1,407 +1,235 @@
 'use client';
 
-import { useState, useTransition } from 'react';
-import {
-  PAYS_INFO,
-  RENTREES,
-  genererCalendrier,
-  type CalendrierStep,
-  type Urgence,
-} from '@/lib/calendrier-data';
+import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
+import Link from 'next/link';
+import { PAYS_INFO, RENTREES, genererCalendrier, type CalendrierStep, type Urgence } from '@/lib/calendrier-data';
 import { trackToolStart, trackToolComplete } from '@/lib/analytics';
 import ToolPdfForm, { PDF_FORM_CSS, useToolPdfForm } from '@/components/ToolPdfForm';
-
-// ── Professional SVG icons ────────────────────────────────────────────────
-
-function IconAlert({ color, size = 14 }: { color: string; size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}>
-      <circle cx="12" cy="12" r="10" />
-      <line x1="12" y1="8" x2="12" y2="12" />
-      <line x1="12" y1="16" x2="12.01" y2="16" />
-    </svg>
-  );
-}
-
-function IconClock({ color, size = 14 }: { color: string; size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}>
-      <circle cx="12" cy="12" r="10" />
-      <polyline points="12 6 12 12 16 14" />
-    </svg>
-  );
-}
-
-function IconCheckCircle({ color, size = 14 }: { color: string; size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}>
-      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-      <polyline points="22 4 12 14.01 9 11.01" />
-    </svg>
-  );
-}
-
-function IconPlane({ color = '#ef4444', size = 12 }: { color?: string; size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill={color} stroke="none" aria-hidden="true" style={{ flexShrink: 0 }}>
-      <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
-    </svg>
-  );
-}
-
-function UrgenceIcon({ urgence, color }: { urgence: Urgence; color: string }) {
-  if (urgence === 'rouge')  return <IconAlert color={color} />;
-  if (urgence === 'orange') return <IconClock color={color} />;
-  return <IconCheckCircle color={color} />;
-}
-
-// ── Config ────────────────────────────────────────────────────────────────
-
-const URGENCE_COLOR: Record<Urgence, string> = {
-  rouge:  '#ef4444',
-  orange: '#f59e0b',
-  vert:   '#014DF8',
-};
-
-const URGENCE_BG: Record<Urgence, string> = {
-  rouge:  'rgba(239,68,68,0.06)',
-  orange: 'rgba(245,158,11,0.05)',
-  vert:   'rgba(1,77,248,0.06)',
-};
-
-const URGENCE_LABEL: Record<Urgence, string> = {
-  rouge:  'Urgent',
-  orange: 'Important',
-  vert:   'Préparation',
-};
+import Flag from '@/components/Flag';
+import Flap from '@/components/Flap';
+import { saveTrip, useTrip } from '@/lib/trip';
 
 const PAYS_LIST = [
-  { slug: 'maroc',       label: 'Maroc',            emoji: '🇲🇦' },
-  { slug: 'algerie',     label: 'Algérie',           emoji: '🇩🇿' },
-  { slug: 'tunisie',     label: 'Tunisie',           emoji: '🇹🇳' },
-  { slug: 'senegal',     label: 'Sénégal',           emoji: '🇸🇳' },
-  { slug: 'cote-ivoire', label: "Côte d'Ivoire",     emoji: '🇨🇮' },
-  { slug: 'cameroun',    label: 'Cameroun',          emoji: '🇨🇲' },
-  { slug: 'liban',       label: 'Liban',             emoji: '🇱🇧' },
-  { slug: 'autre',      label: 'Autre pays franc.', emoji: '🌍' },
+  { slug: 'maroc', label: 'Maroc', from: 'le Maroc' }, { slug: 'algerie', label: 'Algérie', from: 'l’Algérie' },
+  { slug: 'tunisie', label: 'Tunisie', from: 'la Tunisie' }, { slug: 'senegal', label: 'Sénégal', from: 'le Sénégal' },
+  { slug: 'cote-ivoire', label: 'Côte d’Ivoire', from: 'la Côte d’Ivoire' }, { slug: 'cameroun', label: 'Cameroun', from: 'le Cameroun' },
+  { slug: 'liban', label: 'Liban', from: 'le Liban' }, { slug: 'autre', label: 'Autre pays', from: 'ton pays' },
 ];
-
 const RENTREE_LIST = [
   { slug: 'septembre-2027', label: 'Septembre 2027', sub: 'Dates officielles 2027' },
   { slug: 'septembre-2028', label: 'Septembre 2028', sub: 'Dates indicatives' },
 ];
+const URGENCE_LABEL: Record<Urgence, string> = { rouge: 'Urgent', orange: 'Important', vert: '' };
+const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const typo = (text: string) => text.replace(/'/g, '’').replace(/ — /g, ', ').replace(/ ([?!:;%€])/g, '\u00a0$1');
 
-// ── StepCard ──────────────────────────────────────────────────────────────
+/** « Décembre 2026 à mars 2027 » → premier et dernier mois, en nombre de mois. */
+const span = (label: string) => {
+  const found = label.toLowerCase().split(' à ').map((part) => { const [month, year] = part.trim().split(' '); return Number(year) * 12 + MONTHS.indexOf(month); });
+  return { from: found[0], to: found[found.length - 1] };
+};
+/** Place d'une étape par rapport au mois du visiteur (`now` absent avant l'affichage). */
+const when = (label: string, now: number | null) => {
+  if (now === null) return { state: 'next', text: '' };
+  const { from, to } = span(label);
+  // Une étape commencée reste à faire si elle ne l'est pas : on dit depuis quand, jamais « trop tard ».
+  if (to < now) return { state: 'past', text: `Il y a ${now - to} mois` };
+  if (from <= now) return { state: 'now', text: 'Ce mois-ci' };
+  return { state: 'next', text: from - now === 1 ? 'Le mois prochain' : `Dans ${from - now} mois` };
+};
 
-function StepCard({ step, index }: { step: CalendrierStep; index: number }) {
-  const color = URGENCE_COLOR[step.urgence];
-  const bg    = URGENCE_BG[step.urgence];
-
+function Step({ step, now, next }: { step: CalendrierStep; now: number | null; next: boolean }) {
+  const time = when(step.mois, now);
+  const link = step.lien?.url.replace('https://dalili.study', '');
   return (
-    <div
-      style={{
-        position:       'relative',
-        background:     bg,
-        border:         `1px solid ${color}2a`,
-        borderLeft:     `3px solid ${color}`,
-        borderRadius:   '0 12px 12px 0',
-        padding:        '18px 22px',
-        marginBottom:   10,
-        animation:      `fadeSlideIn 0.4s ease both`,
-        animationDelay: `${index * 55}ms`,
-      }}
-    >
-      {step.isArrivee && (
-        <div style={{
-          display:     'inline-flex',
-          alignItems:  'center',
-          gap:          6,
-          padding:     '3px 10px',
-          background:  'rgba(239,68,68,0.12)',
-          border:      '1px solid rgba(239,68,68,0.3)',
-          borderRadius: 100,
-          marginBottom: 12,
-        }}>
-          <IconPlane />
-          <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#ef4444', fontFamily: 'var(--font-montserrat)' }}>
-            Arrivée en France
-          </span>
+    <li data-state={time.state} data-urgence={step.urgence}>
+      {/* Natif : repliée, l'explication reste dans la page. */}
+      <details open={next || undefined}>
+        <summary>
+          <span className="runway-when">{step.mois}{next && <b>À faire maintenant</b>}{!next && time.state === 'next' && URGENCE_LABEL[step.urgence] && <em>{URGENCE_LABEL[step.urgence]}</em>}</span>
+          <h3>{typo(step.action)}</h3>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
+        </summary>
+        <div>
+          <p>{typo(step.description)}</p>
+          {step.lien && link && (link.startsWith('/')
+            ? <Link href={link}>{typo(step.lien.label)}</Link>
+            : <a href={link} target="_blank" rel="noopener noreferrer">{typo(step.lien.label)}<span className="pass-sr"> (nouvel onglet)</span></a>)}
         </div>
-      )}
-
-      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: 8 }}>
-        <div style={{ paddingTop: 1, flexShrink: 0 }}>
-          <UrgenceIcon urgence={step.urgence} color={color} />
-        </div>
-        <div style={{ flex: 1 }}>
-          <p style={{
-            margin:        '0 0 4px',
-            fontFamily:    'var(--font-montserrat)',
-            fontSize:      '0.6875rem',
-            fontWeight:    700,
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
-            color:          color,
-          }}>
-            {step.mois}
-          </p>
-          <h3 style={{ margin: '0 0 7px', fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.92rem', color: '#ffffff', lineHeight: 1.3 }}>
-            {step.action}
-          </h3>
-          <p style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontSize: '0.82rem', color: 'rgba(255,255,255,0.72)', lineHeight: 1.65 }}>
-            {step.description}
-          </p>
-        </div>
-      </div>
-
-      {step.lien && (
-        <a
-          href={step.lien.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{
-            display:       'inline-flex',
-            alignItems:    'center',
-            gap:            5,
-            marginTop:     8,
-            marginLeft:    24,
-            fontFamily:    'var(--font-montserrat)',
-            fontWeight:    700,
-            fontSize:      '0.6875rem',
-            letterSpacing: '0.1em',
-            textTransform: 'uppercase',
-            color:          color === '#014DF8' ? '#4d8fff' : color,
-            textDecoration: 'none',
-          }}
-        >
-          {step.lien.label}
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12" />
-            <polyline points="12 5 19 12 12 19" />
-          </svg>
-        </a>
-      )}
-    </div>
+      </details>
+    </li>
   );
 }
 
+/** Hauteur de la route (0 en bas, 1 en haut) quand l'avion a fait la part `t` du voyage. */
+const climb = (t: number) => 4 * t * (1 - t) * 0.86 + 0.06;
+const ROUTE = `M${Array.from({ length: 49 }, (_, i) => `${((i / 48) * 100).toFixed(2)} ${((1 - climb(i / 48)) * 100).toFixed(2)}`).join('L')}`;
+const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ── Main component ────────────────────────────────────────────────────────
+/**
+ * L'année est un vol : on fait glisser l'avion, le ciel passe de la nuit au jour et l'étape s'affiche.
+ * Un curseur natif porte le clavier et les lecteurs d'écran ; la liste complète suit, en clair.
+ * Le Maroc sert d'exemple tant qu'aucun pays n'est choisi.
+ */
+export default function CalendrierOutil({ title, note }: { title: ReactNode; note: ReactNode }) {
+  const trip = useTrip();
+  const pays = PAYS_LIST.find((item) => item.slug === trip.country)?.slug ?? 'maroc';
+  const [rentree, setRentree] = useState('septembre-2027');
+  const [now, setNow] = useState<number | null>(null);
+  const [index, setIndex] = useState(0);
+  const deck = useRef<HTMLElement>(null);
+  const route = useRef<HTMLDivElement>(null);
+  /** Position affichée et position visée de l'avion, de 0 à 1. */
+  const fly = useRef({ at: 0, goal: 0, frame: 0, last: 0 });
+  const dragging = useRef(false);
 
-export default function CalendrierOutil() {
-  const [pays,    setPays]    = useState('');
-  const [rentree, setRentree] = useState('');
-  const [steps,   setSteps]   = useState<CalendrierStep[] | null>(null);
-  const [, start] = useTransition();
-
-  const paysInfo    = pays    ? PAYS_INFO[pays]    : null;
-  const rentreeInfo = rentree ? RENTREES[rentree]  : null;
-  const canGenerate = pays !== '' && rentree !== '';
-
-  function handleGenerate() {
-    if (!canGenerate) return;
-    trackToolStart('calendrier');
-    trackToolComplete('calendrier', `${pays}:${rentree}`);
-    pdf.reset();
-    const generated = genererCalendrier(pays, rentree);
-    start(() => setSteps(generated));
-    setTimeout(() => {
-      document.getElementById('calendrier-result')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 100);
-  }
-
+  const steps = genererCalendrier(pays, rentree);
+  const end = steps.length - 1;
+  const from = PAYS_LIST.find((item) => item.slug === pays)?.from;
   const pdf = useToolPdfForm({ tool: 'calendrier', endpoint: '/api/calendrier', payload: () => ({ pays, rentree }) });
-  const pdfText = {
-    idPrefix: 'cal',
-    description: `Tes ${steps?.length ?? 0} étapes ${paysInfo?.label ?? ''} → ${rentreeInfo?.label ?? ''}, avec les liens officiels cliquables.`,
+  const coming = now === null ? 0 : Math.max(0, steps.findIndex((item) => when(item.mois, now).state !== 'past'));
+
+  const draw = useCallback(() => {
+    const box = route.current, { at } = fly.current;
+    if (!box || !deck.current) return;
+    const w = box.clientWidth, h = box.clientHeight;
+    const slope = Math.atan2(-(climb(Math.min(1, at + 0.01)) - climb(Math.max(0, at - 0.01))) * h, 0.02 * w);
+    deck.current.style.setProperty('--p', at.toFixed(4));
+    const plane = box.querySelector<HTMLElement>('.route-fly')!;
+    plane.style.transform = `translate3d(${at * w}px, ${(1 - climb(at)) * h}px, 0) rotate(${slope}rad)`;
+  }, []);
+  const go = useCallback((goal: number) => {
+    const state = fly.current;
+    state.goal = goal;
+    if (calm()) { state.at = goal; draw(); return; }
+    if (state.frame) return;
+    state.last = 0;
+    const loop = (time: number) => {
+      const dt = state.last ? Math.min(time - state.last, 64) : 16.7;
+      state.last = time;
+      const gap = state.goal - state.at;
+      // Sous le doigt, l'avion colle ; lâché, il glisse jusqu'à l'étape. Même ressenti à 60 et 120 Hz.
+      state.at = Math.abs(gap) < 0.0004 ? state.goal : state.at + gap * (1 - Math.exp(-dt / (dragging.current ? 32 : 170)));
+      draw();
+      state.frame = state.at === state.goal ? 0 : requestAnimationFrame(loop);
+    };
+    state.frame = requestAnimationFrame(loop);
+  }, [draw]);
+
+  useEffect(() => { const today = new Date(); setNow(today.getFullYear() * 12 + today.getMonth()); }, []);
+  // À l'arrivée et à chaque changement de pays : l'avion décolle et rejoint l'étape du moment.
+  useEffect(() => { if (now === null) return; setIndex(coming); go(coming / end); }, [now, coming, end, go]);
+  useEffect(() => {
+    const state = fly.current;
+    draw();
+    window.addEventListener('resize', draw);
+    return () => { window.removeEventListener('resize', draw); cancelAnimationFrame(state.frame); state.frame = 0; };
+  }, [draw]);
+
+  const show = (nextRentree: string, nextPays = pays) => {
+    trackToolStart('calendrier');
+    trackToolComplete('calendrier', `${nextPays}:${nextRentree}`);
+    pdf.reset();
+    setRentree(nextRentree);
   };
+  const choose = (slug: string) => { saveTrip({ country: slug }); show(rentree, slug); };
+  const stop = (i: number) => { const at = Math.min(end, Math.max(0, i)); setIndex(at); go(at / end); };
+
+  const drag = (event: PointerEvent<HTMLDivElement>) => {
+    const box = route.current!.getBoundingClientRect();
+    const t = Math.min(1, Math.max(0, (event.clientX - box.left) / box.width));
+    setIndex(Math.round(t * end));
+    go(t);
+  };
+  const onDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.button !== 0) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    dragging.current = true;
+    drag(event);
+  };
+  const onUp = () => { if (!dragging.current) return; dragging.current = false; go(Math.round(fly.current.goal * end) / end); };
+
+  const at = Math.min(index, end);
+  const step = steps[at];
+  const time = when(step.mois, now);
+  const [month, year] = step.mois.split(' à ')[0].split(' ');
+  const link = step.lien?.url.replace('https://dalili.study', '');
 
   return (
     <>
-      <style>{`
-        @keyframes fadeSlideIn {
-          from { opacity: 0; transform: translateY(14px); }
-          to   { opacity: 1; transform: translateY(0);   }
-        }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        @media (max-width: 640px) {
-          .cal-generate-btn { width: 100% !important; justify-content: center !important; }
-        }
-        ${PDF_FORM_CSS}
-      `}</style>
-
-      {/* ── Question block ──────────────────────────────────────────── */}
-      <div style={{
-        background:   'rgba(255,255,255,0.025)',
-        border:       '1px solid rgba(255,255,255,0.07)',
-        borderRadius:  20,
-        padding:      'clamp(28px,4vw,48px)',
-        marginBottom:  steps ? 'clamp(32px,4vw,48px)' : 0,
-      }}>
-
-        {/* Q1 — Pays */}
-        <div style={{ marginBottom: 36 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
-            <div style={{ width: 20, height: 20, borderRadius: '50%', background: 'rgba(1,77,248,0.15)', border: '1px solid rgba(1,77,248,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', color: '#4d8fff' }}>01</span>
-            </div>
-            <p style={{ margin: 0, fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.72)' }}>
-              Ton pays d&apos;origine
-            </p>
+      <style>{PDF_FORM_CSS}</style>
+      <header className="deck" ref={deck}>
+        <i className="sky-dawn" aria-hidden="true" /><i className="sky-day" aria-hidden="true" /><i className="sky-stars" aria-hidden="true" />
+        <div className="deck-in">
+          <div className="deck-head">
+            <nav className="crumbs" aria-label="Fil d’Ariane"><Link href="/">Accueil</Link><span><span aria-hidden="true">/</span><span aria-current="page">Calendrier Campus France</span></span></nav>
+            <h1 className="top-title">{title}</h1>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: 8 }}>
-            {PAYS_LIST.map(p => (
-              <button
-                key={p.slug}
-                onClick={() => { trackToolStart('calendrier'); setPays(p.slug); }}
-                style={{
-                  display:      'flex',
-                  alignItems:   'center',
-                  gap:           8,
-                  padding:      '11px 14px',
-                  background:    pays === p.slug ? 'rgba(1,77,248,0.14)' : 'rgba(255,255,255,0.03)',
-                  border:       `1px solid ${pays === p.slug ? 'rgba(1,77,248,0.45)' : 'rgba(255,255,255,0.08)'}`,
-                  borderRadius:  10,
-                  cursor:       'pointer',
-                  transition:   'all 0.15s ease',
-                  textAlign:    'left',
-                  width:        '100%',
-                }}
-              >
-                <span style={{ fontSize: 18, lineHeight: 1 }}>{p.emoji}</span>
-                <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: pays === p.slug ? 700 : 500, fontSize: '0.78rem', color: pays === p.slug ? '#ffffff' : 'rgba(255,255,255,0.72)' }}>
-                  {p.label}
-                </span>
+          <div className="top-countries" role="group" aria-label="Ton pays">
+            {PAYS_LIST.map((item) => (
+              <button key={item.slug} type="button" className="hero-country" aria-pressed={pays === item.slug} onClick={() => choose(item.slug)}>
+                <Flag country={item.slug} />{item.label}
               </button>
             ))}
           </div>
-        </div>
 
-        {/* Q2 — Rentrée */}
-        <div style={{ marginBottom: 36 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
-            <div style={{ width: 20, height: 20, borderRadius: '50%', background: 'rgba(1,77,248,0.15)', border: '1px solid rgba(1,77,248,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', color: '#4d8fff' }}>02</span>
+          <div className="deck-route" onPointerDown={onDown} onPointerMove={(event) => { if (dragging.current) drag(event); }} onPointerUp={onUp} onPointerCancel={onUp}>
+            <div ref={route} aria-hidden="true">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d={ROUTE} className="route-todo" /></svg>
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="route-done"><path d={ROUTE} /></svg>
+              {steps.map((item, i) => (
+                <i key={`${item.mois}-${i}`} data-past={i <= at} data-now={now !== null && i === coming} style={{ left: `${(i / end) * 100}%`, top: `${(1 - climb(i / end)) * 100}%` }} />
+              ))}
+              <span className="route-fly"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M22 12c0-.8-.7-1.5-1.5-1.5H15L10 2H8l2.5 8.5H5L3.5 8.5H2L3 12l-1 3.5h1.5L5 13.5h5.5L8 22h2l5-8.5h5.5c.8 0 1.5-.7 1.5-1.5Z" /></svg></span>
+              <small>{steps[0].mois.split(' à ')[0]}</small><small>{steps[end].mois.split(' à ').pop()}</small>
             </div>
-            <p style={{ margin: 0, fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.72)' }}>
-              Ta rentrée souhaitée
-            </p>
+            <input type="range" min={0} max={end} step={1} value={at} onChange={(event) => stop(Number(event.target.value))} aria-label="Avancer dans l’année" aria-valuetext={`${step.mois}, ${typo(step.action)}`} />
           </div>
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            {RENTREE_LIST.map(r => (
-              <button
-                key={r.slug}
-                onClick={() => { trackToolStart('calendrier'); setRentree(r.slug); }}
-                style={{
-                  padding:      '12px 20px',
-                  background:    rentree === r.slug ? 'rgba(1,77,248,0.14)' : 'rgba(255,255,255,0.03)',
-                  border:       `1px solid ${rentree === r.slug ? 'rgba(1,77,248,0.45)' : 'rgba(255,255,255,0.08)'}`,
-                  borderRadius:  10,
-                  cursor:       'pointer',
-                  transition:   'all 0.15s ease',
-                  textAlign:    'left',
-                }}
-              >
-                <p style={{ margin: '0 0 2px', fontFamily: 'var(--font-montserrat)', fontWeight: rentree === r.slug ? 700 : 600, fontSize: '0.88rem', color: rentree === r.slug ? '#ffffff' : 'rgba(255,255,255,0.72)' }}>
-                  {r.label}
-                </p>
-                <p style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontSize: '0.7rem', color: 'rgba(255,255,255,0.75)' }}>
-                  {r.sub}
-                </p>
-              </button>
-            ))}
+
+          <p className="deck-hint">Fais glisser l’avion pour parcourir ton année.</p>
+          <div className="deck-card">
+            <p className="deck-month"><span className="pass-sr">{step.mois}</span><Flap text={month} /> <span aria-hidden="true">{year}</span></p>
+            <div className="deck-step">
+              <div>
+                <p className="deck-when">Étape {at + 1} sur {steps.length}{time.text && <b data-now={at === coming}>{at === coming ? 'À faire maintenant' : time.text}</b>}</p>
+                <h2 key={at}>{typo(step.action)}</h2>
+                {step.lien && link && (link.startsWith('/')
+                  ? <Link href={link}>{typo(step.lien.label)}</Link>
+                  : <a href={link} target="_blank" rel="noopener noreferrer">{typo(step.lien.label)}<span className="pass-sr"> (nouvel onglet)</span></a>)}
+              </div>
+              <div className="deck-move">
+                <button type="button" onClick={() => stop(at - 1)} disabled={at === 0} aria-label="Étape précédente"><Arrow back /></button>
+                <button type="button" onClick={() => stop(at + 1)} disabled={at === end} aria-label="Étape suivante"><Arrow /></button>
+              </div>
+            </div>
           </div>
         </div>
+      </header>
 
-        {/* CTA */}
-        <button
-          onClick={handleGenerate}
-          disabled={!canGenerate}
-          className="cal-generate-btn"
-          style={{
-            display:     'flex',
-            alignItems:  'center',
-            gap:          10,
-            padding:     '15px 28px',
-            background:   canGenerate ? '#014DF8' : 'rgba(255,255,255,0.05)',
-            border:      `1px solid ${canGenerate ? '#014DF8' : 'rgba(255,255,255,0.08)'}`,
-            borderRadius: 10,
-            cursor:       canGenerate ? 'pointer' : 'not-allowed',
-            transition:  'all 0.2s ease',
-            width:       'fit-content',
-          }}
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={canGenerate ? '#fff' : 'rgba(255,255,255,0.25)'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <rect x="3" y="4" width="18" height="18" rx="2" />
-            <line x1="16" y1="2" x2="16" y2="6" />
-            <line x1="8" y1="2" x2="8" y2="6" />
-            <line x1="3" y1="10" x2="21" y2="10" />
-          </svg>
-          <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.82rem', letterSpacing: '0.06em', color: canGenerate ? '#ffffff' : 'rgba(255,255,255,0.72)' }}>
-            {paysInfo && rentreeInfo
-              ? `Générer le calendrier ${paysInfo.emoji} → ${rentreeInfo.label}`
-              : 'Générer mon calendrier'}
-          </span>
-          {canGenerate && (
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
-          )}
-        </button>
-      </div>
-
-      {/* ── Timeline résultat ──────────────────────────────────────────── */}
-      {steps && (
-        <div id="calendrier-result" style={{ animation: 'fadeIn 0.5s ease' }}>
-
-          {/* Header */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 28, paddingBottom: 24, borderBottom: '1px solid rgba(255,255,255,0.08)', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: 40 }}>{paysInfo?.emoji}</span>
-            <div>
-              <p style={{ margin: '0 0 4px', fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff' }}>
-                Ton planning personnalisé
-              </p>
-              <h2 style={{ margin: 0, fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(1.6rem,3vw,2.2rem)', letterSpacing: '0.04em', color: '#ffffff' }}>
-                {paysInfo?.label} → {rentreeInfo?.label}
-              </h2>
-            </div>
-
-            {/* Légende SVG */}
-            <div style={{ marginLeft: 'auto', display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'center' }}>
-              {(['rouge', 'orange', 'vert'] as Urgence[]).map(u => (
-                <div key={u} style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-                  <UrgenceIcon urgence={u} color={URGENCE_COLOR[u]} />
-                  <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', color: 'rgba(255,255,255,0.72)', letterSpacing: '0.08em' }}>
-                    {URGENCE_LABEL[u]}
-                  </span>
-                </div>
+      <div className="day">
+        <div className="runway-wrap" id="calendrier-result">
+          <div className="runway-head">
+            <h2 className="big-h2">Toute ton année, depuis {from}</h2>
+            <div className="switch" role="group" aria-label="Ta rentrée">
+              {RENTREE_LIST.map((item) => (
+                <button key={item.slug} type="button" aria-pressed={rentree === item.slug} onClick={() => show(item.slug)}>{item.label}</button>
               ))}
             </div>
+            <p aria-live="polite">{steps.length} étapes. {rentree === 'septembre-2027' ? note : 'Dates indicatives.'}</p>
           </div>
-
-          {/* Progress bar */}
-          <div style={{ marginBottom: 20 }}>
-            <div style={{ height: 2, background: 'rgba(255,255,255,0.06)', borderRadius: 4 }}>
-              <div style={{ width: '100%', height: '100%', background: 'linear-gradient(90deg,#014DF8,#4d8fff)', borderRadius: 4 }} />
-            </div>
-            <p style={{ margin: '7px 0 0', fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', color: 'rgba(255,255,255,0.72)', letterSpacing: '0.1em' }}>
-              {steps.length} étapes · {steps[0]?.mois} → {steps[steps.length - 1]?.mois}
-            </p>
-          </div>
-
-          {/* Encart PDF au-dessus des étapes (CRO-003) : facultatif, le calendrier reste lisible sans email */}
-          <ToolPdfForm {...pdf.slot('inline', 'above_steps')} {...pdfText} title="Garde ce calendrier en PDF" />
-
-          {/* Cards */}
-          <div>
-            {steps.map((step, i) => <StepCard key={`${step.mois}-${i}`} step={step} index={i} />)}
-          </div>
-
-          {/* Bloc PDF après les étapes */}
-          <ToolPdfForm {...pdf.slot('full', 'below_steps')} {...pdfText} title="Reçois ce calendrier en PDF" />
+          <ol key={`${pays}-${rentree}`} className="runway-steps">
+            {steps.map((item, i) => <Step key={`${item.mois}-${i}`} step={item} now={now} next={now !== null && i === coming} />)}
+          </ol>
+          <ToolPdfForm
+            {...pdf.slot('full', 'below_steps')} idPrefix="cal" title="Reçois ce calendrier en PDF"
+            description={`Tes ${steps.length} étapes, ${typo(PAYS_INFO[pays]?.label ?? '')}, ${RENTREES[rentree]?.label ?? ''}, avec les liens officiels cliquables.`}
+          />
         </div>
-      )}
+      </div>
     </>
   );
 }
+
+const Arrow = ({ back = false }) => (
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style={back ? { transform: 'scaleX(-1)' } : undefined}><path d="M4 12h15M13 5.5 19.5 12 13 18.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+);

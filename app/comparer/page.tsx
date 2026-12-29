@@ -1,3 +1,4 @@
+import PageTop from '@/components/PageTop';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CITY_SCORES } from '@/lib/comparer-scores';
@@ -43,10 +44,10 @@ const FAQ: FaqItem[] = [
     question: 'Quelle est la ville universitaire la moins chère en France ?',
     // Généré depuis lib/cities.ts : mêmes fourchettes que le comparateur et les guides villes.
     answer:
-      `D’après les estimations du comparateur Dalili (budget mensuel d’un étudiant, du logement CROUS au studio, hors frais de scolarité), ` +
+      `D’après les montants de Campus France (mars 2026) et la Carte des loyers 2025 de l’ANIL (un mois sans aide, de la chambre Crous à l’appartement seul, hors frais de scolarité), ` +
       `les villes les moins chères sont ${BY_BUDGET.slice(0, 3).map(budget).join(', ')}. ` +
       (PARIS ? `Paris est la plus chère : ${PARIS.monthlyBudgetMin}-${PARIS.monthlyBudgetMax} €/mois. ` : '') +
-      'Ce sont des estimations : vérifie les loyers CROUS et les tarifs de transport sur les sites officiels cités dans chaque guide ville.',
+      'Ce sont des montants indicatifs : vérifie le loyer exact de ta résidence et le tarif de ton réseau de transport.',
   },
   {
     question: 'Quelle ville française a la plus grande communauté maghrébine pour les étudiants étrangers ?',
@@ -93,67 +94,31 @@ export default function ComparerPage() {
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
 
-      <main style={{ paddingTop: 100, paddingBottom: 120, minHeight: '100vh' }}>
-        <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 clamp(16px,2vw,32px)' }}>
+      <main className="page">
+        <PageTop
+          crumbs={[{ label: 'Comparer les villes' }]}
+          title={<>Compare les villes étudiantes<br />en France</>}
+          lead={<>Prends deux ou trois villes et regarde ce qui change&nbsp;: budget, universités, emploi, qualité de vie.</>}
+          note={<>{VILLES_COUNT} villes · 5 critères · Données 2025-2026 · Gratuit</>}
+        />
+        <div className="day">
+        <div className="day-inner">
 
-          {/* Breadcrumb */}
-          <nav style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 48, flexWrap: 'wrap' }}>
-            {[{ label: 'Accueil', href: '/' }, { label: 'Comparer les villes', href: null }].map((item, i) => (
-              <span key={i} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                {item.href
-                  ? <Link href={item.href} style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(239,179,112,0.92)', textDecoration: 'none' }}>{item.label}</Link>
-                  : <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.75)' }}>{item.label}</span>
-                }
-                {i < 1 && <span style={{ color: 'rgba(255,255,255,0.72)', fontSize: '0.6875rem' }}>›</span>}
-              </span>
-            ))}
-          </nav>
-
-          {/* Hero header */}
-          <div style={{ textAlign: 'center', marginBottom: 'clamp(40px,6vw,72px)' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '5px 16px', border: '1px solid rgba(77,143,255,0.25)', borderRadius: 100, background: 'rgba(77,143,255,0.07)', marginBottom: 20 }}>
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#4d8fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <line x1="18" y1="20" x2="18" y2="10" />
-                <line x1="12" y1="20" x2="12" y2="4" />
-                <line x1="6" y1="20" x2="6" y2="14" />
-              </svg>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff' }}>
-                Outil gratuit
-              </span>
-            </div>
-            <h1 style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(2.2rem,6vw,4rem)', letterSpacing: '0.04em', color: '#fff', margin: '0 0 16px', lineHeight: 1.05 }}>
-              Compare les villes étudiantes<br />en France
-            </h1>
-            <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: 'clamp(0.95rem,1.8vw,1.1rem)', color: 'rgba(255,255,255,0.72)', maxWidth: 560, margin: '0 auto 12px', lineHeight: 1.7 }}>
-              Choisis 2 ou 3 villes et vois en temps réel les différences de budget, d&apos;universités, d&apos;emploi et de qualité de vie — avec une recommandation personnalisée.
-            </p>
-            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.78rem', color: 'rgba(255,255,255,0.72)', margin: 0 }}>
-              {VILLES_COUNT} villes · 5 critères · Données 2025-2026 · Gratuit
-            </p>
-          </div>
-
-          {/* Separator */}
-          <div style={{ height: 1, background: 'linear-gradient(90deg,transparent,rgba(77,143,255,0.2),transparent)', marginBottom: 'clamp(32px,5vw,56px)' }} />
 
           {/* Tool */}
           <ComparateurVilles />
 
           {/* Contenu rendu côté serveur (le comparateur est chargé côté client) : GRO-009, 02/12/2026 */}
           <section aria-labelledby="villes-comparees" style={{ marginTop: 72 }}>
-            <h2 id="villes-comparees" style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(1.6rem,3vw,2.2rem)', letterSpacing: '0.04em', color: '#fff', margin: '0 0 14px' }}>
+            <h2 id="villes-comparees" className="page-h2">
               Les {CITY_LIST.length} villes étudiantes du comparateur
             </h2>
-            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.92rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.75)', margin: '0 0 20px' }}>
+            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.9375rem', lineHeight: 1.7, color: 'var(--ink-soft)', margin: '0 0 20px' }}>
               Chaque ville a son guide complet : coût de la vie, logement CROUS et quartiers, transports, universités, avantages et inconvénients.
             </p>
-            <ul style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(220px,1fr))', gap: 12, listStyle: 'none', padding: 0, margin: 0 }}>
+            <ul className="lines lines--two">
               {CITY_LIST.map(city => (
-                <li key={city.slug}>
-                  <Link href={`/villes/${city.slug}`} data-cta="guide_ville" data-cta-location="comparer_villes" style={{ display: 'block', height: '100%', padding: '14px 16px', background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 12, textDecoration: 'none' }}>
-                    <span style={{ display: 'block', fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.88rem', color: '#fff' }}>Étudier à {city.name}</span>
-                    <span style={{ display: 'block', marginTop: 4, fontFamily: 'var(--font-dm-sans)', fontSize: '0.8rem', lineHeight: 1.5, color: 'rgba(255,255,255,0.72)' }}>{city.tagline}</span>
-                  </Link>
-                </li>
+                <li key={city.slug}><Link href={`/villes/${city.slug}`} data-cta="guide_ville" data-cta-location="comparer_villes"><span>Étudier à {city.name}</span></Link></li>
               ))}
             </ul>
           </section>
@@ -161,24 +126,20 @@ export default function ComparerPage() {
           <ToolFaq id="faq-comparer" title="Questions fréquentes sur les villes étudiantes" items={FAQ} />
 
           {/* Cross-links */}
-          <div style={{ marginTop: 80, paddingTop: 48, borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', gap: 20 }}>
+          <nav className="next-list" aria-label="Pour continuer">
+            <p className="next-list-title">Pour continuer</p>
+            <ul>
               {[
                 { title: 'Simulateur budget',        desc: 'Calcule ton budget mensuel exact selon ta ville, ton logement et ta bourse.',        href: '/simulateur',   label: 'Calculer mon budget →' },
                 { title: 'Calendrier Campus France',  desc: 'Génère ton planning mois par mois pour préparer ton dossier et ton arrivée.',        href: '/calendrier',   label: 'Voir mon calendrier →' },
                 { title: 'Toutes les villes',         desc: `Explore nos guides complets pour les ${VILLES_COUNT} villes étudiantes couvertes par Dalili.`,    href: '/villes',       label: 'Explorer les villes →' },
               ].map(item => (
-                <div key={item.href} style={{ padding: 24, background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 16 }}>
-                  <h3 style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.9rem', color: '#fff', margin: '0 0 8px' }}>{item.title}</h3>
-                  <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.82rem', color: 'rgba(255,255,255,0.82)', margin: '0 0 16px', lineHeight: 1.6 }}>{item.desc}</p>
-                  <Link href={item.href} data-cta={item.href.replace(/^\//, '')} data-cta-location="comparer_related" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff', textDecoration: 'none' }}>
-                    {item.label}
-                  </Link>
-                </div>
+                <li key={item.href}><Link href={item.href} data-cta={item.href.replace(/^\//, '')} data-cta-location="comparer_related">{item.title}<small>{item.desc}</small></Link></li>
               ))}
-            </div>
-          </div>
+            </ul>
+          </nav>
 
+        </div>
         </div>
       </main>
     </>

@@ -1,3 +1,4 @@
+import PageTop from '@/components/PageTop';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { DEFAULT_OG_IMAGE } from '@/lib/seo';
@@ -21,57 +22,15 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main style={{
-      background: '#010510',
-      minHeight: '100vh',
-      padding: '104px 24px 80px',
-    }}>
-      <div style={{ maxWidth: 800, margin: '0 auto' }}>
+    <main className="page">
+        <PageTop
+          crumbs={[{ label: 'Contact' }]}
+          title={<>Contact</>}
+          lead={<>Une question, une erreur à signaler&nbsp;? Écris-nous.</>}
+        />
+        <div className="day">
+        <div className="day-inner">
 
-        {/* Eyebrow */}
-        <div style={{
-          display: 'inline-flex',
-          marginBottom: 20,
-          padding: '5px 16px',
-          border: '1px solid rgba(1,77,248,0.3)',
-          borderRadius: 100,
-          background: 'rgba(1,77,248,0.07)',
-        }}>
-          <span style={{
-            fontFamily: 'var(--font-montserrat)',
-            fontSize: '0.6875rem',
-            fontWeight: 700,
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
-            color: 'rgba(77,143,255,0.92)',
-          }}>
-            {"Écrire à l'équipe"}
-          </span>
-        </div>
-
-        <h1 style={{
-          fontFamily: 'var(--font-bebas)',
-          fontWeight: 400,
-          fontSize: 'clamp(2.8rem,6vw,4rem)',
-          letterSpacing: '0.04em',
-          color: '#ffffff',
-          margin: '0 0 20px',
-          lineHeight: 0.95,
-        }}>
-          CONTACT
-        </h1>
-
-        <p style={{
-          fontFamily: 'var(--font-dm-sans)',
-          fontWeight: 400,
-          fontSize: '1rem',
-          color: 'rgba(255,255,255,0.75)',
-          lineHeight: 1.8,
-          margin: '0 0 16px',
-          maxWidth: 560,
-        }}>
-          Pour toute question ou suggestion :
-        </p>
 
         {/* Email CTA */}
         <a
@@ -81,14 +40,13 @@ export default function ContactPage() {
             alignItems: 'center',
             gap: 10,
             padding: '14px 28px',
-            background: 'linear-gradient(135deg, rgba(1,77,248,0.18) 0%, rgba(1,4,16,0.95) 100%)',
-            border: '1px solid rgba(1,77,248,0.4)',
+            background: 'var(--tint)',
+            border: '1px solid var(--line)',
             borderRadius: 14,
-            fontFamily: 'var(--font-montserrat)',
-            fontSize: '0.85rem',
+            fontFamily: 'var(--font-dm-sans)',
+            fontSize: '0.9375rem',
             fontWeight: 700,
-            letterSpacing: '0.06em',
-            color: '#4d8fff',
+            color: 'var(--accent)',
             textDecoration: 'none',
             margin: '24px 0 40px',
             transition: 'border-color 0.2s, box-shadow 0.2s',
@@ -104,8 +62,8 @@ export default function ContactPage() {
         <p style={{
           fontFamily: 'var(--font-dm-sans)',
           fontWeight: 400,
-          fontSize: '0.88rem',
-          color: 'rgba(255,255,255,0.82)',
+          fontSize: '0.9375rem',
+          color: 'var(--ink)',
           lineHeight: 1.7,
           margin: 0,
         }}>
@@ -115,22 +73,23 @@ export default function ContactPage() {
         <p style={{
           fontFamily: 'var(--font-dm-sans)',
           fontWeight: 400,
-          fontSize: '0.88rem',
-          color: 'rgba(255,255,255,0.82)',
+          fontSize: '0.9375rem',
+          color: 'var(--ink)',
           lineHeight: 1.7,
           margin: '16px 0 0',
         }}>
           Vous représentez une banque, une école, un assureur ou une association ?{' '}
-          <Link href="/partenaires" style={{ color: '#4d8fff', textDecoration: 'underline', textUnderlineOffset: 3 }}>Proposer un partenariat</Link>
+          <Link href="/partenaires" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: 3 }}>Proposer un partenariat</Link>
         </p>
 
         {/* Divider */}
         <div style={{
           height: 1,
-          background: 'rgba(255,255,255,0.07)',
+          background: 'var(--panel)',
           margin: '64px 0 0',
         }} />
       </div>
-    </main>
+        </div>
+      </main>
   );
 }

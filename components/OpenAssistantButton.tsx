@@ -6,8 +6,9 @@
 // same event name and flips its own `open` state — see components/AssistantWidget.tsx.
 const OPEN_ASSISTANT_EVENT = 'dalili:open-assistant';
 
-export function openAssistant() {
-  window.dispatchEvent(new Event(OPEN_ASSISTANT_EVENT));
+/** `draft` : question écrite d'avance dans le champ, jamais envoyée sans l'étudiant. */
+export function openAssistant(draft?: string) {
+  window.dispatchEvent(new CustomEvent(OPEN_ASSISTANT_EVENT, { detail: { draft } }));
 }
 
 export { OPEN_ASSISTANT_EVENT };
@@ -26,7 +27,7 @@ export default function OpenAssistantButton({ children, className, style, ctaId 
   return (
     <button
       type="button"
-      onClick={openAssistant}
+      onClick={() => openAssistant()}
       className={className}
       style={style}
       data-cta={ctaId}

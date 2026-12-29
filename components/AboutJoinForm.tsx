@@ -30,8 +30,8 @@ export default function AboutJoinForm() {
   if (status === 'success') {
     return (
       <div style={{ textAlign: 'center', padding: '20px 0' }}>
-        <div style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.8rem', letterSpacing: '0.06em', color: '#4d8fff', marginBottom: 8 }}>C&apos;est parti !</div>
-        <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.875rem', color: 'rgba(255,255,255,0.92)', margin: 0 }}>
+        <div style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1.15, fontSize: '1.19rem', color: '#4d8fff', marginBottom: 8 }}>C&apos;est parti !</div>
+        <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '1rem', color: 'rgba(255,255,255,0.92)', margin: 0 }}>
           Tu es dans la liste. On te tient au courant.
         </p>
       </div>
@@ -39,24 +39,24 @@ export default function AboutJoinForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
+    <form onSubmit={handleSubmit} style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'flex-start' }}>
       <input
         type="email"
         value={email}
         onChange={e => setEmail(e.target.value)}
         placeholder="ton@email.com"
+        aria-label="Ton email"
         required
         style={{
           flex: '1 1 220px',
           maxWidth: 300,
           padding: '13px 20px',
           background: 'rgba(255,255,255,0.05)',
-          border: '1px solid rgba(255,255,255,0.12)',
-          borderRadius: 100,
+          border: '1px solid rgba(255,255,255,0.6)',
+          borderRadius: 12,
           fontFamily: 'var(--font-dm-sans)',
-          fontSize: '0.875rem',
+          fontSize: '1rem',
           color: '#fff',
-          outline: 'none',
         }}
       />
       <button
@@ -66,12 +66,10 @@ export default function AboutJoinForm() {
           padding: '13px 28px',
           background: '#014df8',
           color: '#fff',
-          fontFamily: 'var(--font-montserrat)',
+          fontFamily: 'var(--font-dm-sans)',
           fontWeight: 700,
-          fontSize: '0.7rem',
-          letterSpacing: '0.14em',
-          textTransform: 'uppercase',
-          borderRadius: 100,
+          fontSize: '1rem',
+          borderRadius: 12,
           border: 'none',
           cursor: status === 'loading' ? 'wait' : 'pointer',
           flexShrink: 0,

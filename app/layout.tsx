@@ -3,8 +3,11 @@ import { fontVariables } from "./fonts";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
-import StarCanvas from "@/components/StarCanvas";
 import AssistantWidget from "@/components/AssistantWidget";
+import AppSignup from '@/components/AppSignup';
+import TripDock from "@/components/TripDock";
+import PageTransitions from "@/components/PageTransitions";
+import { getHomeDeadlines } from "@/lib/home-deadlines";
 import PublicOnly from "@/components/PublicOnly";
 import SiteFooter from "@/components/SiteFooter";
 import AnalyticsListener from "@/components/AnalyticsListener";
@@ -100,8 +103,6 @@ export default function RootLayout({
             et seulement en production Vercel (VERCEL_ENV, lu au build) : les aperçus de PR et les tests locaux
             affichent le bandeau mais n'envoient rien à la propriété (03/12/2026). */}
         <ConsentManager gaId={process.env.VERCEL_ENV === 'production' ? 'G-95T08PB2MV' : undefined} />
-        {/* Fixed background — mounted once, shared across all pages, zero re-init cost */}
-        <StarCanvas />
         <PublicOnly>
           <Navbar />
         </PublicOnly>
@@ -110,8 +111,11 @@ export default function RootLayout({
           {children}
         </div>
         <PublicOnly>
+          <AppSignup />
           <SiteFooter />
+          <TripDock deadlines={getHomeDeadlines()} />
           <AssistantWidget />
+          <PageTransitions />
         </PublicOnly>
         <AnalyticsListener />
         <SpeedInsights />

@@ -6,7 +6,6 @@ import { PAYS_INFO } from '@/lib/calendrier-data';
 export interface HomeDeadline {
   key: string;
   label: string;
-  emoji: string;
   guideHref: string;
   /** Licence 1 (DAP), date ISO ; absente si le bureau du pays ne l'a pas publiée. */
   licence1?: string;
@@ -27,7 +26,6 @@ export function getHomeDeadlines(): HomeDeadline[] {
     return [{
       key: country.key,
       label: typo(info.label),
-      emoji: info.emoji,
       guideHref: new URL(info.paysLink).pathname,
       licence1: country.published ? country.dapDeadline : undefined,
       others: country.published ? country.otherDeadline : undefined,

@@ -73,35 +73,13 @@ export default function ToolCTA({ tools, location = 'article' }: { tools: ToolKe
   if (!main) return null;
   const tool = TOOLS[main];
   return (
-    <aside
-      aria-label="Outil gratuit Dalili"
-      style={{ margin: '40px 0 8px', padding: '22px 24px', borderRadius: 14, border: '1px solid rgba(77,143,255,0.22)', background: 'rgba(1,77,248,0.06)' }}
-    >
-      <p style={{ margin: '0 0 6px', fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff' }}>
-        Outil gratuit
-      </p>
-      <p style={{ margin: '0 0 8px', fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '1rem', lineHeight: 1.4, color: '#fff' }}>
-        {tool.title}
-      </p>
-      <p style={{ margin: '0 0 16px', fontFamily: 'var(--font-dm-sans)', fontSize: '0.92rem', lineHeight: 1.65, color: 'rgba(255,255,255,0.8)' }}>
-        {tool.text}
-      </p>
-      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 20px' }}>
-        <Link
-          href={tool.href}
-          data-cta={main}
-          data-cta-location={`${location}_tool`}
-          style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, padding: '0 20px', borderRadius: 8, background: '#014DF8', fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.8rem', color: '#fff', textDecoration: 'none' }}
-        >
-          {tool.label} →
-        </Link>
+    <aside className="tool-cta" aria-label="Outil gratuit Dalili">
+      <p className="tool-cta-title">{tool.title}</p>
+      <p>{tool.text}</p>
+      <div>
+        <Link className="tool-cta-main" href={tool.href} data-cta={main} data-cta-location={`${location}_tool`}>{tool.label}</Link>
         {secondary && (
-          <Link
-            href={TOOLS[secondary].href}
-            data-cta={secondary}
-            data-cta-location={`${location}_tool_secondary`}
-            style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.88rem', color: '#4d8fff', textDecoration: 'underline', textUnderlineOffset: 3 }}
-          >
+          <Link className="tool-cta-second" href={TOOLS[secondary].href} data-cta={secondary} data-cta-location={`${location}_tool_secondary`}>
             {TOOLS[secondary].label}
           </Link>
         )}

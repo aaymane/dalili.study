@@ -1,3 +1,5 @@
+import QaList from '@/components/QaList';
+import PageTop from '@/components/PageTop';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { DEFAULT_OG_IMAGE } from '@/lib/seo';
@@ -27,7 +29,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Combien coûte un logement CROUS ?",
-    a: "Prix selon le type : Studio T1 (de 9 à 25 m²) : 120 € à 450 €/mois selon la ville et le type de résidence. Résidences Cité U classiques : 120-200 €/mois. Résidences récentes (TRÈFLE) : 300-450 €/mois. Ces prix sont avant déduction éventuelle de la CAF/APL (80 à 200 €), sous condition d'éligibilité depuis le 1er juillet 2026.",
+    a: "D'après Campus France (mise à jour de mars 2026), une chambre en résidence CROUS coûte de 300 à 650 € par mois en Île-de-France et de 250 à 500 € dans les autres régions. Une chambre classique coûte moins cher qu'un studio récent : le loyer exact est affiché sur trouverunlogement.lescrous.fr. Ces prix sont avant une éventuelle aide de la CAF, soumise à conditions depuis le 1er juillet 2026.",
     source: "CROUS 2025-2026",
   },
   {
@@ -37,7 +39,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Qu'est-ce que la CAF et combien peut-on recevoir ?",
-    a: "La CAF (Caisse d'Allocations Familiales) verse l'APL (Aide Personnalisée au Logement) ou l'ALS (Allocation de Logement Sociale) selon votre situation. Montant pour les étudiants éligibles : 80 à 220 €/mois selon la ville, le loyer et les ressources. À Paris : 80-120 €. En province : 120-200 €. Depuis le 1er juillet 2026, un étudiant hors UE/EEE/Suisse doit en plus être boursier sur critères sociaux, apprenti, en professionnalisation ou salarié pour y avoir droit.",
+    a: "La CAF (Caisse d'Allocations Familiales) verse l'APL (Aide Personnalisée au Logement) ou l'ALS (Allocation de Logement Sociale) selon votre situation. Le montant dépend de la ville, du loyer et de vos ressources : faites la simulation officielle sur caf.fr. Depuis le 1er juillet 2026, un étudiant hors UE/EEE/Suisse doit en plus être boursier sur critères sociaux, apprenti, en professionnalisation ou salarié pour y avoir droit.",
     source: "CAF.fr",
   },
   {
@@ -107,7 +109,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Les résidences privées CROUS-labellisées sont-elles moins chères ?",
-    a: "Les résidences labellisées 'Crous' bénéficient d'un conventionnement permettant l'APL, mais ne sont pas gérées par le CROUS. Prix généralement plus élevés que les résidences universitaires publiques : 400-700 €/mois. Avantages : services (laverie, WiFi, salle commune) et proximité campus.",
+    a: "Les résidences labellisées 'Crous' bénéficient d'un conventionnement permettant l'APL, mais ne sont pas gérées par le CROUS. Prix généralement plus élevés que les résidences universitaires publiques : vérifiez le loyer affiché pour chaque résidence. Avantages : services (laverie, WiFi, salle commune) et proximité campus.",
     source: "Observatoires des loyers étudiants",
   },
   {
@@ -122,8 +124,8 @@ const FAQ_ITEMS = [
   },
   {
     q: "Quelles villes françaises ont les loyers les plus accessibles pour étudiants ?",
-    a: "Classement par budget logement moyen (studio, hors CROUS) : Clermont-Ferrand : 350-500 €. Dijon : 380-520 €. Rennes : 400-550 €. Bordeaux : 450-600 €. Lyon : 500-650 €. Paris : 700-1100 €. Pour un CROUS : 120-200 € partout. Avec CROUS + CAF : coût net souvent < 100 €/mois.",
-    source: "Observatoire des loyers étudiants, CROUS 2025",
+    a: "D'après la Carte des loyers 2025 de l'ANIL, Clermont-Ferrand, Dijon et Caen ont les loyers les plus modérés des villes présentées sur Dalili, et Paris les plus élevés. L'UNEF classe en 2026 Limoges, Saint-Étienne et Pau parmi les villes étudiantes les moins chères. Une chambre Crous coûte 250 à 500 € par mois en région et 300 à 650 € en Île-de-France (Campus France, mars 2026).",
+    source: "ANIL 2025, UNEF 2026, Campus France 2026",
   },
 ];
 
@@ -141,43 +143,21 @@ export default function FaqLogementPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <main style={{ background: '#010510', minHeight: '100vh', padding: 'clamp(100px,9vw,128px) clamp(16px,5vw,64px) clamp(60px,8vw,100px)' }}>
-        <div style={{ maxWidth: 860, margin: '0 auto' }}>
+      <main className="page">
+        <PageTop
+          crumbs={[{ label: 'Questions fréquentes' }, { label: 'Logement' }]}
+          title={<>Logement étudiant France : toutes les questions 2026</>}
+          lead={<>{"CROUS, CAF, VISALE, colocation, documents de location — 20 questions répondues avec des chiffres réels et des sources officielles vérifiées."}</>}
+        />
+        <div className="day">
+        <div className="day-inner">
 
-          <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.92)', marginBottom: 14 }}>
-            FAQ — Logement étudiant
-          </p>
 
-          <h1 style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 900, fontSize: 'clamp(26px,4vw,46px)', color: '#ffffff', margin: '0 0 12px', lineHeight: 1.1, letterSpacing: '-0.01em' }}>
-            Logement étudiant France : toutes les questions 2026
-          </h1>
+          <QaList items={FAQ_ITEMS} />
 
-          <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '16px', color: 'rgba(255,255,255,0.72)', lineHeight: 1.75, margin: '0 0 56px', maxWidth: 640 }}>
-            {"CROUS, CAF, VISALE, colocation, documents de location — 20 questions répondues avec des chiffres réels et des sources officielles vérifiées."}
-          </p>
-
-          {FAQ_ITEMS.map((item, i) => (
-            <div key={i} style={{ marginBottom: 40, paddingBottom: 40, borderBottom: i < FAQ_ITEMS.length - 1 ? '1px solid rgba(255,255,255,0.06)' : 'none' }}>
-              <h3 style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '16px', color: '#ffffff', margin: '0 0 10px', lineHeight: 1.4 }}>
-                {item.q}
-              </h3>
-              <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '15px', color: 'rgba(255,255,255,0.72)', lineHeight: 1.8, margin: '0 0 6px' }}>
-                {item.a}
-              </p>
-              {item.source && (
-                <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '11px', color: 'rgba(255,255,255,0.68)', margin: 0 }}>
-                  Source : {item.source}
-                </p>
-              )}
-            </div>
-          ))}
-
-          {/* En savoir plus */}
-          <div style={{ marginTop: 64, padding: '32px', background: 'rgba(77,143,255,0.04)', border: '1px solid rgba(77,143,255,0.12)', borderRadius: 16 }}>
-            <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '14px', color: '#ffffff', margin: '0 0 16px', letterSpacing: '0.05em' }}>
-              EN SAVOIR PLUS
-            </p>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    <nav className="next-list" aria-label="Pour continuer">
+            <p className="next-list-title">Pour continuer</p>
+            <ul>
               {[
                 { label: 'FAQ Visa étudiant France 2026', href: '/faq/visa-etudiant-france' },
                 { label: 'FAQ Budget étudiant étranger en France', href: '/faq/budget-etudiant-france' },
@@ -185,15 +165,12 @@ export default function FaqLogementPage() {
                 { label: 'Guides par ville — loyers et vie étudiante', href: '/villes' },
                 { label: 'Tous les guides blog Dalili', href: '/blog' },
               ].map(link => (
-                <li key={link.href}>
-                  <Link href={link.href} style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '14px', color: 'rgba(77,143,255,0.92)', textDecoration: 'none' }}>
-                    → {link.label}
-                  </Link>
-                </li>
+                <li key={link.href}><Link href={link.href}>{link.label}</Link></li>
               ))}
             </ul>
-          </div>
+          </nav>
 
+        </div>
         </div>
       </main>
     </>

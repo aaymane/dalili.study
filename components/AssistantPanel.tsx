@@ -184,6 +184,8 @@ const MOBILE_QUERY = '(max-width: 639px)';
 const rank = (i: number) => ({ '--i': i }) as CSSProperties;
 
 interface AssistantPanelProps {
+  /** Question proposée à l'ouverture, modifiable avant l'envoi. */
+  draft?: string;
   /** The panel is folding back into the floating button; `onClosed` fires when it is done. */
   closing: boolean;
   onClose: () => void;
@@ -192,9 +194,9 @@ interface AssistantPanelProps {
   originRef: RefObject<HTMLElement>;
 }
 
-export default function AssistantPanel({ closing, onClose, onClosed, originRef }: AssistantPanelProps) {
+export default function AssistantPanel({ draft = '', closing, onClose, onClosed, originRef }: AssistantPanelProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [input, setInput] = useState('');
+  const [input, setInput] = useState(draft);
   const [pending, setPending] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);

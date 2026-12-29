@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { BLUR_DATA } from '@/lib/blur-data';
+import PageTop from '@/components/PageTop';
+import ReadingFlight from '@/components/ReadingFlight';
+import RelatedArticles from '@/components/blog/RelatedArticles';
 import dynamic from 'next/dynamic';
 import { compileMDX } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
 import rehypeSlug from 'rehype-slug';
-import { getAllPosts, getRawPost, extractHeadings, extractFaqItems, getRelatedPosts, getClusterArticles, CATEGORY_COLORS, CLUSTER_MAP, formatDate } from '@/lib/blog';
+import { getAllPosts, getRawPost, extractHeadings, extractFaqItems, getRelatedPosts, getClusterArticles, CLUSTER_MAP, formatDate } from '@/lib/blog';
 import mdxComponents, { Callout } from '@/components/blog/MdxComponents';
 import ClusterLinks from '@/components/blog/ClusterLinks';
 import WaitlistCTA from '@/components/blog/WaitlistCTA';
@@ -19,8 +21,9 @@ import { notFound } from 'next/navigation';
 import { DEFAULT_OG_IMAGE, organizationRef } from '@/lib/seo';
 
 // Client-only components loaded dynamically
-const ReadingProgressBar = dynamic(() => import('@/components/blog/ReadingProgressBar'), { ssr: false });
 const TableOfContents    = dynamic(() => import('@/components/blog/TableOfContents'),    { ssr: false });
+
+const typo = (text: string) => text.replace(/'/g, '’').replace(/ ([?!:;%€])/g, '\u00a0$1');
 
 // ── Static params for all articles ──────────────────────────────
 export async function generateStaticParams() {
@@ -71,7 +74,6 @@ export default async function ArticlePage({ params }: { params: { slug: string }
   }
 
   const { frontmatter: fm, content: mdxSource } = post;
-  const cat      = CATEGORY_COLORS[fm.category] ?? CATEGORY_COLORS.Visa;
   const headings = extractHeadings(mdxSource);
   const mainHeadings = headings.filter(h => h.level === 2);
 
@@ -181,344 +183,43 @@ export default async function ArticlePage({ params }: { params: { slug: string }
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
-      {/* Reading progress bar (client) */}
-      <ReadingProgressBar />
+      <ReadingFlight />
 
-      <main style={{ paddingTop: 80, paddingBottom: 120 }}>
+      <main className="page">
+        <PageTop
+          crumbs={[{ label: 'Guides', href: '/blog' }, { label: fm.category }]}
+          title={typo(fm.title)}
+          lead={typo(fm.description)}
+          note={<>Équipe Dalili<span aria-hidden="true"> · </span>Mis à jour le {formatDate(fm.updatedDate ?? fm.date)}<span aria-hidden="true"> · </span>{fm.readTime} de lecture</>}
+          aside={fm.thumbnail && (
+            <Image src={fm.thumbnail} alt="" width={960} height={540} sizes="(max-width: 1023px) 1px, 460px" className="top-image" />
+          )}
+        />
 
-        {/* ── Article hero ── */}
-        <header style={{
-          padding: 'clamp(48px,8vw,96px) clamp(16px,2vw,32px) clamp(40px,6vw,72px)',
-          position: 'relative', overflow: 'hidden',
-          borderBottom: '1px solid rgba(255,255,255,0.05)',
-        }}>
-          {/* Ambient glow */}
-          <div aria-hidden="true" style={{
-            position: 'absolute', top: 0, left: '50%',
-            transform: 'translateX(-50%)',
-            width: '80vw', height: '100%',
-            background: `radial-gradient(ellipse at top, rgba(${cat.accentRgb},0.06) 0%, transparent 70%)`,
-            pointerEvents: 'none',
-          }} />
-
-          <div style={{ maxWidth: 900, margin: '0 auto', position: 'relative' }}>
-            {/* Breadcrumb */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 28 }}>
-              <Link href="/" style={{
-                fontFamily: 'var(--font-montserrat)',
-                fontSize: '0.6875rem', fontWeight: 700,
-                letterSpacing: '0.12em', textTransform: 'uppercase',
-                color: 'rgba(255,255,255,0.9)', textDecoration: 'none',
-              }}>Accueil</Link>
-              <span style={{ color: 'rgba(255,255,255,0.92)', fontSize: '0.6875rem' }}>/</span>
-              <Link href="/blog" style={{
-                fontFamily: 'var(--font-montserrat)',
-                fontSize: '0.6875rem', fontWeight: 700,
-                letterSpacing: '0.12em', textTransform: 'uppercase',
-                color: 'rgba(255,255,255,0.9)', textDecoration: 'none',
-              }}>Blog</Link>
-              <span style={{ color: 'rgba(255,255,255,0.92)', fontSize: '0.6875rem' }}>/</span>
-              <span style={{
-                fontFamily: 'var(--font-montserrat)',
-                fontSize: '0.6875rem', fontWeight: 700,
-                letterSpacing: '0.12em', textTransform: 'uppercase',
-                color: `rgba(${cat.accentRgb},0.92)`,
-              }}>{fm.category}</span>
-            </div>
-
-            {/* Category pill */}
-            <div style={{
-              display: 'inline-flex', alignItems: 'center', gap: 6,
-              padding: '5px 13px', marginBottom: 24,
-              border: `1px solid rgba(${cat.accentRgb},0.35)`,
-              borderRadius: 100, background: `rgba(${cat.accentRgb},0.09)`,
-            }}>
-              <div style={{
-                width: 5, height: 5, borderRadius: '50%',
-                background: cat.accent, boxShadow: `0 0 6px ${cat.accent}`,
-              }} />
-              <span style={{
-                fontFamily: 'var(--font-montserrat)',
-                fontSize: '0.6875rem', fontWeight: 700,
-                letterSpacing: '0.12em', textTransform: 'uppercase',
-                color: cat.accent,
-              }}>{fm.category}</span>
-            </div>
-
-            {/* Title */}
-            <h1 style={{
-              fontFamily: 'var(--font-bebas)',
-              fontWeight: 400,
-              fontSize: 'clamp(2.2rem,5.5vw,4.2rem)',
-              lineHeight: 0.95, letterSpacing: '0.03em',
-              color: '#fff', margin: '0 0 clamp(16px,2.5vw,28px)',
-            }}>{fm.title}</h1>
-
-            {/* Description */}
-            <p style={{
-              fontFamily: 'var(--font-dm-sans)',
-              fontWeight: 400,
-              fontSize: 'clamp(0.9rem,1.3vw,1.05rem)',
-              lineHeight: 1.75, color: 'rgba(255,255,255,0.88)',
-              margin: '0 0 clamp(24px,3.5vw,36px)',
-            }}>{fm.description}</p>
-
-            {/* Meta row */}
-            <div style={{
-              display: 'flex', alignItems: 'center',
-              flexWrap: 'wrap', gap: 20,
-              paddingTop: 20,
-              borderTop: `1px solid rgba(${cat.accentRgb},0.15)`,
-              marginBottom: fm.thumbnail ? 'clamp(32px,5vw,52px)' : 0,
-            }}>
-              <span style={{
-                fontFamily: 'var(--font-montserrat)',
-                fontSize: '0.6875rem', fontWeight: 600,
-                letterSpacing: '0.1em', textTransform: 'uppercase',
-                color: 'rgba(255,255,255,0.78)',
-              }}>{fm.author}</span>
-              <span style={{ color: 'rgba(255,255,255,0.92)' }}>·</span>
-              <span style={{
-                fontFamily: 'var(--font-montserrat)',
-                fontSize: '0.6875rem', fontWeight: 600,
-                letterSpacing: '0.1em', textTransform: 'uppercase',
-                color: 'rgba(255,255,255,0.78)',
-              }}>{formatDate(fm.date)}</span>
-              <span style={{ color: 'rgba(255,255,255,0.92)' }}>·</span>
-              <span style={{
-                fontFamily: 'var(--font-montserrat)',
-                fontSize: '0.6875rem', fontWeight: 700,
-                letterSpacing: '0.1em', textTransform: 'uppercase',
-                color: cat.accent,
-              }}>{fm.readTime} de lecture</span>
-              {fm.updatedDate && (
-                <>
-                  <span style={{ color: 'rgba(255,255,255,0.92)' }}>·</span>
-                  <span style={{
-                    fontFamily: 'var(--font-montserrat)',
-                    fontSize: '0.6875rem', fontWeight: 600,
-                    letterSpacing: '0.08em', textTransform: 'uppercase',
-                    color: 'rgba(255,255,255,0.78)',
-                  }}>Mis à jour le {formatDate(fm.updatedDate)}</span>
-                </>
+        <div className="day">
+          <div className="day-inner read">
+            <article className="prose">
+              {mainHeadings.length > 2 && (
+                <details className="blog-toc-mobile">
+                  <summary>Aller à ta question</summary>
+                  <ol>
+                    {mainHeadings.map(({ id, text }) => (
+                      <li key={id}><a href={`#${id}`}>{text}</a></li>
+                    ))}
+                  </ol>
+                </details>
               )}
-            </div>
-
-            {/* Cover thumbnail */}
-            {fm.thumbnail && (
-              <div style={{
-                position: 'relative',
-                width: '100%',
-                aspectRatio: '16/9',
-                borderRadius: 16,
-                overflow: 'hidden',
-                border: `1px solid rgba(${cat.accentRgb},0.18)`,
-                boxShadow: `0 24px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.04)`,
-              }}>
-                <Image
-                  src={fm.thumbnail}
-                  alt={fm.title}
-                  fill
-                  sizes="(max-width:900px) 100vw, 900px"
-                  style={{ objectFit: 'cover' }}
-                  placeholder="blur"
-                  blurDataURL={BLUR_DATA[fm.thumbnail] ?? BLUR_DATA[Object.keys(BLUR_DATA)[0]]}
-                  priority
-                />
-                <div style={{
-                  position: 'absolute', inset: 0,
-                  background: `linear-gradient(to bottom, transparent 60%, rgba(1,4,16,0.4) 100%)`,
-                }} />
-              </div>
-            )}
-          </div>
-        </header>
-
-        {/* ── Content + ToC layout ── */}
-        <div style={{
-          maxWidth: 1300, margin: '0 auto',
-          padding: 'clamp(40px,6vw,72px) clamp(16px,2vw,32px)',
-          display: 'grid',
-          gridTemplateColumns: '1fr clamp(200px,22%,260px)',
-          gap: 'clamp(32px,5vw,80px)',
-          alignItems: 'start',
-        }}
-        className="blog-content-grid"
-        >
-          {/* Article body */}
-          <article className="article-prose">
-            {mainHeadings.length > 2 && (
-              <details className="blog-toc-mobile">
-                <summary>Sur cette page</summary>
-                <ol>
-                  {mainHeadings.map(({ id, text }) => (
-                    <li key={id}><a href={`#${id}`}>{text}</a></li>
-                  ))}
-                </ol>
-              </details>
-            )}
-            {content}
-            <ToolCTA tools={articleTools} />
-            <ClusterLinks currentSlug={params.slug} articles={clusterArticles} />
-          </article>
-
-          {/* Sidebar */}
-          {/* Pleine hauteur : sans cela, le sommaire « sticky » n'a pas de course et disparaît au défilement. */}
-          <aside className="blog-toc-sidebar" style={{ alignSelf: 'stretch' }}>
-            <TableOfContents headings={headings} />
-          </aside>
-        </div>
-
-        {/* ── Articles similaires ── */}
-        {related.length > 0 && (
-          <div style={{
-            maxWidth: 1300, margin: '0 auto',
-            padding: '0 clamp(16px,2vw,32px) clamp(48px,7vw,80px)',
-          }}>
-            <div style={{
-              display: 'flex', alignItems: 'center', gap: 14,
-              marginBottom: 32,
-            }}>
-              <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.06)' }} />
-              <span style={{
-                fontFamily: 'var(--font-montserrat)',
-                fontSize: '0.6875rem', fontWeight: 700,
-                letterSpacing: '0.12em', textTransform: 'uppercase',
-                color: 'rgba(255,255,255,0.9)',
-                whiteSpace: 'nowrap',
-              }}>Articles similaires</span>
-              <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.06)' }} />
-            </div>
-
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px,100%), 1fr))',
-              gap: 'clamp(14px,2.5vw,26px)',
-            }}>
-              {related.map(rpost => {
-                const rcat = CATEGORY_COLORS[rpost.category] ?? CATEGORY_COLORS.Visa;
-                return (
-                  <Link
-                    key={rpost.slug}
-                    href={`/blog/${rpost.slug}`}
-                    style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column' }}
-                  >
-                    <article
-                      className="blog-card"
-                      style={{
-                        '--accent-rgb': rcat.accentRgb,
-                        flex: 1, display: 'flex', flexDirection: 'column',
-                        padding: 'clamp(24px,3.5vw,36px)',
-                        background: `linear-gradient(160deg, rgba(${rcat.accentRgb},0.07) 0%, rgba(1,4,16,0.97) 60%)`,
-                        borderWidth: 1, borderStyle: 'solid',
-                        borderColor: `rgba(${rcat.accentRgb},0.18)`,
-                        borderRadius: 22,
-                        backdropFilter: 'blur(18px)',
-                        WebkitBackdropFilter: 'blur(18px)',
-                        boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
-                        position: 'relative', overflow: 'hidden',
-                      } as React.CSSProperties}
-                    >
-                      <div style={{
-                        position: 'absolute', top: 0, left: 0, right: 0, height: 2,
-                        background: `linear-gradient(90deg, transparent, ${rcat.accent}, transparent)`,
-                      }} />
-
-                      <div style={{
-                        display: 'flex', alignItems: 'center',
-                        justifyContent: 'space-between', gap: 10,
-                        marginBottom: 18,
-                      }}>
-                        <div style={{
-                          display: 'flex', alignItems: 'center', gap: 6,
-                          padding: '4px 10px',
-                          border: `1px solid rgba(${rcat.accentRgb},0.3)`,
-                          borderRadius: 100,
-                          background: `rgba(${rcat.accentRgb},0.08)`,
-                        }}>
-                          <div style={{
-                            width: 4, height: 4, borderRadius: '50%',
-                            background: rcat.accent, flexShrink: 0,
-                          }} />
-                          <span style={{
-                            fontFamily: 'var(--font-montserrat)',
-                            fontSize: '0.6875rem', fontWeight: 700,
-                            letterSpacing: '0.12em', textTransform: 'uppercase',
-                            color: rcat.accent,
-                          }}>{rpost.category}</span>
-                        </div>
-                        <span style={{
-                          fontFamily: 'var(--font-montserrat)',
-                          fontSize: '0.6875rem', fontWeight: 600,
-                          letterSpacing: '0.1em', textTransform: 'uppercase',
-                          color: 'rgba(255,255,255,0.92)',
-                        }}>{rpost.readTime} de lecture</span>
-                      </div>
-
-                      <h2 style={{
-                        fontFamily: 'var(--font-bebas)',
-                        fontWeight: 400,
-                        fontSize: 'clamp(1.5rem,2.5vw,2rem)',
-                        lineHeight: 1.0, letterSpacing: '0.03em',
-                        color: '#fff',
-                        margin: '0 0 12px',
-                      }}>{rpost.title}</h2>
-
-                      <p style={{
-                        fontFamily: 'var(--font-dm-sans)',
-                        fontWeight: 400, fontSize: '0.875rem',
-                        lineHeight: 1.72, color: 'rgba(255,255,255,0.85)',
-                        margin: '0 0 auto', paddingBottom: 20,
-                        display: '-webkit-box',
-                        WebkitLineClamp: 3,
-                        WebkitBoxOrient: 'vertical',
-                        overflow: 'hidden',
-                      } as React.CSSProperties}>{rpost.excerpt}</p>
-
-                      <div style={{
-                        display: 'flex', alignItems: 'center',
-                        justifyContent: 'space-between',
-                        paddingTop: 16,
-                        borderTop: '1px solid rgba(255,255,255,0.06)',
-                      }}>
-                        <span style={{
-                          fontFamily: 'var(--font-montserrat)',
-                          fontSize: '0.6875rem', fontWeight: 600,
-                          letterSpacing: '0.1em', textTransform: 'uppercase',
-                          color: 'rgba(255,255,255,0.92)',
-                        }}>{formatDate(rpost.date)}</span>
-                        <span style={{
-                          fontFamily: 'var(--font-montserrat)',
-                          fontSize: '0.6875rem', fontWeight: 700,
-                          letterSpacing: '0.12em', textTransform: 'uppercase',
-                          color: rcat.accent,
-                        }}>Lire l&apos;article →</span>
-                      </div>
-                    </article>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        {/* ── End-of-article CTA ── */}
-        <div style={{
-          maxWidth: 900, margin: '0 auto',
-          padding: '0 clamp(16px,2vw,32px) clamp(40px,6vw,72px)',
-        }}>
-          <WaitlistCTA />
-
-          {/* Back to blog */}
-          <div style={{ textAlign: 'center', marginTop: 32 }}>
-            <Link href="/blog" style={{
-              fontFamily: 'var(--font-montserrat)',
-              fontSize: '0.6875rem', fontWeight: 700,
-              letterSpacing: '0.12em', textTransform: 'uppercase',
-              color: 'rgba(255,255,255,0.92)', textDecoration: 'none',
-            }}>
-              ← Tous les articles
-            </Link>
+              {content}
+              <ToolCTA tools={articleTools} />
+              <ClusterLinks currentSlug={params.slug} articles={clusterArticles} />
+              {related.length > 0 && <RelatedArticles articles={related} />}
+              <WaitlistCTA />
+              <Link href="/blog" className="scene-link">Tous les guides</Link>
+            </article>
+            {/* Pleine hauteur : sans cela, le sommaire « sticky » n'a pas de course et disparaît au défilement. */}
+            <aside className="read-toc">
+              <TableOfContents headings={headings} />
+            </aside>
           </div>
         </div>
       </main>

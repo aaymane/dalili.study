@@ -1,7 +1,6 @@
 // Footer global, rendu côté serveur : les liens de structure (piliers pays, villes, outils, guides)
 // sont présents dans le HTML initial de toutes les pages publiques, ce qui permet à Google de
 // découvrir et de relier les pages pays, villes et outils sans exécuter de JavaScript.
-// Le bandeau et la barre du bas restent ceux de components/Footer.jsx (design inchangé).
 
 import Link from 'next/link';
 import Footer from '@/components/Footer';
@@ -24,13 +23,13 @@ const COLUMNS: FooterColumn[] = [
     ],
   },
   {
-    title: 'Outils Dalili',
+    title: 'Outils',
     links: [
-      { href: '/assistant', label: 'Assistant IA (FR · AR · darija)' },
+      { href: '/assistant', label: 'Assistant' },
       { href: '/simulateur', label: 'Simulateur de budget' },
       { href: '/calendrier', label: 'Calendrier Campus France' },
       { href: '/comparer', label: 'Comparateur de villes' },
-      { href: '/checklist', label: 'Checklist d’arrivée (PDF)' },
+      { href: '/checklist', label: 'Checklist d’arrivée' },
     ],
   },
   {
@@ -48,6 +47,7 @@ const COLUMNS: FooterColumn[] = [
   {
     title: 'Dalili',
     links: [
+      { href: '/mentorat', label: 'Mentorat' },
       { href: '/a-propos', label: 'À propos' },
       { href: '/stats', label: 'Chiffres clés' },
       { href: '/partenaires', label: 'Partenaires' },
