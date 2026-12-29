@@ -15,7 +15,9 @@ export type NotifyEvent =
   | 'message_created'
   | 'call_started'
   | 'post_liked'
-  | 'comment_created';
+  | 'comment_created'
+  | 'group_request_created'
+  | 'group_request_accepted';
 
 export interface PushMessage {
   title: string;
@@ -95,7 +97,7 @@ export function dayOnly(iso: string): string {
 export type BookingKind = 'booking_created' | 'booking_answered' | 'booking_cancelled';
 
 /** « Aymen A. », or « Un·e étudiant·e » when the profile has no first name yet. */
-function shortName(first?: string | null, last?: string | null) {
+export function shortName(first?: string | null, last?: string | null) {
   const f = first?.trim();
   if (!f) return 'Un·e étudiant·e';
   const l = last?.trim();

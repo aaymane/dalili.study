@@ -7,6 +7,7 @@
 import { timingSafeEqual } from 'crypto';
 import { NextResponse } from 'next/server';
 import { notifyBooking, notifyComment, notifyLike, notifyMentorValidated, notifyMessage, type BookingKind } from '@/lib/notify';
+import { notifyGroupAccepted, notifyGroupRequest } from '@/lib/notify-groups';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -38,6 +39,13 @@ export async function POST(request: Request): Promise<Response> {
     const by = String(body?.by ?? '');
     if (!UUID_RE.test(by)) return NextResponse.json({ error: 'Invalid payload' }, { status: 400 });
     return NextResponse.json({ sent: await notifyLike(id, by) });
+  }
+  // « U asked to join group G » / « U was accepted » (20261229180000_alertes_groupes.sql).
+  if (event === 'group_request_created' || event === 'group_request_accepted') {
+    const by = String(body?.by ?? '');
+    if (!UUID_RE.test(by)) return NextResponse.json({ error: 'Invalid payload' }, { status: 400 });
+    const send = event === 'group_request_created' ? notifyGroupRequest : notifyGroupAccepted;
+    return NextResponse.json({ sent: await send(id, by) });
   }
   if (BOOKING_KINDS.includes(event)) return NextResponse.json({ sent: await notifyBooking(id, event) });
   return NextResponse.json({ error: 'Invalid payload' }, { status: 400 });
