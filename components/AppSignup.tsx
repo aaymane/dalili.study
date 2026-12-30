@@ -6,10 +6,18 @@ import { usePathname } from 'next/navigation';
 import AppPhones from './AppPhones';
 import { trackSignupIfNew } from '@/lib/analytics';
 import { signupContext } from '@/lib/signup-context';
+import { rememberInvite, wasInvited } from '@/lib/app-invite';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /** Pages sans bloc en bas : elles ont leur propre formulaire, ou un tout autre but. */
 const QUIET = ['/a-propos', '/assistant', '/contact', '/partenaires', '/mentorat', '/mentions-legales', '/confidentialite'];
+
+/** Temps laissé à la personne pour voir la page avant l'invitation. */
+const INVITE_DELAY = 3500;
+/** Le choix des cookies passe d'abord ; ignoré plus longtemps, il n'empêche plus l'invitation. */
+const CONSENT_WAIT = 15000;
+/** Rien ne doit être en cours : autre fenêtre, assistant, menu, champ en saisie. */
+const BUSY = 'dialog[open], .assistant-panel[data-state="open"], .nav-burger[aria-expanded="true"], input:focus, textarea:focus, select:focus';
 
 type Status = 'idle' | 'loading' | 'success';
 interface FormProps { status: Status; onStatus: (status: Status) => void }
@@ -73,7 +81,7 @@ const Pitch = ({ id, done }: { id: string; done: boolean }) => (
 
 /**
  * Inscription à la sortie de l'application : un bloc avant le pied de page et une fenêtre
- * ouverte par n'importe quel lien vers #waitlist, sans quitter la page en cours.
+ * ouverte par n'importe quel lien vers #waitlist, sans quitter la page en cours, et une seule fois d'elle-même.
  */
 export default function AppSignup() {
   const pathname = usePathname();
@@ -84,18 +92,50 @@ export default function AppSignup() {
   // Les articles portent déjà leur propre inscription (components/blog/WaitlistCTA).
   const quiet = QUIET.includes(pathname) || pathname.startsWith('/blog/');
 
+  const active = useRef(false);
+
+  const open = (focus: 'input' | 'h2') => {
+    const box = dialog.current;
+    if (!box?.showModal || box.open) return;
+    rememberInvite();
+    setOpened(true);
+    box.showModal();
+    box.querySelector<HTMLElement>(focus)?.focus();
+  };
+
   useEffect(() => { dialog.current?.close(); }, [pathname]);
+  /**
+   * Nouveau visiteur : la fenêtre s'ouvre seule, une fois. Jamais avant un premier geste, pour ne pas
+   * masquer la page à l'arrivée depuis Google ; dans un guide, seulement après la moitié de la lecture.
+   */
+  useEffect(() => {
+    if (QUIET.includes(pathname) || wasInvited()) return;
+    const guide = pathname.startsWith('/blog/');
+    const gestures = ['pointerdown', 'pointermove', 'keydown', 'scroll'] as const;
+    let since = 0;
+    let asked = 0;
+    const onGesture = () => { active.current = true; };
+    gestures.forEach((name) => window.addEventListener(name, onGesture, { passive: true }));
+    const timer = window.setInterval(() => {
+      if (wasInvited()) { window.clearInterval(timer); return; }
+      const read = !guide || window.scrollY + window.innerHeight > document.documentElement.scrollHeight / 2;
+      if (!active.current || !read || document.hidden || document.querySelector(BUSY)) { since = 0; return; }
+      if (document.querySelector('.consent-banner') && (asked += 500) < CONSENT_WAIT) { since = 0; return; }
+      since += 500;
+      if (since >= INVITE_DELAY) { window.clearInterval(timer); open('h2'); }
+    }, 500);
+    return () => {
+      window.clearInterval(timer);
+      gestures.forEach((name) => window.removeEventListener(name, onGesture));
+    };
+  }, [pathname]);
   useEffect(() => {
     const onClick = (event: globalThis.MouseEvent) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
-      const box = dialog.current;
-      if (!box?.showModal || !(event.target as Element).closest?.('a[href$="#waitlist"]')) return;
+      if (!dialog.current?.showModal || !(event.target as Element).closest?.('a[href$="#waitlist"]')) return;
       event.preventDefault();
-      if (box.open) return;
-      setOpened(true);
-      box.showModal();
       // Clavier et souris : le champ est prêt. Au doigt : on lit d'abord, le clavier ne saute pas à l'écran.
-      box.querySelector<HTMLElement>(window.matchMedia('(pointer: fine)').matches ? 'input' : 'h2')?.focus();
+      open(window.matchMedia('(pointer: fine)').matches ? 'input' : 'h2');
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);

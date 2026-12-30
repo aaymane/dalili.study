@@ -54,9 +54,9 @@ export default function Navbar() {
       // Accueil : il fait jour à partir du passage des nuages (components/CrossingScene).
       // Le bas des hauts de page fond déjà vers le blanc : la barre passe au clair avec lui.
       const top = document.querySelector('.top')?.getBoundingClientRect();
-      const faded = Boolean(top && top.bottom < 170);
+      const faded = Boolean(top && top.bottom < 170 && !document.querySelector('.top + .board'));
       const scene = document.querySelector('.crossing')?.getBoundingClientRect();
-      const dawn = scene && scene.bottom >= 32 && -scene.top / (scene.height - window.innerHeight) > 0.4;
+      const dawn = scene && scene.bottom >= 32 && -scene.top / (scene.height - window.innerHeight) > 0.29;
       const light = day || dawn || faded;
       nav.dataset.tone = light ? 'day' : window.scrollY > 24 ? 'night' : 'clear';
       // Les bandes de Safari autour de la page suivent la barre du site.

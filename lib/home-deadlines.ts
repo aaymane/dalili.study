@@ -11,6 +11,8 @@ export interface HomeDeadline {
   licence1?: string;
   /** Autres niveaux connectés à Études en France, date ISO. */
   others?: string;
+  /** Ouverture des dossiers sur Études en France, date ISO. */
+  opening: string;
   /** Le bureau affiche encore deux dates différentes. */
   toConfirm: boolean;
   sources: { url: string; label: string }[];
@@ -28,6 +30,7 @@ export function getHomeDeadlines(): HomeDeadline[] {
       label: typo(info.label),
       guideHref: new URL(info.paysLink).pathname,
       licence1: country.published ? country.dapDeadline : undefined,
+      opening: CAMPAIGN_2027.opening,
       others: country.published ? country.otherDeadline : undefined,
       toConfirm: /à confirmer/.test(`${country.dapNote ?? ''} ${country.otherNote ?? ''}`),
       sources: sources.filter((source, i) => source && sources.indexOf(source) === i).map(({ url, label }) => ({ url, label })),

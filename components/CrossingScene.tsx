@@ -1,9 +1,14 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import type { ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import dynamic from 'next/dynamic';
 import Photo from './Photo';
 import { cloudSet } from '@/lib/photo';
+import { summary } from '@/lib/deadline';
+import type { HomeDeadline } from '@/lib/home-deadlines';
+import type { GlobeHandle } from './FlightGlobe';
+
+const FlightGlobe = dynamic(() => import('./FlightGlobe'), { ssr: false });
 
 const FROM: Record<string, string> = {
   maroc: 'Du Maroc', algerie: 'D’Algérie', tunisie: 'De Tunisie', senegal: 'Du Sénégal',
@@ -18,11 +23,15 @@ const phase = (p: number, from: number, to: number) => {
 };
 
 /**
- * La seule scène du site : la nuit et ton billet, la couche de nuages, puis les quais de Paris au matin.
+ * La seule scène du site : la Terre et ta route, la plongée vers Paris à travers les nuages, puis les quais au matin.
  * Pilotée par le défilement, réversible. Seuls transform et opacity changent ; rien n'est calculé
  * hors écran ni à l'arrêt. Sans JavaScript ou en mouvement réduit : la nuit, fixe.
  */
-export default function CrossingScene({ country, children }: { country: string | null; children: ReactNode }) {
+export default function CrossingScene({ country, deadline, children }: { country: string | null; deadline: HomeDeadline; children: ReactNode }) {
+  const globe = useRef<GlobeHandle | null>(null);
+  // La place de l'avion dépend du jour du visiteur : calculée après l'affichage.
+  const [flown, setFlown] = useState<number | null>(null);
+  useEffect(() => setFlown(summary(deadline).flown), [deadline]);
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -30,28 +39,26 @@ export default function CrossingScene({ country, children }: { country: string |
     if (!section || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const layer = (name: string) => section.querySelector<HTMLElement>(`[data-layer="${name}"]`)!;
     const dawn = layer('dawn'), stars = layer('stars'), far = layer('far'), mid = layer('mid');
-    const plane = layer('plane'), haze = layer('haze'), city = layer('city'), line = layer('line');
+    const haze = layer('haze'), city = layer('city'), line = layer('line');
     const lead = section.querySelector<HTMLElement>('.hero-lead');
 
     const draw = (p: number) => {
       const w = window.innerWidth, h = window.innerHeight;
       const climb = phase(p, 0, 0.5);
-      const land = phase(p, 0.47, 0.86);
-      dawn.style.opacity = String(phase(p, 0.16, 0.46));
+      const land = phase(p, 0.36, 0.78);
+      dawn.style.opacity = String(phase(p, 0.12, 0.36));
       stars.style.opacity = String(1 - phase(p, 0.1, 0.36));
       far.style.transform = `translate3d(${-p * w * 0.1}px, ${-climb * h * 0.6}px, 0)`;
       mid.style.transform = `translate3d(${p * w * 0.12}px, ${-climb * h * 1.05}px, 0) scale(${1 + climb * 0.12})`;
-      const fly = phase(p, 0, 0.5);
-      plane.style.transform = `translate3d(${-fly * w * 0.62}px, ${-fly * h * 0.04}px, 0) rotate(${-fly * 5}deg) scale(${1 - fly * 0.18})`;
-      plane.style.opacity = String(1 - phase(p, 0.4, 0.5));
       // La brume monte avec les nuages, cache le passage du ciel à la photo, puis s'ouvre.
-      haze.style.transform = `translate3d(0, ${(1 - phase(p, 0.06, 0.47)) * 100}%, 0)`;
-      haze.style.opacity = String(1 - phase(p, 0.48, 0.72));
-      city.style.opacity = p > 0.47 ? '1' : '0';
+      globe.current?.scroll(p);
+      haze.style.transform = `translate3d(0, ${(1 - phase(p, 0.09, 0.36)) * 100}%, 0)`;
+      haze.style.opacity = String(1 - phase(p, 0.37, 0.58));
+      city.style.opacity = p > 0.36 ? '1' : '0';
       city.style.transform = `scale(${1.14 - land * 0.14})`;
       // Le titre s'efface avant l'aube : jamais de blanc sur blanc.
       if (lead) lead.style.opacity = String(1 - phase(p, 0.12, 0.27));
-      const show = phase(p, 0.62, 0.78);
+      const show = phase(p, 0.54, 0.68);
       line.style.opacity = String(show);
       line.style.transform = `translate3d(0, ${(1 - show) * 28}px, 0)`;
     };
@@ -102,11 +109,11 @@ export default function CrossingScene({ country, children }: { country: string |
           <div className="crossing-fill crossing-sky" />
           <div data-layer="dawn" className="crossing-fill crossing-dawn" />
           <div data-layer="stars" className="crossing-fill crossing-stars" />
+          {flown !== null && <FlightGlobe flight={{ key: deadline.key, flown }} handle={globe} />}
           <div data-layer="far" className="crossing-far">{image('nuages-loin', 1200, 300, '(max-width: 767px) 200vw, 120vw', [1200, 2400, 3840])}</div>
-          <div data-layer="plane" className="crossing-plane">{image('avion', 1200, 675, '(max-width: 767px) 62vw, 46vw', [1200, 2400, 2880])}</div>
           <div data-layer="mid" className="crossing-mid">{image('nuages-milieu', 1200, 420, '(max-width: 767px) 200vw, 130vw', [1200, 2400, 3840])}</div>
           <div data-layer="city" className="crossing-fill crossing-city">
-            <Photo name="accueil/paris" style={{ '--x': '55%' } as React.CSSProperties} tall="(max-aspect-ratio: 3/4)" phone sizes="100vw" loading="eager" fetchPriority="low" />
+            <Photo name="accueil/paris" style={{ '--x': '55%' } as React.CSSProperties} tall="(max-aspect-ratio: 3/5)" phone sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" loading="eager" fetchPriority="low" />
           </div>
           <div data-layer="haze" className="crossing-haze" />
         </div>

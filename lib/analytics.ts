@@ -10,6 +10,7 @@
 //    `track` ne fait rien. Les page_view sont gérés
 //    par GA4 (mesure améliorée, historique du navigateur) : ne jamais en émettre manuellement.
 
+import { rememberInvite } from '@/lib/app-invite';
 import { sendGAEvent } from '@next/third-parties/google';
 import { hasAnalyticsConsent } from '@/lib/consent';
 
@@ -132,6 +133,7 @@ export function trackFormView(tool: ToolId, formLocation: string): void {
 
 /** Réponse des routes d'inscription : seul un nouvel inscrit compte comme conversion. */
 export function trackSignupIfNew(source: SignupSource, response: unknown): void {
+  if (response && typeof response === 'object' && 'waitlist' in response) rememberInvite();
   if (response && typeof response === 'object' && (response as { waitlist?: unknown }).waitlist === 'new') {
     track('waitlist_signup', { source });
   }

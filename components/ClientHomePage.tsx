@@ -33,7 +33,7 @@ export default function ClientHomePage({ guidesCount, calendarVerifiedAt, deadli
 
   return (
     <main>
-      <CrossingScene country={country}>
+      <CrossingScene country={country} deadline={deadlines.find((item) => item.key === (country ?? 'maroc')) ?? deadlines[0]}>
         <BoardingPass deadlines={deadlines} rentreeLabel={rentreeLabel} verifiedAt={calendarVerifiedAt} selected={country} onSelect={setCountry} />
       </CrossingScene>
       <div className="day">

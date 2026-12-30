@@ -188,22 +188,26 @@ body {
 .crossing-haze { position: absolute; left: 0; right: 0; bottom: 0; height: 165%; background: linear-gradient(180deg, transparent, #eaf1fd 38%); transform: translate3d(0, 100%, 0); }
 .crossing-city { opacity: 0; }
 .crossing-city img { object-fit: cover; object-position: 50% 100%; }
-/* Sur téléphone, la photo continue sous la barre de Safari et s'y fond, sans bord coupé. */
+/* Sur téléphone, la photo continue sous la barre de Safari et ne se fond que là, jamais sur la partie visible. */
 @media (max-width: 899px) {
   .crossing-stage { height: 100lvh; margin-bottom: -100lvh; }
-  .crossing-city::after { content: ''; position: absolute; inset: auto 0 0; height: 130px; background: linear-gradient(180deg, transparent, #071534); }
+  .crossing-city::after { content: ''; position: absolute; inset: auto 0 0; height: calc(100lvh - 100svh); background: linear-gradient(180deg, transparent, #071534); }
 }
 .crossing-stage img { user-select: none; }
 .crossing-far img, .crossing-mid img,.crossing [data-layer] { will-change: transform, opacity; }
 .crossing-far { position: absolute; left: -10%; bottom: -4%; width: 120%; opacity: 0.55; }
 .crossing-mid { position: absolute; left: -15%; bottom: -34%; width: 130%; }
-/* L'avion reste posé juste au-dessus du billet, même dans une fenêtre haute. */
-.crossing-plane { position: absolute; right: 1%; top: max(8%, calc(100svh - 500px - 23vw)); width: 46vw; }
+.globe, .globe canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.globe[data-off] { display: none; }
+/* Le bas de la Terre s'éteint : le texte et le billet restent lisibles par-dessus. */
+.globe::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 54%, rgba(4,15,44,0.86) 82%); }
 .crossing-line { position: absolute; left: 20px; right: 20px; top: 11.5%; max-width: 15em; margin: 0 auto; text-align: center; font-weight: 700; font-size: clamp(2rem, 5vw, 4rem); line-height: 1.06; letter-spacing: -0.04em; text-wrap: balance; color: #071534; opacity: 0; }
 
 .hero { display: grid; gap: 22px; width: 100%; max-width: 1120px; margin: 0 auto; }
 .hero-title { margin: 0 0 12px; font-weight: 700; font-size: clamp(2.3rem, 5.4vw, 4.5rem); line-height: 1.02; letter-spacing: -0.045em; text-wrap: balance; }
 .hero-text { max-width: 30em; margin: 0 0 18px; font-size: clamp(1rem, 1.35vw, 1.18rem); line-height: 1.5; color: rgba(255,255,255,0.86); text-wrap: pretty; }
+.hero-globe { height: clamp(150px, 25svh, 250px); }
+.hero-side .hero-globe { height: auto; }
 .hero-countries { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .hero-country { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 58px; padding: 6px 2px; border: 0; border-radius: 12px; background: rgba(58,96,170,0.42); color: #fff; font: 600 0.8rem/1.1 var(--font-dm-sans); text-align: center; text-decoration: none; cursor: pointer; touch-action: manipulation; transition: background-color 0.25s, color 0.25s, transform 0.3s cubic-bezier(.16,1,.3,1); }
 .hero-country:active { transform: scale(0.96); }
@@ -217,15 +221,17 @@ body {
 .pass-main { padding: 20px 22px 18px; border-radius: 20px 20px 0 0; }
 .pass-stub { position: relative; padding: 16px 22px 20px; border-radius: 0 0 20px 20px; -webkit-mask: radial-gradient(circle 9px at 0 0, #0000 96%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 0, #0000 96%, #000) right / 51% 100% no-repeat; mask: radial-gradient(circle 9px at 0 0, #0000 96%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 0, #0000 96%, #000) right / 51% 100% no-repeat; }
 .pass-stub::before { content: ''; position: absolute; top: 0; left: 18px; right: 18px; border-top: 1.5px dashed rgba(7,21,52,0.22); }
-.pass-route { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 10px; }
+.pass-route { display: grid; grid-template-columns: auto minmax(40px, 1fr) auto; align-items: end; gap: 10px; }
 .pass-city { display: grid; font-weight: 700; font-size: 1.1rem; line-height: 1.3; letter-spacing: -0.02em; white-space: nowrap; }
 .pass-city small, .pass-levels dt { font-weight: 500; font-size: 0.82rem; letter-spacing: 0; color: var(--ink-soft); }
 .pass-city--to { text-align: right; }
-.pass-plane { width: 22px; height: 22px; margin-bottom: 1px; color: #014df8; animation: pass-plane 0.8s cubic-bezier(.16,1,.3,1); }
-@keyframes pass-plane { from { transform: translateX(-46px); opacity: 0; } }
+.pass-track { position: relative; height: 24px; margin-bottom: 1px; background: radial-gradient(circle, rgba(7,21,52,0.34) 1.1px, transparent 1.5px) center / 7px 3px repeat-x; }
+.pass-track::before { content: ''; position: absolute; left: 0; top: 11px; width: 100%; height: 2.5px; border-radius: 2px; background: #014df8; transform: scaleX(var(--flown)); transform-origin: 0 50%; transition: transform 1.7s cubic-bezier(.5,0,.15,1); }
+.pass-plane { position: absolute; top: 0; left: calc(var(--flown) * (100% - 24px)); width: 24px; height: 24px; color: #014df8; transition: left 1.7s cubic-bezier(.5,0,.15,1); }
 .pass-count { margin: 14px 0 16px; }
 .pass-count strong { display: block; font-weight: 700; font-size: clamp(3.4rem, 6vw, 4.6rem); line-height: 1; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; color: #014df8; white-space: nowrap; }
 .pass-count p { margin: 6px 0 0; font-weight: 600; line-height: 1.35; text-wrap: pretty; }
+.pass-count p small { display: block; margin-top: 3px; font-size: 0.86rem; font-weight: 500; color: var(--ink-soft); }
 .pass-flap { display: inline-block; perspective: 300px; }
 .pass-flap > span { display: inline-block; transform-origin: 50% 0; animation: pass-flap 0.42s cubic-bezier(.16,1,.3,1) backwards; }
 @keyframes pass-flap { from { transform: rotateX(-88deg); opacity: 0; } }
@@ -412,11 +418,12 @@ body:has(.join-sheet[open]) { overflow: hidden; }
 
 @media (min-width: 900px) {
   .crossing-hero { padding: 96px clamp(20px, calc(50vw - 560px), 40px) 40px; align-items: end; }
-  .crossing { --lift: clamp(0px, calc((100svh - 720px) * 0.36), 220px); --pass: 421px; --sky: calc(100svh - 40px - var(--pass) - var(--lift)); --wing: clamp(300px, calc((var(--sky) - 76px) * 2.1), min(46vw, 860px)); }
-  .hero { grid-template-columns: minmax(0, 1.15fr) minmax(400px, 0.85fr); align-items: center; gap: clamp(40px, 6vw, 96px); padding-bottom: var(--lift); }
+  .crossing { --pass: 421px; }
+  .hero { grid-template-columns: minmax(0, 1.15fr) minmax(400px, 0.85fr); align-items: center; gap: clamp(40px, 6vw, 96px); min-height: calc(100svh - 136px); }
+  .hero-lead .hero-globe { display: none; }
+  .hero-side { display: grid; grid-template-rows: minmax(150px, 1fr) auto; height: 100%; }
+  .globe::after { background: linear-gradient(90deg, rgba(4,13,40,0.82) 26%, transparent 56%), linear-gradient(180deg, transparent 50%, rgba(4,15,44,0.8) 84%); }
   .crossing-far { bottom: calc(-4% - clamp(0px, calc((880px - 100svh) * 0.6), 110px)); }
-  /* L'avion est posé sur le billet : sa largeur suit la place libre au-dessus, son nez reste toujours entier. */
-  .crossing-plane { right: auto; left: min(calc(50% + 120px - var(--wing) * 0.1), calc(99% - var(--wing))); top: calc(var(--sky) - var(--wing) * 0.4725 - 8px); width: var(--wing); }
   .hero-countries { grid-template-columns: repeat(4, max-content); gap: 8px; }
   .hero-country { flex-direction: row; gap: 9px; min-height: 46px; padding: 0 15px 0 12px; font-size: 0.96rem; }
   .route, .budget, .faq { padding: 120px 20px; }
@@ -433,10 +440,9 @@ body:has(.join-sheet[open]) { overflow: hidden; }
   .faq-head { position: sticky; top: 120px; align-self: start; }
   .faq-more { padding-top: 10px; }
 }
-/* Téléphone : l'avion passe derrière le titre, Paris cadré sur les étudiants et la tour. */
+/* Téléphone : la Terre se montre entre le texte et les pays. */
 @media (max-width: 899px) {
   .crossing-hero { align-items: start; }
-  .crossing-plane { width: 62vw; right: -20vw; top: 58px; }
   .crossing-far { left: -60%; width: 220%; bottom: 0; }
   .crossing-mid { left: -75%; width: 250%; bottom: -14%; }
   .crossing-run { height: 125vh; height: 125svh; }
@@ -446,15 +452,12 @@ body:has(.join-sheet[open]) { overflow: hidden; }
   .pass-count { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; margin: 8px 0 12px; }
   .pass-count p { margin: 0; font-size: 0.96rem; }
 }
-@media (max-width: 599px) {
-  .hero-title { max-width: 7.4em; }
-}
 /* Fenêtre moyenne : les pays tiennent dans leur colonne, le billet ne les recouvre plus. */
 /* Même hauteur de billet pour tous les pays : rien ne saute quand on en change. */
 @media (min-width: 900px) and (min-height: 800px) { .crossing { --pass: 460px; } .crossing .pass { min-height: var(--pass); grid-template-rows: 1fr auto; } }
 @media (min-width: 900px) and (max-width: 1239px) { .hero-countries { grid-template-columns: repeat(4, minmax(0, 1fr)); } .hero-country { flex-direction: column; gap: 6px; min-height: 62px; padding: 7px 2px; font-size: 0.9rem; } }
 @media (min-width: 900px) and (max-width: 1099px) { .duo-tabs button { padding: 0 4px; font-size: 0.92rem; } }
-@media (min-width: 600px) and (max-width: 899px) { .pass { max-width: 520px; } .crossing-plane { width: 44vw; right: 2vw; top: 72px; } .hero-title { max-width: 7.4em; font-size: 7.2vw; } }
+@media (min-width: 600px) and (max-width: 899px) { .pass { max-width: 520px; } }
 @media (prefers-reduced-motion: reduce) {
   .crossing-run { height: 0; }
   .pass-flap > span, .pass-plane, .logo-mark path, .faq details[open] > .faq-answer, .budget-photo img { animation: none !important; }
@@ -462,7 +465,7 @@ body:has(.join-sheet[open]) { overflow: hidden; }
 }
 
 /* Téléphone, haut de page : la bulle de l'assistant ne couvre pas les boutons ; elle arrive au défilement. */
-@media (max-width: 599px) { body:has(.nav[data-tone='clear']) .assistant-fab[aria-expanded='false'] { opacity: 0; visibility: hidden; } }
+@media (max-width: 599px), (max-height: 500px) { body:has(.nav[data-tone='clear']) .assistant-fab[aria-expanded='false'] { opacity: 0; visibility: hidden; } }
 /* Page Villes : la bulle recouvrait la dernière ville de la liste. Elle revient dès qu'on descend. */
 @media (max-width: 1359px) { body:has(.stage):has(.nav[data-tone='clear']) .assistant-fab[aria-expanded='false'] { opacity: 0; visibility: hidden; } }
 
@@ -1574,5 +1577,13 @@ body:has(.billet) .foot { padding-bottom: 24px; }
   .top:not(.top--photo, .top--slim) .top-inner { padding-bottom: 244px; }
 }
 
-/* Trois lignes fixes sur téléphone et tablette : l'avion garde sa place à droite du titre. */
-@media (min-width: 900px) { .hero-cut { display: none; } }
+/* Téléphone couché : le texte à gauche, la Terre à droite, les pays sur une ligne. */
+@media (max-width: 899px) and (max-height: 500px) {
+  .hero-lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; }
+  .hero-title { grid-area: 1 / 1; align-self: end; font-size: 2.3rem; }
+  .hero-text { grid-area: 2 / 1; }
+  .hero-lead .hero-globe { grid-area: 1 / 2 / span 2; height: 196px; }
+  .hero-countries { grid-column: 1 / -1; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .globe::after { background: linear-gradient(90deg, rgba(4,13,40,0.82) 26%, transparent 56%); }
+  .crossing-far, .crossing-mid { bottom: -60%; }
+}

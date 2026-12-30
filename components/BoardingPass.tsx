@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
 import Flag from './Flag';
 import Flap from './Flap';
@@ -32,7 +32,8 @@ export function Pass({ country, rentreeLabel, verifiedAt, onGuide = false }: Pas
   const [today, setToday] = useState(false);
   useEffect(() => setToday(true), []);
   const full = summary(country);
-  const info = today ? full : { ...full, count: '···', caption: 'Ta date limite officielle' };
+  const info = today ? full : { ...full, flown: 0, count: '···', caption: 'Ta date limite officielle' };
+  const open = country.licence1 || country.others;
 
   return (
     <div className="pass">
@@ -43,9 +44,11 @@ export function Pass({ country, rentreeLabel, verifiedAt, onGuide = false }: Pas
             <span className="pass-sr">{country.label}</span>
             <Flap text={country.label} />
           </span>
-          <svg className="pass-plane" viewBox="0 0 24 24" aria-hidden="true" key={country.key}>
+          <span className="pass-track" style={{ '--flown': info.flown } as CSSProperties} aria-hidden="true" key={country.key}>
+            <svg className="pass-plane" viewBox="0 0 24 24">
             <path fill="currentColor" d="M22 12c0-.8-.7-1.5-1.5-1.5H15L10 2H8l2.5 8.5H5L3.5 8.5H2L3 12l-1 3.5h1.5L5 13.5h5.5L8 22h2l5-8.5h5.5c.8 0 1.5-.7 1.5-1.5Z" />
-          </svg>
+            </svg>
+          </span>
           <span className="pass-city pass-city--to">
             <small>Arrivée</small>
             <span>France</span>
@@ -57,7 +60,7 @@ export function Pass({ country, rentreeLabel, verifiedAt, onGuide = false }: Pas
             <span className="pass-sr">{info.count}</span>
             <Flap text={info.count} />
           </strong>
-          <p>{info.caption}</p>
+          <p>{info.caption}{open && info.flown < 1 && <small>Dossiers ouverts depuis le {formatDateFr(country.opening)}</small>}</p>
         </div>
 
         <dl className="pass-levels">
@@ -109,8 +112,9 @@ export default function BoardingPass({ deadlines, rentreeLabel, verifiedAt, sele
   return (
     <div className="hero">
       <div className="hero-lead">
-        <h1 className="hero-title">Ton guide <br className="hero-cut" />pour étudier <br className="hero-cut" />en&nbsp;France</h1>
-        <p className="hero-text">Campus France, visa, logement, budget. Choisis ton pays, et ton billet affiche ta date limite.</p>
+        <h1 className="hero-title">Ton guide pour étudier en&nbsp;France</h1>
+        <p className="hero-text">Choisis ton pays : ton billet affiche ta date limite, et l’avion avance vers elle chaque jour.</p>
+        <div className="hero-globe" data-globe aria-hidden="true" />
         <div className="hero-countries" role="group" aria-label="Ton pays">
           {deadlines.map((item) => (
             <button
@@ -132,7 +136,10 @@ export default function BoardingPass({ deadlines, rentreeLabel, verifiedAt, sele
           </Link>
         </div>
       </div>
-      <Pass country={country} rentreeLabel={rentreeLabel} verifiedAt={verifiedAt} />
+      <div className="hero-side">
+        <div className="hero-globe" data-globe aria-hidden="true" />
+        <Pass country={country} rentreeLabel={rentreeLabel} verifiedAt={verifiedAt} />
+      </div>
     </div>
   );
 }

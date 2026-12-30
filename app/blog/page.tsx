@@ -1,3 +1,5 @@
+import { existsSync } from 'fs';
+import path from 'path';
 import type { Metadata } from 'next';
 import { getAllPosts } from '@/lib/blog';
 import Link from 'next/link';
@@ -35,12 +37,18 @@ const START_SLUGS = [
   'caf-etudiant-etranger-delais-documents-erreurs',
 ];
 
+/** Petite version préparée par scripts/pack-thumbnails.mjs ; à défaut, la miniature d'origine. */
+const mini = (thumbnail?: string) => {
+  const small = thumbnail?.replace('/images/blog/', '/images/blog/mini/');
+  return small && existsSync(path.join(process.cwd(), 'public', small)) ? small : thumbnail;
+};
+
 export default function BlogPage() {
   const posts = getAllPosts();
 
   return (
     <main className="page">
-      <GuideFinder posts={posts.map(({ slug, title, excerpt, category, readTime, cluster }) => ({ slug, title, excerpt, category, readTime, cluster }))} startSlugs={START_SLUGS}>
+      <GuideFinder posts={posts.map(({ slug, title, excerpt, category, readTime, cluster, thumbnail }) => ({ slug, title, excerpt, category, readTime, cluster, thumbnail: mini(thumbnail) }))} startSlugs={START_SLUGS}>
           <nav className="next-list" aria-label="Outils gratuits">
             <p className="next-list-title">Plus rapide qu’un guide</p>
             <ul>

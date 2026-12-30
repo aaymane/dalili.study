@@ -48,8 +48,8 @@ export default function Photo({ name, sizes, first = false, tall, tallSizes = '1
   if (!tall || !(name in FOCUS || name === 'accueil/paris')) return image;
   return (
     <picture>
-      {phone && <source type="image/avif" media="(max-width: 600px) and (orientation: portrait)" srcSet={`${base}-tall-1080.avif`} />}
-      <source media={tall} srcSet={[720, 1080, 1440, 2160].map((width) => `${base}-tall-${width}.webp ${width}w`).join(', ')} sizes={tallSizes} />
+      {phone && <source type="image/avif" media="(max-width: 600px) and (orientation: portrait)" srcSet={`${base}-tall-${name === 'accueil/paris' ? 1215 : 1080}.avif`} />}
+      <source media={tall} srcSet={(name === 'accueil/paris' ? [720, 1080, 1215] : [720, 1080, 1440, 2160]).map((width) => `${base}-tall-${width}.webp ${width}w`).join(', ')} sizes={tallSizes} />
       {image}
     </picture>
   );

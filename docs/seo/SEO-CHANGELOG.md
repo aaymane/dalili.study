@@ -3,6 +3,16 @@
 Chaque entrée : date · ID backlog · fichiers · URL concernées · état avant (title/meta/H1/position si page à trafic) · tests réalisés · date de relecture.
 
 
+## 2026-12-30 — « Ton vol » sur l'accueil, miniatures des guides, invitation à l'application
+
+- Accueil : le grand avion décoratif est remplacé par la Terre de l'application (images NASA, domaine public ; `components/FlightGlobe.tsx`). Choisir un pays la fait tourner et trace la route jusqu'à Paris. La place de l'avion est calculée : part du temps écoulé entre l'ouverture des dossiers et la prochaine date limite officielle (`lib/deadline.ts › flown`, dates de `campus-france-calendar.json`). Même repère sur le billet, donc aussi sur les pages pays. Au défilement, plongée vers Paris. Sans WebGL : ciel étoilé. Mouvement réduit : image fixe.
+- L'avion posé sur la route est celui de Dalili (deux images de 15 Ko, une par sens de vol).
+- Photo de Paris sur téléphone : la version verticale était étirée en hauteur ; refaite par recadrage de la photo 4K, aux bonnes proportions, et plus légère (AVIF 101 Ko au lieu de 168).
+- Texte d'introduction de l'accueil raccourci ; title, description, H1 et canonical inchangés. Les mots « Campus France, visa, logement, budget » restent présents dans la suite de la page.
+- `/blog` : les 77 guides sont visibles avec leur miniature, une rangée par thème, et une barre pour aller droit à un thème. Tous les liens restent dans le HTML ; aucun guide retiré. Petites images préparées par `node scripts/pack-thumbnails.mjs` (à relancer après l'ajout d'une miniature).
+- Fenêtre « Bientôt, Dalili dans ta poche » : s'ouvre seule, une fois par navigateur, environ 3,5 s après le premier geste et une fois le choix des cookies fait (ou ignoré 15 s). Dans un guide, seulement après la moitié de la lecture : elle ne masque jamais la page à l'arrivée depuis Google (recommandation sur les interstitiels intrusifs). Absente des pages partenaires, mentorat, contact, assistant, à propos et légales. Mentionnée dans la politique de confidentialité.
+- Préchargement d'une ancienne image d'avion (77 Ko) retiré : elle n'était plus affichée nulle part.
+
 ## 2026-12-29 (6) — Corrections vues sur iPhone
 
 - Accueil, photo de Paris : le voile clair du haut est retiré, la photo continue sous la barre de Safari au lieu de s'arrêter sur une bande bleue. À confirmer sur un iPhone récent.

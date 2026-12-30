@@ -176,7 +176,7 @@ export default function ConfidentialitePage() {
         />
         <p style={styles.p}>
           Sans votre accord, le site n’utilise que le stockage nécessaire à son fonctionnement, dans votre navigateur :
-          la mémorisation de votre choix et celle de l’animation d’accueil déjà vue. La mesure de la vitesse des pages
+          la mémorisation de votre choix, celle de l’animation d’accueil déjà vue et celle de l’invitation à l’application déjà affichée. La mesure de la vitesse des pages
           (Vercel Speed Insights) ne dépose pas de cookie.
         </p>
 
