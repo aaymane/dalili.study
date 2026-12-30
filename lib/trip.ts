@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react';
 
 /**
  * Le billet de l'étudiant : ce qu'il choisit sur une page est retenu sur les autres.
- * Gardé dans son navigateur seulement (localStorage), jamais envoyé ; il peut l'effacer depuis le billet.
+ * Gardé dans son navigateur seulement (localStorage) ; seul le pays part avec une question posée à l'assistant, qui l'affiche. Il peut l'effacer depuis le billet.
  */
 export interface Trip {
   country?: string;

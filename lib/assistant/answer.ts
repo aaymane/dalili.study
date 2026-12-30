@@ -33,8 +33,9 @@ import { embedQueries } from '@/lib/assistant/voyage';
 import { buildSystemPrompt, extractAndValidateSources, type RetrievedChunk } from '@/lib/assistant/system-prompt';
 import { detectLanguage, translateToFrench, type DetectedLanguage } from '@/lib/assistant/language';
 import { asksSeveralThings, looksInformal, condenseQuestion, understandQuestion, isSelfContainedDefinition, type HistoryMessage } from '@/lib/assistant/conversation';
+import { CHAT_COUNTRIES } from '@/lib/assistant/starters';
 import { redactPersonalData } from '@/lib/assistant/redact';
-import { expandForRetrieval, expandForStep, rankForCountry, rankForPlaces, rankForStep, stepFromQuestion, stepGuides } from '@/lib/assistant/retrieval-hints';
+import { expandForRetrieval, expandForStep, namesAnotherCountry, rankForCountry, rankForPlaces, rankForStep, stepFromQuestion, stepGuides } from '@/lib/assistant/retrieval-hints';
 import { classifyFallback, fallbackReply, truncationNotice, unavailableReply } from '@/lib/assistant/clarify';
 import { detectDistress, parseModelFlags, type AssistantFlag } from '@/lib/assistant/flags';
 import { ZERO_USAGE, addUsage, usageOf, type Usage } from '@/lib/assistant/cost';
@@ -211,7 +212,9 @@ function createTailHolder() {
 }
 
 export async function answerQuestion(input: AnswerInput): Promise<Response> {
-  const { question, history, channel, country, stepId } = input;
+  const { question, history, channel, stepId } = input;
+  // "Et en Tunisie ?" asked by a student leaving from Morocco: the country in the question wins.
+  const country = namesAnotherCountry(question, input.country) ? null : input.country;
   const queryId = crypto.randomUUID();
   const lang = detectLanguage(question);
 
@@ -343,7 +346,7 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
 
   // ── Generation ─────────────────────────────────────────────────────────
   const client = new Anthropic(); // reads ANTHROPIC_API_KEY from env
-  const systemPrompt = buildSystemPrompt(chunks);
+  const systemPrompt = buildSystemPrompt(chunks, CHAT_COUNTRIES.find(c => c.code === country)?.label);
   const encoder = new TextEncoder();
 
   const stream = new ReadableStream<Uint8Array>({
