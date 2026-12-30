@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import LogoMark from './LogoMark';
+import Wordmark from './Wordmark';
 
 const NAV_LINKS = [
   { label: 'Guides',      href: '/blog' },
@@ -81,7 +82,7 @@ export default function Navbar() {
       <nav ref={navRef} className="nav" data-tone="clear" data-open={isOpen} aria-label="Navigation principale">
         <Link href="/" className="nav-logo" onClick={() => setIsOpen(false)} aria-label="Dalili, retour à l’accueil">
           <LogoMark size={30} />
-          <span>DALILI</span>
+          <Wordmark height={16} />
         </Link>
 
         <div className="nav-links">

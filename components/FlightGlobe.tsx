@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, type MutableRefObject } from 'react';
-import { CRAFT, pitch } from '@/lib/craft';
+import { CRAFT, EARTH, pitch } from '@/lib/craft';
 
 /** Point de contact avec CrossingScene : elle transmet le défilement, sans rendu React. */
 export interface GlobeHandle { scroll: (p: number) => void }
@@ -135,6 +135,8 @@ export default function FlightGlobe({ flight, handle }: { flight: Flight; handle
 
     let width = 0, height = 0, dpr = 1, alive = true, ready = false, frame = 0, scroll = 0;
     let now = first.current, arc = greatCircle(unit(CITIES[now.key] ?? CITIES.maroc), unit(PARIS));
+    // À l'arrivée, la Terre est là tout de suite et le vol est bref ; il prend son temps quand on change de pays.
+    let pace = 1.9;
     let cam: Camera = { lon: 0, lat: 0, R: 1, x: 0, y: 0 }, start = cam, goal = cam, began = 0, fade = 0;
 
     /** Le plus grand globe dont la route entière, courbe comprise, tient dans la place libre. */
@@ -218,9 +220,9 @@ export default function FlightGlobe({ flight, handle }: { flight: Flight; handle
       frame = 0;
       if (!alive || !ready) return;
       began ||= time;
-      const age = still ? 9999 : time - began;
+      const age = still ? 9999 : (time - began) * pace;
       const turn = ease(Math.min(1, age / 1300));
-      fade = Math.max(fade, still ? 1 : Math.min(1, age / 700));
+      fade = Math.max(fade, still ? 1 : Math.min(1, age / 500));
       // Par le plus court chemin : la caméra tourne, l'avion redécolle et rejoint sa place.
       cam = { lon: mix(start.lon, goal.lon, turn), lat: mix(start.lat, goal.lat, turn), R: mix(start.R, goal.R, turn), x: mix(start.x, goal.x, turn), y: mix(start.y, goal.y, turn) };
       const flown = now.flown * smooth(Math.min(1, Math.max(0, age - 200) / 1500));
@@ -249,15 +251,15 @@ export default function FlightGlobe({ flight, handle }: { flight: Flight; handle
       now = next;
       if (moved) {
         arc = greatCircle(unit(CITIES[next.key] ?? CITIES.maroc), unit(PARIS));
-        start = cam; goal = frameRoute(next.key); began = 0;
+        start = cam; goal = frameRoute(next.key); began = 0; pace = 1;
       }
       wake();
     };
     handle.current = { scroll: (p) => { scroll = p; wake(); } };
 
-    const small = window.innerWidth < 900 ? '-m' : '';
-    Promise.all([texture(gl, 0, `/images/accueil/terre-jour${small}.webp`), texture(gl, 1, `/images/accueil/terre-nuit${small}.webp`), craft.droite.decode().catch(() => {}), craft.gauche.decode().catch(() => {})])
-      .then(() => { if (alive) { ready = true; measure(); } })
+    const [day, night] = EARTH(window.innerWidth < 900);
+    Promise.all([texture(gl, 0, day), texture(gl, 1, night), craft.droite.decode().catch(() => {})])
+      .then(() => { if (alive) { ready = true; measure(); craft.gauche.decode().then(wake, () => {}); } })
       .catch(() => {}); // Sans les images, le ciel étoilé suffit.
     let wide = window.innerWidth;
     // La barre du navigateur change la hauteur pendant le défilement : seul un vrai changement recadre.

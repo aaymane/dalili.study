@@ -58,7 +58,7 @@ export function fallbackMessage(lang: DetectedLanguage): string {
   return FALLBACK_MESSAGES[lang];
 }
 
-const TRANSLATE_MODEL = 'claude-haiku-4-5';
+const TRANSLATE_MODEL = 'claude-haiku-5-5';
 
 /**
  * Translates a non-French question into French purely so it embeds closer
@@ -78,7 +78,8 @@ export async function translateToFrench(
   const client = new Anthropic();
   const result = await client.messages.create({
     model: TRANSLATE_MODEL,
-    max_tokens: 200,
+    max_tokens: 300,
+    thinking: { type: 'disabled' },
     system:
       'Traduis la question suivante en français. Réponds UNIQUEMENT avec la traduction, sans guillemets, sans préambule, sans explication.',
     messages: [{ role: 'user', content: question }],

@@ -85,7 +85,7 @@ const CITY_SEO: Record<string, { title: string; description: string; ogDescripti
   },
   'etudier-a-clermont-ferrand': {
     title: 'Étudier à Clermont-Ferrand : guide complet étudiant étranger 2026',
-    description: "Guide complet pour étudier à Clermont-Ferrand : Université Clermont Auvergne, Michelin, budget le plus bas de France, logement CROUS et volcans d'Auvergne. Mis à jour 2026.",
+    description: "Guide complet pour étudier à Clermont-Ferrand : Université Clermont Auvergne, Michelin, loyers modérés, logement CROUS et volcans d'Auvergne. Mis à jour 2026.",
     ogDescription: "Clermont-Ferrand, des loyers parmi les plus bas des villes étudiantes — guide pratique pour étudier avec un budget serré et des entreprises mondiales sur le campus.",
   },
   'etudier-a-dijon': {

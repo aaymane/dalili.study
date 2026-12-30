@@ -21,10 +21,12 @@ export async function POST(request: Request): Promise<Response> {
 
   let question: string;
   let history: HistoryMessage[];
+  let stream = false;
   try {
     const body = await request.json();
     question = String(body?.question ?? '').trim();
     history = sanitizeHistory(body?.history);
+    stream = body?.stream === true;
   } catch {
     return new Response(JSON.stringify({ error: 'Requête invalide.' }), { status: 400 });
   }
@@ -33,6 +35,6 @@ export async function POST(request: Request): Promise<Response> {
     return new Response(JSON.stringify({ error: 'Question vide ou trop longue.' }), { status: 400 });
   }
 
-  // The site panel renders one text event (it replaces, not appends).
-  return answerQuestion({ question, history, channel: 'site', stream: false });
+  // Opt-in: the site panel appends text events; older clients still get a single one.
+  return answerQuestion({ question, history, channel: 'site', stream });
 }

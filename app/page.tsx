@@ -6,6 +6,7 @@ import { getHomeDeadlines } from '@/lib/home-deadlines';
 import { getHomeJourney } from '@/lib/home-journey';
 import { REGULATORY_FIGURES, getTierAt } from '@/lib/data/regulatory-figures';
 import { DEFAULT_OPEN_GRAPH } from '@/lib/seo';
+import { CRAFT, EARTH } from '@/lib/craft';
 import { CAMPAIGN_2027 } from '@/lib/data/campus-france-calendar';
 
 // Self-referencing canonical with trailing slash — GSC was reporting
@@ -40,6 +41,11 @@ export default function Home() {
 
   return (
     <>
+      {/* La Terre se dessine dès que le code démarre : ses images arrivent en même temps que lui, pas après. */}
+      {[true, false].flatMap((small) => EARTH(small).map((href) => (
+        <link key={href} rel="preload" as="image" href={href} media={small ? '(max-width: 899.98px)' : '(min-width: 900px)'} fetchPriority="high" />
+      )))}
+      <link rel="preload" as="image" href={CRAFT.droite} fetchPriority="high" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

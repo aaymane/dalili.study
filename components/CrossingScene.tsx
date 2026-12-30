@@ -1,14 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import dynamic from 'next/dynamic';
 import Photo from './Photo';
 import { cloudSet } from '@/lib/photo';
 import { summary } from '@/lib/deadline';
 import type { HomeDeadline } from '@/lib/home-deadlines';
-import type { GlobeHandle } from './FlightGlobe';
-
-const FlightGlobe = dynamic(() => import('./FlightGlobe'), { ssr: false });
+import FlightGlobe, { type GlobeHandle } from './FlightGlobe';
 
 const FROM: Record<string, string> = {
   maroc: 'Du Maroc', algerie: 'D’Algérie', tunisie: 'De Tunisie', senegal: 'Du Sénégal',
