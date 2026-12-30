@@ -33,7 +33,8 @@ function SignupForm({ status, onStatus }: FormProps) {
     if (!EMAIL_RE.test(value)) { setError('Entre une adresse email valide.'); return; }
     setError('');
     onStatus('loading');
-    const source = window.location.pathname === '/' ? 'home' : 'web';
+    const { pathname } = window.location;
+    const source = pathname === '/' ? 'home' : pathname.startsWith('/blog/') ? 'blog_cta' : 'web';
     try {
       const response = await fetch('/api/subscribe', {
         method: 'POST',
@@ -89,7 +90,7 @@ export default function AppSignup() {
   const band = useRef<HTMLElement>(null);
   const [opened, setOpened] = useState(false);
   const [status, setStatus] = useState<Status>('idle');
-  // Les articles portent déjà leur propre inscription (components/blog/WaitlistCTA).
+  // Les articles ont déjà leur encadré (components/blog/WaitlistCTA), qui ouvre la même fenêtre.
   const quiet = QUIET.includes(pathname) || pathname.startsWith('/blog/');
 
   const active = useRef(false);

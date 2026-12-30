@@ -1352,7 +1352,7 @@ input[type="email"]:focus {
 .back { margin-top: 40px; }
 @media (prefers-reduced-motion: reduce) { .plan ol { animation: none; } .check-line i, .check-line span { transition: none; } }
 
-.day .tool-cta-button { display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; border: 0; border-radius: 12px; background: #fff; color: #0140cf; font: 700 1rem var(--font-dm-sans); cursor: pointer; }
+.day .tool-cta a.tool-cta-button { text-decoration: none; display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; border: 0; border-radius: 12px; background: #fff; color: #0140cf; font: 700 1rem var(--font-dm-sans); cursor: pointer; }
 
 .sim-city-grid .choice { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; }
 @media (max-width: 767px) { .cf-table td, .day .table-scroll .cf-table td { min-width: 200px; } }

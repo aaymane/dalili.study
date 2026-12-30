@@ -7,6 +7,7 @@ import { trackToolStart, trackToolComplete } from '@/lib/analytics';
 import ToolPdfForm, { PDF_FORM_CSS, useToolPdfForm } from '@/components/ToolPdfForm';
 import Flag from '@/components/Flag';
 import Flap from '@/components/Flap';
+import { CRAFT, pitch } from '@/lib/craft';
 import { saveTrip, useTrip } from '@/lib/trip';
 
 const PAYS_LIST = [
@@ -79,8 +80,8 @@ export default function CalendrierOutil({ title, note }: { title: ReactNode; not
   const [index, setIndex] = useState(0);
   const deck = useRef<HTMLElement>(null);
   const route = useRef<HTMLDivElement>(null);
-  /** Position affichée et position visée de l'avion, de 0 à 1. */
-  const fly = useRef({ at: 0, goal: 0, frame: 0, last: 0 });
+  /** L'avion : position affichée et visée (0 à 1), sens (1 vers la rentrée, -1 en arrière), point où il a changé de sens, élan. */
+  const fly = useRef({ at: 0, goal: 0, frame: 0, last: 0, face: 1, side: 1, edge: 0, pull: 0 });
   const dragging = useRef(false);
 
   const steps = genererCalendrier(pays, rentree);
@@ -90,28 +91,41 @@ export default function CalendrierOutil({ title, note }: { title: ReactNode; not
   const coming = now === null ? 0 : Math.max(0, steps.findIndex((item) => when(item.mois, now).state !== 'past'));
 
   const draw = useCallback(() => {
-    const box = route.current, { at } = fly.current;
+    const box = route.current, state = fly.current, { at, face } = state;
     if (!box || !deck.current) return;
     const w = box.clientWidth, h = box.clientHeight;
     const slope = Math.atan2(-(climb(Math.min(1, at + 0.01)) - climb(Math.max(0, at - 0.01))) * h, 0.02 * w);
     deck.current.style.setProperty('--p', at.toFixed(4));
     const plane = box.querySelector<HTMLElement>('.route-fly')!;
-    plane.style.transform = `translate3d(${at * w}px, ${(1 - climb(at)) * h}px, 0) rotate(${slope}rad)`;
+    const way = face < 0 ? -1 : 1;
+    // Comme un vrai avion : il lève le nez quand il accélère, et s'incline dans le demi-tour.
+    const bank = 1 - Math.abs(face);
+    const aim = (pitch(slope * way) - 0.16 * Math.tanh(state.pull * 2.4) - 0.3 * bank) * way;
+    plane.dataset.way = way < 0 ? 'back' : 'on';
+    plane.style.transform = `translate3d(${(at * w).toFixed(2)}px, ${((1 - climb(at)) * h).toFixed(2)}px, 0) rotate(${aim.toFixed(4)}rad) scale(${(Math.max(0.14, Math.abs(face)) * (1 + bank * 0.1)).toFixed(3)}, ${(1 + bank * 0.1).toFixed(3)})`;
   }, []);
   const go = useCallback((goal: number) => {
     const state = fly.current;
     state.goal = goal;
-    if (calm()) { state.at = goal; draw(); return; }
+    if (calm()) { state.at = goal; state.face = state.side = 1; state.pull = 0; draw(); return; }
     if (state.frame) return;
     state.last = 0;
     const loop = (time: number) => {
       const dt = state.last ? Math.min(time - state.last, 64) : 16.7;
       state.last = time;
-      const gap = state.goal - state.at;
+      const gap = state.goal - state.at, before = state.at;
       // Sous le doigt, l'avion colle ; lâché, il glisse jusqu'à l'étape. Même ressenti à 60 et 120 Hz.
       state.at = Math.abs(gap) < 0.0004 ? state.goal : state.at + gap * (1 - Math.exp(-dt / (dragging.current ? 32 : 170)));
+      // Revenir en arrière de plus d'une étape : l'avion fait demi-tour. Arrivé, il se remet face à la rentrée.
+      state.edge = state.side > 0 ? Math.max(state.edge, state.at) : Math.min(state.edge, state.at);
+      const arrived = state.at === state.goal && !dragging.current;
+      if (arrived ? state.side < 0 : Math.abs(state.at - state.edge) > 0.09) { state.side = arrived ? 1 : -state.side; state.edge = state.at; }
+      state.pull += ((Math.abs(state.at - before) / dt) * 1000 - state.pull) * (1 - Math.exp(-dt / 160));
+      if (state.pull < 0.004) state.pull = 0;
+      const swing = state.side - state.face;
+      state.face = Math.abs(swing) < 0.01 ? state.side : state.face + swing * (1 - Math.exp(-dt / 120));
       draw();
-      state.frame = state.at === state.goal ? 0 : requestAnimationFrame(loop);
+      state.frame = state.at === state.goal && state.face === state.side && !state.pull ? 0 : requestAnimationFrame(loop);
     };
     state.frame = requestAnimationFrame(loop);
   }, [draw]);
@@ -180,7 +194,10 @@ export default function CalendrierOutil({ title, note }: { title: ReactNode; not
               {steps.map((item, i) => (
                 <i key={`${item.mois}-${i}`} data-past={i <= at} data-now={now !== null && i === coming} style={{ left: `${(i / end) * 100}%`, top: `${(1 - climb(i / end)) * 100}%` }} />
               ))}
-              <span className="route-fly"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M22 12c0-.8-.7-1.5-1.5-1.5H15L10 2H8l2.5 8.5H5L3.5 8.5H2L3 12l-1 3.5h1.5L5 13.5h5.5L8 22h2l5-8.5h5.5c.8 0 1.5-.7 1.5-1.5Z" /></svg></span>
+              <span className="route-fly">
+                {/* eslint-disable-next-line @next/next/no-img-element -- petites images déjà prêtes */}
+                <img src={CRAFT.droite} alt="" width={420} height={212} draggable={false} /><img src={CRAFT.gauche} alt="" width={420} height={212} draggable={false} />
+              </span>
               <small>{steps[0].mois.split(' à ')[0]}</small><small>{steps[end].mois.split(' à ').pop()}</small>
             </div>
             <input type="range" min={0} max={end} step={1} value={at} onChange={(event) => stop(Number(event.target.value))} aria-label="Avancer dans l’année" aria-valuetext={`${step.mois}, ${typo(step.action)}`} />

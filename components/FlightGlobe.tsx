@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, type MutableRefObject } from 'react';
+import { CRAFT, pitch } from '@/lib/craft';
 
 /** Point de contact avec CrossingScene : elle transmet le défilement, sans rendu React. */
 export interface GlobeHandle { scroll: (p: number) => void }
@@ -23,10 +24,6 @@ const CITIES: Record<string, typeof PARIS> = {
   liban: { name: 'Beyrouth', lon: 35.5, lat: 33.9 },
 };
 const STEPS = 48;
-/** L'avion Dalili, de trois quarts : une image par sens de vol, pour que le nom se lise toujours à l'endroit. */
-const CRAFT = { droite: '/images/accueil/avion-droite.webp', gauche: '/images/accueil/avion-gauche.webp' };
-/** Inclinaison du fuselage dans l'image, et jusqu'où on la suit : au-delà, l'avion paraîtrait tomber. */
-const LEAN = 0.56, CLIMB = -0.62, SINK = 0.2;
 
 const VERTEX = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 /** Version web du globe de l'application (images NASA, domaine public), recadrée sur les longitudes -100 à 100 et les latitudes 90 à -50. */
@@ -160,7 +157,7 @@ export default function FlightGlobe({ flight, handle }: { flight: Flight; handle
       return best;
     };
 
-    const paint = (view: Camera, flown: number, shown: number, dive: number) => {
+    const paint = (view: Camera, flown: number, shown: number, dive: number, lift: number) => {
       gl.uniform2f(u.center, view.x, view.y);
       gl.uniform1f(u.R, view.R);
       gl.uniform1f(u.lon, view.lon * RAD);
@@ -203,12 +200,15 @@ export default function FlightGlobe({ flight, handle }: { flight: Flight; handle
       // Le sens vient de la route entière : l'avion ne se retourne jamais en vol.
       const west = spots[STEPS].x < spots[0].x, image = west ? craft.gauche : craft.droite;
       if (!image.naturalWidth) return;
-      const dx = spots[i + 1].x - spots[i].x, dy = spots[i + 1].y - spots[i].y;
-      const turn = Math.min(SINK, Math.max(CLIMB, Math.atan2(dy, west ? -dx : dx) - LEAN));
-      const w = span(), h = w * image.naturalHeight / image.naturalWidth;
+      // Le cap se lit sur un bout de route, pas sur un seul segment : il tourne sans marche.
+      const on = (step: number) => { const c = Math.min(STEPS - 0.001, Math.max(0, step)), n = Math.floor(c); return { x: mix(spots[n].x, spots[n + 1].x, c - n), y: mix(spots[n].y, spots[n + 1].y, c - n) }; };
+      const back = on(k - STEPS * 0.07), ahead = on(k + STEPS * 0.07);
+      const turn = pitch(Math.atan2(ahead.y - back.y, Math.max(0.001, west ? back.x - ahead.x : ahead.x - back.x)));
+      const w = span() * (0.55 + 0.45 * lift), h = w * image.naturalHeight / image.naturalWidth;
       pen.translate(nose.x, nose.y);
       pen.rotate(west ? -turn : turn);
       pen.imageSmoothingQuality = 'high';
+      pen.globalAlpha *= Math.min(1, lift * 1.6);
       pen.shadowColor = 'rgba(2,8,28,0.6)'; pen.shadowBlur = 12 * dpr; pen.shadowOffsetY = 8 * dpr;
       pen.drawImage(image, -w / 2, -h / 2, w, h);
       pen.shadowBlur = 0; pen.shadowOffsetY = 0; pen.shadowColor = 'transparent';
@@ -223,14 +223,14 @@ export default function FlightGlobe({ flight, handle }: { flight: Flight; handle
       fade = Math.max(fade, still ? 1 : Math.min(1, age / 700));
       // Par le plus court chemin : la caméra tourne, l'avion redécolle et rejoint sa place.
       cam = { lon: mix(start.lon, goal.lon, turn), lat: mix(start.lat, goal.lat, turn), R: mix(start.R, goal.R, turn), x: mix(start.x, goal.x, turn), y: mix(start.y, goal.y, turn) };
-      const flown = now.flown * smooth(Math.min(1, Math.max(0, age - 250) / 1700));
+      const flown = now.flown * smooth(Math.min(1, Math.max(0, age - 200) / 1500));
       // Au défilement, on plonge vers Paris jusqu'à ce que les nuages ferment la vue.
       const dive = smooth(Math.min(1, scroll / 0.36));
       const city = project(unit(PARIS), cam), R = cam.R * (1 + dive * 2.4), scale = R / cam.R;
       const target = { x: mix(city.x, width / 2, dive), y: mix(city.y, height * 0.46, dive) };
       const view = { ...cam, R, x: target.x - (city.x - cam.x) * scale, y: target.y - (city.y - cam.y) * scale };
-      if (scroll < 0.4) paint(view, flown, fade, Math.min(1, dive * 2.2));
-      if (age < 2000 && scroll < 0.4) wake();
+      if (scroll < 0.4) paint(view, flown, fade, Math.min(1, dive * 2.2), smooth(Math.min(1, Math.max(0, age - 150) / 600)));
+      if (age < 1750 && scroll < 0.4) wake();
     };
     const wake = () => { if (!frame && alive) frame = requestAnimationFrame(loop); };
 

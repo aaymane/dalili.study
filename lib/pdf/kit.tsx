@@ -1,6 +1,6 @@
 import path from 'path';
 import React from 'react';
-import { Document, Font, Link, Page, Path, StyleSheet, Svg, Text, View, renderToBuffer } from '@react-pdf/renderer';
+import { Circle, Document, Defs, Font, Image, Link, Page, Path, RadialGradient, Stop, StyleSheet, Svg, Text, View, renderToBuffer } from '@react-pdf/renderer';
 
 /**
  * La base des PDF : le billet du site, sur papier blanc pour s'imprimer sans vider l'encre.
@@ -16,6 +16,9 @@ Font.register({
 });
 Font.registerHyphenationCallback((word) => [word]);
 
+/** L'avion Dalili, comme sur l'accueil et le calendrier du site. */
+const PLANE = path.join(process.cwd(), 'lib/pdf/avion.png');
+
 const NIGHT = '#071534';
 const BLUE = '#014DF8';
 const SUN = '#ffc44d';
@@ -23,8 +26,8 @@ const SOFT = '#4a5878';
 const LINE = '#dfe6f5';
 const M = 40;
 
-/** La police n'a ni espace fine ni flèche. */
-export const t = (text: string) => text.replace(/\u202f/g, '\u00a0').replace(/\s*[→➜]\s*/g, ', ').replace(/'/g, '’').replace(/ ([?!:;€%»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+/** La police n'a ni espace fine, ni flèche, ni signe moins : sans ce remplacement, ils disparaissent. */
+export const t = (text: string) => text.replace(/\u202f/g, '\u00a0').replace(/\s*[→➜]\s*/g, ', ').replace(/\u2212/g, '–').replace(/ — /g, ', ').replace(/"([^"]+)"/g, '« $1 »').replace(/'/g, '’').replace(/ ([?!:;€%»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
 export const eur = (amount: number) => t(`${amount.toLocaleString('fr-FR')} €`);
 
 // L'interligne se calcule sur la taille du même style : toujours donner les deux ensemble.
@@ -33,8 +36,8 @@ const S = StyleSheet.create({
   cover: { marginTop: -M, marginHorizontal: -M, paddingTop: 22, paddingBottom: 18, paddingHorizontal: M, backgroundColor: NIGHT, color: '#fff' },
   brand: { flexDirection: 'row', alignItems: 'center' },
   brandText: { marginLeft: 8, fontWeight: 700, fontSize: 12, letterSpacing: 1.5 },
-  title: { marginTop: 18, fontWeight: 700, fontSize: 30, lineHeight: 1.08, letterSpacing: -1 },
-  lead: { marginTop: 8, maxWidth: 430, fontSize: 11.5, lineHeight: 1.4, color: '#dbe4fa' },
+  title: { marginTop: 18, maxWidth: 330, fontWeight: 700, fontSize: 30, lineHeight: 1.08, letterSpacing: -1 },
+  lead: { marginTop: 8, maxWidth: 310, fontSize: 11.5, lineHeight: 1.4, color: '#dbe4fa' },
   ticket: { flexDirection: 'row', alignItems: 'center', paddingVertical: 18, borderBottomWidth: 1.5, borderBottomColor: '#cdd8ee', borderBottomStyle: 'dashed' },
   stop: { flex: 1 },
   small: { fontSize: 9.5, lineHeight: 1.45, color: SOFT },
@@ -75,6 +78,16 @@ export function Sheet({ foot, children }: { foot: string; children: React.ReactN
 export function Cover({ title, lead }: { title: string; lead: string }) {
   return (
     <View style={S.cover}>
+      <Svg viewBox="0 0 260 134" style={{ position: 'absolute', right: 0, top: 0, width: 260, height: 134 }}>
+        <Defs><RadialGradient id="glow" cx="50%" cy="50%" r="50%"><Stop offset="0%" stopColor="#3f7ef2" stopOpacity={0.95} /><Stop offset="55%" stopColor="#1f4fb8" stopOpacity={0.6} /><Stop offset="100%" stopColor={NIGHT} stopOpacity={0} /></RadialGradient></Defs>
+        <Circle cx={150} cy={52} r={82} fill="url('#glow')" />
+        <Path d="M36 118C66 70 112 46 162 56" fill="none" stroke={SUN} strokeWidth={2.4} strokeLinecap="round" />
+        <Path d="M162 56C204 64 230 84 246 112" fill="none" stroke="#fff" strokeWidth={1.6} strokeDasharray="0.5 6" strokeLinecap="round" />
+        <Circle cx={36} cy={118} r={3.6} fill="#fff" />
+        <Circle cx={246} cy={112} r={3.6} fill="#fff" />
+      </Svg>
+      {/* eslint-disable-next-line jsx-a11y/alt-text -- image de @react-pdf, sans attribut alt */}
+      <Image src={PLANE} style={{ position: 'absolute', right: 46, top: 26, width: 118 }} />
       <View style={S.brand}>
         <Svg viewBox="0 108 67.5 61" width={22} height={20}>{MARK.map((d) => <Path key={d} d={d} fill="#2f7bff" />)}</Svg>
         <Text style={S.brandText}>DALILI</Text>
@@ -85,15 +98,19 @@ export function Cover({ title, lead }: { title: string; lead: string }) {
   );
 }
 
-const Stop = ({ label, value }: { label: string; value: string }) => (
-  <View style={S.stop}><Text style={S.small}>{label}</Text><Text style={S.place}>{t(value)}</Text></View>
-);
+/** Le petit avion du billet, vu de dessus. */
+const TOP_VIEW = 'M12 0C12 1 10.6 1.6 9 1.6L3.6 1.6 -1.6 10 -4 10 -1.4 1.6 -6.2 1.6 -8.2 4.4 -10 4.4 -8.8 0 -10 -4.4 -8.2 -4.4 -6.2 -1.6 -1.4 -1.6 -4 -10 -1.6 -10 3.6 -1.6 9 -1.6C10.6 -1.6 12 -1 12 0Z';
 
 export function Ticket({ from, to, answer }: { from: [string, string]; to: [string, string]; answer: [string, string] }) {
   return (
     <View style={S.ticket} wrap={false}>
-      <Stop label={from[0]} value={from[1]} />
-      <Stop label={to[0]} value={to[1]} />
+      <View style={S.stop}><Text style={S.small}>{from[0]}</Text><Text style={S.place}>{t(from[1])}</Text></View>
+      <Svg viewBox="0 0 74 16" style={{ width: 74, height: 16, marginHorizontal: 12 }}>
+        <Path d="M2 8H40" stroke={BLUE} strokeWidth={2} strokeLinecap="round" />
+        <Path d="M58 8H72" stroke="#9db0d8" strokeWidth={1.8} strokeDasharray="0.5 5" strokeLinecap="round" />
+        <Path d={TOP_VIEW} transform="translate(47 8) scale(0.62)" fill={BLUE} />
+      </Svg>
+      <View style={S.stop}><Text style={S.small}>{to[0]}</Text><Text style={S.place}>{t(to[1])}</Text></View>
       <View style={S.answer}><Text style={{ fontSize: 9.5, lineHeight: 1.45, fontWeight: 600 }}>{t(answer[0])}</Text><Text style={S.answerValue}>{t(answer[1])}</Text></View>
     </View>
   );
