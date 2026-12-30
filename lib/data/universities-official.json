@@ -1,0 +1,148 @@
+{
+  "year": "2024-25",
+  "readOn": "2026-12-30",
+  "enrolmentSource": "https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-statistiques-sur-les-effectifs-d-etudiants-inscrits-par-etablissement/",
+  "jobsSource": "https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr-esr-insersup/",
+  "universities": {
+    "universite-de-bordeaux": {
+      "name": "Université de Bordeaux",
+      "students": 45914,
+      "international": 5136,
+      "master": {
+        "cohort": 2024,
+        "leavers": 2018,
+        "employed18": 63.97
+      }
+    },
+    "universite-de-nantes": {
+      "name": "Nantes Université",
+      "students": 41140,
+      "international": 3642,
+      "master": {
+        "cohort": 2024,
+        "leavers": 1495,
+        "employed18": 69.9
+      }
+    },
+    "universite-de-lille": {
+      "name": "Université de Lille",
+      "students": 74954,
+      "international": 6955,
+      "master": {
+        "cohort": 2024,
+        "leavers": 3934,
+        "employed18": 68.05
+      }
+    },
+    "sorbonne-universite": {
+      "name": "Sorbonne Université",
+      "students": 51168,
+      "international": 8536,
+      "master": {
+        "cohort": 2024,
+        "leavers": 1916,
+        "employed18": 56
+      }
+    },
+    "universite-lyon-1": {
+      "name": "Lyon-I Université Claude Bernard",
+      "students": 41816,
+      "international": 3643,
+      "master": {
+        "cohort": 2024,
+        "leavers": 1402,
+        "employed18": 66.9
+      }
+    },
+    "universite-toulouse-3": {
+      "name": "Université de Toulouse",
+      "students": 30710,
+      "international": 2661,
+      "master": {
+        "cohort": 2024,
+        "leavers": 1264,
+        "employed18": 67.09
+      }
+    },
+    "universite-de-montpellier": {
+      "name": "Université de Montpellier",
+      "students": 46997,
+      "international": 5570,
+      "master": {
+        "cohort": 2024,
+        "leavers": 2243,
+        "employed18": 64.73
+      }
+    },
+    "universite-de-strasbourg": {
+      "name": "Université de Strasbourg",
+      "students": 52015,
+      "international": 10114,
+      "master": {
+        "cohort": 2024,
+        "leavers": 2573,
+        "employed18": 60.05
+      }
+    },
+    "aix-marseille-universite": {
+      "name": "Aix-Marseille Université",
+      "students": 66670,
+      "international": 7925,
+      "master": {
+        "cohort": 2024,
+        "leavers": 3490,
+        "employed18": 63.9
+      }
+    },
+    "universite-cote-azur": {
+      "name": "Université Côte d'Azur",
+      "students": 29940,
+      "international": 4013,
+      "master": {
+        "cohort": 2024,
+        "leavers": 1449,
+        "employed18": 60.18
+      }
+    },
+    "universite-rennes-1": {
+      "name": "Université de Rennes",
+      "students": 34926,
+      "international": 2761,
+      "master": {
+        "cohort": 2024,
+        "leavers": 1397,
+        "employed18": 66.14
+      }
+    },
+    "universite-grenoble-alpes": {
+      "name": "Université Grenoble Alpes",
+      "students": 53289,
+      "international": 8044,
+      "master": {
+        "cohort": 2024,
+        "leavers": 1663,
+        "employed18": 62.3
+      }
+    },
+    "universite-clermont-auvergne": {
+      "name": "Université Clermont Auvergne",
+      "students": 34714,
+      "international": 3707,
+      "master": {
+        "cohort": 2024,
+        "leavers": 1481,
+        "employed18": 70.56
+      }
+    },
+    "universite-bourgogne": {
+      "name": "Université Bourgogne Europe",
+      "students": 28970,
+      "international": 3209,
+      "master": {
+        "cohort": 2024,
+        "leavers": 1109,
+        "employed18": 73.49
+      }
+    }
+  }
+}

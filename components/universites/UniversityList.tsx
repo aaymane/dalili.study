@@ -7,7 +7,7 @@ import PhotoFade from '../PhotoFade';
 import { cityPlace, saveTrip, useTrip } from '@/lib/trip';
 import SearchField, { matches } from '../SearchField';
 
-export interface UniRow { slug: string; name: string; city: string; region: string; photo: string; programs: string[]; spec?: string; budget?: string; qs?: string }
+export interface UniRow { slug: string; name: string; city: string; region: string; photo: string; programs: string[]; spec?: string; budget?: string; students: string; jobs: string }
 
 const FIELDS = [
   { label: 'Médecine', words: ['médecine'] }, { label: 'Droit', words: ['droit'] }, { label: 'Informatique', words: ['informatique'] },
@@ -107,11 +107,13 @@ export default function UniversityList({ unis, children, table }: { unis: UniRow
                   <dl>
                     <div><dt>Points forts</dt><dd>{uni.spec?.replaceAll(' · ', ', ')}</dd></div>
                     <div><dt>Budget par mois, estimé</dt><dd className="versus-num">{uni.budget}</dd></div>
-                    <div><dt>Classement QS 2026</dt><dd className="versus-num">{uni.qs}</dd></div>
+                    <div><dt>Étudiants</dt><dd className="versus-num">{uni.students}</dd></div>
+                    <div><dt>En emploi en France 18 mois après un master</dt><dd className="versus-num">{uni.jobs}</dd></div>
                   </dl>
                 </article>
               ))}
             </div>
+            <p className="page-text">Étudiants et emploi&nbsp;: données ouvertes du ministère de l’Enseignement supérieur, relevées en décembre 2026. Budget&nbsp;: Campus France et ANIL.</p>
             <details className="finder-more"><summary>Voir les {unis.length} universités dans un tableau</summary>{table}</details>
           </section>
           {children}

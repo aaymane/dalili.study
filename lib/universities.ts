@@ -1,3 +1,4 @@
+import OFFICIAL from '@/lib/data/universities-official.json';
 import { costFields } from '@/lib/data/cost-of-living';
 
 export interface University {
@@ -7,13 +8,15 @@ export interface University {
   region: string;
   type: string;
   students: number;
+  /** Étudiants étrangers venus d'un système scolaire étranger. */
   internationalStudents: number;
+  /** Diplômés de master entrés dans la vie active : part en emploi salarié en France 18 mois après. */
+  master: { cohort: number; leavers: number; employed18: number } | null;
   tuitionLicence: number;
   tuitionMaster: number;
   popularPrograms: string[];
   costCrous: string;
   costPrivate: string;
-  costTransport: string;
   costFood: string;
   monthlyBudgetMin: number;
   monthlyBudgetMax: number;
@@ -27,6 +30,12 @@ export interface University {
   thumbnail: string;
 }
 
+/** Effectifs et emploi : données ouvertes du ministère (scripts/fetch-universities.mjs). */
+const official = (slug: keyof typeof OFFICIAL.universities) => {
+  const { students, international, master } = OFFICIAL.universities[slug];
+  return { students, internationalStudents: international, master };
+};
+
 /** Budget de la ville de l'université, depuis la même source que les fiches ville. */
 const uniCosts = (city: string) => {
   const { costCrous, costStudio, costFood, monthlyBudgetMin, monthlyBudgetMax } = costFields(city);
@@ -36,12 +45,11 @@ const uniCosts = (city: string) => {
 export const UNIVERSITIES: Record<string, University> = {
   'universite-de-bordeaux': {
     slug: 'universite-de-bordeaux',
+    ...official('universite-de-bordeaux'),
     name: 'Université de Bordeaux',
     city: 'Bordeaux',
     region: 'Nouvelle-Aquitaine',
     type: 'Université publique',
-    students: 54000,
-    internationalStudents: 6500,
     tuitionLicence: 2902,
     tuitionMaster: 3950,
     popularPrograms: [
@@ -53,7 +61,6 @@ export const UNIVERSITIES: Record<string, University> = {
       'Sciences humaines et sociales',
     ],
     ...uniCosts('Bordeaux'),
-    costTransport: '25 €/mois (TBM)',
     pros: [
       'Grande ville dynamique avec une vie étudiante très active',
       'Réputation internationale solide, notamment en droit et médecine',
@@ -80,12 +87,11 @@ export const UNIVERSITIES: Record<string, University> = {
 
   'universite-de-nantes': {
     slug: 'universite-de-nantes',
+    ...official('universite-de-nantes'),
     name: 'Nantes Université',
     city: 'Nantes',
     region: 'Pays de la Loire',
     type: 'Université publique',
-    students: 45000,
-    internationalStudents: 4800,
     tuitionLicence: 2902,
     tuitionMaster: 3950,
     popularPrograms: [
@@ -96,7 +102,6 @@ export const UNIVERSITIES: Record<string, University> = {
       'Langues et littératures',
     ],
     ...uniCosts('Nantes'),
-    costTransport: '22 €/mois (TAN)',
     pros: [
       'Ville très agréable et bien organisée',
       'Coût de la vie plus abordable qu\'à Bordeaux',
@@ -118,12 +123,11 @@ export const UNIVERSITIES: Record<string, University> = {
 
   'universite-de-lille': {
     slug: 'universite-de-lille',
+    ...official('universite-de-lille'),
     name: 'Université de Lille',
     city: 'Lille',
     region: 'Hauts-de-France',
     type: 'Université publique',
-    students: 75000,
-    internationalStudents: 7000,
     tuitionLicence: 2902,
     tuitionMaster: 3950,
     popularPrograms: [
@@ -134,7 +138,6 @@ export const UNIVERSITIES: Record<string, University> = {
       'Sciences économiques',
     ],
     ...uniCosts('Lille'),
-    costTransport: '28 €/mois (Ilevia)',
     pros: [
       'L\'une des plus grandes universités de France',
       'Loyers parmi les plus abordables des grandes villes',
@@ -157,12 +160,11 @@ export const UNIVERSITIES: Record<string, University> = {
 
   'sorbonne-universite': {
     slug: 'sorbonne-universite',
+    ...official('sorbonne-universite'),
     name: 'Sorbonne Université',
     city: 'Paris',
     region: 'Île-de-France',
     type: 'Université publique',
-    students: 55000,
-    internationalStudents: 10000,
     tuitionLicence: 2902,
     tuitionMaster: 3950,
     popularPrograms: [
@@ -173,7 +175,6 @@ export const UNIVERSITIES: Record<string, University> = {
       'Philosophie',
     ],
     ...uniCosts('Paris'),
-    costTransport: '29 €/mois (Carte Imagine R)',
     pros: [
       'Prestige international inégalé',
       'Campus en plein Quartier Latin (5e arrondissement)',
@@ -198,12 +199,11 @@ export const UNIVERSITIES: Record<string, University> = {
 
   'universite-lyon-1': {
     slug: 'universite-lyon-1',
+    ...official('universite-lyon-1'),
     name: 'Université Claude Bernard Lyon 1',
     city: 'Lyon',
     region: 'Auvergne-Rhône-Alpes',
     type: 'Université publique',
-    students: 46000,
-    internationalStudents: 5000,
     tuitionLicence: 2902,
     tuitionMaster: 3950,
     popularPrograms: [
@@ -215,12 +215,10 @@ export const UNIVERSITIES: Record<string, University> = {
       'Odontologie (chirurgie dentaire)',
     ],
     ...uniCosts('Lyon'),
-    costTransport: '32 €/mois (TCL)',
     pros: [
       'Pôle santé de référence mondiale — CHU Lyon classé top 10 hôpitaux universitaires',
       'Partenariats industriels exceptionnels (bioMérieux, Sanofi, Mérieux NutriSciences)',
       'Campus La Doua : l\'un des plus modernes et équipés de France',
-      'QS Top 450 mondial, top 10 France — reconnaissance internationale forte',
       'Réseau TCL excellent (métro, tram, bus) à 32€/mois',
       'À 2h de Paris en TGV, 2h de Marseille',
     ],
@@ -229,7 +227,7 @@ export const UNIVERSITIES: Record<string, University> = {
       'Marché locatif tendu, notamment en septembre',
       'Pollution atmosphérique en hiver (vallée du Rhône)',
     ],
-    avis: 'Lyon 1 est notre recommandation numéro 1 pour les étudiants en sciences de la santé et biotechnologies. La concentration de laboratoires de recherche, d\'entreprises pharmaceutiques et de CHU autour du campus est unique en France. Budget plus élevé qu\'à Toulouse ou Lille, mais l\'accès direct à l\'industrie pharmaceutique mondiale compense largement. Note Dalili : 4,5/5.',
+    avis: 'Lyon 1 est notre recommandation numéro 1 pour les étudiants en sciences de la santé et biotechnologies. La concentration de laboratoires de recherche, d\'entreprises pharmaceutiques et de CHU autour du campus est unique en France. Budget plus élevé qu\'à Toulouse ou Lille, mais l\'accès direct à l\'industrie pharmaceutique mondiale compense largement.',
     websiteUrl: 'https://www.univ-lyon1.fr',
     crousUrl: 'https://www.crous-lyon.fr',
     campusFranceUrl: 'https://www.campusfrance.org',
@@ -242,12 +240,11 @@ export const UNIVERSITIES: Record<string, University> = {
 
   'universite-toulouse-3': {
     slug: 'universite-toulouse-3',
-    name: 'Université Toulouse III Paul Sabatier',
+    ...official('universite-toulouse-3'),
+    name: 'Université de Toulouse',
     city: 'Toulouse',
     region: 'Occitanie',
     type: 'Université publique',
-    students: 32000,
-    internationalStudents: 4500,
     tuitionLicence: 2902,
     tuitionMaster: 3950,
     popularPrograms: [
@@ -259,7 +256,6 @@ export const UNIVERSITIES: Record<string, University> = {
       'STAPS et kinésithérapie',
     ],
     ...uniCosts('Toulouse'),
-    costTransport: '28 €/mois (Tisséo)',
     pros: [
       'Proximité directe avec Airbus, Thales, ATR, Safran — stages et emplois aéronautique',
       'Loyers de la ville parmi les plus bas des villes présentées sur Dalili (Carte des loyers 2025, ANIL)',
@@ -273,7 +269,7 @@ export const UNIVERSITIES: Record<string, University> = {
       'Logement difficile à trouver en septembre (forte croissance de la ville)',
       'Moins connue que Lyon 1 dans les classements internationaux généraux',
     ],
-    avis: 'Paul Sabatier est le choix évident pour les étudiants en ingénierie aéronautique, spatiale ou en biosciences avec un budget maîtrisé. L\'accès aux entreprises comme Airbus et Thales depuis le campus est une opportunité unique en France. Note Dalili : 4/5.',
+    avis: 'Paul Sabatier est le choix évident pour les étudiants en ingénierie aéronautique, spatiale ou en biosciences avec un budget maîtrisé. L\'accès aux entreprises comme Airbus et Thales depuis le campus est une opportunité unique en France.',
     websiteUrl: 'https://www.univ-tlse3.fr',
     crousUrl: 'https://www.crous-toulouse.fr',
     campusFranceUrl: 'https://www.campusfrance.org',
@@ -286,12 +282,11 @@ export const UNIVERSITIES: Record<string, University> = {
 
   'universite-de-montpellier': {
     slug: 'universite-de-montpellier',
+    ...official('universite-de-montpellier'),
     name: 'Université de Montpellier',
     city: 'Montpellier',
     region: 'Occitanie',
     type: 'Université publique',
-    students: 52000,
-    internationalStudents: 8000,
     tuitionLicence: 2902,
     tuitionMaster: 3950,
     popularPrograms: [
@@ -303,7 +298,6 @@ export const UNIVERSITIES: Record<string, University> = {
       'Biologie et écologie',
     ],
     ...uniCosts('Montpellier'),
-    costTransport: '26 €/mois (TAM)',
     pros: [
       'La faculté de médecine la plus ancienne d\'Europe — fondée en 1220',
       'Prestige international exceptionnel en médecine et pharmacie',
@@ -317,7 +311,7 @@ export const UNIVERSITIES: Record<string, University> = {
       'Moins d\'offres de stages industriels que Lyon ou Toulouse',
       'Réseau de transport limité à certaines zones périphériques',
     ],
-    avis: 'L\'Université de Montpellier est notre recommandation absolue pour la médecine et la pharmacie. La réputation de la faculté de médecine (fondée en 1220) est réelle et reconnue internationalement. Qualité de vie méditerranéenne exceptionnelle. Note Dalili : 4,5/5.',
+    avis: 'L\'Université de Montpellier est notre recommandation absolue pour la médecine et la pharmacie. La réputation de la faculté de médecine (fondée en 1220) est réelle et reconnue internationalement. Qualité de vie méditerranéenne exceptionnelle.',
     websiteUrl: 'https://www.umontpellier.fr',
     crousUrl: 'https://www.crous-montpellier.fr',
     campusFranceUrl: 'https://www.campusfrance.org',
@@ -330,12 +324,11 @@ export const UNIVERSITIES: Record<string, University> = {
 
   'universite-de-strasbourg': {
     slug: 'universite-de-strasbourg',
+    ...official('universite-de-strasbourg'),
     name: 'Université de Strasbourg',
     city: 'Strasbourg',
     region: 'Grand Est',
     type: 'Université publique',
-    students: 52000,
-    internationalStudents: 10000,
     tuitionLicence: 2902,
     tuitionMaster: 3950,
     popularPrograms: [
@@ -347,12 +340,10 @@ export const UNIVERSITIES: Record<string, University> = {
       'Sciences économiques et gestion',
     ],
     ...uniCosts('Strasbourg'),
-    costTransport: '29 €/mois (CTS)',
     pros: [
       'Parlement Européen et Conseil de l\'Europe à 500m — stages institutionnels uniques',
       '20% d\'étudiants étrangers — la plus internationale des universités françaises de province',
       'Label IdEx — excellence de recherche reconnue nationalement',
-      'Classement QS 301-350 mondial — top 8 France',
       '3 Prix Nobel de chimie — pôle recherche de niveau mondial',
       'Double culture franco-allemande — employabilité exceptionnelle en Europe',
     ],
@@ -361,7 +352,7 @@ export const UNIVERSITIES: Record<string, University> = {
       'Moins d\'opportunités industrielles privées que Lyon ou Toulouse',
       'Relativement isolée géographiquement des autres grandes villes françaises',
     ],
-    avis: 'Strasbourg est la recommandation numéro 1 pour le droit européen et les relations internationales. La proximité des institutions de l\'UE est un avantage académique et professionnel unique en France. Note Dalili : 4/5.',
+    avis: 'Strasbourg est la recommandation numéro 1 pour le droit européen et les relations internationales. La proximité des institutions de l\'UE est un avantage académique et professionnel unique en France.',
     websiteUrl: 'https://www.unistra.fr',
     crousUrl: 'https://www.crous-strasbourg.fr',
     campusFranceUrl: 'https://www.campusfrance.org',
@@ -374,12 +365,11 @@ export const UNIVERSITIES: Record<string, University> = {
 
   'aix-marseille-universite': {
     slug: 'aix-marseille-universite',
+    ...official('aix-marseille-universite'),
     name: 'Aix-Marseille Université',
     city: 'Marseille',
     region: 'Provence-Alpes-Côte d\'Azur',
     type: 'Université publique',
-    students: 80000,
-    internationalStudents: 10000,
     tuitionLicence: 2902,
     tuitionMaster: 3950,
     popularPrograms: [
@@ -391,9 +381,8 @@ export const UNIVERSITIES: Record<string, University> = {
       'Sciences humaines et sociales',
     ],
     ...uniCosts('Marseille'),
-    costTransport: '30 €/mois (RTM)',
     pros: [
-      'La plus grande université francophone du monde — 80 000 étudiants, offre de formations incomparable',
+      'Deuxième université publique de France par la taille : presque toutes les disciplines',
       'La plus grande communauté maghrébine de France — intégration la plus naturelle',
       'Label A*MIDEX — excellence de recherche et ressources exceptionnelles',
       '300 jours de soleil, calanques classées UNESCO à 15 min',
@@ -405,7 +394,7 @@ export const UNIVERSITIES: Record<string, University> = {
       'Réputation sécurité dans certains quartiers — bien choisir son secteur',
       'Réseau RTM (bus/métro) limité dans certaines zones',
     ],
-    avis: 'Aix-Marseille est l\'université qui offre la plus grande facilité d\'intégration pour les étudiants maghrébins et africains — la communauté est immense et bien organisée. L\'offre de formations est quasi-illimitée. Attention aux campus dispersés : bien vérifier la localisation de sa formation avant de choisir son logement. Note Dalili : 4/5.',
+    avis: 'Aix-Marseille est l\'université qui offre la plus grande facilité d\'intégration pour les étudiants maghrébins et africains — la communauté est immense et bien organisée. L\'offre de formations est quasi-illimitée. Attention aux campus dispersés : bien vérifier la localisation de sa formation avant de choisir son logement.',
     websiteUrl: 'https://www.univ-amu.fr',
     crousUrl: 'https://www.crous-aix-marseille.fr',
     campusFranceUrl: 'https://www.campusfrance.org',
@@ -418,12 +407,11 @@ export const UNIVERSITIES: Record<string, University> = {
 
   'universite-cote-azur': {
     slug: 'universite-cote-azur',
+    ...official('universite-cote-azur'),
     name: "Université Côte d'Azur",
     city: 'Nice',
     region: "Provence-Alpes-Côte d'Azur",
     type: 'Université publique · Label IdEx',
-    students: 28000,
-    internationalStudents: 5600,
     tuitionLicence: 2902,
     tuitionMaster: 3950,
     popularPrograms: [
@@ -435,7 +423,6 @@ export const UNIVERSITIES: Record<string, University> = {
       'Management et économie',
     ],
     ...uniCosts('Nice'),
-    costTransport: '30 €/mois (Lignes d\'Azur)',
     pros: [
       "Label d'excellence IdEx — reconnue mondialement en mathématiques et IA",
       "Sophia Antipolis à 20 min : 2 400 entreprises tech dont Google, IBM, Amadeus",
@@ -449,7 +436,7 @@ export const UNIVERSITIES: Record<string, University> = {
       "Marché locatif très tendu toute l'année",
       "Moins d'industries lourdes qu'à Lyon ou Toulouse",
     ],
-    avis: "L'UCA est notre recommandation n°1 pour les étudiants en informatique/IA et en sciences. Le label IdEx garantit un niveau de recherche mondial, et Sophia Antipolis à 20 min offre un accès direct à 40 000 emplois tech. Avis Dalili : 4/5.",
+    avis: "L'UCA est notre recommandation n°1 pour les étudiants en informatique/IA et en sciences. Le label IdEx garantit un niveau de recherche mondial, et Sophia Antipolis à 20 min offre un accès direct à 40 000 emplois tech.",
     websiteUrl: 'https://univ-cotedazur.fr',
     crousUrl: 'https://www.crous-nice.fr',
     campusFranceUrl: 'https://www.campusfrance.org',
@@ -462,12 +449,11 @@ export const UNIVERSITIES: Record<string, University> = {
 
   'universite-rennes-1': {
     slug: 'universite-rennes-1',
+    ...official('universite-rennes-1'),
     name: 'Université de Rennes',
     city: 'Rennes',
     region: 'Bretagne',
     type: 'Université publique · Label Bienvenue en France ⭐⭐⭐',
-    students: 33000,
-    internationalStudents: 3500,
     tuitionLicence: 2902,
     tuitionMaster: 3950,
     popularPrograms: [
@@ -479,7 +465,6 @@ export const UNIVERSITIES: Record<string, University> = {
       'Chimie et biologie',
     ],
     ...uniCosts('Rennes'),
-    costTransport: '26 €/mois (STAR)',
     pros: [
       "Capitale française de la cybersécurité — IRISA, Orange Cyberdefense, Thales DIS sur campus",
       "Appartement seul autour de 636 € par mois, moins qu’à Bordeaux ou Lyon (ANIL 2025)",
@@ -493,7 +478,7 @@ export const UNIVERSITIES: Record<string, University> = {
       "Moins d'industries lourdes que Lyon ou Toulouse",
       "Moins connue à l'international que Paris, Lyon ou Nice",
     ],
-    avis: "Rennes est notre recommandation n°1 pour l'informatique, la cybersécurité et le droit avec un budget maîtrisé. Orange Cyberdefense et Thales DIS recrutent directement sur campus. Avis Dalili : 4/5.",
+    avis: "Rennes est notre recommandation n°1 pour l'informatique, la cybersécurité et le droit avec un budget maîtrisé. Orange Cyberdefense et Thales DIS recrutent directement sur campus.",
     websiteUrl: 'https://www.univ-rennes.fr',
     crousUrl: 'https://www.crous-rennes.fr',
     campusFranceUrl: 'https://www.campusfrance.org',
@@ -506,12 +491,11 @@ export const UNIVERSITIES: Record<string, University> = {
 
   'universite-grenoble-alpes': {
     slug: 'universite-grenoble-alpes',
+    ...official('universite-grenoble-alpes'),
     name: 'Université Grenoble Alpes',
     city: 'Grenoble',
     region: 'Auvergne-Rhône-Alpes',
     type: 'Université publique · Label IdEx',
-    students: 45000,
-    internationalStudents: 8100,
     tuitionLicence: 2902,
     tuitionMaster: 3950,
     popularPrograms: [
@@ -523,7 +507,6 @@ export const UNIVERSITIES: Record<string, University> = {
       'Mathématiques appliquées',
     ],
     ...uniCosts('Grenoble'),
-    costTransport: '28 €/mois (TAG)',
     pros: [
       "Campus scientifique unique en Europe : CEA, ILL (réacteur nucléaire), ESRF (synchrotron), CNRS",
       "18% d'étudiants étrangers — l'une des universités les plus internationales de France",
@@ -537,7 +520,7 @@ export const UNIVERSITIES: Record<string, University> = {
       "Ville perçue comme austère et moins festive que Lyon ou Bordeaux",
       "Éloignée de la mer (3h minimum)",
     ],
-    avis: "Grenoble Alpes est notre recommandation absolue pour la physique, les nanosciences, l'énergie et l'ingénierie. Nulle part ailleurs en France vous n'accéderez à autant d'équipements scientifiques sur un seul campus (CEA, ILL, ESRF). Avis Dalili : 4,5/5.",
+    avis: "Grenoble Alpes est notre recommandation absolue pour la physique, les nanosciences, l'énergie et l'ingénierie. Nulle part ailleurs en France vous n'accéderez à autant d'équipements scientifiques sur un seul campus (CEA, ILL, ESRF).",
     websiteUrl: 'https://www.univ-grenoble-alpes.fr',
     crousUrl: 'https://www.crous-grenoble.fr',
     campusFranceUrl: 'https://www.campusfrance.org',
@@ -550,12 +533,11 @@ export const UNIVERSITIES: Record<string, University> = {
 
   'universite-clermont-auvergne': {
     slug: 'universite-clermont-auvergne',
+    ...official('universite-clermont-auvergne'),
     name: 'Université Clermont Auvergne',
     city: 'Clermont-Ferrand',
     region: 'Auvergne-Rhône-Alpes',
-    type: 'Université publique · Label IdEx',
-    students: 36000,
-    internationalStudents: 4000,
+    type: 'Université publique · Label I-SITE',
     tuitionLicence: 2902,
     tuitionMaster: 3950,
     popularPrograms: [
@@ -567,10 +549,9 @@ export const UNIVERSITIES: Record<string, University> = {
       'STAPS (sport)',
     ],
     ...uniCosts('Clermont-Ferrand'),
-    costTransport: '22 €/mois (T2C)',
     pros: [
       "Loyers parmi les plus bas des villes présentées sur Dalili",
-      "Label IdEx — université d'excellence malgré sa taille modeste",
+      "Label I-SITE — université d'excellence malgré sa taille modeste",
       "Michelin siège mondial : chaires de recherche et recrutement direct sur campus",
       "Limagrain (géant mondial des semences) également présent à Clermont",
       "Volcans et Géoparc UNESCO du Massif Central à 15 min",
@@ -581,7 +562,7 @@ export const UNIVERSITIES: Record<string, University> = {
       "Réseau transport moins dense que les grandes métropoles",
       "Vie culturelle et nocturne limitée",
     ],
-    avis: "L'UCA est notre recommandation absolue pour le budget ultra-serré. Les loyers y sont parmi les plus bas des villes présentées sur Dalili. Michelin présent sur campus = débouchés directs en mécanique, chimie et matériaux. Le label IdEx garantit un niveau académique supérieur à sa réputation. Avis Dalili : 3,5/5.",
+    avis: "L'UCA est notre recommandation absolue pour le budget ultra-serré. Les loyers y sont parmi les plus bas des villes présentées sur Dalili. Michelin présent sur campus = débouchés directs en mécanique, chimie et matériaux. Le label I-SITE garantit un niveau académique supérieur à sa réputation.",
     websiteUrl: 'https://www.uca.fr',
     crousUrl: 'https://www.crous-clermont.fr',
     campusFranceUrl: 'https://www.campusfrance.org',
@@ -594,12 +575,11 @@ export const UNIVERSITIES: Record<string, University> = {
 
   'universite-bourgogne': {
     slug: 'universite-bourgogne',
-    name: 'Université de Bourgogne',
+    ...official('universite-bourgogne'),
+    name: 'Université Bourgogne Europe',
     city: 'Dijon',
     region: 'Bourgogne-Franche-Comté',
     type: 'Université publique',
-    students: 32000,
-    internationalStudents: 3500,
     tuitionLicence: 2902,
     tuitionMaster: 3950,
     popularPrograms: [
@@ -611,7 +591,6 @@ export const UNIVERSITIES: Record<string, University> = {
       'STAPS et sciences du sport',
     ],
     ...uniCosts('Dijon'),
-    costTransport: '24 €/mois (Divia)',
     pros: [
       "Droit viti-vinicole unique au monde — filière liée au terroir de Bourgogne",
       "AgroSup Dijon : référence mondiale en agronomie et sciences du vivant",
@@ -625,7 +604,7 @@ export const UNIVERSITIES: Record<string, University> = {
       "Moins d'offres de stage dans les secteurs tech/finance/luxe",
       "Hiver continental froid (gel possible décembre-février)",
     ],
-    avis: "L'Université de Bourgogne est une pépite méconnue pour les étudiants en droit et agronomie. Son droit viti-vinicole est une spécialité mondiale unique. Loyers modérés et cadre de vie exceptionnel. Avis Dalili : 3,5/5.",
+    avis: "L'Université de Bourgogne est une pépite méconnue pour les étudiants en droit et agronomie. Son droit viti-vinicole est une spécialité mondiale unique. Loyers modérés et cadre de vie exceptionnel.",
     websiteUrl: 'https://www.u-bourgogne.fr',
     crousUrl: 'https://www.crous-bfc.fr',
     campusFranceUrl: 'https://www.campusfrance.org',
