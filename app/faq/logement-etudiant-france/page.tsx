@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 const FAQ_ITEMS = [
   {
     q: "Comment demander un logement au CROUS ?",
-    a: "La demande s'effectue via la plateforme DSE (Demande de Logement en Résidence Universitaire) sur trouverunlogement.lescrous.fr. Calendrier : ouverture janvier pour la rentrée de septembre suivant. Il faut être inscrit ou pré-inscrit dans un établissement français, remplir le formulaire et attendre l'attribution. Priorité donnée selon critères sociaux (BCS).",
+    a: "Sur trouverunlogement.lescrous.fr. En général, un étudiant international ne passe pas par le dossier social étudiant (DSE) : il participe à la phase ouverte à tous, qui a commencé le 7 juillet en 2026. Les boursiers sont servis avant, il reste donc les logements non attribués. Les dates de 2027 ne sont pas publiées au 30/12/2026.",
     source: "CROUS.fr",
   },
   {
@@ -64,7 +64,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Quand commencer les recherches de logement en France ?",
-    a: "Idéalement 4 à 6 mois avant la rentrée. Pour le CROUS, la demande DSE ouvre en janvier pour septembre. Pour les résidences privées, 2 à 3 mois avant suffisent généralement. En Île-de-France, commencer 6 mois à l'avance. Attention aux frais d'agence qui ne peuvent dépasser 1 mois de loyer.",
+    a: "Idéalement 4 à 6 mois avant la rentrée. Pour le CROUS, un étudiant international peut faire sa demande à partir de juillet (le 7 juillet en 2026). Pour les résidences privées, 2 à 3 mois avant suffisent généralement. En Île-de-France, commencer 6 mois à l'avance. Attention aux frais d'agence qui ne peuvent dépasser 1 mois de loyer.",
     source: "CROUS.fr, Observatoires des loyers",
   },
   {
@@ -94,7 +94,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Le CROUS attribue-t-il les logements aux étudiants étrangers ?",
-    a: "Oui. Les étudiants internationaux accèdent aux résidences CROUS selon les mêmes critères que les étudiants français : critères sociaux (échelon BCS) et projet pédagogique. Les étudiants boursiers ont la priorité. Sans bourse, les chances d'attribution en zones tendues (Paris, Lyon, Bordeaux) sont réduites.",
+    a: "Oui, pendant la phase complémentaire, ouverte à tous à partir de juillet (le 7 juillet en 2026). La phase principale, de mai à juin, n'est pas ouverte aux étudiants internationaux. La priorité est sociale et il reste moins de logements : prépare une solution privée en parallèle.",
     source: "CROUS.fr",
   },
   {

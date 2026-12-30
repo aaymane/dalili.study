@@ -1,0 +1,1624 @@
+{
+ "readOn": "2026-12-30",
+ "source": "https://data.enseignementsup-recherche.gouv.fr/explore/dataset/fr_crous_logement_france_entiere/",
+ "cities": {
+  "Bordeaux": [
+   {
+    "name": "Ausone",
+    "address": "10 rue Lucie Aubrac 33600 Pessac"
+   },
+   {
+    "name": "Budos",
+    "address": "17 rue de Budos 33000 BORDEAUX"
+   },
+   {
+    "name": "Carreire",
+    "address": "4 rue du Docteur Rocaz 33000 BORDEAUX"
+   },
+   {
+    "name": "Claudette Colvin",
+    "address": "8 rue des Tulipiers, 33170 Gradignan"
+   },
+   {
+    "name": "Coeur de Bastide",
+    "address": "29 avenue d'Abadie 33000 BORDEAUX"
+   },
+   {
+    "name": "Condorcet",
+    "address": "4 rue Peydavant 33400 TALENCE"
+   },
+   {
+    "name": "Emile Durkheim",
+    "address": "Allée Ausone / Avenue Léon Duguit 33600 PESSAC"
+   },
+   {
+    "name": "François Mauriac",
+    "address": "2 esplanade des Antilles 33600 Pessac"
+   },
+   {
+    "name": "Galilee",
+    "address": "16 avenue Collégno 33400 TALENCE"
+   },
+   {
+    "name": "Jean Anouilh",
+    "address": "89-91 Cours Aristide Briand 33000 Bordeaux"
+   },
+   {
+    "name": "Joséphine Baker",
+    "address": "8 rue Lucie Aubrac 33600 Pessac"
+   },
+   {
+    "name": "Le Général",
+    "address": "2 rue de Budos 33000 BORDEAUX"
+   },
+   {
+    "name": "Léo Drouyn",
+    "address": "7 rue Léo Drouyn 33000 BORDEAUX"
+   },
+   {
+    "name": "Les Lumières",
+    "address": "2 avenue du Recteur Jean Babin 33600 Pessac"
+   },
+   {
+    "name": "Maison des scientifiques",
+    "address": "Avenue des facultés 33400 TALENCE"
+   },
+   {
+    "name": "Michel de Montaigne",
+    "address": "3 rue du 19 mars 1962 33600 PESSAC"
+   },
+   {
+    "name": "Michel Serres",
+    "address": "8 Avenue Henri Visioz 33600 Pessac"
+   },
+   {
+    "name": "Montesquieu",
+    "address": "9 avenue Pey Berland, 33600 Pessac"
+   },
+   {
+    "name": "Pierre et Marie Curie",
+    "address": "10 Avenue Prévost 33400 TALENCE"
+   },
+   {
+    "name": "Pierre-Gilles de Gennes",
+    "address": "Domaine Universitaire 10 rue Robert Escarpit 33600 PESSAC"
+   },
+   {
+    "name": "René Maran",
+    "address": "5 allée Maine Biran"
+   },
+   {
+    "name": "Résidence Art de Rive",
+    "address": "Boulevard des frères Moga 33800 Bordeaux"
+   },
+   {
+    "name": "Résidence Catherine et Pierre Lalumiere",
+    "address": "Allée Paul Pascal 33600 Pessac"
+   },
+   {
+    "name": "Résidence Clairefontaine 1",
+    "address": "13 rue Francisco Ferrer 33700 Merignac"
+   },
+   {
+    "name": "Résidence Clairefontaine 2",
+    "address": "25-27 avenue François Mitterrand 33700 Mérignac"
+   },
+   {
+    "name": "Résidence Gisèle Halimi",
+    "address": "9 Rue de la Louisiane, 33800 Bordeaux"
+   },
+   {
+    "name": "Résidence La Boétie",
+    "address": "57 rue Saint James 33000 BORDEAUX"
+   },
+   {
+    "name": "Résidence La Marne",
+    "address": "99 cours de la Marne 33000 Bordeaux"
+   },
+   {
+    "name": "Résidence La Victoire",
+    "address": "42 rue Sauteyron 33000 Bordeaux"
+   },
+   {
+    "name": "Résidence Maison des Etudiants",
+    "address": "50 rue Ligier 33000 Bordeaux"
+   },
+   {
+    "name": "Simone Veil",
+    "address": "8 Avenue Henri Visioz 33600 Pessac"
+   },
+   {
+    "name": "Tauzin",
+    "address": "32/36 chemin de Pomerol 33000 BORDEAUX"
+   },
+   {
+    "name": "Village n°1 rénové",
+    "address": "avenue de Collégno 33400 Talence"
+   },
+   {
+    "name": "Village n°2 rénové",
+    "address": "7 avenue Pey Berland, 33600 Pessac"
+   },
+   {
+    "name": "Village n°3",
+    "address": "Résidences campus Pessac 9, esplanade des Antilles 33600 Pessac"
+   },
+   {
+    "name": "Village n°5 rénové",
+    "address": "20 Avenue de Bardanac 33600 PESSAC"
+   },
+   {
+    "name": "Village n°6 rénové",
+    "address": "20 rue Naudet 33170 Gradignan"
+   }
+  ],
+  "Caen": [
+   {
+    "name": "Cité Côte de Nacre",
+    "address": "2 bd Maréchal Juin 14000 Caen"
+   },
+   {
+    "name": "Cité de Lébisey",
+    "address": "114-116 rue de lébisey 14000 Caen"
+   },
+   {
+    "name": "Cité Grémillon",
+    "address": "BP 54 - Avenue de la Grande Cavée 14202 Hérouville-Saint-Clair"
+   },
+   {
+    "name": "Cité Universitaire Campus 1",
+    "address": "23 Avenue de Bruxelles CS 25317 14070 CAEN"
+   },
+   {
+    "name": "Residence Bacot",
+    "address": "10 bd Maréchal Juin 14000 Caen"
+   },
+   {
+    "name": "Résidence Breton",
+    "address": "BP 54 - Avenue de la Grande Cavée 14202 Hérouville-Saint-Clair"
+   },
+   {
+    "name": "Résidence Erik Satie - Lébisey",
+    "address": "114-116 rue de Lébisey 14000 Caen"
+   },
+   {
+    "name": "Résidence Tristan",
+    "address": "BP 54 - Avenue de la Grande Cavée 14202 Hérouville-Saint-Clair"
+   }
+  ],
+  "Clermont-Ferrand": [
+   {
+    "name": "Hlm Fontaine Du Bac",
+    "address": "Fontaine du Bac 63000 Clermont-Ferrand"
+   },
+   {
+    "name": "Résidence AMBOISE",
+    "address": "11 rue d'Amboise 63000 Clermont-Ferrand"
+   },
+   {
+    "name": "Résidence CEZEAUX - Cité 1",
+    "address": "35 rue Roche-Genès 63170 Aubière"
+   },
+   {
+    "name": "Résidence CEZEAUX - Cité 2",
+    "address": "15 rue Roche-Genès 63170 Aubière"
+   },
+   {
+    "name": "Résidence CLOS SAINT-JACQUES",
+    "address": "25 rue Etienne Dolet 63000 Clermont-Ferrand"
+   },
+   {
+    "name": "Résidence LA GARE",
+    "address": "58 avenue de l'Union Soviétique 63000 Clermont-Ferrand"
+   },
+   {
+    "name": "Résidence LA POTERNE",
+    "address": "10 place de la Poterne 63000 Clermont-Ferrand"
+   },
+   {
+    "name": "Résidence LES HAUTS DE LAFAYETTE",
+    "address": "133 Boulevard Lafayette 63000 Clermont-Ferrand"
+   },
+   {
+    "name": "Résidence LES JARDINS",
+    "address": "10 rue Saint-Rames 63000 Clermont-Ferrand"
+   },
+   {
+    "name": "Résidence LES LAUREATS",
+    "address": "13 rue des Hauts de Chanturgue 63010 Clermont-Ferrand"
+   },
+   {
+    "name": "Résidence LES MEUNIERS",
+    "address": "1 avenue Blaise PASCAL 63170 AUBIERE"
+   },
+   {
+    "name": "Résidence PASTEUR",
+    "address": "29 avenue Blaise Pascal 63170 AUBIERE"
+   },
+   {
+    "name": "Résidence PHILIPPE-LEBON",
+    "address": "28 boulevard Côte-Blatin 63000 Clermont-Ferrand"
+   },
+   {
+    "name": "Studios CÉZEAUX",
+    "address": "17 rue Roche-Genès 63170 Aubière"
+   }
+  ],
+  "Dijon": [
+   {
+    "name": "Résidence Antipodes",
+    "address": "24/32 rue Alain Savary 21000 Dijon"
+   },
+   {
+    "name": "Résidence Beaune",
+    "address": "37 rue Recteur Marcel Bouchard 21000 Dijon"
+   },
+   {
+    "name": "Résidence IRTESS",
+    "address": "2 rue Professeur Marion 21000 Dijon"
+   },
+   {
+    "name": "Résidence Jean Zay",
+    "address": "12/14 rue Edgar Faure 21000 Dijon"
+   },
+   {
+    "name": "Résidence Latitudes",
+    "address": "17 rue Pierre de Coubertin 21000 Dijon"
+   },
+   {
+    "name": "Résidence Mansart",
+    "address": "94 Boulevard Mansart 21000 Dijon"
+   },
+   {
+    "name": "Résidence Maret",
+    "address": "3 rue du Docteur Maret 21000 Dijon"
+   },
+   {
+    "name": "Résidence Montmuzard",
+    "address": "Avenue Alain Savary 21000 Dijon"
+   },
+   {
+    "name": "Résidence Rimbaud",
+    "address": "Résidence RIMBAUD Avenue du 21ème siècle 21000 Dijon"
+   }
+  ],
+  "Grenoble": [
+   {
+    "name": "Résidence Beethoven",
+    "address": "9 rue Beethoven - 38000 Grenoble"
+   },
+   {
+    "name": "Résidence de la Magnanerie",
+    "address": "23 rue de la Magnanerie - 38000 Grenoble"
+   },
+   {
+    "name": "Résidence Filaos",
+    "address": "1 rue Colonel Dumont - 38000 Grenoble"
+   },
+   {
+    "name": "Résidence Galilée",
+    "address": "6 place Pasteur - 38000 Grenoble"
+   },
+   {
+    "name": "Résidence Geneviève Jourdain",
+    "address": "6 rue Vassieux en Vercors - 38000 Grenoble"
+   },
+   {
+    "name": "Résidence Gisèle Halimi",
+    "address": "16 rue Casimir Brenier - 38000 GRENOBLE"
+   },
+   {
+    "name": "Résidence Hermite",
+    "address": "31 bis rue Dr Hermite - 38000 Grenoble"
+   },
+   {
+    "name": "Résidence La Tronche",
+    "address": "3 Chemin des Grenouilles - 38700 La Tronche"
+   },
+   {
+    "name": "Résidence Le Cadran Solaire",
+    "address": "24 avenue des Maquis du Grésivaudan - 38700 La Tronche"
+   },
+   {
+    "name": "Résidence Le Home des étudiants",
+    "address": "2 avenue Général Champon - 38000 Grenoble"
+   },
+   {
+    "name": "Résidence Maison des Etudiants",
+    "address": "6 place Pasteur - 38000 Grenoble"
+   },
+   {
+    "name": "Résidence Olympique",
+    "address": "Avenue Edmond Esmonin - 38000 Grenoble"
+   },
+   {
+    "name": "Résidence Saint-Exupéry",
+    "address": "3 bis, rue de Moyrand - 38100 Grenoble"
+   },
+   {
+    "name": "Résidence Terralis",
+    "address": "1 bis avenue Jules Flandrin - 38000 Grenoble"
+   },
+   {
+    "name": "Saint-Martin-d'Hères - Résidence Amandine",
+    "address": "12 rue Kastler - 38400 Saint-Martin-d’Hères"
+   },
+   {
+    "name": "Saint-Martin-d'Hères - Résidence Berlioz",
+    "address": "361 allée de Berlioz - 38400 Saint-Martin-d'Hères"
+   },
+   {
+    "name": "Saint-Martin-d'Hères - Résidence Carmagnole Liberté",
+    "address": "10 rue Pierre Courtade - 38400 Saint-Martin-d'Hères"
+   },
+   {
+    "name": "Saint-Martin-d'Hères - Résidence Condillac",
+    "address": "55 allée de Condillac - 38400 Saint-Martin-d'Hères"
+   },
+   {
+    "name": "Saint-Martin-d'Hères - Résidence de la Halle Brun",
+    "address": "7, 13, 19 place du 24 avril 1915 - 38400 Saint-Martin-d'Hères"
+   },
+   {
+    "name": "Saint-Martin-d'Hères - Résidence de la Réussite Fauré",
+    "address": "341 rue des résidences - 38400 Saint-Martin-d’Hères"
+   },
+   {
+    "name": "Saint-Martin-d'Hères - Résidence des Alpilles",
+    "address": "520, 560 rue des universités - 38400 Saint-Martin-d'Hères"
+   },
+   {
+    "name": "Saint-Martin-d'Hères - Résidence des Taillées",
+    "address": "271, 291, 3 rue de la Houille Blanche - 38400 Saint-Martin-d'Hères"
+   },
+   {
+    "name": "Saint-Martin-d'Hères - Résidence Gabriel Fauré",
+    "address": "341 rue des résidences - Saint-Martin-d’Hères"
+   },
+   {
+    "name": "Saint-Martin-d'Hères - Résidence Joséphine Baker",
+    "address": "205, allée Condillac - 38400 Saint-Martin-d'Hères"
+   },
+   {
+    "name": "Saint-Martin-d'Hères - Résidence Les Nocturnes de Fauré",
+    "address": "420 rue de la Physique - 38400 Saint-Martin-d'Hères"
+   },
+   {
+    "name": "Saint-Martin-d'Hères - Résidence Marie Reynoard",
+    "address": "125,145 allée Condillac - 38400 Saint-Martin-d'Hères"
+   },
+   {
+    "name": "Saint-Martin-d'Hères - Résidence Ouest",
+    "address": "107 rue des Taillées - 38400 Saint-Martin-d'Hères"
+   },
+   {
+    "name": "Saint-Martin-d'Hères - Résidence Stefan Zweig",
+    "address": "225 allée Condillac - 38000 Saint-Martin-d’Hères"
+   }
+  ],
+  "Lille": [
+   {
+    "name": "Résidence 217",
+    "address": "26 place de la Gare 59100 ROUBAIX"
+   },
+   {
+    "name": "Résidence Albert Camus",
+    "address": "Avenue Paul Langevin - Cité scientifique 59650 VILLENEUVE D'ASCQ"
+   },
+   {
+    "name": "Résidence Albert Châtelet",
+    "address": "4 Rue Frédéric Combemale 59000 LILLE"
+   },
+   {
+    "name": "Résidence Arsenal des Postes",
+    "address": "47 boulevard de Strasbourg 59000 LILLE"
+   },
+   {
+    "name": "Résidence Bas Liévin",
+    "address": "48-50 rue du Bas-Liévin 59000 LILLE"
+   },
+   {
+    "name": "Résidence Courmont",
+    "address": "4 rue Courmont - Bâtiment M 59000 LILLE"
+   },
+   {
+    "name": "Résidence Evariste",
+    "address": "Avenue Paul Langevin - Cité Scientifique 59650 VILLENEUVE D'ASCQ"
+   },
+   {
+    "name": "Résidence Fives",
+    "address": "13 rue Jules Vicq 59000 LILLE"
+   },
+   {
+    "name": "Résidence Galois Village",
+    "address": "Avenue Paul Langevin - Cité Scientifique 59650 VILLENEUVE D'ASCQ"
+   },
+   {
+    "name": "Résidence Gaston Bachelard",
+    "address": "Avenue Paul Langevin - Cité Scientifique 59650 VILLENEUVE D'ASCQ"
+   },
+   {
+    "name": "Résidence Georges Lefèvre",
+    "address": "2 boulevard du Docteur Calmette 59000 LILLE"
+   },
+   {
+    "name": "Résidence Grand Rue",
+    "address": "4 Grand Rue 59100 ROUBAIX"
+   },
+   {
+    "name": "Résidence Gustave Eiffel",
+    "address": "61-65 rue de Ticléni 59650 VILLENEUVE D'ASCQ"
+   },
+   {
+    "name": "Résidence Guy de Maupassant",
+    "address": "3 rue Guy de Maupassant 59000 LILLE"
+   },
+   {
+    "name": "Résidence Hélène Boucher",
+    "address": "Avenue Paul Langevin - Cité Scientifique 59650 VILLENEUVE D'ASCQ"
+   },
+   {
+    "name": "Résidence Jean Mermoz",
+    "address": "11 rue Jean Mermoz 59139 WATTIGNIES"
+   },
+   {
+    "name": "Résidence Jean Zay",
+    "address": "Rue Jean ZAY, 59000 LILLE"
+   },
+   {
+    "name": "Résidence Kromos'Home",
+    "address": "Avenue Paul Langevin Cité Scientifique 59650 Villeneuve d'Ascq"
+   },
+   {
+    "name": "Résidence Le Belvédère",
+    "address": "Boulevard de l'Ouest 59650 VILLENEUVE D'ASCQ"
+   },
+   {
+    "name": "Résidence Le Corbusier",
+    "address": "30 rue Verte 59650 VILLENEUVE D'ASCQ"
+   },
+   {
+    "name": "Résidence Liberté",
+    "address": "28 PLACE DE LA LIBERTE 59100 Roubaix"
+   },
+   {
+    "name": "Résidence Moulins Parc Centre",
+    "address": "91 rue d'Arras 59000 LILLE"
+   },
+   {
+    "name": "Résidence Pont de Bois",
+    "address": "25-27 rue de Fives 59650 VILLENEUVE D'ASCQ"
+   },
+   {
+    "name": "Résidence Pythagore",
+    "address": "Avenue Paul Langevin - Cité Scientifique 59650 VILLENEUVE D'ASCQ"
+   },
+   {
+    "name": "Résidence René Barjavel",
+    "address": "40 Rue Baudouin IX, 59650 Villeneuve-d'Ascq"
+   },
+   {
+    "name": "Résidence Robespierre",
+    "address": "1,rue Laurent Lavoisier 59370 MONS-EN-BAROEUL"
+   },
+   {
+    "name": "Résidence Triolo",
+    "address": "8 rue Trémière 59650 VILLENEUVE D'ASCQ"
+   }
+  ],
+  "Lyon": [
+   {
+    "name": "Résidence Aimé Césaire",
+    "address": "24-26 rue Maréchal Leclerc 69800 Saint-Priest"
+   },
+   {
+    "name": "Résidence Alice Guy",
+    "address": "7 avenue de l'Europe, 69500 Bron"
+   },
+   {
+    "name": "Résidence Althea",
+    "address": "3 avenue Albert Einstein 69100 Villeurbanne"
+   },
+   {
+    "name": "Résidence André Allix",
+    "address": "2 rue Soeur Bouvier 69005 Lyon"
+   },
+   {
+    "name": "Résidence André Lirondelle",
+    "address": "6 rue Rachais 69003 Lyon"
+   },
+   {
+    "name": "Résidence Arches d'Agrippa",
+    "address": "Rue du Fort Saint-Irénée 69005 Lyon"
+   },
+   {
+    "name": "Résidence Archimède",
+    "address": "7A et 7B avenue Albert Einstein 69100 Villeurbanne"
+   },
+   {
+    "name": "Résidence Benjamin Delessert",
+    "address": "145 avenue Jean Jaurès 69007 Lyon"
+   },
+   {
+    "name": "Résidence Bugeaud",
+    "address": "119 rue Bugeaud 69006 Lyon"
+   },
+   {
+    "name": "Résidence Claudie Haigneré",
+    "address": "29 rue Joseph Nicolas 69008 Lyon"
+   },
+   {
+    "name": "Résidence Commandant Charcot",
+    "address": "2 rue soeur Bouvier 69005 Lyon"
+   },
+   {
+    "name": "Résidence Confluence",
+    "address": "120 rue Delandine 69002 Lyon"
+   },
+   {
+    "name": "Résidence Einstein",
+    "address": "1 bis avenue Albert Einstein 69100 Villeurbanne"
+   },
+   {
+    "name": "Résidence Fort Saint-Irénée",
+    "address": "2 rue Soeur Bouvier 69005 Lyon"
+   },
+   {
+    "name": "Résidence Françoise Barré-Sinoussi",
+    "address": "15 Rue Guillaume Paradin 69008 Lyon"
+   },
+   {
+    "name": "Résidence Garibaldi",
+    "address": "360 rue Garibaldi 69007 Lyon"
+   },
+   {
+    "name": "Résidence Guillaume Paradin",
+    "address": "19 rue Guillaume Paradin 69008 Lyon"
+   },
+   {
+    "name": "Résidence intergénérationnelle Georges Rinck",
+    "address": "21 Rue Delandine 69002 Lyon"
+   },
+   {
+    "name": "Résidence Jacques Cavalier",
+    "address": "8, rue Jeanne Koelher 69003 Lyon"
+   },
+   {
+    "name": "Résidence Jacques Perrin-Fayolle",
+    "address": "2 rue Soeur Bouvier 69005 Lyon"
+   },
+   {
+    "name": "Résidence Joseph Cartellier",
+    "address": "71-77 rue Jean Jaurès 69100 Villeurbanne"
+   },
+   {
+    "name": "Résidence Jussieu",
+    "address": "3 avenue Albert Einstein 69100 Villeurbanne"
+   },
+   {
+    "name": "Résidence Jussieu studios",
+    "address": "3 avenue Albert Einstein 69100 Villeurbanne"
+   },
+   {
+    "name": "Résidence La Duchère",
+    "address": "3 Rue Françoise Giroud 69009 Lyon"
+   },
+   {
+    "name": "Résidence Les Antonins",
+    "address": "28/30/32 rue des Antonins 69100 Villeurbanne"
+   },
+   {
+    "name": "Résidence Les Girondins",
+    "address": "39 rue Pré Gaudry 69007 Lyon"
+   },
+   {
+    "name": "Résidence Les Quais",
+    "address": "96 rue Pasteur 69007 Lyon"
+   },
+   {
+    "name": "Résidence Madeleine",
+    "address": "4 rue du Sauveur 69007 Lyon"
+   },
+   {
+    "name": "Résidence Madeleine Monod",
+    "address": "82 Boulevard du 11 novembre 1918 69100 Villeurbanne"
+   },
+   {
+    "name": "Résidence Marius Patay",
+    "address": "17 rue Miriam Makeba 69008 Lyon"
+   },
+   {
+    "name": "Résidence Parc Blandan",
+    "address": "4 ruelle du Grand Casernement 69007 Lyon"
+   },
+   {
+    "name": "Résidence Paul Bert",
+    "address": "8 rue Moissonnier 69003 Lyon"
+   },
+   {
+    "name": "Résidence Philomène Magnin",
+    "address": "1 Place Abbé Larue 69005 Lyon"
+   },
+   {
+    "name": "Résidence Puvis de Chavannes",
+    "address": "29 rue Marguerite 69100 Villeurbanne"
+   },
+   {
+    "name": "Résidence Saint-Exupéry",
+    "address": "92 avenue Jean Mermoz 69008 Lyon"
+   },
+   {
+    "name": "Résidence Tonkin",
+    "address": "20 avenue Salvador Allende, 69100 Villeurbanne"
+   },
+   {
+    "name": "Résidence Voltaire",
+    "address": "67 rue Voltaire 69003 Lyon"
+   }
+  ],
+  "Marseille": [
+   {
+    "name": "Cité U Alice Chatenoud",
+    "address": "10 rue Henri Poincarré - 13388 Marseille"
+   },
+   {
+    "name": "Cité U Claude Delorme",
+    "address": "10 chemin du Bassin - 13337 Marseille"
+   },
+   {
+    "name": "Cité U Galinat",
+    "address": "38 boulevard Jean Moulin - 13392 Marseille"
+   },
+   {
+    "name": "Cité U Gaston Berger",
+    "address": "43 rue du 141ème RIA - 13003 Marseille"
+   },
+   {
+    "name": "Cité U Lucien Cornil",
+    "address": "168 rue Saint-Pierre - 13005 Marseille"
+   },
+   {
+    "name": "Cité U Luminy",
+    "address": "171 avenue de Luminy - 13288 Marseille"
+   },
+   {
+    "name": "Résidence Canada",
+    "address": "31 rue du Canada - 13010 Marseille"
+   },
+   {
+    "name": "Résidence Les Balustres",
+    "address": "1 place du Recteur Jules Blache - 13013 Marseille"
+   },
+   {
+    "name": "Résidence Les Douanes",
+    "address": "5 rue Pierre Leca, 13003 Marseille"
+   },
+   {
+    "name": "Résidence Lucien Cornil",
+    "address": "168 rue Saint-Pierre - 13005 Marseille"
+   },
+   {
+    "name": "Résidence Madagascar",
+    "address": "7 rue de Madagascar - 13006 Marseille"
+   },
+   {
+    "name": "Résidence Sainte-Baume",
+    "address": "60 rue Sainte-Baume - 13010 Marseille"
+   },
+   {
+    "name": "Résidence U Alice Chatenoud",
+    "address": "10 rue Henri Poincarré - 13388 Marseille"
+   },
+   {
+    "name": "Résidence U Luminy",
+    "address": "171 avenue de Luminy - 13288 Marseille"
+   },
+   {
+    "name": "Résidence U Opale",
+    "address": "24 rue du 141ème RIA - 13003 Marseille"
+   }
+  ],
+  "Montpellier": [
+   {
+    "name": "Alain Savary I",
+    "address": "340 rue Maurice et Katia Kraft 34000 Montpellier"
+   },
+   {
+    "name": "Alain Savary II",
+    "address": "340 rue Maurice et Katia Kraft 34000 Montpellier"
+   },
+   {
+    "name": "Alexandrie",
+    "address": "166 rue Messidor 34000 Montpellier"
+   },
+   {
+    "name": "Boutonnet",
+    "address": "16 rue Monteil 34090 Montpellier"
+   },
+   {
+    "name": "Boutonnet 1 et 2",
+    "address": "119 rue du Faubourg Boutonnet 34090 Montpellier"
+   },
+   {
+    "name": "Colombière",
+    "address": "570 route de Ganges 34096 Montpellier"
+   },
+   {
+    "name": "Colombière 2",
+    "address": "570 route de Ganges - 34096 Montpellier"
+   },
+   {
+    "name": "Colonel Marchand",
+    "address": "6 rue du Colonel Marchand 34000 Montpellier"
+   },
+   {
+    "name": "La Lyre",
+    "address": "Rue de la Cardonille 34000 Montpellier"
+   },
+   {
+    "name": "La Panacée",
+    "address": "14 rue de l’Ecole de Pharmacie 34090 Montpellier"
+   },
+   {
+    "name": "Lattes",
+    "address": "4 rue des Jonquilles 34970 Lattes"
+   },
+   {
+    "name": "Les Arceaux",
+    "address": "64 avenue de Lodève 34070 Montpellier"
+   },
+   {
+    "name": "Minerve",
+    "address": "Avenue de l’abbé Paul Parguel 34090 Montpellier"
+   },
+   {
+    "name": "Occitanie",
+    "address": "80 rue Claude Nougaro 34090 Montpellier"
+   },
+   {
+    "name": "Parc",
+    "address": "5 bis rue des Chasseurs 34070 Montpellier"
+   },
+   {
+    "name": "Persée",
+    "address": "166 rue Ganymède 34900 Juvignac"
+   },
+   {
+    "name": "Pous de las Sers",
+    "address": "280 rue du Pous de las Sers 34090 Montpellier"
+   },
+   {
+    "name": "Primavera",
+    "address": "375 Route de Nîmes 34170 Castelnau-Le-Lez"
+   },
+   {
+    "name": "Résidence Sud Alternance",
+    "address": "Rue du Monte Cinto, 34090 Montpellier"
+   },
+   {
+    "name": "Triolet",
+    "address": "75 Avenue Augustin Fliche 34096 Montpellier"
+   },
+   {
+    "name": "Triolet I",
+    "address": "75 Avenue Augustin Fliche 34096 Montpellier"
+   },
+   {
+    "name": "Triolet II",
+    "address": "125 Avenue Augustin Fliche 34096 Montpellier"
+   },
+   {
+    "name": "Vert-Bois",
+    "address": "192 rue de la Chênaie 34096 Montpellier"
+   },
+   {
+    "name": "Vert-Bois I",
+    "address": "200 avenue de Vert Bois 34000 Montpellier"
+   },
+   {
+    "name": "Vert-Bois II",
+    "address": "192 rue de la Chénaie 34000 Montpellier"
+   },
+   {
+    "name": "Veyrassi",
+    "address": "1140 avenue du Pic Saint Loup, 34090 Montpellier"
+   },
+   {
+    "name": "Voie Domitienne",
+    "address": "259 Voie Domitienne 34096 Montpellier"
+   }
+  ],
+  "Nantes": [
+   {
+    "name": "Cité U' Berlioz",
+    "address": "81, Rue de la Gaudinière, 44300 Nantes"
+   },
+   {
+    "name": "Cité U' Casterneau",
+    "address": "32, Rue des Agenêts, 44000 Nantes"
+   },
+   {
+    "name": "Cité U' Chanzy",
+    "address": "1, Rue Henri Lasne, 44000 Nantes"
+   },
+   {
+    "name": "Cité U' Fresche Blanc",
+    "address": "60, Rue du Fresche Blanc, 44300 Nantes"
+   },
+   {
+    "name": "Cité U' La Bourgeonnière",
+    "address": "5, Rue des Renards, 44322 Nantes"
+   },
+   {
+    "name": "Cité U' Launay Violette",
+    "address": "Chemin de Launay Violette, 44322 Nantes"
+   },
+   {
+    "name": "Résidence de la réussite Wangari Maathaï",
+    "address": "14 Chemin de Launay Violette, 44300 Nantes"
+   },
+   {
+    "name": "Résidence Marianne",
+    "address": "25 rue Marianne 44000 NANTES"
+   },
+   {
+    "name": "Résidence U 'Jacques Tymen",
+    "address": "Esplanade de la Pierre Percée, 44300 Nantes"
+   },
+   {
+    "name": "Résidence U' Alice Milliat",
+    "address": "13 à 21, Rue du Fresche Blanc, 44300 Nantes"
+   },
+   {
+    "name": "Résidence U' Central Green",
+    "address": "5 allée Suzanne Citron - 44300 NANTES"
+   },
+   {
+    "name": "Résidence U' Corbilo",
+    "address": "18, rue Anatole de Monzie, 44200 Nantes"
+   },
+   {
+    "name": "Résidence U' Ile de Nantes",
+    "address": "23, Bd de la Prairie au Duc, 4200 Nantes"
+   },
+   {
+    "name": "Résidence U' Jean Tusques",
+    "address": "3, Rue des Épinettes, 44300 Nantes"
+   },
+   {
+    "name": "Résidence U' La Haute Forêt",
+    "address": "13, Rue de la Haute Forêt, 44000 Nantes"
+   },
+   {
+    "name": "Résidence U' les Jardins d'Augustin",
+    "address": "8 Rue de la carterie - 44000 NANTES"
+   },
+   {
+    "name": "Résidence U' Les Landes",
+    "address": "36, Rue des Landes, 44300 Nantes"
+   },
+   {
+    "name": "Résidence U' Les Saumonières",
+    "address": "14, Rue des Saumonières, 44300 Nantes"
+   },
+   {
+    "name": "Résidence U' Longchamp",
+    "address": "79, Rue de la Gaudinière et 1 rue Maurice Chevalier, 44300 Nantes"
+   },
+   {
+    "name": "Résidence U' Madeleine Brès",
+    "address": "Rue Pierre Adolphe Bobierre, 44300 Nantes"
+   },
+   {
+    "name": "Résidence U' O Slow",
+    "address": "42 Boulevard Gustave Roch – 44000 Nantes"
+   },
+   {
+    "name": "Résidence U' Olympe de Gouges",
+    "address": "63, Rue de la Bourgeonnière, 44300 Nantes"
+   }
+  ],
+  "Nice": [
+   {
+    "name": "Baie des Anges",
+    "address": "55 route de Saint Antoine de Ginestière 06200 Nice"
+   },
+   {
+    "name": "Faculty Club Nice",
+    "address": "22 route de Turin 06300 Nice"
+   },
+   {
+    "name": "Jean Medecin",
+    "address": "25 rue Robert Latouche 06200 Nice"
+   },
+   {
+    "name": "L'Alvéole",
+    "address": "1 chemin Bessi 06100 Nice"
+   },
+   {
+    "name": "La Madeleine",
+    "address": "150 boulevard de la Madeleine 06200 Nice"
+   },
+   {
+    "name": "Les Collinettes",
+    "address": "3 avenue Robert Schuman 06000 Nice"
+   },
+   {
+    "name": "Les Fusains",
+    "address": "167 boulevard Napoléon III 06200 Nice"
+   },
+   {
+    "name": "Montebello",
+    "address": "96 avenue Valrose 06106 Nice"
+   },
+   {
+    "name": "Olivier Chesneau",
+    "address": "22 route de Turin 06300 Nice"
+   },
+   {
+    "name": "Romain Gary",
+    "address": "35 Avenue Francois Mitterrand 06300 Nice"
+   },
+   {
+    "name": "Saint Antoine",
+    "address": "69 route de Saint Antoine de Ginestière 06200 Nice"
+   },
+   {
+    "name": "Trotabas",
+    "address": "3 avenue Robert Schuman"
+   }
+  ],
+  "Paris": [
+   {
+    "name": "Résidence Alésia",
+    "address": "80bis rue de la Tombe Issoire 75014"
+   },
+   {
+    "name": "Résidence Amiral Mouchez",
+    "address": "77 rue Amiral Mouchez 75013 Paris"
+   },
+   {
+    "name": "Résidence Andrée Chédid",
+    "address": "8 rue Romy Schneider 75018 Paris"
+   },
+   {
+    "name": "Résidence Argonne",
+    "address": "25 rue de l'Argonne, 75019 Paris"
+   },
+   {
+    "name": "Résidence Aubervilliers",
+    "address": "60-60 bis rue d'Aubervilliers 75019 Paris"
+   },
+   {
+    "name": "Résidence Avia",
+    "address": "20-20 bis rue du Colonel Avia 75015 Paris"
+   },
+   {
+    "name": "Résidence Bastille",
+    "address": "151 avenue Ledru Rollin 75011 Paris"
+   },
+   {
+    "name": "Résidence Bercy",
+    "address": "244 rue de Bercy 75012 Paris"
+   },
+   {
+    "name": "Résidence Bertelotte",
+    "address": "28 rue du Colonel Pierre Avia 75015 Paris"
+   },
+   {
+    "name": "Résidence Bessières",
+    "address": "27 boulevard Bessières 75017 Paris"
+   },
+   {
+    "name": "Résidence Bisson",
+    "address": "21 rue Bisson 75020 Paris"
+   },
+   {
+    "name": "Résidence Bonaparte",
+    "address": "24 rue Bonaparte 75006 Paris"
+   },
+   {
+    "name": "Résidence Carré Invalides",
+    "address": "6 Rue Monsieur 75007 Paris"
+   },
+   {
+    "name": "Résidence Cascades",
+    "address": "52 rue des Cascades 75020 Paris"
+   },
+   {
+    "name": "Résidence Castagnary",
+    "address": "61/71 rue Castagnary 75015 Paris"
+   },
+   {
+    "name": "Résidence Cavé",
+    "address": "22-24 rue Cavé 75018 Paris"
+   },
+   {
+    "name": "Résidence Championnet 1",
+    "address": "204 rue Championnet 75018 Paris"
+   },
+   {
+    "name": "Résidence Championnet 2",
+    "address": "2 rue Championnet 75018 Paris"
+   },
+   {
+    "name": "Résidence Chevaleret",
+    "address": "81bis rue du Chevaleret 75013 Paris"
+   },
+   {
+    "name": "Résidence Choisy",
+    "address": "120 avenue de Choisy 75013 Paris"
+   },
+   {
+    "name": "Résidence Cîteaux",
+    "address": "45 Boulevard Diderot 75012 Paris"
+   },
+   {
+    "name": "Résidence Claude Lalet (anciennement Vincent Auriol)",
+    "address": "150 boulevard Vincent Auriol 75013 Paris"
+   },
+   {
+    "name": "Résidence Convention",
+    "address": "161 bis rue de la Convention 75015 Paris"
+   },
+   {
+    "name": "Résidence Coubertin",
+    "address": "53 rue Lhomond, 75005 Paris"
+   },
+   {
+    "name": "Résidence Cour des Noues",
+    "address": "4bis-6 rue de la Cour des Noues 75020 Paris"
+   },
+   {
+    "name": "Résidence Dareau",
+    "address": "13-17 rue Dareau 75014 Paris"
+   },
+   {
+    "name": "Résidence Daviel",
+    "address": "29 rue Daviel 75013 Paris"
+   },
+   {
+    "name": "Résidence Delaître",
+    "address": "9 rue Delaitre 75020 Paris"
+   },
+   {
+    "name": "Résidence Delphine Seyrig",
+    "address": "11 rue Delphine Seyrig 75019 Paris"
+   },
+   {
+    "name": "Résidence des Haies",
+    "address": "72-74 rue des Haies 75020 Paris"
+   },
+   {
+    "name": "Résidence Docteur Yersin",
+    "address": "6 place du docteur Yersin 75013 Paris"
+   },
+   {
+    "name": "Résidence Domrémy",
+    "address": "51-53 rue Domrémy 75013 Paris"
+   },
+   {
+    "name": "Résidence du Pré-St-Gervais",
+    "address": "13/25 rue de Stalingrad 93310 Le Pré Saint Gervais"
+   },
+   {
+    "name": "Résidence Elsa Triolet",
+    "address": "33 rue Louis Pasteur - 84000 Avignon"
+   },
+   {
+    "name": "Résidence Fontaine au Roi 1",
+    "address": "91-95 rue de la Fontaine au Roi 75011 Paris"
+   },
+   {
+    "name": "Résidence Fontaine au Roi 2",
+    "address": "88-90 rue de la Fontaine au Roi 75011 Paris"
+   },
+   {
+    "name": "Résidence Forest Cavallotti",
+    "address": "2 rue Cavallotti 75018 Paris"
+   },
+   {
+    "name": "Résidence Francis de Croisset",
+    "address": "8 rue Francis de Croisset 75018 Paris"
+   },
+   {
+    "name": "Résidence Frères Flavien",
+    "address": "23/25 rue des Frères Flavien 75020 Paris"
+   },
+   {
+    "name": "Résidence Frères Goncourt",
+    "address": "117 rue de Ménilmontant 75020 Paris"
+   },
+   {
+    "name": "Résidence George Sand",
+    "address": "4 rue Pasteur 94270 Le Kremlin Bicêtre"
+   },
+   {
+    "name": "Résidence Germaine Krull",
+    "address": "14-16 rue germaine Krull 75013 Paris"
+   },
+   {
+    "name": "Résidence Goutte d'or",
+    "address": "48 rue de la Goutte d'or 75018 Paris"
+   },
+   {
+    "name": "Résidence Grands Moulins",
+    "address": "54-56 rue des Grands Moulins 75013 Paris"
+   },
+   {
+    "name": "Résidence Hans et Sophie Scholl",
+    "address": "68 Rue Bruneseau, 75013 Paris"
+   },
+   {
+    "name": "Résidence Hostater",
+    "address": "24 rue de la harpe, 75005 Paris"
+   },
+   {
+    "name": "Résidence Indochine",
+    "address": "18 boulevard d’Indochine 75019 Paris"
+   },
+   {
+    "name": "Résidence Jacques Oudin",
+    "address": "222 rue de Tolbiac, 75013 Paris"
+   },
+   {
+    "name": "Résidence Jean Sarrailh",
+    "address": "39 avenue Georges Bernanos 75005 Paris"
+   },
+   {
+    "name": "Résidence Jean-Prouvé",
+    "address": "71, rue Villeneuve - 92110 Clichy"
+   },
+   {
+    "name": "Résidence Jourdan",
+    "address": "146-158, rue de la Tombe Issoire 75014 Paris"
+   },
+   {
+    "name": "Résidence Julie Daubié",
+    "address": "14-18 rue Julie Daubié 75013 Paris"
+   },
+   {
+    "name": "Résidence La Garenne",
+    "address": "7 place de la Garenne 75014 Paris"
+   },
+   {
+    "name": "Résidence La Métropolitaine",
+    "address": "2 Avenue de la Porte de Clichy 75017 Paris"
+   },
+   {
+    "name": "Résidence Laghouat",
+    "address": "24-28 rue Laghouat 75018 Paris"
+   },
+   {
+    "name": "Résidence les Carmes",
+    "address": "3 rue des Carmes 75005 Paris"
+   },
+   {
+    "name": "Résidence Louise Bourgeois",
+    "address": "9-17 rue Louise Bourgeois 75013 Paris"
+   },
+   {
+    "name": "Résidence Lourcine",
+    "address": "37 Boulevard du Port Royal 75013 Paris"
+   },
+   {
+    "name": "Résidence Luneville",
+    "address": "9 rue de Lunéville 75019 Paris"
+   },
+   {
+    "name": "Résidence Marthe Gautier",
+    "address": "16 avenue de l'industrie 94200 Ivry-sur-Seine"
+   },
+   {
+    "name": "Résidence Martin Luther King",
+    "address": "20-26 rue Bernard Buffet 75017 Paris"
+   },
+   {
+    "name": "Résidence Mazet",
+    "address": "5-5 bis rue Mazet 75006 Paris"
+   },
+   {
+    "name": "Résidence Ménilmontant 1",
+    "address": "124-130 bd de Ménilmontant 75020 Paris"
+   },
+   {
+    "name": "Résidence Ménilmontant 2",
+    "address": "109-111 rue de Ménilmontant 75020 Paris"
+   },
+   {
+    "name": "Résidence Michel de Bourges",
+    "address": "8-10 rue Michel de Bourges 75020 Paris"
+   },
+   {
+    "name": "Résidence Mouzaïa",
+    "address": "58-60 bis rue de la Mouzaia 75019 Paris"
+   },
+   {
+    "name": "Résidence Myrha 1",
+    "address": "61 rue Myrha 75018 Paris"
+   },
+   {
+    "name": "Résidence Myrha 2",
+    "address": "55 rue Myrha 75018 Paris"
+   },
+   {
+    "name": "Résidence Nicole Reine Lepaute",
+    "address": "3-11 rue Nicole Reine Lepaute 75013 Paris"
+   },
+   {
+    "name": "Résidence Observatoire",
+    "address": "26 avenue de l'Observatoire 75005 Paris"
+   },
+   {
+    "name": "Résidence Ornano 1",
+    "address": "46 boulevard Ornano 75018 Paris"
+   },
+   {
+    "name": "Résidence Ornano 2",
+    "address": "57-57bis boulevard Ornano 75018 Paris"
+   },
+   {
+    "name": "Résidence Ourcq",
+    "address": "12-14 rue de l'Ourcq 75019 Paris"
+   },
+   {
+    "name": "Résidence Pajol 1",
+    "address": "1-3 rue Pajol 75018 Paris"
+   },
+   {
+    "name": "Résidence Pajol 2",
+    "address": "63-65ter rue Philippe de Girard 75018 Paris"
+   },
+   {
+    "name": "Résidence Parmentier",
+    "address": "8 rue Parmentier 92200 Neuilly sur Seine"
+   },
+   {
+    "name": "Résidence Philippe de Girard 1",
+    "address": "13 rue Philippe de Girard 75010 Paris"
+   },
+   {
+    "name": "Résidence Philippe de Girard 2",
+    "address": "74 rue Philippe de Girard 75018 Paris"
+   },
+   {
+    "name": "Résidence Philippe de Girard 3",
+    "address": "83 bis rue Philippe de Girard 75018 Paris"
+   },
+   {
+    "name": "Résidence Pitié-Salpêtrière",
+    "address": "97 boulevard de l'Hôpital 75013 Paris"
+   },
+   {
+    "name": "Résidence Poissonniers",
+    "address": "14-24 avenue de la Porte des Poissonniers 75018 Paris"
+   },
+   {
+    "name": "Résidence Porte de Vanves",
+    "address": "14-16 Place de la Porte de Vanves 75014 Paris"
+   },
+   {
+    "name": "Résidence Poulet",
+    "address": "9 rue Poulet 75018 Paris"
+   },
+   {
+    "name": "Résidence Reims",
+    "address": "3-5 rue de Reims 75013 Paris"
+   },
+   {
+    "name": "Résidence Reuilly",
+    "address": "2 Passage Marie Rogissart, 75012 Paris"
+   },
+   {
+    "name": "Résidence Rollin",
+    "address": "8 rue Rollin 75005 Paris"
+   },
+   {
+    "name": "Résidence Romy Schneider",
+    "address": "5/7 rue Romy Schneider 75018 Paris"
+   },
+   {
+    "name": "Résidence Rosa Parks",
+    "address": "173 boulevard Macdonald 75019 Paris"
+   },
+   {
+    "name": "Résidence Saint-Jacques",
+    "address": "26 rue du faubourg Saint-Jacques 75014 Paris"
+   },
+   {
+    "name": "Résidence Thionville",
+    "address": "26-26bis rue de Thionville 75019 Paris"
+   },
+   {
+    "name": "Résidence Tombe Issoire",
+    "address": "9 rue de la Tombe Issoire 75014 Paris"
+   },
+   {
+    "name": "Résidence Vaugirard",
+    "address": "383 rue de Vaugirard 75015 Paris"
+   }
+  ],
+  "Rennes": [
+   {
+    "name": "Alsace",
+    "address": "2 rue d'Alsace, 35010 Rennes"
+   },
+   {
+    "name": "Barbara",
+    "address": "1 rue Barbara, 35000 Rennes"
+   },
+   {
+    "name": "Beaulieu",
+    "address": "9 rue Louis Arretche, 35700 Rennes"
+   },
+   {
+    "name": "Beauregard",
+    "address": "7 rue François Tanguy Prigent 35000 Rennes"
+   },
+   {
+    "name": "Cité Internationale Paul Ricoeur",
+    "address": "11 Bis Boulevard de la Liberté 35000 RENNES"
+   },
+   {
+    "name": "Dorothy Vaughan",
+    "address": "7 rue Louis Arretche 35700 Rennes"
+   },
+   {
+    "name": "Flandres Dunkerque",
+    "address": "18 et 20 avenue Bataille Flandres Dunkerque, 35000 Rennes"
+   },
+   {
+    "name": "Jean Ferrat",
+    "address": "23 avenue professeur Charles Foulon, 35700 Rennes"
+   },
+   {
+    "name": "Jules Ferry",
+    "address": "28 rue du Doyen Roger Houin 35000 Rennes"
+   },
+   {
+    "name": "La Gare",
+    "address": "4 bouvard Solférino 35000 Rennes"
+   },
+   {
+    "name": "La Harpe",
+    "address": "10 rue Doyen Denis Leroy, 35000 RENNES"
+   },
+   {
+    "name": "Languedoc",
+    "address": "1 avenue Winston Churchill, 35000 Rennes"
+   },
+   {
+    "name": "Maine",
+    "address": "8 rue du Maine, 35000 RENNES"
+   },
+   {
+    "name": "Michel Denis",
+    "address": "47A avenue Winston Churchill, Rennes"
+   },
+   {
+    "name": "Mirabeau",
+    "address": "32 rue Mirabeau 35700 Rennes"
+   },
+   {
+    "name": "Moulin De Joue",
+    "address": "10 rue de la Piquetière, 35700 Rennes"
+   },
+   {
+    "name": "Patton",
+    "address": "12 Rue du Houx, 35700 Rennes"
+   },
+   {
+    "name": "Paul Henry",
+    "address": "3 et 5 rue du recteur Paul Henry 35000 Rennes"
+   },
+   {
+    "name": "Saint-Helier",
+    "address": "20 rue St-Hélier, 35000 Rennes"
+   },
+   {
+    "name": "Sevigne",
+    "address": "94 Boulevard de Sévigné 35700 Rennes"
+   }
+  ],
+  "Strasbourg": [
+   {
+    "name": "Cité U’ Paul Appell",
+    "address": "8 rue de Palerme 67000 Strasbourg"
+   },
+   {
+    "name": "Cité U' Robertsau",
+    "address": "14 route de la Wantzenau 67085 Strasbourg"
+   },
+   {
+    "name": "Résidence Alfred Weiss 1",
+    "address": "7 quai du Bruckhof 67100 Strasbourg"
+   },
+   {
+    "name": "Résidence Alfred Weiss 2",
+    "address": "4 rue du Vieil Armand 67100 Strasbourg"
+   },
+   {
+    "name": "Résidence de la Somme",
+    "address": "13 rue de la Somme 67000 Strasbourg"
+   },
+   {
+    "name": "Résidence du Bruckhof",
+    "address": "130 Avenue du Rhin bâtiment G 67100 Strasbourg"
+   },
+   {
+    "name": "Résidence Gallia",
+    "address": "1 boulevard de la victoire 67000 Strasbourg"
+   },
+   {
+    "name": "Résidence Les Agapanthes",
+    "address": "58 rue Schott 67000 Strasbourg"
+   },
+   {
+    "name": "Résidence Les Alternants",
+    "address": "22 route du Rhin 67400 Illkirch-Graffenstaden"
+   },
+   {
+    "name": "Résidence Les Cattleyas",
+    "address": "2 rue du Vieil Armand, 67100 Strasbourg"
+   },
+   {
+    "name": "Résidence Les Flamboyants",
+    "address": "8 rue Jean-Henri Schnitzler 67000 Strasbourg"
+   },
+   {
+    "name": "Résidence Les Héliotropes",
+    "address": "78 route du Rhin 67400 Illkirch-Graffenstaden"
+   },
+   {
+    "name": "Résidence Les Houblonnières",
+    "address": "5 rue Saint-Charles 67300 Schiltigheim"
+   }
+  ],
+  "Toulouse": [
+   {
+    "name": "Cité Internationale",
+    "address": "17 rue Sainte Catherine 31400 Toulouse"
+   },
+   {
+    "name": "Résidence Armand Duportal",
+    "address": "1 rue de la cité administrative 31000 Toulouse"
+   },
+   {
+    "name": "Résidence Arsenal",
+    "address": "2 Boulevard Armand Duportal 31070 Toulouse"
+   },
+   {
+    "name": "Résidence At'ome",
+    "address": "35 rue Maurice Bécanne CS 17812 31078 Toulouse"
+   },
+   {
+    "name": "Résidence Capitaine Philippe",
+    "address": "1 rue Saunière 31069 Toulouse"
+   },
+   {
+    "name": "Résidence Chapou",
+    "address": "1 rue Saunière 31069 Toulouse"
+   },
+   {
+    "name": "Résidence Clément Ader",
+    "address": "118 route de Narbonne 31077 Toulouse"
+   },
+   {
+    "name": "Résidence Colonel Roche",
+    "address": "15 avenue Colonel Roche 31400 Toulouse"
+   },
+   {
+    "name": "Résidence Daniel Faucher",
+    "address": "11 Allées du Professeur Camille Soula 31078 Toulouse"
+   },
+   {
+    "name": "Résidence Déodat de Séverac",
+    "address": "167 avenue de Muret 31300 Toulouse"
+   },
+   {
+    "name": "Résidence Éole",
+    "address": "6 impasse Paul Mesplé 31100 Toulouse"
+   },
+   {
+    "name": "Résidence Jacqueline Auriol",
+    "address": "6 Mail Françoise Dolto 31520 Ramonville Saint-Agne"
+   },
+   {
+    "name": "Résidence L'Aérophile",
+    "address": "4 rue Pierre Laplace 31000 Toulouse"
+   },
+   {
+    "name": "Résidence La Coulée Verte",
+    "address": "31 Rue Dinetard 31500 Toulouse"
+   },
+   {
+    "name": "Résidence Larrey",
+    "address": "17 bis rue Larrey 31000 Toulouse"
+   },
+   {
+    "name": "Résidence Latécoère",
+    "address": "6 Allée du Lieutenant Laffay 31400 Toulouse"
+   },
+   {
+    "name": "Résidence Le Petit Varèse",
+    "address": "6 et 7 cheminement Edgar Varèse, 31100 Toulouse"
+   },
+   {
+    "name": "Résidence Les Humanités 1",
+    "address": "5 Allées Antonio Machado 31058 Toulouse"
+   },
+   {
+    "name": "Résidence Les Humanités 2",
+    "address": "5 allée Antonio Machado 31058 Toulouse"
+   },
+   {
+    "name": "Résidence Les Intégrales",
+    "address": "118 route de Narbonne 31077 Toulouse"
+   },
+   {
+    "name": "Résidence Les Jardins de l'Université",
+    "address": "31 rue Valade 31000 Toulouse"
+   },
+   {
+    "name": "Résidence Les Tripodes - bât. Archimède",
+    "address": "118 route de Narbonne 31077 Toulouse"
+   },
+   {
+    "name": "Résidence Les Tripodes - bât. Bichat",
+    "address": "118 route de Narbonne 31077 Toulouse"
+   },
+   {
+    "name": "Résidence Les Tripodes - bât. Curie",
+    "address": "118 route de Narbonne 31077 Toulouse"
+   },
+   {
+    "name": "Résidence Marc Chagall",
+    "address": "10 rue Marc Chagall 31700 Blagnac"
+   },
+   {
+    "name": "Résidence Maryse Bastié",
+    "address": "118 route de Narbonne 31077 Toulouse"
+   },
+   {
+    "name": "Résidence Notre-Dame",
+    "address": "12 rue Notre Dame 31400 Toulouse"
+   },
+   {
+    "name": "Résidence Olympe de Gouges",
+    "address": "35 rue Maurice Bécanne CS 17812 31078 Toulouse"
+   },
+   {
+    "name": "Résidence Parc Bellevue",
+    "address": "3 avenue du professeur Joseph Ducuing 31400 Toulouse"
+   },
+   {
+    "name": "Résidence Paul Voivenel 1",
+    "address": "35 rue Maurice Bécanne CS 17812 31078 Toulouse"
+   },
+   {
+    "name": "Résidence Paul Voivenel 2",
+    "address": "35 rue Maurice Bécanne CS 17812 31078 Toulouse"
+   },
+   {
+    "name": "Résidence Pierre Garrigues",
+    "address": "77 rue Saint-Jean 31130 Balma"
+   },
+   {
+    "name": "Résidence Pythagore",
+    "address": "118 route de Narbonne 31077 Toulouse"
+   },
+   {
+    "name": "Résidence Rachel Carson",
+    "address": "Campus de l’ENSAT - Avenue de l’Agrobiopole - Auzeville-Tolosane - 31320 Castanet-Tolosan"
+   },
+   {
+    "name": "Résidence Taur",
+    "address": "6 rue Bellegarde 31000 Toulouse"
+   },
+   {
+    "name": "Résidence Thalès",
+    "address": "118 route de Narbonne 31077 Toulouse"
+   }
+  ]
+ }
+}

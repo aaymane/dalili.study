@@ -153,7 +153,7 @@ export function genererCalendrier(pays: string, rentree: string): CalendrierStep
     {
       mois: ml(-4),
       action: 'Demander un logement CROUS',
-      description: "Le DSE (Dossier Social Étudiant) ouvre en janvier et ferme en mai. Si c'est trop tard, opte pour Studapart ou HousingAnywhere.",
+      description: "Les étudiants internationaux ne passent en général pas par le dossier social étudiant. Demande une chambre dès l'ouverture à tous sur trouverunlogement.lescrous.fr (le 7 juillet en 2026). Cherche aussi dans le privé.",
       urgence: 'rouge',
       lien: { label: 'Guide logement CROUS', url: `${SITE}/blog/logement-crous-etudiant-etranger-demande` },
     },

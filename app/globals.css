@@ -894,6 +894,10 @@ input[type="email"]:focus {
 .finder-more summary { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; color: #0140cf; text-decoration: underline; text-underline-offset: 5px; }
 .finder-more[open] summary { display: none; }
 .finder-more .lines li:first-child { border-top: 0; }
+.residences { margin: 8px 0 20px; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.residences li { display: grid; gap: 2px 24px; padding: 12px 0; border-bottom: 1px solid var(--line); line-height: 1.4; }
+.residences span { color: var(--ink-soft); }
+@media (min-width: 768px) { .residences li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); } }
 @media (hover: hover) { .lines a:hover span, .next-list a:hover { text-decoration: underline; text-underline-offset: 4px; } }
 @media (min-width: 900px) { .finder-countries { grid-template-columns: repeat(6, minmax(0, 1fr)); } .finder-group { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 48px; padding-bottom: 56px; } }
 
