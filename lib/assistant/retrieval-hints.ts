@@ -230,3 +230,30 @@ export function rankForCountry<T extends { slug: string; similarity: number }>(c
     .map(c => (countryOfSlug(c.slug) === country ? { ...c, similarity: c.similarity + COUNTRY_BOOST } : c))
     .sort((a, b) => b.similarity - a.similarity);
 }
+
+// City and university guides all hold the same questions ("Peut-on travailler pendant ses études à Rennes ?"). On a
+// general question they filled the first places and pushed out the guide that answers it (30/12/2026).
+const PLACE_SLUG = /^etudier-a-|universite/;
+const PLACE_WORDS: [RegExp, RegExp][] = [
+  [/bourgogne/, /dijon|bourgogne/],
+  [/clermont/, /clermont|auvergne/],
+  [/cote-azur|nice/, /\bnice\b|cote d.?azur/],
+  [/sorbonne|paris/, /paris|sorbonne/],
+  [/marseille/, /marseille|\baix\b|\bamu\b/],
+];
+const LOCAL_PENALTY = 0.06;
+
+/** Guides about a city or a country the student did not name go after the general ones. Order only: scores are unchanged. */
+export function rankForPlaces<T extends { slug: string; similarity: number }>(chunks: T[], asked: string, country?: CountryCode | null): T[] {
+  const text = normalize(asked);
+  const isElsewhere = (slug: string): boolean => {
+    const own = countryOfSlug(slug);
+    if (own) return own !== country && !COUNTRY_SLUG_MARKERS[own].test(text.replace(/\s+(d.)?/g, '-'));
+    if (!PLACE_SLUG.test(slug)) return false;
+    const known = PLACE_WORDS.find(([place]) => place.test(slug));
+    const words = known?.[1] ?? new RegExp(slug.replace(/^etudier-a-|^universite-(de-)?|-\d+$|-alpes$/g, ''));
+    return !words.test(text);
+  };
+  const score = (c: T) => c.similarity - (isElsewhere(c.slug) ? LOCAL_PENALTY : 0);
+  return [...chunks].sort((a, b) => score(b) - score(a));
+}

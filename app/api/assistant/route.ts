@@ -5,9 +5,16 @@
 
 import { checkRateLimit, getClientIp } from '@/lib/assistant/rate-limit';
 import { sanitizeHistory, type HistoryMessage } from '@/lib/assistant/conversation';
-import { answerQuestion, MAX_QUESTION_LENGTH } from '@/lib/assistant/answer';
+import { answerQuestion, MAX_QUESTION_LENGTH, warmUp } from '@/lib/assistant/answer';
 
 export const runtime = 'nodejs';
+
+/** Sent by the panel when it opens (see warmUp). */
+export const dynamic = 'force-dynamic';
+export async function GET(): Promise<Response> {
+  await warmUp().catch(() => {});
+  return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
+}
 
 export async function POST(request: Request): Promise<Response> {
   const ip = getClientIp(request.headers);

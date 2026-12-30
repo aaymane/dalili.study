@@ -3,6 +3,14 @@
 Chaque entrée : date · ID backlog · fichiers · URL concernées · état avant (title/meta/H1/position si page à trafic) · tests réalisés · date de relecture.
 
 
+## 2026-12-30 (6) — Assistant plus rapide et plus précis
+
+- Fonctions Vercel à Dublin (`regions: ["dub1"]`, `vercel.json`) : la base Supabase est en Irlande (`eu-west-1`) et les fonctions tournaient à Washington. Vaut pour toutes les routes serveur, celles de l'app comprises.
+- La reformulation ne se lance plus pour une question bien écrite, et se fait pendant la première recherche pour les autres. Premiers mots mesurés en local : 0,7 à 1,6 s, contre 1,7 à 2,2 s (hors toute première question).
+- À l'ouverture de la fenêtre, `GET /api/assistant` réveille la fonction et la base (sans API payante).
+- Classement : une fiche de ville, d'université ou de pays non citée passe après les guides généraux (`rankForPlaces`). Seuil de pertinence inchangé. 8 extraits au lieu de 6.
+- Travail pendant les études : l'exception des étudiants algériens est toujours rappelée quand la nationalité n'est pas connue.
+
 ## 2026-12-30 (5) — Assistant : plusieurs questions dans un message
 
 - « Lille ou Toulouse ? Et en France ? » était cherché en un bloc, et la seconde question restait sans guide. Chaque question est maintenant cherchée séparément (3 au plus), avec 9 extraits au lieu de 6. L'assistant n'écrit plus qu'une ville « n'apparaît pas » dans un classement qu'il n'a lu qu'en partie.
