@@ -53,14 +53,14 @@ Dans SOURCES_USED, chaque n est le numéro d'un extrait que tu as réellement ut
 //      block's bytes and busts the cache — but exact repeats (retries,
 //      duplicate submissions, common FAQ-style questions) do happen in
 //      practice, so this is a real, positive-EV breakpoint, not a no-op.
-export function buildSystemPrompt(chunks: RetrievedChunk[]): Anthropic.TextBlockParam[] {
+export function buildSystemPrompt(chunks: RetrievedChunk[], from?: string | null): Anthropic.TextBlockParam[] {
   const extracts = chunks
     .map((c, i) => `[${i + 1}] Source : ${c.title}${c.category ? ` (${c.category})` : ''}\n${c.content}`)
     .join('\n\n');
 
   return [
     { type: 'text', text: RULES, cache_control: { type: 'ephemeral' } },
-    { type: 'text', text: `EXTRAITS DISPONIBLES :\n\n${extracts}\n\nRappel : réponds à la dernière question seulement, sans revenir sur tes réponses précédentes (elles étaient vérifiées, même si leurs chiffres ne sont pas ici). Ne parle jamais des « extraits » à l'étudiant. Termine toujours par les deux lignes FLAGS: [...] et SOURCES_USED: [...].`, cache_control: { type: 'ephemeral' } },
+    { type: 'text', text: `EXTRAITS DISPONIBLES :\n\n${extracts}\n\n${from ? `Pays de départ indiqué par l'étudiant : ${from}. Réponds pour ce pays sans le lui redemander, sauf s'il en cite un autre ; ce n'est pas forcément sa nationalité.\n\n` : ''}Rappel : réponds à la dernière question seulement, sans revenir sur tes réponses précédentes (elles étaient vérifiées, même si leurs chiffres ne sont pas ici). Ne parle jamais des « extraits » à l'étudiant. Termine toujours par les deux lignes FLAGS: [...] et SOURCES_USED: [...].`, cache_control: { type: 'ephemeral' } },
   ];
 }
 

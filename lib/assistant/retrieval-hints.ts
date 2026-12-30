@@ -257,3 +257,11 @@ export function rankForPlaces<T extends { slug: string; similarity: number }>(ch
   const score = (c: T) => c.similarity - (isElsewhere(c.slug) ? LOCAL_PENALTY : 0);
   return [...chunks].sort((a, b) => score(b) - score(a));
 }
+
+/** The question names a country other than the student's own. */
+export function namesAnotherCountry(question: string, country: CountryCode | null | undefined): boolean {
+  if (!country) return false;
+  const text = normalize(question).replace(/\s+(d.)?/g, '-');
+  const named = (Object.keys(COUNTRY_SLUG_MARKERS) as CountryCode[]).filter(code => COUNTRY_SLUG_MARKERS[code].test(text));
+  return named.length > 0 && !named.includes(country);
+}

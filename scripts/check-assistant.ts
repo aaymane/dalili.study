@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { detectLanguage } from '../lib/assistant/language';
 import { detectSmallTalk } from '../lib/assistant/small-talk';
-import { countryOfSlug, expandForRetrieval, expandForStep, expandWithGlossary, expandWithPlaces, isCountryCode, mentionsPlace, rankForCountry, rankForPlaces, rankForStep, stepFromQuestion, stepGuides } from '../lib/assistant/retrieval-hints';
+import { CHAT_COUNTRIES, followUps, isSuggested, startersFor } from '../lib/assistant/starters';
+import { countryOfSlug, expandForRetrieval, expandForStep, expandWithGlossary, expandWithPlaces, isCountryCode, mentionsPlace, namesAnotherCountry, rankForCountry, rankForPlaces, rankForStep, stepFromQuestion, stepGuides } from '../lib/assistant/retrieval-hints';
 import { classifyFallback, fallbackReply, truncationNotice, unavailableReply } from '../lib/assistant/clarify';
 import { isSelfContainedDefinition } from '../lib/assistant/conversation';
 import { detectDistress, parseModelFlags, stripFlagsLine } from '../lib/assistant/flags';
@@ -224,5 +225,19 @@ for (const l of ['fr', 'en', 'ar', 'darija'] as const) assert.match(truncationNo
 // Benchmark : seul O02 (« Salut ») est un accueil ; aucune vraie question n'est détournée
 const benchmark = JSON.parse(readFileSync(new URL('./benchmark/assistant-questions.json', import.meta.url), 'utf8')) as { questions: { id: string; question: string }[] };
 assert.deepEqual(benchmark.questions.filter(q => talk(q.question)).map(q => q.id), ['O02']);
+
+// Pays choisi dans le chat : la question qui cite un autre pays l'emporte
+assert.equal(namesAnotherCountry('et en Tunisie, la date limite ?', 'MA'), true);
+assert.equal(namesAnotherCountry('visa depuis la Côte d’Ivoire', 'SN'), true);
+assert.equal(namesAnotherCountry('date limite au Maroc ou en Tunisie', 'MA'), false);
+assert.equal(namesAnotherCountry('quel budget par mois ?', 'MA'), false);
+
+// Questions proposées : reconnues par le serveur, jamais reproposées
+for (const { code } of CHAT_COUNTRIES) for (const q of startersFor(code)) assert.ok(isSuggested(q, code), q);
+assert.equal(isSuggested('ma question à moi', null), false);
+const next = followUps(['visa-etudiant-france-algerie-2026', 'compte-bloque-visa-etudiant-france-guide'], []);
+assert.equal(next.length, 2);
+assert.ok(next.every(q => isSuggested(q, null)));
+assert.ok(!followUps(['visa-etudiant-france-algerie-2026'], [next[0]]).includes(next[0]));
 
 console.log('Cerveau : briques déterministes ✓');

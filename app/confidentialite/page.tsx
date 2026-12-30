@@ -121,13 +121,14 @@ export default function ConfidentialitePage() {
 
         <h2 id="assistant" style={{ ...styles.h2, scrollMarginTop: 96 }}>Assistant IA</h2>
         <p style={styles.p}>
-          Quand vous posez une question à l’assistant, son texte et les derniers messages de la conversation sont transmis à
+          Quand vous posez une question à l’assistant, son texte, les derniers messages de la conversation et le pays de
+          départ affiché dans le chat (vous pouvez le retirer) sont transmis à
           deux prestataires américains : <strong style={{ color: 'var(--ink)' }}>Voyage AI</strong>, pour retrouver
           les guides utiles, et <strong style={{ color: 'var(--ink)' }}>Anthropic</strong>, pour rédiger la réponse.
           Aucun compte n’est nécessaire, et votre nom ou votre email ne sont pas demandés.
         </p>
         <p style={styles.p}>
-          Nous enregistrons la question, sans la réponse, pour repérer les sujets que nos guides ne couvrent pas encore. Les
+          Nous enregistrons la question et ce pays, sans la réponse, pour repérer les sujets que nos guides ne couvrent pas encore. Les
           emails, numéros de téléphone, IBAN et numéros de document que vous auriez écrits sont masqués avant cet
           enregistrement, et la question n’est reliée ni à une adresse IP ni à une identité. L’adresse IP sert seulement à
           limiter les envois répétés, sous forme d’empreinte chiffrée.

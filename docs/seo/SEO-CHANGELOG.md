@@ -3,6 +3,13 @@
 Chaque entrée : date · ID backlog · fichiers · URL concernées · état avant (title/meta/H1/position si page à trafic) · tests réalisés · date de relecture.
 
 
+## 2026-12-30 (7) — Nouveau chat « la conversation est un vol »
+- Fenêtre redessinée : la Terre et l'avion à l'ouverture, une page blanche pour lire, un avion qui part avec la question et se pose avec la réponse, les guides cités en billets. Son style n'est chargé qu'à l'ouverture (`components/assistant/assistant.css`).
+- Un lien de guide ferme le chat ; la conversation est gardée jusqu'au rechargement (`lib/assistant-chat.ts`). Arrêter, réessayer, copier, écouter, agrandir, nouvelle conversation. Carte 3114 en cas de détresse.
+- Pays de départ choisi dans le chat (partagé avec le billet de l'accueil), envoyé avec la question ; page Confidentialité mise à jour. Un autre pays cité dans la question l'emporte.
+- Questions proposées par le chat : réponse complète et sourcée gardée 6 h, sans nouvel appel à l'IA. Ces reprises n'apparaissent pas dans le journal des questions.
+- Correction : France Victimes est au 116 006 (justice.fr), pas au 3114, qui est le numéro national de prévention du suicide. Page Paris : recours contre un refus de visa en 30 jours, pas 2 mois. Université de Lille : retrait de l'alliance 4EU+ (elle n'en est pas membre, 4euplus.eu), de la carte « Imagine R » et du téléphérique. Resynchroniser l'assistant.
+
 ## 2026-12-30 (6) — Assistant plus rapide et plus précis
 
 - Fonctions Vercel à Dublin (`regions: ["dub1"]`, `vercel.json`) : la base Supabase est en Irlande (`eu-west-1`) et les fonctions tournaient à Washington. Vaut pour toutes les routes serveur, celles de l'app comprises.
