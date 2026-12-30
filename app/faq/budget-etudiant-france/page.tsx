@@ -1,3 +1,5 @@
+import QaList from '@/components/QaList';
+import PageTop from '@/components/PageTop';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { DEFAULT_OG_IMAGE } from '@/lib/seo';
@@ -22,8 +24,8 @@ export const metadata: Metadata = {
 const FAQ_ITEMS = [
   {
     q: "Quel est le budget minimum pour étudier en France ?",
-    a: "Selon le consulat français, l'étudiant doit justifier de 891,80 €/mois minimum depuis le 1er décembre 2026 (877,50 €/mois d’août à novembre 2026, 615 €/mois avant août 2026 — décret n° 2026-526 du 22 juin 2026). En pratique, le budget réel pour vivre correctement varie selon la ville : Province (hors Paris) : 700-900 €/mois. Paris : 1 000-1 400 €/mois. Ce budget comprend : loyer (après CAF si tu y es éligible — voir la réforme de juillet 2026), alimentation, transports, abonnements, loisirs.",
-    source: "Service-public.fr, Légifrance, CROUS 2026",
+    a: "Selon le consulat français, l'étudiant doit justifier de 891,80 €/mois minimum depuis le 1er décembre 2026 (877,50 €/mois d’août à novembre 2026, 615 €/mois avant août 2026 — décret n° 2026-526 du 22 juin 2026). En pratique, un mois en chambre Crous coûte environ 590 à 900 € hors Île-de-France et 760 à 1 140 € à Paris, sans aide : loyer, courses, transport, hygiène et mutuelle (montants Campus France, mars 2026), plus 30 € de téléphone et wifi. Dans le privé, l'UNEF estime en 2026 le mois d'un étudiant de 1 080,55 € à Limoges à 1 618,41 € à Paris.",
+    source: "Service-public.fr, Légifrance, Campus France (mars 2026), UNEF (août 2026)",
   },
   {
     q: "Que signifie l'exigence de ressources du consulat pour le visa ?",
@@ -32,8 +34,8 @@ const FAQ_ITEMS = [
   },
   {
     q: "Combien coûte réellement la vie étudiante en France ?",
-    a: "Budget mensuel réaliste, pour un étudiant éligible à l'APL (voir conditions ci-dessous) : Loyer (CROUS après APL) : 50-200 €. Loyer (privé après APL) : 300-700 €. Sans APL, ajouter 80 à 250 € à ces montants. Alimentation : 150-250 €. Transports : 20-50 € (carte étudiant réduite). Santé : 0-20 € (CSS gratuite si revenus < 10 421 €/an). Loisirs : 50-100 €. Total avec CROUS et APL : 450-700 €/mois en province.",
-    source: "Observatoire de la vie étudiante (OVE) 2025",
+    a: "Montants publiés par Campus France en mars 2026, par mois. Chambre Crous : 250 à 500 € en région, 300 à 650 € en Île-de-France. Studio chez un propriétaire : 300 à 900 € en région, 550 à 1 300 € en Île-de-France. Courses : 170 à 210 € en région, 220 à 250 € en Île-de-France. Carte de transport : 20 à 35 € en région, 90,80 € en Île-de-France. Entretien et hygiène : 100 €. Mutuelle et responsabilité civile : à partir de 20 €. Dans les grandes métropoles, les prix sont souvent proches de ceux de Paris. La plupart des étudiants hors UE n'ont plus droit à l'APL depuis le 1er juillet 2026 : ne la déduis pas d'avance.",
+    source: "Campus France, mars 2026",
   },
   {
     q: "Tous les étudiants étrangers ont-ils droit à la CAF ?",
@@ -42,7 +44,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Combien reçoit-on de la CAF en France ?",
-    a: "Pour les étudiants éligibles (voir condition ci-dessus), montants indicatifs CAF 2026 : Loyer 450 €, revenus nuls, ville province : APL ~170 €. Loyer 700 €, revenus nuls, Paris : APL ~90 €. Loyer 350 €, CROUS province : APL ~130 €. Le montant exact se calcule sur caf.fr (simulateur en ligne, qui applique désormais la condition d'éligibilité). Délai pour recevoir le premier versement : 2 à 4 mois.",
+    a: "Pour les étudiants éligibles (voir condition ci-dessus), le montant dépend du loyer, de la ville, du type de logement et des ressources. Il n'existe pas de montant fixe : fais la simulation sur caf.fr, qui applique désormais la condition d'éligibilité. Délai pour recevoir le premier versement : 2 à 4 mois.",
     source: "CAF.fr",
   },
   {
@@ -72,12 +74,12 @@ const FAQ_ITEMS = [
   },
   {
     q: "Quel est le budget logement minimum en France ?",
-    a: "Minimum avec CROUS : 120-200 €/mois. Après déduction APL : souvent 0-70 €/mois pour les boursiers sur critères sociaux (les seuls, avec les apprentis, en professionnalisation et les salariés, à garder le droit à l'APL depuis juillet 2026 s'ils sont hors UE/EEE/Suisse). Sans CROUS en province : 350-500 €/mois (studio) avant aide éventuelle. Paris : 600-800 €/mois minimum. Un étudiant boursier CROUS sur critères sociaux peut vivre avec 400-500 €/mois en province (tout compris).",
-    source: "CROUS.fr, CAF.fr 2026",
+    a: "En chambre Crous : 250 à 500 € par mois en région, 300 à 650 € en Île-de-France. En résidence privée : 300 à 650 € en région, 550 à 900 € en Île-de-France. En studio chez un propriétaire : 300 à 900 € en région, 550 à 1 300 € en Île-de-France. Prévois aussi le dépôt de garantie, un à deux mois de loyer. L'APL reste possible pour les boursiers sur critères sociaux, les apprentis, les contrats de professionnalisation et les salariés.",
+    source: "Campus France, mars 2026 ; Légifrance",
   },
   {
     q: "Y a-t-il des réductions transport pour les étudiants ?",
-    a: "Oui : carte de transport étudiant dans la plupart des villes (50 % de réduction). À Paris : carte Imagine'R (350 €/an pour Navigo illimité, vs 900 €/an tarif normal). SNCF Carte Avantage Jeune (jusqu'à 30 % sur les trains longue distance). Vélo : Vélib', Lime, Bird souvent sans abonnement.",
+    a: "Oui : carte de transport étudiant dans la plupart des villes (50 % de réduction). À Paris : forfait annuel étudiant à 392,30 € (Campus France, mars 2026). SNCF Carte Avantage Jeune (jusqu'à 30 % sur les trains longue distance). Vélo : Vélib', Lime, Bird souvent sans abonnement.",
     source: "Régies de transport locales 2025",
   },
   {
@@ -92,8 +94,8 @@ const FAQ_ITEMS = [
   },
   {
     q: "Quel est le budget alimentation moyen d'un étudiant en France ?",
-    a: "Budget alimentation moyen mensuel : 150-250 €. Avec 1 repas/jour au RU CROUS (1 €, depuis le 4 mai 2026) : 1 × 30 jours = 30 €/mois, contre environ 99 €/mois à l'ancien tarif de 3,30 € — soit près de 70 € d'économie mensuelle en plus. Courses supermarché (dîners + petit-déjeuner) : 80-130 €. Total alimentaire avec accès RU : 110-160 €/mois.",
-    source: "OVE (Observatoire de la Vie Étudiante) 2025, lescrous.fr",
+    a: "Campus France estime les courses du mois à 170 à 210 € en région et 220 à 250 € en Île-de-France (mars 2026). Le repas au restaurant universitaire coûte 1 € pour tous les étudiants depuis le 4 mai 2026, contre 3,30 € avant : un repas par jour pendant 30 jours revient à 30 €.",
+    source: "Campus France, mars 2026 ; lescrous.fr",
   },
   {
     q: "Comment minimiser les frais de transfert d'argent international ?",
@@ -117,7 +119,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Quelles dépenses prévoir pour l'installation initiale ?",
-    a: "Dépenses one-time à l'arrivée : CVEC : 105 €. Dépôt de garantie (caution) : 1-2 mois de loyer. Frais d'agence : 0-1 mois de loyer. Équipement logement (si non meublé) : 300-800 €. Téléphone portable avec forfait (SIM) : 10-15 €/mois. Prévoir un fonds d'urgence de 1 000-2 000 €.",
+    a: "Dépenses one-time à l'arrivée : CVEC : 105 €. Dépôt de garantie (caution) : 1-2 mois de loyer. Frais d'agence : 0-1 mois de loyer. Équipement logement (si non meublé) : 300-800 €. Forfait mobile : dès 2 €/mois (Campus France). Prévoir un fonds d'urgence de 1 000-2 000 €.",
     source: "Estimations Dalili 2026",
   },
   {
@@ -141,43 +143,21 @@ export default function FaqBudgetPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <main style={{ background: '#010510', minHeight: '100vh', padding: 'clamp(100px,9vw,128px) clamp(16px,5vw,64px) clamp(60px,8vw,100px)' }}>
-        <div style={{ maxWidth: 860, margin: '0 auto' }}>
+      <main className="page">
+        <PageTop
+          crumbs={[{ label: 'Questions fréquentes' }, { label: 'Budget' }]}
+          title={<>Budget étudiant étranger en France : chiffres réels 2026</>}
+          lead={<>{"891,80 €/mois pour le visa depuis décembre 2026 (877,50 € d’août à novembre 2026, 615 € avant août 2026), CAF, CSS, droits d'inscription, CVEC — 20 questions avec des chiffres réels et des sources officielles vérifiées pour 2026."}</>}
+        />
+        <div className="day">
+        <div className="day-inner">
 
-          <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.92)', marginBottom: 14 }}>
-            FAQ — Budget étudiant
-          </p>
 
-          <h1 style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 900, fontSize: 'clamp(26px,4vw,46px)', color: '#ffffff', margin: '0 0 12px', lineHeight: 1.1, letterSpacing: '-0.01em' }}>
-            Budget étudiant étranger en France : chiffres réels 2026
-          </h1>
+          <QaList items={FAQ_ITEMS} />
 
-          <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '16px', color: 'rgba(255,255,255,0.72)', lineHeight: 1.75, margin: '0 0 56px', maxWidth: 640 }}>
-            {"891,80 €/mois pour le visa depuis décembre 2026 (877,50 € d’août à novembre 2026, 615 € avant août 2026), CAF, CSS, droits d'inscription, CVEC — 20 questions avec des chiffres réels et des sources officielles vérifiées pour 2026."}
-          </p>
-
-          {FAQ_ITEMS.map((item, i) => (
-            <div key={i} style={{ marginBottom: 40, paddingBottom: 40, borderBottom: i < FAQ_ITEMS.length - 1 ? '1px solid rgba(255,255,255,0.06)' : 'none' }}>
-              <h3 style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '16px', color: '#ffffff', margin: '0 0 10px', lineHeight: 1.4 }}>
-                {item.q}
-              </h3>
-              <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '15px', color: 'rgba(255,255,255,0.72)', lineHeight: 1.8, margin: '0 0 6px' }}>
-                {item.a}
-              </p>
-              {item.source && (
-                <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '11px', color: 'rgba(255,255,255,0.68)', margin: 0 }}>
-                  Source : {item.source}
-                </p>
-              )}
-            </div>
-          ))}
-
-          {/* En savoir plus */}
-          <div style={{ marginTop: 64, padding: '32px', background: 'rgba(77,143,255,0.04)', border: '1px solid rgba(77,143,255,0.12)', borderRadius: 16 }}>
-            <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '14px', color: '#ffffff', margin: '0 0 16px', letterSpacing: '0.05em' }}>
-              EN SAVOIR PLUS
-            </p>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    <nav className="next-list" aria-label="Pour continuer">
+            <p className="next-list-title">Pour continuer</p>
+            <ul>
               {[
                 { label: 'FAQ Logement étudiant en France 2026', href: '/faq/logement-etudiant-france' },
                 { label: 'FAQ Visa étudiant France 2026', href: '/faq/visa-etudiant-france' },
@@ -185,15 +165,12 @@ export default function FaqBudgetPage() {
                 { label: 'Guides par ville — coût de la vie', href: '/villes' },
                 { label: 'Tous les guides blog Dalili', href: '/blog' },
               ].map(link => (
-                <li key={link.href}>
-                  <Link href={link.href} style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '14px', color: 'rgba(77,143,255,0.92)', textDecoration: 'none' }}>
-                    → {link.label}
-                  </Link>
-                </li>
+                <li key={link.href}><Link href={link.href}>{link.label}</Link></li>
               ))}
             </ul>
-          </div>
+          </nav>
 
+        </div>
         </div>
       </main>
     </>

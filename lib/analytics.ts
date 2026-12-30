@@ -10,6 +10,7 @@
 //    `track` ne fait rien. Les page_view sont gérés
 //    par GA4 (mesure améliorée, historique du navigateur) : ne jamais en émettre manuellement.
 
+import { rememberInvite } from '@/lib/app-invite';
 import { sendGAEvent } from '@next/third-parties/google';
 import { hasAnalyticsConsent } from '@/lib/consent';
 
@@ -24,7 +25,7 @@ export type AssistantChannel = 'site' | 'app';
 /** Outils interactifs de Dalili. */
 export type ToolId = 'budget' | 'calendrier' | 'comparateur';
 /** Origine d'une inscription à la liste d'attente (correspond aux formulaires du site). */
-export type SignupSource = 'home' | 'blog_cta' | 'about' | ToolId;
+export type SignupSource = 'home' | 'blog_cta' | 'about' | 'web' | ToolId;
 /** Nature du produit visé par un CTA, pour séparer outils, assistant, liste d'attente et contenus. */
 export type CtaType = 'tool' | 'assistant' | 'waitlist' | 'checklist' | 'content' | 'external';
 
@@ -132,6 +133,7 @@ export function trackFormView(tool: ToolId, formLocation: string): void {
 
 /** Réponse des routes d'inscription : seul un nouvel inscrit compte comme conversion. */
 export function trackSignupIfNew(source: SignupSource, response: unknown): void {
+  if (response && typeof response === 'object' && 'waitlist' in response) rememberInvite();
   if (response && typeof response === 'object' && (response as { waitlist?: unknown }).waitlist === 'new') {
     track('waitlist_signup', { source });
   }

@@ -3,6 +3,7 @@
 // Une seule formule : si tu modifies un chiffre ici, la page et l'app suivent.
 // Les montants réglementaires viennent de lib/data/regulatory-figures.ts.
 
+import { PHONE_WIFI, lodgingRange } from '@/lib/data/cost-of-living';
 import { REGULATORY_FIGURES, getTierAt } from '@/lib/data/regulatory-figures';
 
 export type CityData = {
@@ -12,21 +13,28 @@ export type CityData = {
   transport: number; food: number;
 };
 
+// Sources, relevées le 29/12/2026 (lib/data/cost-of-living.ts) :
+// - crous, food : Campus France, mars 2026 (food = haut de la fourchette « courses mensuelles ») ;
+// - transport : dans la fourchette Campus France ; Paris = forfait annuel de 392,30 € divisé par 12 ;
+// - studio : appartement de 1 ou 2 pièces, Carte des loyers 2025 (ANIL) ;
+// - coloc, habitant : estimations Dalili, sans source officielle.
+const rent = (city: string): [number, number] => { const [low, high] = lodgingRange(city, 'seul'); return [low, high]; };
+
 export const CITIES: CityData[] = [
-  { slug: 'etudier-a-bordeaux',         name: 'Bordeaux',         crous: [180,380], coloc: [350,520], studio: [490,750],  habitant: [290,430], transport: 25, food: 260 },
-  { slug: 'etudier-a-paris',            name: 'Paris',            crous: [280,500], coloc: [600,950], studio: [950,1500], habitant: [500,750], transport: 29, food: 350 },
-  { slug: 'etudier-a-nantes',           name: 'Nantes',           crous: [180,350], coloc: [320,490], studio: [440,680],  habitant: [270,400], transport: 22, food: 220 },
-  { slug: 'etudier-a-lyon',             name: 'Lyon',             crous: [200,400], coloc: [380,560], studio: [520,800],  habitant: [320,480], transport: 30, food: 260 },
-  { slug: 'etudier-a-toulouse',         name: 'Toulouse',         crous: [200,400], coloc: [350,520], studio: [480,700],  habitant: [300,450], transport: 28, food: 230 },
-  { slug: 'etudier-a-marseille',        name: 'Marseille',        crous: [180,380], coloc: [350,520], studio: [480,700],  habitant: [290,440], transport: 30, food: 250 },
-  { slug: 'etudier-a-nice',             name: 'Nice',             crous: [200,420], coloc: [450,650], studio: [600,900],  habitant: [390,580], transport: 30, food: 290 },
-  { slug: 'etudier-a-rennes',           name: 'Rennes',           crous: [180,370], coloc: [320,470], studio: [430,620],  habitant: [270,400], transport: 26, food: 210 },
-  { slug: 'etudier-a-grenoble',         name: 'Grenoble',         crous: [180,380], coloc: [330,500], studio: [450,650],  habitant: [280,420], transport: 28, food: 220 },
-  { slug: 'etudier-a-clermont-ferrand', name: 'Clermont-Ferrand', crous: [150,320], coloc: [270,400], studio: [350,520],  habitant: [220,340], transport: 22, food: 200 },
-  { slug: 'etudier-a-montpellier',      name: 'Montpellier',      crous: [180,380], coloc: [360,530], studio: [500,720],  habitant: [300,450], transport: 26, food: 240 },
-  { slug: 'etudier-a-strasbourg',       name: 'Strasbourg',       crous: [190,380], coloc: [340,500], studio: [480,680],  habitant: [290,430], transport: 29, food: 240 },
-  { slug: 'etudier-a-lille',            name: 'Lille',            crous: [170,360], coloc: [310,460], studio: [420,620],  habitant: [260,390], transport: 27, food: 210 },
-  { slug: 'etudier-a-dijon',            name: 'Dijon',            crous: [170,340], coloc: [290,430], studio: [380,550],  habitant: [240,360], transport: 24, food: 200 },
+  { slug: 'etudier-a-bordeaux',         name: 'Bordeaux',         crous: [250,500], coloc: [350,520], studio: rent('Bordeaux'),  habitant: [290,430], transport: 25, food: 210 },
+  { slug: 'etudier-a-paris',            name: 'Paris',            crous: [300,650], coloc: [600,950], studio: rent('Paris'), habitant: [500,750], transport: 33, food: 250 },
+  { slug: 'etudier-a-nantes',           name: 'Nantes',           crous: [250,500], coloc: [320,490], studio: rent('Nantes'),  habitant: [270,400], transport: 22, food: 210 },
+  { slug: 'etudier-a-lyon',             name: 'Lyon',             crous: [250,500], coloc: [380,560], studio: rent('Lyon'),  habitant: [320,480], transport: 30, food: 210 },
+  { slug: 'etudier-a-toulouse',         name: 'Toulouse',         crous: [250,500], coloc: [350,520], studio: rent('Toulouse'),  habitant: [300,450], transport: 28, food: 210 },
+  { slug: 'etudier-a-marseille',        name: 'Marseille',        crous: [250,500], coloc: [350,520], studio: rent('Marseille'),  habitant: [290,440], transport: 30, food: 210 },
+  { slug: 'etudier-a-nice',             name: 'Nice',             crous: [250,500], coloc: [450,650], studio: rent('Nice'),  habitant: [390,580], transport: 30, food: 210 },
+  { slug: 'etudier-a-rennes',           name: 'Rennes',           crous: [250,500], coloc: [320,470], studio: rent('Rennes'),  habitant: [270,400], transport: 26, food: 210 },
+  { slug: 'etudier-a-grenoble',         name: 'Grenoble',         crous: [250,500], coloc: [330,500], studio: rent('Grenoble'),  habitant: [280,420], transport: 28, food: 210 },
+  { slug: 'etudier-a-clermont-ferrand', name: 'Clermont-Ferrand', crous: [250,500], coloc: [270,400], studio: rent('Clermont-Ferrand'),  habitant: [220,340], transport: 22, food: 210 },
+  { slug: 'etudier-a-montpellier',      name: 'Montpellier',      crous: [250,500], coloc: [360,530], studio: rent('Montpellier'),  habitant: [300,450], transport: 26, food: 210 },
+  { slug: 'etudier-a-strasbourg',       name: 'Strasbourg',       crous: [250,500], coloc: [340,500], studio: rent('Strasbourg'),  habitant: [290,430], transport: 29, food: 210 },
+  { slug: 'etudier-a-lille',            name: 'Lille',            crous: [250,500], coloc: [310,460], studio: rent('Lille'),  habitant: [260,390], transport: 27, food: 210 },
+  { slug: 'etudier-a-dijon',            name: 'Dijon',            crous: [250,500], coloc: [290,430], studio: rent('Dijon'),  habitant: [240,360], transport: 24, food: 210 },
 ];
 
 export const mid = (range: [number, number]) => Math.round((range[0] + range[1]) / 2);
@@ -66,8 +74,8 @@ export const CAF_ESTIMATE: Record<string, { min: number; max: number }> = {
 // ne suffisent pas seules : voir /blog/reforme-apl-etudiant-etranger-2026.
 export const CAF_ELIGIBLE_BOURSE = new Set(['bcs', 'alternance', 'salarie']);
 
-/** Postes fixes mensuels : téléphone 30 € + loisirs, divers et santé 100 €. */
-export const FIXED_MONTHLY = { phone: 30, misc: 100 } as const;
+/** Postes fixes mensuels : téléphone et wifi 30 € (repère Dalili) + entretien et hygiène 100 € (Campus France). */
+export const FIXED_MONTHLY = { phone: PHONE_WIFI, misc: 100 } as const;
 
 /** Économies mensuelles moyennes comptées dans le budget « net ». */
 export const SAVINGS = {

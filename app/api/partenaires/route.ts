@@ -10,6 +10,7 @@ import { getClientIp } from '@/lib/assistant/rate-limit';
 import { PARTNER_KIND_LABEL, PARTNER_LIMITS as L, isPartnerKind } from '@/lib/partner-leads';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { logError } from '@/lib/log';
+import { renderAdminEmail } from '@/emails/AdminEmail';
 import { PARTNERS_INBOX } from '@/lib/email-addresses';
 
 export const runtime = 'nodejs';
@@ -21,7 +22,6 @@ const FROM = 'Dalili <bonjour@dalili.study>';
 const TEAM = PARTNERS_INBOX;
 
 const clean = (v: unknown, max: number) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
-const esc = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
 export async function POST(request: NextRequest) {
   const body = await request.json().catch(() => null);
@@ -84,15 +84,7 @@ export async function POST(request: NextRequest) {
         to: TEAM,
         replyTo: lead.email,
         subject: `Nouvelle demande de partenariat — ${lead.organization}`,
-        html: `<div style="font-family:sans-serif;max-width:560px;margin:0 auto;background:#010510;color:#fff;border-radius:12px;overflow:hidden;border:1px solid rgba(1,77,248,0.3)">
-          <div style="background:linear-gradient(135deg,#014df8 0%,#0a1628 100%);padding:24px 28px"><span style="font-size:20px;font-weight:900;letter-spacing:0.18em">DALILI</span>
-          <p style="margin:6px 0 0;font-size:13px;color:rgba(255,255,255,0.7)">Nouvelle demande de partenariat</p></div>
-          <div style="padding:24px 28px"><table style="width:100%;border-collapse:collapse">${rows
-            .filter(([, v]) => v)
-            .map(([k, v]) => `<tr><td style="padding:8px 0;color:rgba(255,255,255,0.5);font-size:13px;width:120px">${k}</td><td style="padding:8px 0;font-size:14px">${esc(v!)}</td></tr>`)
-            .join('')}</table>
-          <p style="margin:18px 0 0;font-size:14px;line-height:1.6;color:rgba(255,255,255,0.85);white-space:pre-wrap">${esc(lead.message)}</p>
-          <p style="margin:20px 0 0;font-size:12px;color:rgba(255,255,255,0.5)">Répondre à cet email écrit directement au contact. Suivi : admin › Partenaires.</p></div></div>`,
+        html: renderAdminEmail({ title: 'Nouvelle demande de partenariat', rows, message: lead.message, footer: 'Répondre à cet email écrit directement au contact. Suivi : admin › Partenaires.' }),
       })
       .catch(err => logError('partenaires email failed', err));
   }

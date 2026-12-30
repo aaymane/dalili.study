@@ -422,7 +422,7 @@ export const JOURNEY: JourneyStep[] = [
     tags: ['BANQUE', 'RIB'],
     title: 'Ouvre ton compte bancaire français',
     window: '1ʳᵉ semaine',
-    oneLiner: 'Un compte français et son RIB : indispensables pour ton loyer, ton téléphone et ton salaire.',
+    oneLiner: 'Un compte et son RIB, pour payer ton loyer et ton téléphone, et recevoir ton salaire.',
     why: 'Sans RIB français, beaucoup de démarches se bloquent (loyer, job, CAF si tu y as droit).',
     minutes: 15,
     brief: 'Un compte en France, et tout devient plus simple. {minutes} min aujourd’hui pour l’ouvrir.',

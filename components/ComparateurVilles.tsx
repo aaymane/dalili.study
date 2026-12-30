@@ -6,12 +6,15 @@ import { CITIES } from '@/lib/cities';
 import { getScores, recommander, totalScore } from '@/lib/comparer-scores';
 import type { CityScores } from '@/lib/comparer-scores';
 import { trackToolStart, trackToolComplete } from '@/lib/analytics';
+import SourceStub from '@/components/SourceStub';
+import { COST_SOURCE, officialMonth, rangeLabel } from '@/lib/data/cost-of-living';
+import { RENT_SOURCE, getOfficialRent, monthlyRent } from '@/lib/official-rent';
 import ToolPdfForm, { PDF_FORM_CSS, useToolPdfForm } from '@/components/ToolPdfForm';
 import ScrollRegion from '@/components/ScrollRegion';
 
 // ── Config ───────────────────────────────────────────────────────────────
 
-const VILLE_COLORS = ['#014DF8', '#22C55E', '#a855f7'] as const;
+const VILLE_COLORS = ['#014DF8', '#0a7043', '#7a2fc4'] as const;
 
 const CITY_LIST = [
   { slug: 'etudier-a-paris',            region: 'Île-de-France' },
@@ -40,7 +43,7 @@ const SCORE_LABELS: Array<{ key: keyof CityScores; label: string; desc: string }
 
 // ── SVG icons ────────────────────────────────────────────────────────────
 
-function IconCheck({ color = '#22C55E', size = 14 }: { color?: string; size?: number }) {
+function IconCheck({ color = '#0a7043', size = 14 }: { color?: string; size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}>
       <polyline points="20 6 9 17 4 12" />
@@ -48,7 +51,7 @@ function IconCheck({ color = '#22C55E', size = 14 }: { color?: string; size?: nu
   );
 }
 
-function IconWarning({ color = '#f59e0b', size = 14 }: { color?: string; size?: number }) {
+function IconWarning({ color = '#8a5200', size = 14 }: { color?: string; size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}>
       <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
@@ -58,7 +61,7 @@ function IconWarning({ color = '#f59e0b', size = 14 }: { color?: string; size?: 
   );
 }
 
-function IconTrophy({ color = '#f59e0b', size = 16 }: { color?: string; size?: number }) {
+function IconTrophy({ color = '#8a5200', size = 16 }: { color?: string; size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <polyline points="8 6 8 2 16 2 16 6" />
@@ -71,44 +74,14 @@ function IconTrophy({ color = '#f59e0b', size = 16 }: { color?: string; size?: n
   );
 }
 
-function IconShare({ size = 14 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <circle cx="18" cy="5" r="3" />
-      <circle cx="6" cy="12" r="3" />
-      <circle cx="18" cy="19" r="3" />
-      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
-      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
-    </svg>
-  );
-}
 
 // ── Stars component ───────────────────────────────────────────────────────
 
-function Stars({ score, color, size = 14 }: { score: number; color: string; size?: number }) {
-  const full  = Math.floor(score);
-  const half  = score % 1 >= 0.5;
-  const empty = 5 - full - (half ? 1 : 0);
-  return (
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 2 }}>
-      {Array(full).fill(0).map((_, i) => (
-        <svg key={`f${i}`} width={size} height={size} viewBox="0 0 24 24" fill={color} stroke="none" aria-hidden="true">
-          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-        </svg>
-      ))}
-      {half && (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill={color} stroke="none" aria-hidden="true">
-          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-        </svg>
-      )}
-      {Array(empty).fill(0).map((_, i) => (
-        <svg key={`e${i}`} width={size} height={size} viewBox="0 0 24 24" fill="#1e2d4a" stroke="none" aria-hidden="true">
-          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-        </svg>
-      ))}
-    </span>
-  );
+function Stars({ score, color }: { score: number; color: string; size?: number }) {
+  return <span className="gauge" aria-hidden="true"><i style={{ transform: `scaleX(${score / 5})`, background: color }} /></span>;
 }
+/** « Le mieux noté » n'a de sens que si une seule ville est en tête. */
+const isAlone = (value: number, values: number[], best: number) => value === best && values.filter((item) => item === best).length === 1;
 
 // ── Main component ────────────────────────────────────────────────────────
 
@@ -181,7 +154,7 @@ export default function ComparateurVilles() {
     if (scores.communaute >= 4.5) reasons.push('forte présence maghrébine');
     const others = selected.filter(s => s !== recoSlug).map(s => CITIES[s]?.name).filter(Boolean).join(' et ');
     const reasonStr = reasons.slice(0, 2).join(' et ') || 'son équilibre global';
-    return `${others ? `Parmi ${others} et ${recoCity.name}` : recoCity.name}, nous recommandons ${recoCity.name} pour son ${reasonStr}. Budget estimé : ${recoCity.monthlyBudgetMin}–${recoCity.monthlyBudgetMax} €/mois.`;
+    return `${others ? `Parmi ${others} et ${recoCity.name}` : recoCity.name}, nous recommandons ${recoCity.name} pour son ${reasonStr}. Compte ${rangeLabel(officialMonth(recoCity.name, 'crous').total)} par mois en chambre Crous, ${rangeLabel(officialMonth(recoCity.name, 'seul').total)} seul en appartement, sans aide.`;
   }
 
   return (
@@ -197,132 +170,22 @@ export default function ComparateurVilles() {
         }
       `}</style>
 
-      {/* ── City selection ─────────────────────────────────────────────── */}
-      <div style={{
-        background:   'rgba(255,255,255,0.025)',
-        border:       '1px solid rgba(255,255,255,0.07)',
-        borderRadius:  20,
-        padding:      'clamp(24px,4vw,40px)',
-        marginBottom:  showing ? 'clamp(32px,4vw,48px)' : 0,
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20, flexWrap: 'wrap', gap: 12 }}>
-          <div>
-            <p style={{ margin: '0 0 4px', fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.72)' }}>
-              Sélectionne tes villes
-            </p>
-            <p style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontSize: '0.82rem', color: 'rgba(255,255,255,0.72)' }}>
-              {selected.length === 0 ? 'Choisis 2 ou 3 villes pour comparer' : `${selected.length} / 3 ville${selected.length > 1 ? 's' : ''} sélectionnée${selected.length > 1 ? 's' : ''}`}
-            </p>
-          </div>
-          {selected.length > 0 && (
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              {selectedCities.map((item, i) => (
-                <span key={item.slug} style={{
-                  display: 'inline-flex', alignItems: 'center', gap: 6,
-                  padding: '5px 12px',
-                  background: `${VILLE_COLORS[i]}18`,
-                  border: `1px solid ${VILLE_COLORS[i]}44`,
-                  borderRadius: 100,
-                  fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, color: '#fff',
-                }}>
-                  {item.city?.name}
-                  <button onClick={() => toggleCity(item.slug)} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, color: 'rgba(255,255,255,0.72)', lineHeight: 1, fontSize: 14 }} aria-label="Retirer">×</button>
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: 8, marginBottom: 28 }}>
-          {CITY_LIST.map(({ slug, region }) => {
-            const city    = CITIES[slug];
-            const idx     = selected.indexOf(slug);
-            const isOn    = idx >= 0;
-            const disabled = !isOn && selected.length >= 3;
-            const color   = isOn ? VILLE_COLORS[idx] : undefined;
-            return (
-              <button
-                key={slug}
-                onClick={() => !disabled && toggleCity(slug)}
-                disabled={disabled}
-                style={{
-                  display: 'flex', flexDirection: 'column', alignItems: 'flex-start',
-                  padding: '12px 14px',
-                  background: isOn ? `${color}14` : 'rgba(255,255,255,0.03)',
-                  border: `1px solid ${isOn ? `${color}55` : 'rgba(255,255,255,0.08)'}`,
-                  borderRadius: 10,
-                  cursor: disabled ? 'not-allowed' : 'pointer',
-                  opacity: disabled ? 0.35 : 1,
-                  transition: 'all 0.15s ease',
-                  textAlign: 'left',
-                  position: 'relative',
-                }}
-              >
-                {isOn && (
-                  <div style={{
-                    position: 'absolute', top: 6, right: 6,
-                    width: 16, height: 16,
-                    background: color, borderRadius: '50%',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  }}>
-                    <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg>
-                  </div>
-                )}
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={isOn ? color : 'rgba(255,255,255,0.3)'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginBottom: 6 }} aria-hidden="true">
-                  <path d="M20 10c0 6-8 13-8 13S4 16 4 10a8 8 0 0 1 16 0Z" />
-                  <circle cx="12" cy="10" r="3" />
-                </svg>
-                <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: isOn ? 700 : 600, fontSize: '0.78rem', color: isOn ? '#fff' : 'rgba(255,255,255,0.7)', lineHeight: 1.2 }}>
-                  {city?.name}
-                </span>
-                <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.6875rem', color: 'rgba(255,255,255,0.72)', marginTop: 2 }}>
-                  {region}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* CTA */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
-          <button
-            onClick={handleCompare}
-            disabled={selected.length < 2}
-            style={{
-              display: 'flex', alignItems: 'center', gap: 10,
-              padding: '14px 28px',
-              background: selected.length >= 2 ? '#014DF8' : 'rgba(255,255,255,0.05)',
-              border: `1px solid ${selected.length >= 2 ? '#014DF8' : 'rgba(255,255,255,0.08)'}`,
-              borderRadius: 10,
-              cursor: selected.length >= 2 ? 'pointer' : 'not-allowed',
-              transition: 'all 0.2s ease',
-            }}
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={selected.length >= 2 ? '#fff' : 'rgba(255,255,255,0.25)'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <line x1="18" y1="20" x2="18" y2="10" />
-              <line x1="12" y1="20" x2="12" y2="4" />
-              <line x1="6" y1="20" x2="6" y2="14" />
-            </svg>
-            <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.82rem', letterSpacing: '0.06em', color: selected.length >= 2 ? '#fff' : 'rgba(255,255,255,0.72)' }}>
-              {selected.length >= 2
-                ? `Comparer ${selectedCities.map(x => x.city?.name).join(' vs ')} →`
-                : 'Sélectionne au moins 2 villes'}
-            </span>
-          </button>
-
-          {showing && (
-            <button
-              onClick={handleShare}
-              style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '14px 18px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 10, cursor: 'pointer', color: 'rgba(255,255,255,0.72)', fontFamily: 'var(--font-montserrat)', fontWeight: 600, fontSize: '0.72rem' }}
-            >
-              <IconShare />
-              {copied ? 'Lien copié !' : 'Partager'}
+      <h2 className="page-h2" id="cv-villes">Choisis deux ou trois villes</h2>
+      <div className="choices choices--cities" role="group" aria-labelledby="cv-villes">
+        {CITY_LIST.map(({ slug, region }) => {
+          const on = selected.includes(slug);
+          return (
+            <button key={slug} type="button" aria-pressed={on} disabled={!on && selected.length >= 3} onClick={() => toggleCity(slug)}>
+              <b>{CITIES[slug]?.name}</b><small>{region}</small>
             </button>
-          )}
-        </div>
+          );
+        })}
+      </div>
+      <div className="tool-bar">
+        <button type="button" className="day-button" onClick={handleCompare} disabled={selected.length < 2}>
+          {selected.length >= 2 ? `Comparer ${selectedCities.map(x => x.city?.name).join(', ')}` : selected.length === 1 ? 'Encore une ville' : 'Choisis deux villes'}
+        </button>
+        {showing && <button type="button" className="day-button day-button--second" onClick={handleShare}>{copied ? 'Lien copié' : 'Partager'}</button>}
       </div>
 
       {/* ── Results ────────────────────────────────────────────────────── */}
@@ -332,45 +195,53 @@ export default function ComparateurVilles() {
           {/* ── Section 1 — Budget & Logement ──────────────────────────── */}
           <div style={{ marginBottom: 48 }}>
             <SectionHeader label="Budget & Logement" icon={
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4d8fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <line x1="12" y1="1" x2="12" y2="23" />
                 <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
               </svg>
             } />
 
             <ScrollRegion label="Comparaison des budgets">
-              <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 460 }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: selectedCities.length > 2 ? 520 : 0 }}>
                 <thead>
                   <tr>
                     <th style={{ ...thStyle, textAlign: 'left', width: '30%' }}> </th>
                     {selectedCities.map((item, i) => (
                       <th key={item.slug} style={{ ...thStyle, background: `${VILLE_COLORS[i]}18`, borderTop: `2px solid ${VILLE_COLORS[i]}` }}>
-                        <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.82rem', color: '#fff' }}>{item.city?.name}</span>
+                        <span style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 700, fontSize: '0.9375rem', color: 'var(--ink)' }}>{item.city?.name}</span>
                       </th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
+                  <tr>
+                    <td style={{ ...tdStyle, fontWeight: 700, color: 'var(--ink)' }}>Loyer officiel, {RENT_SOURCE.surface}&nbsp;m²</td>
+                    {selectedCities.map(item => {
+                      const rent = getOfficialRent(item.city?.name ?? '');
+                      return <td key={item.slug} style={{ ...tdStyle, fontWeight: 700, color: 'var(--ink)' }}>{rent ? `${monthlyRent(rent)} €/mois` : 'Non publié'}</td>;
+                    })}
+                  </tr>
                   {([
                     { label: 'Chambre CROUS',   getter: (c: typeof CITIES[string]) => c.costCrous        },
-                    { label: 'Studio privé',    getter: (c: typeof CITIES[string]) => c.costStudio       },
-                    { label: 'Colocation',      getter: (c: typeof CITIES[string]) => c.costColoc        },
+                    { label: 'Appartement, seul', getter: (c: typeof CITIES[string]) => c.costStudio       },
+                    { label: 'Appartement, à deux', getter: (c: typeof CITIES[string]) => c.costColoc        },
                     { label: 'Transport/mois',  getter: (c: typeof CITIES[string]) => c.costTransport    },
-                    { label: 'Budget min/mois', getter: (c: typeof CITIES[string]) => c.monthlyBudgetMin },
-                    { label: 'Budget max/mois', getter: (c: typeof CITIES[string]) => c.monthlyBudgetMax },
+                    { label: 'Un mois complet, chambre Crous', getter: (c: typeof CITIES[string]) => `${rangeLabel(officialMonth(c.name, 'crous').total)}/mois` },
+                    { label: 'Un mois complet, seul en appartement', getter: (c: typeof CITIES[string]) => `${rangeLabel(officialMonth(c.name, 'seul').total)}/mois` },
                   ] as const).map((row, ri) => (
-                    <tr key={row.label} style={{ background: ri % 2 === 0 ? 'rgba(255,255,255,0.015)' : 'transparent' }}>
-                      <td style={{ ...tdStyle, color: 'rgba(255,255,255,0.72)', fontFamily: 'var(--font-montserrat)', fontSize: '0.72rem', fontWeight: 600 }}>{row.label}</td>
+                    <tr key={row.label} style={{ background: ri % 2 === 0 ? 'var(--panel)' : 'transparent' }}>
+                      <td style={{ ...tdStyle, color: 'var(--ink-soft)', fontFamily: 'var(--font-dm-sans)', fontSize: '0.9375rem', fontWeight: 600 }}>{row.label}</td>
                       {selectedCities.map((item, i) => {
                         const city = item.city;
                         const val  = city ? row.getter(city) : '-';
                         const text = typeof val === 'number' ? `${val} €/mois` : String(val ?? '-');
-                        const isBestKey = row.label === 'Budget min/mois';
-                        const isBest = isBestKey && city && city.monthlyBudgetMin === Math.min(...selectedCities.map(x => x.city?.monthlyBudgetMin ?? Infinity));
+                        const isBestKey = row.label === 'Un mois complet, seul en appartement';
+                        const mins = selectedCities.map(x => x.city?.monthlyBudgetMax ?? Infinity);
+                        const isBest = isBestKey && city && isAlone(city.monthlyBudgetMax, mins, Math.min(...mins));
                         return (
-                          <td key={item.slug} style={{ ...tdStyle, fontWeight: isBest ? 700 : 400, color: isBest ? VILLE_COLORS[i] : 'rgba(255,255,255,0.78)', position: 'relative' }}>
+                          <td key={item.slug} style={{ ...tdStyle, fontWeight: isBest ? 700 : 400, color: isBest ? VILLE_COLORS[i] : 'var(--ink-soft)', position: 'relative' }}>
                             {text}
-                            {isBest && <span style={{ marginLeft: 6, fontSize: '0.6875rem', color: '#22C55E', fontFamily: 'var(--font-montserrat)', fontWeight: 700, letterSpacing: '0.08em' }}>MEILLEUR</span>}
+                            {isBest && <span style={{ marginLeft: 6, fontSize: '0.9375rem', color: 'var(--good)', fontFamily: 'var(--font-dm-sans)', fontWeight: 700 }}>Le plus bas</span>}
                           </td>
                         );
                       })}
@@ -379,12 +250,14 @@ export default function ComparateurVilles() {
                 </tbody>
               </table>
             </ScrollRegion>
+            <SourceStub url={RENT_SOURCE.url} site="Appartements : Carte des loyers 2025, ANIL" date={`Vide, ${RENT_SOURCE.surface} m², charges comprises`} />
+            <SourceStub url={COST_SOURCE.url} site="Autres dépenses : Campus France" date={`Mise à jour ${COST_SOURCE.updated}. Aucune aide n’est déduite.`} />
           </div>
 
           {/* ── Section 2 — Universités ────────────────────────────────── */}
           <div style={{ marginBottom: 48 }}>
             <SectionHeader label="Universités présentes" icon={
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4d8fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
                 <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
               </svg>
@@ -397,7 +270,7 @@ export default function ComparateurVilles() {
                   border: `1px solid ${VILLE_COLORS[i]}22`,
                   borderRadius: 12,
                 }}>
-                  <p style={{ margin: '0 0 14px', fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: VILLE_COLORS[i] }}>
+                  <p style={{ margin: '0 0 14px', fontFamily: 'var(--font-dm-sans)', fontWeight: 700, fontSize: '0.9375rem', color: VILLE_COLORS[i] }}>
                     {item.city?.name}
                   </p>
                   {item.city?.universities.map(u => (
@@ -405,16 +278,16 @@ export default function ComparateurVilles() {
                       {u.slug ? (
                         <Link
                           href={`/universites/${u.slug}`}
-                          style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.78rem', color: 'rgba(255,255,255,0.72)', textDecoration: 'none', lineHeight: 1.5 }}
-                          onMouseEnter={e => { e.currentTarget.style.color = '#fff'; }}
-                          onMouseLeave={e => { e.currentTarget.style.color = 'rgba(255,255,255,0.72)'; }}
+                          style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.9375rem', color: 'var(--ink-soft)', textDecoration: 'none', lineHeight: 1.5 }}
+                          onMouseEnter={e => { e.currentTarget.style.color = 'var(--ink)'; }}
+                          onMouseLeave={e => { e.currentTarget.style.color = 'var(--ink-soft)'; }}
                         >
                           {u.name}
-                          <span style={{ color: 'rgba(255,255,255,0.72)', marginLeft: 4, fontSize: '0.6875rem' }}>→</span>
+                          <span style={{ color: 'var(--ink-soft)', marginLeft: 4, fontSize: '0.9375rem' }}>→</span>
                         </Link>
                       ) : (
                         // No dedicated page for this establishment — plain text, no dead link.
-                        <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.78rem', color: 'rgba(255,255,255,0.72)', lineHeight: 1.5 }}>
+                        <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.9375rem', color: 'var(--ink-soft)', lineHeight: 1.5 }}>
                           {u.name}
                         </span>
                       )}
@@ -425,41 +298,42 @@ export default function ComparateurVilles() {
             </div>
           </div>
 
-          {/* ── Section 3 — Scores DALILI ──────────────────────────────── */}
+          {/* ── Section 3 — Notre avis, sur 5 ──────────────────────────────── */}
           <div style={{ marginBottom: 48 }}>
-            <SectionHeader label="Scores DALILI" icon={
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4d8fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <SectionHeader label="Notre avis, sur 5" icon={
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
               </svg>
             } />
             <ScrollRegion label="Comparaison des scores">
-              <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 460 }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: selectedCities.length > 2 ? 520 : 0 }}>
                 <thead>
                   <tr>
                     <th style={{ ...thStyle, textAlign: 'left', width: '30%' }}> </th>
                     {selectedCities.map((item, i) => (
                       <th key={item.slug} style={{ ...thStyle, background: `${VILLE_COLORS[i]}18`, borderTop: `2px solid ${VILLE_COLORS[i]}` }}>
-                        <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.82rem', color: '#fff' }}>{item.city?.name}</span>
+                        <span style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 700, fontSize: '0.9375rem', color: 'var(--ink)' }}>{item.city?.name}</span>
                       </th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   {SCORE_LABELS.map(({ key, label, desc }, ri) => (
-                    <tr key={key} style={{ background: ri % 2 === 0 ? 'rgba(255,255,255,0.015)' : 'transparent' }}>
+                    <tr key={key} style={{ background: ri % 2 === 0 ? 'var(--panel)' : 'transparent' }}>
                       <td style={{ ...tdStyle }}>
-                        <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 600, fontSize: '0.72rem', color: 'rgba(255,255,255,0.7)', display: 'block' }}>{label}</span>
-                        <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.6875rem', color: 'rgba(255,255,255,0.72)' }}>{desc}</span>
+                        <span style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 600, fontSize: '0.9375rem', color: 'var(--ink-soft)', display: 'block' }}>{label}</span>
+                        <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.9375rem', color: 'var(--ink-soft)' }}>{desc}</span>
                       </td>
                       {selectedCities.map((item, i) => {
                         const score   = item.scores[key];
-                        const isBest  = score === Math.max(...selectedCities.map(x => x.scores[key]));
+                        const all     = selectedCities.map(x => x.scores[key]);
+                        const isBest  = isAlone(score, all, Math.max(...all));
                         return (
                           <td key={item.slug} style={{ ...tdStyle }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                               <Stars score={score} color={VILLE_COLORS[i]} size={13} />
-                              <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', color: isBest ? VILLE_COLORS[i] : 'rgba(255,255,255,0.72)' }}>
-                                {score}/5{isBest && selectedCities.length > 1 ? ' ★' : ''}
+                              <span style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 700, fontSize: '0.9375rem', color: isBest ? VILLE_COLORS[i] : 'var(--ink-soft)' }}>
+                                {score}/5{isBest && selectedCities.length > 1 ? ', le mieux noté' : ''}
                               </span>
                             </div>
                           </td>
@@ -468,18 +342,19 @@ export default function ComparateurVilles() {
                     </tr>
                   ))}
                   {/* Total row */}
-                  <tr style={{ background: 'rgba(1,77,248,0.06)' }}>
-                    <td style={{ ...tdStyle, fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.72rem', color: '#fff' }}>Score total</td>
+                  <tr style={{ background: 'var(--tint)' }}>
+                    <td style={{ ...tdStyle, fontFamily: 'var(--font-dm-sans)', fontWeight: 700, fontSize: '0.9375rem', color: 'var(--ink)' }}>Score total</td>
                     {selectedCities.map((item, i) => {
                       const total   = totalScore(item.scores);
-                      const isBest  = total === Math.max(...selectedCities.map(x => totalScore(x.scores)));
+                      const totals  = selectedCities.map(x => totalScore(x.scores));
+                      const isBest  = isAlone(total, totals, Math.max(...totals));
                       return (
                         <td key={item.slug} style={{ ...tdStyle }}>
-                          <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.88rem', color: isBest ? VILLE_COLORS[i] : 'rgba(255,255,255,0.72)' }}>
+                          <span style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 700, fontSize: '0.9375rem', color: isBest ? VILLE_COLORS[i] : 'var(--ink-soft)' }}>
                             {total.toFixed(1)}/25
                           </span>
                           {isBest && selectedCities.length > 1 && (
-                            <span style={{ marginLeft: 6, fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, color: '#22C55E', letterSpacing: '0.1em' }}>MEILLEUR</span>
+                            <span style={{ marginLeft: 6, fontFamily: 'var(--font-dm-sans)', fontSize: '0.9375rem', fontWeight: 700, color: 'var(--good)' }}>Le mieux noté</span>
                           )}
                         </td>
                       );
@@ -493,7 +368,7 @@ export default function ComparateurVilles() {
           {/* ── Section 4 — Avantages & Inconvénients ──────────────────── */}
           <div style={{ marginBottom: 48 }}>
             <SectionHeader label="Avantages & Inconvénients" icon={
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4d8fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <line x1="8" y1="6" x2="21" y2="6" />
                 <line x1="8" y1="12" x2="21" y2="12" />
                 <line x1="8" y1="18" x2="21" y2="18" />
@@ -505,20 +380,20 @@ export default function ComparateurVilles() {
             <div className="cv-cols-grid" style={{ display: 'grid', gridTemplateColumns: `repeat(${selectedCities.length}, 1fr)`, gap: 12 }}>
               {selectedCities.map((item, i) => (
                 <div key={item.slug} style={{ padding: 20, background: `${VILLE_COLORS[i]}07`, border: `1px solid ${VILLE_COLORS[i]}20`, borderRadius: 12 }}>
-                  <p style={{ margin: '0 0 14px', fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: VILLE_COLORS[i] }}>
+                  <p style={{ margin: '0 0 14px', fontFamily: 'var(--font-dm-sans)', fontWeight: 700, fontSize: '0.9375rem', color: VILLE_COLORS[i] }}>
                     {item.city?.name}
                   </p>
                   {item.city?.pros.map((pro, j) => (
                     <div key={j} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, marginBottom: 8 }}>
                       <div style={{ paddingTop: 1, flexShrink: 0 }}><IconCheck size={12} /></div>
-                      <p style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontSize: '0.75rem', color: 'rgba(255,255,255,0.72)', lineHeight: 1.6 }}>{pro}</p>
+                      <p style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontSize: '0.9375rem', color: 'var(--ink-soft)', lineHeight: 1.6 }}>{pro}</p>
                     </div>
                   ))}
-                  <div style={{ margin: '12px 0 8px', height: 1, background: 'rgba(255,255,255,0.06)' }} />
+                  <div style={{ margin: '12px 0 8px', height: 1, background: 'var(--panel)' }} />
                   {item.city?.cons.map((con, j) => (
                     <div key={j} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, marginBottom: 8 }}>
                       <div style={{ paddingTop: 1, flexShrink: 0 }}><IconWarning size={12} /></div>
-                      <p style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontSize: '0.75rem', color: 'rgba(255,255,255,0.72)', lineHeight: 1.6 }}>{con}</p>
+                      <p style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontSize: '0.9375rem', color: 'var(--ink-soft)', lineHeight: 1.6 }}>{con}</p>
                     </div>
                   ))}
                 </div>
@@ -529,7 +404,7 @@ export default function ComparateurVilles() {
           {/* ── Section 5 — Avis DALILI ────────────────────────────────── */}
           <div style={{ marginBottom: 48 }}>
             <SectionHeader label="Avis DALILI" icon={
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4d8fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
               </svg>
             } />
@@ -537,15 +412,15 @@ export default function ComparateurVilles() {
               {selectedCities.map((item, i) => (
                 <div key={item.slug} style={{
                   padding: '20px 20px 20px 22px',
-                  background: 'rgba(255,255,255,0.02)',
-                  border: '1px solid rgba(255,255,255,0.07)',
+                  background: 'var(--panel)',
+                  border: '1px solid var(--line)',
                   borderLeft: `3px solid ${VILLE_COLORS[i]}`,
                   borderRadius: '0 12px 12px 0',
                 }}>
-                  <p style={{ margin: '0 0 10px', fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: VILLE_COLORS[i] }}>
+                  <p style={{ margin: '0 0 10px', fontFamily: 'var(--font-dm-sans)', fontWeight: 700, fontSize: '0.9375rem', color: VILLE_COLORS[i] }}>
                     {item.city?.name}
                   </p>
-                  <p style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontSize: '0.82rem', color: 'rgba(255,255,255,0.72)', lineHeight: 1.75, fontStyle: 'italic' }}>
+                  <p style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontSize: '0.9375rem', color: 'var(--ink-soft)', lineHeight: 1.75, fontStyle: 'italic' }}>
                     &ldquo;{item.city?.avis}&rdquo;
                   </p>
                 </div>
@@ -565,23 +440,23 @@ export default function ComparateurVilles() {
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
                 <IconTrophy />
-                <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#f59e0b' }}>
+                <span style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 700, fontSize: '0.9375rem', color: 'var(--warn)' }}>
                   Notre recommandation
                 </span>
               </div>
-              <h2 style={{ margin: '0 0 12px', fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(1.6rem,3vw,2.2rem)', letterSpacing: '0.04em', color: '#fff' }}>
+              <h2 style={{ margin: '0 0 12px', fontFamily: 'var(--font-dm-sans)', fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1.15, fontSize: 'clamp(1.06rem,1.98vw,1.45rem)', color: 'var(--ink)' }}>
                 {recoCity.name}
               </h2>
-              <p style={{ margin: '0 0 20px', fontFamily: 'var(--font-dm-sans)', fontSize: '0.9rem', color: 'rgba(255,255,255,0.72)', lineHeight: 1.75 }}>
+              <p style={{ margin: '0 0 20px', fontFamily: 'var(--font-dm-sans)', fontSize: '0.9375rem', color: 'var(--ink-soft)', lineHeight: 1.75 }}>
                 {buildRecoText()}
               </p>
               <div className="cv-reco-btns" style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                 <Link href={`/villes/${recoCity.slug}`} style={{
                   display: 'inline-flex', alignItems: 'center', gap: 7,
                   padding: '11px 22px',
-                  background: '#f59e0b', color: '#000',
+                  background: '#8a5200', color: '#000',
                   borderRadius: 8,
-                  fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.72rem', letterSpacing: '0.08em',
+                  fontFamily: 'var(--font-dm-sans)', fontWeight: 700, fontSize: '0.9375rem',
                   textDecoration: 'none',
                 }}>
                   Guide complet {recoCity.name}
@@ -590,10 +465,10 @@ export default function ComparateurVilles() {
                 <Link href="/simulateur" data-cta="simulateur" data-cta-location="comparateur_result" style={{
                   display: 'inline-flex', alignItems: 'center', gap: 7,
                   padding: '11px 22px',
-                  background: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.7)',
-                  border: '1px solid rgba(255,255,255,0.1)',
+                  background: 'var(--panel)', color: 'var(--ink-soft)',
+                  border: '1px solid var(--line)',
                   borderRadius: 8,
-                  fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.72rem', letterSpacing: '0.08em',
+                  fontFamily: 'var(--font-dm-sans)', fontWeight: 700, fontSize: '0.9375rem',
                   textDecoration: 'none',
                 }}>
                   Calculer mon budget →
@@ -601,10 +476,10 @@ export default function ComparateurVilles() {
                 <Link href="/calendrier" data-cta="calendrier" data-cta-location="comparateur_result" style={{
                   display: 'inline-flex', alignItems: 'center', gap: 7,
                   padding: '11px 22px',
-                  background: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.7)',
-                  border: '1px solid rgba(255,255,255,0.1)',
+                  background: 'var(--panel)', color: 'var(--ink-soft)',
+                  border: '1px solid var(--line)',
                   borderRadius: 8,
-                  fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.72rem', letterSpacing: '0.08em',
+                  fontFamily: 'var(--font-dm-sans)', fontWeight: 700, fontSize: '0.9375rem',
                   textDecoration: 'none',
                 }}>
                   Calendrier Campus France →
@@ -632,10 +507,10 @@ export default function ComparateurVilles() {
 function SectionHeader({ label, icon }: { label: string; icon: React.ReactNode }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 20 }}>
-      <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'rgba(77,143,255,0.1)', border: '1px solid rgba(77,143,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+      <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'var(--tint)', border: '1px solid var(--line)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
         {icon}
       </div>
-      <h2 style={{ margin: 0, fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.72rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.72)' }}>
+      <h2 style={{ margin: 0, fontFamily: 'var(--font-dm-sans)', fontWeight: 700, fontSize: '0.9375rem', color: 'var(--ink-soft)' }}>
         {label}
       </h2>
     </div>
@@ -643,21 +518,21 @@ function SectionHeader({ label, icon }: { label: string; icon: React.ReactNode }
 }
 
 const thStyle: React.CSSProperties = {
-  padding: '12px 16px',
-  fontFamily: 'var(--font-montserrat)',
-  fontSize: '0.7rem',
+  padding: '12px 10px',
+  fontFamily: 'var(--font-dm-sans)',
+  fontSize: '0.9375rem',
   fontWeight: 600,
-  color: 'rgba(255,255,255,0.72)',
+  color: 'var(--ink-soft)',
   textAlign: 'center',
-  background: 'rgba(255,255,255,0.03)',
-  border: '1px solid rgba(255,255,255,0.06)',
+  background: 'var(--panel)',
+  borderBottom: '1px solid var(--line)',
 };
 
 const tdStyle: React.CSSProperties = {
-  padding: '11px 16px',
+  padding: '12px 10px',
   fontFamily: 'var(--font-dm-sans)',
-  fontSize: '0.8rem',
-  color: 'rgba(255,255,255,0.75)',
-  border: '1px solid rgba(255,255,255,0.05)',
+  fontSize: '0.9375rem',
+  color: 'var(--ink-soft)',
+  borderBottom: '1px solid var(--line)',
   verticalAlign: 'middle',
 };

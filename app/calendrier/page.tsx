@@ -1,3 +1,4 @@
+import '../voyage.css';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import CalendrierOutil from '@/components/CalendrierOutil';
@@ -92,76 +93,38 @@ export default function CalendrierPage() {
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
 
-      <main style={{ paddingTop: 100, paddingBottom: 120, minHeight: '100vh' }}>
-        <div style={{ maxWidth: 820, margin: '0 auto', padding: '0 clamp(16px,2vw,32px)' }}>
-
-          {/* Breadcrumb */}
-          <nav style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 48, flexWrap: 'wrap' }}>
-            {[{ label: 'Accueil', href: '/' }, { label: 'Calendrier Campus France', href: null }].map((item, i) => (
-              <span key={i} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                {item.href
-                  ? <Link href={item.href} style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(239,179,112,0.92)', textDecoration: 'none' }}>{item.label}</Link>
-                  : <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.75)' }}>{item.label}</span>
-                }
-                {i < 1 && <span style={{ color: 'rgba(255,255,255,0.72)', fontSize: '0.6875rem' }}>›</span>}
-              </span>
-            ))}
-          </nav>
-
-          {/* Hero header */}
-          <div style={{ textAlign: 'center', marginBottom: 'clamp(40px,6vw,72px)' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '5px 16px', border: '1px solid rgba(77,143,255,0.25)', borderRadius: 100, background: 'rgba(77,143,255,0.07)', marginBottom: 20 }}>
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#4d8fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="18" rx="2" />
-                <line x1="16" y1="2" x2="16" y2="6" />
-                <line x1="8" y1="2" x2="8" y2="6" />
-                <line x1="3" y1="10" x2="21" y2="10" />
-              </svg>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff' }}>
-                Outil gratuit
-              </span>
-            </div>
-            <h1 style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(2.2rem,6vw,3.8rem)', letterSpacing: '0.04em', color: '#fff', margin: '0 0 16px', lineHeight: 1.05 }}>
-              Calendrier Campus France<br />Quand faire quoi ?
-            </h1>
-            <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: 'clamp(0.95rem,1.8vw,1.1rem)', color: 'rgba(255,255,255,0.72)', maxWidth: 520, margin: '0 auto 12px', lineHeight: 1.7 }}>
-              Sélectionne ton pays et ta rentrée. On génère ton planning mois par mois avec exactement quoi faire et quand.
-            </p>
-            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.78rem', color: 'rgba(255,255,255,0.72)', margin: 0 }}>
-              {PAYS_COUNT} pays · {RENTREES_COUNT} rentrées · Dates officielles 2027 relevées le 28/12/2026 · Gratuit
-            </p>
-          </div>
-
-          {/* Separator */}
-          <div style={{ height: 1, background: 'linear-gradient(90deg,transparent,rgba(77,143,255,0.2),transparent)', marginBottom: 'clamp(32px,5vw,48px)' }} />
-
-          {/* Tool */}
-          <CalendrierOutil />
+      <main className="page">
+        <CalendrierOutil
+          title={<>Calendrier Campus France&nbsp;: quand faire quoi&nbsp;?</>}
+          note={<>Dates officielles 2027 relevées le 28/12/2026. {PAYS_COUNT} pays, {RENTREES_COUNT} rentrées, gratuit.</>}
+        />
+        <div className="day">
+        <div className="day-inner">
 
           {/* Contenu de référence rendu côté serveur, lisible sans JavaScript (GRO-009, 02/12/2026) */}
-          <section aria-labelledby="dates-limites" style={{ marginTop: 72 }}>
-            <h2 id="dates-limites" style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(1.6rem,3vw,2.2rem)', letterSpacing: '0.04em', color: '#fff', margin: '0 0 14px' }}>
+          <section aria-labelledby="dates-limites" >
+            <h2 id="dates-limites" className="page-h2">
               Dates limites Campus France 2027 par pays
             </h2>
-            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.92rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.75)', margin: '0 0 20px' }}>
+            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.9375rem', lineHeight: 1.7, color: 'var(--ink-soft)', margin: '0 0 20px' }}>
               Ton planning part de ces dates limites officielles, publiées par l’espace Campus France de chaque pays.
               Le test de français, l’entretien, le choix définitif et le visa sont détaillés étape par étape dans le{' '}
-              <Link href="/blog/campus-france-calendrier-2026-2027" style={{ color: '#4d8fff', textDecoration: 'underline', textUnderlineOffset: 3 }}>guide du calendrier Campus France 2026-2027</Link>.
+              <Link href="/blog/campus-france-calendrier-2026-2027" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: 3 }}>guide du calendrier Campus France 2026-2027</Link>.
             </p>
             <CampusFranceCalendar />
           </section>
 
           <section aria-labelledby="guides-pays" style={{ marginTop: 56 }}>
-            <h2 id="guides-pays" style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(1.6rem,3vw,2.2rem)', letterSpacing: '0.04em', color: '#fff', margin: '0 0 14px' }}>
+            <h2 id="guides-pays" className="page-h2">
               Guides pour étudier en France selon ton pays
             </h2>
-            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.92rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.75)', margin: '0 0 20px' }}>
+            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.9375rem', lineHeight: 1.7, color: 'var(--ink-soft)', margin: '0 0 20px' }}>
               Procédure Campus France, test de français, visa et budget, expliqués pour chaque pays :
             </p>
-            <ul style={{ display: 'flex', flexWrap: 'wrap', gap: 10, listStyle: 'none', padding: 0, margin: 0 }}>
+            <ul className="lines lines--two">
               {COUNTRY_GUIDES.map(g => (
                 <li key={g.href}>
-                  <Link href={g.href} data-cta="guide_pays" data-cta-location="calendrier_pays" style={{ display: 'inline-block', padding: '10px 16px', border: '1px solid rgba(77,143,255,0.3)', borderRadius: 100, fontFamily: 'var(--font-montserrat)', fontWeight: 600, fontSize: '0.78rem', color: '#fff', textDecoration: 'none' }}>
+                  <Link href={g.href} data-cta="guide_pays" data-cta-location="calendrier_pays">
                     {g.label}
                   </Link>
                 </li>
@@ -172,8 +135,9 @@ export default function CalendrierPage() {
           <ToolFaq id="faq-calendrier" title="Questions fréquentes sur le calendrier Campus France" items={FAQ} />
 
           {/* Cross-links */}
-          <div style={{ marginTop: 80, paddingTop: 48, borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', gap: 20, maxWidth: 820, margin: '0 auto' }}>
+          <nav className="next-list" aria-label="Pour continuer">
+            <p className="next-list-title">Pour continuer</p>
+            <ul>
               {[
                 {
                   title: 'Simulateur budget',
@@ -194,17 +158,12 @@ export default function CalendrierPage() {
                   label: 'Lire le guide →',
                 },
               ].map(item => (
-                <div key={item.href} style={{ padding: 24, background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 16 }}>
-                  <h3 style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.9rem', color: '#fff', margin: '0 0 8px' }}>{item.title}</h3>
-                  <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.82rem', color: 'rgba(255,255,255,0.82)', margin: '0 0 16px', lineHeight: 1.6 }}>{item.desc}</p>
-                  <Link href={item.href} data-cta={item.href.replace(/^\//, '')} data-cta-location="calendrier_related" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff', textDecoration: 'none' }}>
-                    {item.label}
-                  </Link>
-                </div>
+                <li key={item.href}><Link href={item.href} data-cta={item.href.replace(/^\//, '')} data-cta-location="calendrier_related">{item.title}<small>{item.desc}</small></Link></li>
               ))}
-            </div>
-          </div>
+            </ul>
+          </nav>
 
+        </div>
         </div>
       </main>
     </>

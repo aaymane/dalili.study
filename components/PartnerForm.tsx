@@ -3,9 +3,9 @@
 // Partnership request form for /partenaires → POST /api/partenaires. Styled by the .pt-* classes of the page.
 // Anti-spam handled by the server: a hidden field humans never fill and the time spent on the form.
 
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import Link from 'next/link';
-import { PARTNER_KINDS, PARTNER_KIND_LABEL, PARTNER_LIMITS as L, isPartnerKind, partnerKindRgb, type PartnerKind } from '@/lib/partner-leads';
+import { PARTNER_KINDS, PARTNER_KIND_LABEL, PARTNER_LIMITS as L, isPartnerKind, type PartnerKind } from '@/lib/partner-leads';
 import { track } from '@/lib/analytics';
 
 /** Sent by the « Pour qui » rows of the page: the form takes this type and the visitor lands on it. */
@@ -117,10 +117,7 @@ export default function PartnerForm() {
   if (status === 'sent') {
     return (
       <div className="pt-done" role="status">
-        <svg className="pt-done-check" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
-          <circle cx="32" cy="32" r="30" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="2" />
-          <path d="M20 33 l8 8 l16 -18" fill="none" stroke="#34d399" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+        <span className="pt-stamp" aria-hidden="true">Reçu</span>
         <h3 ref={doneRef} tabIndex={-1} className="pt-done-title">
           Demande envoyée
         </h3>
@@ -163,9 +160,8 @@ export default function PartnerForm() {
         <legend>Type d’organisation</legend>
         <div className="pt-chips">
           {PARTNER_KINDS.map(k => (
-            <label key={k} className="pt-chip" style={{ '--kind-rgb': partnerKindRgb(k) } as CSSProperties}>
+            <label key={k} className="pt-chip">
               <input type="radio" name="kind" value={k} checked={f.kind === k} onChange={() => set('kind', k)} />
-              <span className="pt-chip-dot" aria-hidden="true" />
               <span>{PARTNER_KIND_LABEL[k]}</span>
             </label>
           ))}
@@ -307,7 +303,7 @@ export default function PartnerForm() {
         </p>
       ) : null}
 
-      <button type="submit" className="pt-btn pt-submit" disabled={status === 'sending'} aria-busy={status === 'sending'}>
+      <button type="submit" className="day-button pt-submit" disabled={status === 'sending'} aria-busy={status === 'sending'}>
         {status === 'sending' ? 'Envoi en cours…' : 'Envoyer la demande'}
       </button>
     </form>

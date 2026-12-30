@@ -1,5 +1,5 @@
+import PageTop from '@/components/PageTop';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import OpenAssistantButton from '@/components/OpenAssistantButton';
 import { DEFAULT_OG_IMAGE } from '@/lib/seo';
 
@@ -79,23 +79,6 @@ const faqSchema = {
   })),
 };
 
-const ctaButtonStyle: React.CSSProperties = {
-  display: 'inline-flex',
-  alignItems: 'center',
-  gap: 10,
-  padding: '15px 28px',
-  background: 'linear-gradient(135deg, #014df8 0%, #4d8fff 100%)',
-  border: 'none',
-  borderRadius: 12,
-  fontFamily: 'var(--font-montserrat)',
-  fontWeight: 700,
-  fontSize: '0.82rem',
-  letterSpacing: '0.06em',
-  textTransform: 'uppercase',
-  color: '#fff',
-  cursor: 'pointer',
-  boxShadow: '0 8px 28px rgba(1,77,248,0.35)',
-};
 
 export default function AssistantPage() {
   return (
@@ -103,75 +86,60 @@ export default function AssistantPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <main style={{ background: '#010510', minHeight: '100vh', padding: 'clamp(100px,9vw,128px) clamp(16px,5vw,64px) clamp(60px,8vw,100px)' }}>
-        <div style={{ maxWidth: 860, margin: '0 auto' }}>
+      <main className="page">
+        <PageTop
+          crumbs={[{ label: 'Assistant' }]}
+          title={<>L&apos;assistant IA Dalili pour tes démarches en France</>}
+          lead={<>{"Pose ta question sur le visa, le compte bloqué, la CAF, le TCF ou le logement — en français, en arabe ou en darija. L'assistant cherche dans nos guides vérifiés et te répond à partir de ce qu'il y trouve, avec les sources citées. Gratuit, sans inscription, disponible sur chaque page du site."}</>}
+          note={<>Gratuit, sans inscription, en français, en arabe ou en darija</>}
+        />
+        <div className="day">
+        <div className="day-inner">
 
-          {/* Breadcrumb */}
-          <nav style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 'clamp(24px,4vw,40px)' }}>
-            <Link href="/" style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.9)', textDecoration: 'none' }}>
-              Accueil
-            </Link>
-            <span style={{ color: 'rgba(255,255,255,0.72)', fontSize: '0.6875rem' }}>›</span>
-            <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff' }}>
-              Assistant IA
-            </span>
-          </nav>
 
-          <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.92)', marginBottom: 14 }}>
-            Gratuit · Sans inscription · Français, arabe, darija
-          </p>
-
-          <h1 style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 900, fontSize: 'clamp(26px,4vw,46px)', color: '#ffffff', margin: '0 0 20px', lineHeight: 1.1, letterSpacing: '-0.01em' }}>
-            L&apos;assistant IA Dalili pour tes démarches en France
-          </h1>
-
-          <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '16px', color: 'rgba(255,255,255,0.72)', lineHeight: 1.8, margin: '0 0 32px', maxWidth: 680 }}>
-            {"Pose ta question sur le visa, le compte bloqué, la CAF, le TCF ou le logement — en français, en arabe ou en darija. L'assistant cherche dans nos guides vérifiés et te répond à partir de ce qu'il y trouve, avec les sources citées. Gratuit, sans inscription, disponible sur chaque page du site."}
-          </p>
-
-          <OpenAssistantButton style={ctaButtonStyle} ctaLocation="assistant_hero">
+          <OpenAssistantButton className="day-button" ctaLocation="assistant_hero">
             Ouvrir l&apos;assistant
           </OpenAssistantButton>
 
           {/* Ce qu'il peut t'aider à comprendre */}
-          <div style={{ marginTop: 'clamp(56px,8vw,80px)', paddingTop: 40, borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-            <h2 style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 800, fontSize: 'clamp(20px,3vw,28px)', color: '#ffffff', margin: '0 0 20px' }}>
+          <div style={{ marginTop: 'clamp(56px,8vw,80px)', paddingTop: 40, borderTop: '1px solid var(--line)' }}>
+            <h2 style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 800, fontSize: 'clamp(20px,3vw,28px)', color: 'var(--ink)', margin: '0 0 20px' }}>
               Ce qu&apos;il peut t&apos;aider à comprendre
             </h2>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '10px 32px' }}>
               {TOPICS.map(topic => (
                 <div key={topic} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, padding: '8px 0' }}>
-                  <span style={{ color: '#4d8fff', fontWeight: 700, flexShrink: 0 }}>→</span>
-                  <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '14px', color: 'rgba(255,255,255,0.78)', lineHeight: 1.6 }}>{topic}</span>
+                  <span style={{ color: 'var(--accent)', fontWeight: 700, flexShrink: 0 }}>→</span>
+                  <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 15, color: 'var(--ink-soft)', lineHeight: 1.6 }}>{topic}</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Comment ça marche — honnêteté sur le fonctionnement réel */}
-          <div style={{ marginTop: 'clamp(56px,8vw,80px)', paddingTop: 40, borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-            <h2 style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 800, fontSize: 'clamp(20px,3vw,28px)', color: '#ffffff', margin: '0 0 20px' }}>
+          <div style={{ marginTop: 'clamp(56px,8vw,80px)', paddingTop: 40, borderTop: '1px solid var(--line)' }}>
+            <h2 style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 800, fontSize: 'clamp(20px,3vw,28px)', color: 'var(--ink)', margin: '0 0 20px' }}>
               Comment ça marche, honnêtement
             </h2>
-            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '15px', color: 'rgba(255,255,255,0.72)', lineHeight: 1.8, margin: '0 0 16px', maxWidth: 680 }}>
+            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '15px', color: 'var(--ink-soft)', lineHeight: 1.8, margin: '0 0 16px', maxWidth: 680 }}>
               {"L'assistant ne répond pas au hasard et n'invente pas d'information. Il cherche uniquement dans les guides déjà publiés et vérifiés sur Dalili, et construit sa réponse à partir de ce qu'il y trouve. Chaque réponse indique les articles utilisés, avec un lien direct pour vérifier."}
             </p>
-            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '15px', color: 'rgba(255,255,255,0.72)', lineHeight: 1.8, margin: 0, maxWidth: 680 }}>
+            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '15px', color: 'var(--ink-soft)', lineHeight: 1.8, margin: 0, maxWidth: 680 }}>
               {"Si l'information demandée n'est pas dans nos guides, il te le dit clairement plutôt que d'improviser. Et ce n'est pas un conseil juridique : pour un cas complexe ou atypique, un avocat, un consulat ou un conseiller Campus France reste la bonne adresse."}
             </p>
           </div>
 
           {/* FAQ */}
-          <div style={{ marginTop: 'clamp(56px,8vw,80px)', paddingTop: 40, borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-            <h2 style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 800, fontSize: 'clamp(20px,3vw,28px)', color: '#ffffff', margin: '0 0 32px' }}>
+          <div style={{ marginTop: 'clamp(56px,8vw,80px)', paddingTop: 40, borderTop: '1px solid var(--line)' }}>
+            <h2 style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 800, fontSize: 'clamp(20px,3vw,28px)', color: 'var(--ink)', margin: '0 0 32px' }}>
               Questions fréquentes
             </h2>
             {FAQ_ITEMS.map((item, i) => (
-              <div key={item.q} style={{ marginBottom: 32, paddingBottom: 32, borderBottom: i < FAQ_ITEMS.length - 1 ? '1px solid rgba(255,255,255,0.06)' : 'none' }}>
-                <h3 style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '16px', color: '#ffffff', margin: '0 0 10px', lineHeight: 1.4 }}>
+              <div key={item.q} style={{ marginBottom: 32, paddingBottom: 32, borderBottom: i < FAQ_ITEMS.length - 1 ? '1px solid var(--line)' : 'none' }}>
+                <h3 style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 700, fontSize: '16px', color: 'var(--ink)', margin: '0 0 10px', lineHeight: 1.4 }}>
                   {item.q}
                 </h3>
-                <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '15px', color: 'rgba(255,255,255,0.72)', lineHeight: 1.8, margin: 0 }}>
+                <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '15px', color: 'var(--ink-soft)', lineHeight: 1.8, margin: 0 }}>
                   {item.a}
                 </p>
               </div>
@@ -179,18 +147,19 @@ export default function AssistantPage() {
           </div>
 
           {/* CTA final */}
-          <div style={{ marginTop: 'clamp(56px,8vw,80px)', padding: 'clamp(24px,4vw,44px)', background: 'linear-gradient(135deg, rgba(1,77,248,0.08) 0%, rgba(1,5,16,0.98) 60%)', border: '1px solid rgba(1,77,248,0.18)', borderRadius: 20, textAlign: 'center' }}>
-            <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: 'clamp(16px,1.5vw,18px)', color: '#ffffff', margin: '0 0 8px' }}>
+          <div style={{ marginTop: 'clamp(56px,8vw,80px)', padding: 'clamp(24px,4vw,44px)', background: 'var(--tint)', border: '1px solid var(--line)', borderRadius: 20, textAlign: 'center' }}>
+            <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 700, fontSize: 'clamp(16px,1.5vw,18px)', color: 'var(--ink)', margin: '0 0 8px' }}>
               Une question sur tes démarches ?
             </p>
-            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 14, color: 'rgba(255,255,255,0.72)', lineHeight: 1.7, margin: '0 0 24px' }}>
+            <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 15, color: 'var(--ink-soft)', lineHeight: 1.7, margin: '0 0 24px' }}>
               Gratuit, sans inscription, en français, arabe ou darija.
             </p>
-            <OpenAssistantButton style={ctaButtonStyle} ctaLocation="assistant_bottom">
+            <OpenAssistantButton className="day-button" ctaLocation="assistant_bottom">
               Ouvrir l&apos;assistant
             </OpenAssistantButton>
           </div>
 
+        </div>
         </div>
       </main>
     </>

@@ -2,6 +2,94 @@
 
 Chaque entrée : date · ID backlog · fichiers · URL concernées · état avant (title/meta/H1/position si page à trafic) · tests réalisés · date de relecture.
 
+
+## 2026-12-30 — « Ton vol » sur l'accueil, miniatures des guides, invitation à l'application
+
+- Accueil : le grand avion décoratif est remplacé par la Terre de l'application (images NASA, domaine public ; `components/FlightGlobe.tsx`). Choisir un pays la fait tourner et trace la route jusqu'à Paris. La place de l'avion est calculée : part du temps écoulé entre l'ouverture des dossiers et la prochaine date limite officielle (`lib/deadline.ts › flown`, dates de `campus-france-calendar.json`). Même repère sur le billet, donc aussi sur les pages pays. Au défilement, plongée vers Paris. Sans WebGL : ciel étoilé. Mouvement réduit : image fixe.
+- L'avion posé sur la route est celui de Dalili (deux images de 15 Ko, une par sens de vol).
+- Photo de Paris sur téléphone : la version verticale était étirée en hauteur ; refaite par recadrage de la photo 4K, aux bonnes proportions, et plus légère (AVIF 101 Ko au lieu de 168).
+- Calendrier : même avion Dalili sur la route de l'année ; il suit la pente, lève le nez en accélérant et fait demi-tour quand on revient en arrière. Clavier et lecteurs d'écran inchangés (curseur natif).
+- Guides : l'ancienne fenêtre « Reçois les nouveautés » est remplacée par la fenêtre du site (une seule fenêtre d'inscription partout). Source d'inscription `blog_cta` conservée dans GA4.
+- PDF (calendrier, budget, comparatif, checklist) : en-tête avec l'avion et sa route. Corrigé : le signe moins disparaissait, y compris devant l'aide de la CAF.
+- Avis sur Paris et Bordeaux passés au tutoiement, comme le reste du site ; aucune information retirée.
+- Dossier public `plane-parts` retiré (sources Photoshop et Illustrator, anciennes images d'avion) : le site ne l'utilisait pas. Copie conservée hors du dépôt.
+- Texte d'introduction de l'accueil raccourci ; title, description, H1 et canonical inchangés. Les mots « Campus France, visa, logement, budget » restent présents dans la suite de la page.
+- `/blog` : les 77 guides sont visibles avec leur miniature, une rangée par thème, et une barre pour aller droit à un thème. Tous les liens restent dans le HTML ; aucun guide retiré. Petites images préparées par `node scripts/pack-thumbnails.mjs` (à relancer après l'ajout d'une miniature).
+- Fenêtre « Bientôt, Dalili dans ta poche » : s'ouvre seule, une fois par navigateur, environ 3,5 s après le premier geste et une fois le choix des cookies fait (ou ignoré 15 s). Dans un guide, seulement après la moitié de la lecture : elle ne masque jamais la page à l'arrivée depuis Google (recommandation sur les interstitiels intrusifs). Absente des pages partenaires, mentorat, contact, assistant, à propos et légales. Mentionnée dans la politique de confidentialité.
+- Préchargement d'une ancienne image d'avion (77 Ko) retiré : elle n'était plus affichée nulle part.
+
+## 2026-12-29 (6) — Corrections vues sur iPhone
+
+- Accueil, photo de Paris : le voile clair du haut est retiré, la photo continue sous la barre de Safari au lieu de s'arrêter sur une bande bleue. À confirmer sur un iPhone récent.
+- Couleur du navigateur (`theme-color`) : bleu nuit sur les pages sombres, blanc sur les pages claires.
+- Flèche des liens externes dessinée : iOS remplaçait le caractère par un emoji.
+- Accueil : l'avion ne touche plus le titre sur petit téléphone, ni les boutons des pays sur tablette.
+- Emojis « 👉 » et « ⚠️ » retirés des pages universités, Algérie et Tunisie. Aucune information, aucun titre SEO ni aucune URL modifiés.
+
+## 2026-12-29 (5) — Budget vérifié à la source, page Partenaires, page Mentorat
+- Budget : une seule source de calcul, `lib/data/cost-of-living.ts` (Campus France, mise à jour mars 2026, et Carte des loyers 2025 de l'ANIL). Accueil, simulateur, comparateur, `/stats`, 14 guides villes, 14 guides universités, FAQ, email et PDF affichent un mois complet sans aide déduite.
+- Retiré parce qu'invérifiable ou trompeur : le montant par jour après le loyer, les budgets « nets » d'aides, les lignes « T2 », « total alimentation » et « loisirs », les tableaux dont le total ne correspondait pas aux lignes, et les affirmations « moins chère de France » sans source.
+- Restent des estimations Dalili, signalées comme telles : colocation et chambre chez l'habitant. Les tarifs des réseaux de transport restent à dater ville par ville.
+- Titres et descriptions de partage : « la moins chère de France », « 500 €/mois », « CROUS 150 € / 200 € » et « top 5 France » retirés (Lille, Clermont-Ferrand, Rennes, Lyon 1). FAQ logement et simulateur : loyers CROUS de Campus France ; montants d'aide de la CAF non sourcés remplacés par le simulateur officiel ; lien erroné vers Trouvermonmaster remplacé par trouverunlogement.lescrous.fr.
+- Accueil et email de bienvenue : l'écran « 595 € par mois » de l'app retiré, car il contredit le budget vérifié ; remplacé par l'écran des mentors et celui des documents.
+- API de contenu : mêmes clés, nouvelles valeurs de budget. Prévenir l'app (`npm run check:budget`).
+- Accueil sur grand écran : l'avion n'est plus coupé par le billet, le texte est remonté, le nuage ne couvre plus les pays.
+- Netteté des photos : le bloc budget et le haut des pages (téléphone, tablette) chargeaient une version trop petite ; attributs `sizes` corrigés et version verticale servie sur téléphone.
+- Blog : fourchettes CROUS sans source (120-450 €, 175-400 €, 200-380 €) remplacées par celles de Campus France ; tableau des aides de la CAF par ville et montants moyens d'APL retirés (invérifiables), remplacés par l'explication du calcul et le renvoi au simulateur officiel ; loyers du guide tunisien alignés sur l'ANIL 2025. Titre de `/blog/logement-crous-etudiant-etranger-demande` : « prix 175-400€/mois » retiré.
+- Photos : 30 photos réencodées depuis les originaux en qualité supérieure (`scripts/pack-photo.sh`).
+- Budget : ligne « Téléphone et wifi : 30 € » (décision du fondateur, 29/12/2026) à la place des 2 € de téléphone ; « Hygiène et mutuelle » reste à part, 120 €. Tous les totaux du site montent de 28 € (chambre Crous en région : 590 à 895 €, Paris : 761 à 1 141 €).
+- Contrôle avant mise en ligne : 131 adresses conservées, 1 ajoutée (`/mentorat`), canonical et robots inchangés, 5 titres et 12 descriptions modifiés. Ancres des 14 pages villes rétablies. Photos de téléphone en AVIF (LCP simulé en 4G lente : Lyon 5,3 s puis 2,9 s ; Sorbonne 5,7 s puis 2,6 s).
+- Mesure de départ (Search Console, 30/11 au 27/12/2026) : 1 280 clics, 126 000 impressions, position 7,6, mobile 62 % des clics, 111 pages indexées. Clics déjà en baisse depuis le 16/12, avant cette version.
+- **Bilan avant mise en ligne (29/12/2026, à la place de la relecture du 06/01)** — Search Console, 30/11 au 27/12 contre les 28 jours précédents : clics 857 → 1 280, impressions 85 100 → 126 000, position 8 → 7,6. Moyenne simple des positions quotidiennes : 8,3 (30/11 au 06/12) → 7,0 (21/12 au 27/12). Baisse des clics depuis le 16/12 : les impressions passent de 8 219 (14/12) à environ 3 000 par jour, à position stable ; le moment coïncide avec la date limite du 15/12 (demande saisonnière probable, pas une perte de position).
+  - Position et clics de référence : lettre de motivation 6,1 (182) ; bourses Sénégal 6 (150) ; compte bloqué 3,7 (118) ; médecine 6,6 (72) ; faculté privée 5,4 (50) ; TCF Tunisie 6,4 (49, avant 7,9) ; calendrier Campus France 6,7 (42) ; bourses Tunisie 6 (40) ; Campus France Maroc 7,8 (36, avant 8,8) ; calendrier TCF Maroc 6,1 (36) ; Campus France Sénégal 8,2 (17) ; CVEC 8,7 (2) ; frais de scolarité 7,8 (6).
+  - 25 guides qui apportent le plus de clics, site en ligne contre nouvelle version : titre, description, adresse canonique, robots et H1 identiques (seules deux apostrophes deviennent courbes) ; aucun intertitre du contenu perdu, les écarts viennent des cartes « à lire aussi » et du bandeau d'inscription.
+  - **Audit de cohérence du 29/12 (132 pages, 1 169 liens)** : montants d'APL par ville ou par cas retirés de 9 pages (7 fourchettes différentes, aucune sourcée ; remplacées par « à simuler sur caf.fr », les conditions depuis le 01/07/2026 restent) ; doctorat 397 → 398 € (Rennes, Grenoble) ; téléphone compté deux fois dans une réponse de la FAQ budget ; forfait mobile et mutuelle alignés sur Campus France ; date Sénégal mise à jour dans le guide médecine et pharmacie.
+  - Comparaison après mise en ligne : à J+14 et J+28, mêmes pages, en positions plutôt qu'en clics.
+- `/partenaires` refaite dans la direction artistique du site : l'entreprise choisit l'étape du parcours où elle intervient. Règles, étapes, FAQ et formulaire conservés.
+- Nouvelle page `/mentorat` (intention « mentorat étudiant étranger en France ») et section sur l'accueil. Les règles viennent de la charte et des écrans de l'app. Aucun nombre de mentors ni date de sortie annoncé.
+
+## 2026-12-29 (4) — Emails, PDF et photos refaites
+- Tous les emails (bienvenue, budget, calendrier, comparateur, checklist, notifications à l'équipe) partagent le même gabarit, `emails/components/EmailBase.ts` : billet, photo de la ville, version texte. Le calendrier affiche la prochaine date limite officielle du pays quand elle est connue.
+- Email du comparateur : les `**` visibles et les avis coupés au milieu d'une phrase ont disparu.
+- Les quatre PDF (`lib/*-pdf.tsx`, `lib/ChecklistPDF.tsx`) partagent `lib/pdf/kit.tsx`. La checklist garde ses 3 pages et ses 32 démarches.
+- `/api/simulateur` refuse une ville, un logement ou un niveau inconnu : aucun texte libre n'arrive dans un email.
+- Photos refaites et installées : Bordeaux, Caen, Dijon, Lille, Montpellier, Nantes et Paris (accueil). Images de partage et images d'email régénérées. Dijon est en 2560 × 1440 à l'origine, les autres en 3840 × 2160. Architecture ressemblante mais générée par IA (Lille et Montpellier sur téléphone : quelques détails inexacts).
+
+## 2026-12-29 (3) — Email de bienvenue et fenêtres moyennes
+- Email de bienvenue (`emails/WaitlistEmail.ts`) refait : accents, annonce de l'application, vrais écrans, liens vers le calendrier, le budget et la checklist, désinscription visible. Objet et version texte mis à jour. Retirés : le lien vers le comparateur de villes et la mention « Gratuit - Toujours » (le premier reste sur le site, dans le pied de page).
+- Pied de page des autres emails : « Tu regois » corrigé en « Tu reçois ».
+- Accueil, fenêtres de 900 à 1239 px : le billet ne recouvre plus « Sénégal » et « Autre pays » ; l'avion reste posé près du billet dans les fenêtres hautes.
+- Section application : les onglets restent dans la page à 900-1099 px. Le petit billet s'efface devant le pied de page.
+
+## 2026-12-29 (photos des 15 villes et 14 universités, audit)
+- Toutes les photos de villes et d'universités sont dans la nouvelle série ; panneau Universités en version verticale.
+- /blog : ajout de la Côte d'Ivoire et du Cameroun dans le choix du pays et la liste (guides existants, jusque-là sous « Autres guides »).
+- /blog/visa-etudiant-france-senegal-2026 : lien interne direct vers le guide carte Vitale (passait par une redirection).
+- /villes/* : ancre `#logement` en double supprimée sur 5 pages.
+- Architecture à refaire avant mise en ligne : Bordeaux, Caen, Lille, Montpellier, Nantes, Dijon.
+
+## 2026-12-29 (photos des villes)
+- Nouvelles photos générées par IA (étudiant au sac jaune, heure bleue) pour Paris, Lyon, Bordeaux, Caen, Lille, Marseille, Montpellier et Toulouse : page Villes, pages de ville, simulateur, image de partage. Caen avait jusque-là un simple ciel.
+- Écrans tenus droits (téléphone, tablette) : version verticale ; cadrage réglé par ville dans `components/Photo.tsx`. Préparation : `scripts/pack-photo.sh`.
+- Correction : entre 600 et 1 300 px, la bulle de l'assistant recouvrait « Paris » dans la liste des villes.
+
+## 2026-12-28 (application) : inscription à la sortie de l'application
+- `components/AppSignup.tsx` remplace `EmailCapture.jsx` : un bloc avant le pied de page et une fenêtre ouverte depuis la barre (« L’appli arrive »), le menu et tout lien vers `#waitlist`. L'aperçu montre quatre vrais écrans de l'application V2 (étapes, budget, papiers, Dalili ; compte de démonstration, bouton de développement retiré), rendus sur un téléphone en 3D (Blender), au-dessus de la Terre (images NASA, domaine public) : `public/images/app/`. Aucune date de sortie, aucun mentor ni avis.
+- Pas de bloc sur les articles (ils ont `WaitlistCTA`), À propos (son propre formulaire), assistant, contact, partenaires et pages légales.
+- Origine enregistrée : `home` sur l'accueil, `web` ailleurs, avec la page. Même route `/api/subscribe`, contrat inchangé.
+- « Ma checklist » passe du bouton blanc au menu et aux liens de la barre.
+- Écrans bas et téléphone couché : étape du calendrier et nom de la ville entièrement visibles.
+
+## 2026-12-28 (suite) : un seul billet pour tout le site
+
+- Nouveau : `components/TripDock.tsx` et `lib/trip.ts`. Pays, ville, université et budget choisis sur une page sont retenus sur les autres (navigateur du visiteur seulement, rien d'envoyé, effaçable). Le simulateur ne redemande plus ce qu'il sait déjà.
+- `/calendrier` : l'année se parcourt en faisant glisser l'avion ; la liste complète des étapes reste dans le HTML, repliée par étape (`<details>`).
+- `/blog` : tableau des départs par thème et par pays, tous les liens restent dans le HTML. Les vignettes de thèmes sont retirées (décor sans information).
+- `/universites` : question et filtres fixes à gauche, liste à droite. La région n'est plus affichée dans la liste (elle reste sur chaque fiche et dans la recherche).
+- `/simulateur` : première question dans le premier écran. Mention « 15 villes » retirée : l'outil en propose 14.
+- H1, titres SEO, données structurées, FAQ et URL inchangés dans cette étape.
+- Corrigé : dans le formulaire PDF des outils, le titre et l'email saisi étaient écrits en blanc sur fond clair.
+
 ## 2026-11-30 — Sprint 0 : validation de l'audit (aucune modification du site)
 - Audit Excel (20 onglets) et rapport stratégique relus ; données brutes copiées dans `/.seo-private/` (ignoré par Git, ajouté à `.gitignore`).
 - Re-vérifications production : og:image articles 500, `/og-image.jpg` 404, `/logo.png` 404, `/pays` 404, canonical légales → accueil, JSON-LD dupliqué sur l'accueil.
@@ -859,3 +947,56 @@ Le fondateur a relevé une incohérence sur les délais de recours contre une OQ
 - `lib/content/journey.ts`, étape `tcf` (lue par l'app via `journey.json`) : le test n'est plus présenté comme demandé à tous. Dispenses de la notice officielle de la DAP 2027-2028 (Sénégal, Côte d'Ivoire, études secondaires en français, DELF B2 ou DALF) ; règles propres du Maroc, de l'Algérie et de la Tunisie rappelées. Nouvelle première action « Vérifie si tu en es dispensé ».
 - Étape `campus-france` : attestation de français « si elle est demandée ». Guides Côte d'Ivoire et Cameroun ajoutés à l'étape `tcf`.
 - Contrat : aucune clé renommée ni supprimée, aucune échéance modifiée ; `JOURNEY_VERSION` 2026-12-28. `tcfRequired` par pays était déjà juste. Accord du fondateur : 28/12/2026.
+
+## 2026-12-28 — Accueil : premier écran « billet » (branche `feat/accueil-billet`)
+- **Avant (mesuré en ligne)** : page visible après environ 4,2 s sur ordinateur à la première visite (intro du logo) ; section d'ouverture de 3 780 px sur ordinateur et 1 688 px sur téléphone, presque vide au défilement ; aucun outil utilisable au premier écran.
+- **Après** : un seul écran. Le visiteur choisit son pays, un billet affiche la date limite officielle, les jours restants, la source et la date du relevé, puis mène au guide et au calendrier. Données : `campus-france-calendar.json` par `lib/home-deadlines.ts`, aucune date écrite dans le composant. Pays sans date publiée (Côte d'Ivoire) : « non publiée ». Sénégal : « date à confirmer ».
+- **H1** : « TON GUIDE POUR LA FRANCE. » devient « Ton guide pour étudier en France », visible sans défiler.
+- **Intro** : raccourcie de 2,1 s à 1,25 s, et passée au premier geste.
+- **Retiré** : grand titre révélé au défilement, et maquettes de l'app (« Bientôt disponible »), qui montraient des mentors alors qu'il n'y en a pas encore. `components/DALILIPhones.jsx` et ses images sont gardés, inutilisés.
+- **Bandeau de mesure d'audience** : plus compact, il ne cache plus le résultat. Refuser et Accepter gardent le même poids.
+- **Mesure** : clics `billet_pays` et `billet_guide` (emplacement = pays, aucune donnée personnelle).
+
+### Accueil, deuxième version (28/12/2026, en attente de validation)
+- **Bug corrigé** : l'intro plein écran du logo faisait apparaître la page, la cachait, puis la remontrait. Elle est supprimée ; le logo s'assemble dans la barre du haut sans rien cacher.
+- **Nouveau** : traversée animée de la nuit au lever du jour sur Paris (`CrossingScene`, nuages rendus en 3D avec Blender, défilement réversible, image fixe si l'utilisateur réduit les animations), « Ton trajet » (textes de `lib/content/journey.ts`), questions qui préremplissent l'assistant, FAQ et guides en listes, drapeaux dessinés (les emojis drapeaux ne s'affichent pas sous Windows).
+- **Loyer** : l'outil de l'accueil n'utilise plus d'estimation Dalili. Loyer au m² de la Carte des loyers 2025 (ANIL, ministère, appartements de 1 ou 2 pièces, charges comprises, non meublés ; données dans `lib/data/rents-2025.json`, relevées le 28/12/2026) comparé aux ressources exigées pour le visa. Calcul limité à la surface de référence de l'indicateur (37 m², seul ou à deux) : l'appliquer à un petit studio sous-estimerait le loyer. Paris, Lyon et Marseille : arrondissement le moins cher et le plus cher.
+- **FAQ corrigée à la source** : l'inscription à la Sécurité sociale n'est pas automatique (ameli.fr, 19/01/2026) ; validation du VLS-TS sous 3 mois, 100 €, et 891,80 € par mois (service-public, F2231, 18/12/2026) ; APL (F12006, 01/07/2026) ; Crous (trouverunlogement.lescrous.fr). Chaque réponse affiche sa source.
+- **Retiré, sans source** : « 2 à 4 mois de délai » pour le visa, NISS « par courrier », aides « jusqu'à 200 € », loyers Crous « 160 à 400 € » et DSE « entre janvier et mai » (le guide Crous donne les dates de service-public), « sans justificatif » pour N26 et Revolut, « compte français indispensable », « ouvre ton compte en 48h », classement de plateformes de logement « les plus fiables », promesses « Dalili vérifie ton dossier » et « Mentors bientôt ».
+- **Section partenaires retirée** : ses boutons n'avaient aucun lien.
+- **Parcours (lu par l'app)** : résumé de l'étape `banque`, un compte « français » n'est plus dit indispensable. Aucune clé modifiée.
+
+## 28/12/2026 — Tout le site dans la même identité
+
+**Idée** : chaque page commence la nuit, traverse les nuages, puis se lit en plein jour. Une information vérifiée porte toujours le même talon de source.
+
+- Composants communs : `PageTop` (haut de page), `SourceStub` (talon de source), `ReadingFlight` (l'avion avance avec la lecture), `QaList`, `SearchField`, `CountryPass` (billet du pays). Couleurs en variables : nuit dans `:root`, jour dans `.day` (`app/globals.css`).
+- Accueil : « Après le loyer » montre le mois en 30 cases et ce qu'il reste par jour ; « Des réponses, avec la source » donne la réponse courte en grand, le détail, puis le talon. Le JSON-LD FAQ reprend la réponse courte.
+- Guides (`/blog`) : recherche, choix du pays, listes par thème au lieu de 77 cartes. Tous les liens restent dans le HTML.
+- Villes : classement par loyer officiel (Carte des loyers 2025, ANIL), Caen ajoutée (15,96 €/m², INSEE 14118).
+- Outils : le calendrier s'affiche dès le choix du pays ; le simulateur passe seul à la question suivante ; la checklist se coche dans la page (cases gardées sur l'appareil, rien n'est envoyé).
+- Page 404 utile (`app/not-found.tsx`).
+
+**Retiré, et pourquoi**
+- Pages villes : tableau « Coût de la vie » (chambre Crous, studio, colocation, budget minimum et maximum) et minimums affichés sur `/villes` : montants sans source, le même « 480 €/mois » pour des villes très différentes. Remplacé par le loyer officiel et les liens Crous et transports. Les données restent dans `lib/cities.ts` (lues par l'app).
+- Listes `/villes` et `/universites` : nombre d'étudiants, part d'étrangers et budget minimum par carte, sans source.
+- `/a-propos` : pastilles et cartes de chiffres, texte conservé.
+- Comparateur : mention « meilleur » quand deux villes sont à égalité.
+- `/stats` : « Tous les chiffres vérifiés » et « Mise à jour juin 2026 », inexacts.
+
+**Reste à sourcer** : montants des villes et universités dans les guides longs, comparateur et simulateur ; notes « sur 5 » ; délais de visa et fourchettes Crous et CAF de `/stats`.
+
+### Version simplifiée (28/12/2026, en attente de validation ; remplace la mise en forme décrite ci-dessus)
+- **Accueil** : 5 parties au lieu de 10, environ 6 300 px au lieu de 10 500 sur ordinateur. Une seule scène (`CrossingScene`) : la nuit et le billet, les nuages, puis les quais de Paris (photo `villes/paris.webp`). Le billet montre le Maroc par défaut, un vrai exemple au lieu de cases vides.
+- **Typographie** : une seule famille, DM Sans, titres en minuscules. Bebas Neue et Montserrat retirées, fichiers compris.
+- **Barre du haut** : Guides, Calendrier, Budget, Villes, Universités, et un bouton « Ma checklist ». Elle prend la couleur de la page. « Rejoindre » passe en bas de l'accueil et dans le menu du téléphone ; « À propos » dans le menu du téléphone et le pied de page.
+- **Pied de page** : bande défilante et fond d'étoiles animé supprimés, tous les liens gardés.
+- **Calendrier** : tableau des pays en fiches sur téléphone.
+- **Sections retirées de l'accueil, contenu reporté** : preuves (891,80 € dans le budget et la FAQ, 964 h en nouvelle question de FAQ, dates dans le billet, « on l'écrit au lieu de deviner » en tête de FAQ, mention d'affiliation en pied de page) ; assistant (bouton en tête de FAQ) ; quatre guides mis en avant (accessibles depuis « Ton trajet » et `/blog`).
+
+## 2026-12-28 — Refonte des pages Villes, Universités, Budget, Calendrier, Guides (non déployé)
+- **URL** : `/villes`, `/universites`, `/simulateur`, `/calendrier`, `/blog`. Title, meta, canonical, JSON-LD et FAQ inchangés. H1 modifiés : `/villes` « Où étudier en France ? », `/universites` « Quelle université en France pour toi ? », `/blog` « Trouve ton guide » (à relire à J+28).
+- **Fichiers** : `app/voyage.css`, `components/Photo.tsx`, `components/PhotoFade.tsx`, `components/villes/CityStage.tsx`, `components/villes/CityList.tsx`, `components/universites/UniversityList.tsx`, `components/blog/GuideFinder.tsx`, `components/CalendrierOutil.tsx`, `components/SimulateurBudget.tsx`, `lib/photo.ts`, `lib/use-count.ts`.
+- **Images** : `public/images/4k/` (14 villes en 3840 px, 14 universités en 2560 px, plus 480, 960 et 1920). Agrandissement par IA (Photoshop) des photos de 1200 px, logo incrusté retiré. Les originaux `public/images/villes` et `universites` restent en place (images Open Graph, application). Nuages recalculés en 3840 px.
+- **Contenu retiré** : aucun. La phrase « Le budget varie du simple au triple selon la ville », non sourcée, est remplacée par la définition des prix affichés. Le tableau des 14 universités est replié sous « Voir les 14 universités dans un tableau ». Les étapes du calendrier sont triées par date de fin.
+- **À sourcer** : budgets mensuels et classements QS du comparatif des universités, repris tels quels.

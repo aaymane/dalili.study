@@ -11,7 +11,7 @@ import { CAMPAIGN_2027, formatDateFr, getCountryCampaign, type CountryCampaign }
 const M = mdx as any;
 const Table = M.table, Th = M.th, Td = M.td, A = M.a;
 
-const muted = { color: 'rgba(255,255,255,0.72)', fontSize: '0.8rem', display: 'block', marginTop: 2 } as const;
+const muted = { color: 'var(--ink-soft)', fontSize: '0.9375rem', display: 'block', marginTop: 2 } as const;
 
 function SourceLinks({ c }: { c: CountryCampaign }) {
   return (
@@ -32,7 +32,7 @@ export default function CampusFranceCalendar() {
   const earlierChoice = CAMPAIGN_2027.countries.filter(c => c.studentChoice && c.studentChoice < n.studentChoice);
   return (
     <>
-      <Table>
+      <div className="stack-table"><Table>
         <thead>
           <tr>
             <Th>Pays</Th>
@@ -59,8 +59,8 @@ export default function CampusFranceCalendar() {
             </tr>
           ))}
         </tbody>
-      </Table>
-      <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.85rem', color: 'rgba(255,255,255,0.75)', lineHeight: 1.7, margin: '0 0 1.5em' }}>
+      </Table></div>
+      <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.9375rem', color: 'var(--ink-soft)', lineHeight: 1.7, margin: '0 0 1.5em' }}>
         Dans tous les pays de la procédure, la plateforme Études en France a ouvert le {formatDateFr(CAMPAIGN_2027.opening)}.
         Pour la Licence 1, le ministère a porté la date nationale au {formatDateFr(n.dapDeadline)} : les universités répondent au plus tard
         le {formatDateFr(n.institutionsAnswer)} et tu confirmes ton choix au plus tard le {formatDateFr(n.studentChoice)}. Sans réponse, la place
@@ -88,28 +88,24 @@ export function CampusFranceDeadlines({ country }: { country: string }) {
     : [{ label: 'Calendrier 2027', value: `non publié au ${formatDateFr(CAMPAIGN_2027.verifiedAt)}` }];
 
   return (
-    <aside
-      aria-label={`Dates limites Campus France ${c.label} pour la ${CAMPAIGN_2027.rentreeLabel}`}
-      style={{ background: 'rgba(239,179,112,0.06)', borderLeft: '3px solid #EFB370', borderRadius: '0 12px 12px 0', padding: '20px 24px', margin: '24px 0' }}
-    >
-      <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: '12px', fontWeight: 700, color: '#EFB370', letterSpacing: '0.1em', textTransform: 'uppercase', margin: '0 0 12px' }}>
-        Dates limites — {CAMPAIGN_2027.rentreeLabel}
-      </p>
-      <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
+    <aside className="deadlines" aria-label={`Dates limites Campus France ${c.label} pour la ${CAMPAIGN_2027.rentreeLabel}`}>
+      <p className="deadlines-title">Tes dates limites, {CAMPAIGN_2027.rentreeLabel}</p>
+      <dl>
         {items.map((it) => (
-          <li key={it.label} style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.92rem', color: 'rgba(255,255,255,0.92)', lineHeight: 1.6 }}>
-            <strong style={{ color: '#fff' }}>{it.label} : {it.value}</strong>
-            {it.note && <span style={{ color: 'rgba(255,255,255,0.72)' }}> — {it.note}</span>}
-            {it.date && <DeadlineStatus date={it.date} />}
-          </li>
+          <div key={it.label}>
+            <dt>{it.label}</dt>
+            <dd>
+              <b>{it.value}</b>
+              {it.date && <DeadlineStatus date={it.date} />}
+              {it.note && <small>{it.note.charAt(0).toUpperCase() + it.note.slice(1)}</small>}
+            </dd>
+          </div>
         ))}
-      </ul>
-      {c.notes && c.notes.length > 0 && c.published && (
-        <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.85rem', color: 'rgba(255,255,255,0.7)', margin: '12px 0 0', lineHeight: 1.6 }}>{c.notes.join(' ')}</p>
-      )}
-      <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.8rem', color: 'rgba(255,255,255,0.72)', margin: '12px 0 0', lineHeight: 1.6 }}>
-        Source : <SourceLinks c={c} /> — relevé le {formatDateFr(CAMPAIGN_2027.verifiedAt)}.{' '}
-        <Link href="/blog/campus-france-calendrier-2026-2027" style={{ color: '#4d8fff' }}>Calendrier de tous les pays →</Link>
+      </dl>
+      {c.notes && c.notes.length > 0 && c.published && <p>{c.notes.join(' ')}</p>}
+      <p className="deadlines-source">
+        <b>Source</b> <SourceLinks c={c} />, relevé le {formatDateFr(CAMPAIGN_2027.verifiedAt)}.{' '}
+        <Link href="/blog/campus-france-calendrier-2026-2027">Calendrier de tous les pays</Link>
       </p>
     </aside>
   );

@@ -1,3 +1,5 @@
+import QaList from '@/components/QaList';
+import PageTop from '@/components/PageTop';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { DEFAULT_OG_IMAGE } from '@/lib/seo';
@@ -136,43 +138,21 @@ export default function FaqVisaPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <main style={{ background: '#010510', minHeight: '100vh', padding: 'clamp(100px,9vw,128px) clamp(16px,5vw,64px) clamp(60px,8vw,100px)' }}>
-        <div style={{ maxWidth: 860, margin: '0 auto' }}>
+      <main className="page">
+        <PageTop
+          crumbs={[{ label: 'Questions fréquentes' }, { label: 'Visa étudiant' }]}
+          title={<>Visa étudiant France : toutes les questions et réponses 2026</>}
+          lead={<>{"20 questions vérifiées sur les sources officielles (france-visas.gouv.fr, Service-public.fr, campusfrance.org, ANEF) pour obtenir votre visa étudiant France en 2026."}</>}
+        />
+        <div className="day">
+        <div className="day-inner">
 
-          <p style={{ fontFamily: 'var(--font-montserrat)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.92)', marginBottom: 14 }}>
-            FAQ — Visa étudiant
-          </p>
 
-          <h1 style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 900, fontSize: 'clamp(26px,4vw,46px)', color: '#ffffff', margin: '0 0 12px', lineHeight: 1.1, letterSpacing: '-0.01em' }}>
-            Visa étudiant France : toutes les questions et réponses 2026
-          </h1>
+          <QaList items={FAQ_ITEMS} />
 
-          <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '16px', color: 'rgba(255,255,255,0.72)', lineHeight: 1.75, margin: '0 0 56px', maxWidth: 640 }}>
-            {"20 questions vérifiées sur les sources officielles (france-visas.gouv.fr, Service-public.fr, campusfrance.org, ANEF) pour obtenir votre visa étudiant France en 2026."}
-          </p>
-
-          {FAQ_ITEMS.map((item, i) => (
-            <div key={i} style={{ marginBottom: 40, paddingBottom: 40, borderBottom: i < FAQ_ITEMS.length - 1 ? '1px solid rgba(255,255,255,0.06)' : 'none' }}>
-              <h3 style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '16px', color: '#ffffff', margin: '0 0 10px', lineHeight: 1.4 }}>
-                {item.q}
-              </h3>
-              <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '15px', color: 'rgba(255,255,255,0.72)', lineHeight: 1.8, margin: '0 0 6px' }}>
-                {item.a}
-              </p>
-              {item.source && (
-                <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '11px', color: 'rgba(255,255,255,0.68)', margin: 0 }}>
-                  Source : {item.source}
-                </p>
-              )}
-            </div>
-          ))}
-
-          {/* En savoir plus */}
-          <div style={{ marginTop: 64, padding: '32px', background: 'rgba(77,143,255,0.04)', border: '1px solid rgba(77,143,255,0.12)', borderRadius: 16 }}>
-            <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '14px', color: '#ffffff', margin: '0 0 16px', letterSpacing: '0.05em' }}>
-              EN SAVOIR PLUS
-            </p>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    <nav className="next-list" aria-label="Pour continuer">
+            <p className="next-list-title">Pour continuer</p>
+            <ul>
               {[
                 { label: 'Guides par pays — Maroc, Algérie, Tunisie, Sénégal, Côte d\'Ivoire, Cameroun', href: '/pays' },
                 { label: 'FAQ Campus France — procédure CEF complète', href: '/faq/campus-france' },
@@ -180,15 +160,12 @@ export default function FaqVisaPage() {
                 { label: 'FAQ Budget étudiant étranger en France', href: '/faq/budget-etudiant-france' },
                 { label: 'FAQ Arrivée en France — premières démarches', href: '/faq/arrivee-france-etudiant' },
               ].map(link => (
-                <li key={link.href}>
-                  <Link href={link.href} style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '14px', color: 'rgba(77,143,255,0.92)', textDecoration: 'none' }}>
-                    → {link.label}
-                  </Link>
-                </li>
+                <li key={link.href}><Link href={link.href}>{link.label}</Link></li>
               ))}
             </ul>
-          </div>
+          </nav>
 
+        </div>
         </div>
       </main>
     </>

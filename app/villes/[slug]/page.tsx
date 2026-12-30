@@ -1,6 +1,12 @@
 import type { Metadata } from 'next';
+import PageTop from '@/components/PageTop';
+import { photoName } from '@/lib/photo';
+import ReadingFlight from '@/components/ReadingFlight';
+import BudgetScene from '@/components/BudgetScene';
+import SourceStub from '@/components/SourceStub';
+import { getOfficialRent } from '@/lib/official-rent';
+import { REGULATORY_FIGURES, getTierAt } from '@/lib/data/regulatory-figures';
 import Link from 'next/link';
-import Image from 'next/image';
 import fs from 'fs';
 import path from 'path';
 import { notFound } from 'next/navigation';
@@ -11,10 +17,8 @@ import { getCity, getAllCitySlugs } from '@/lib/cities';
 import { existingPublicAsset } from '@/lib/public-assets';
 import { extractFaqItems } from '@/lib/blog';
 import RelatedArticles from '@/components/blog/RelatedArticles';
-import { BLUR_DATA } from '@/lib/blur-data';
 import mdxComponents from '@/components/blog/MdxComponents';
 import { DEFAULT_OG_IMAGE, organizationRef } from '@/lib/seo';
-import ScrollRegion from '@/components/ScrollRegion';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dalili.study';
 
@@ -40,8 +44,8 @@ const CITY_SEO: Record<string, { title: string; description: string; ogDescripti
     ogDescription: 'Lyon, capitale de la gastronomie et de l\'industrie pharmaceutique — guide pratique pour étudier à Lyon quand on vient du Maroc, d\'Algérie ou de Tunisie.',
   },
   'etudier-a-toulouse': {
-    title: 'Étudier à Toulouse 2026 : Airbus, ISAE-SUPAERO, budget 700€/mois — guide étranger',
-    description: 'Toulouse, capitale aérospatiale : Airbus, Thales, ISAE-SUPAERO recrutent sur place. Budget 700-1050€/mois, CROUS dès 200€. Paul Sabatier, UT1 Capitole. Stages garantis. Guide complet 2026.',
+    title: 'Étudier à Toulouse 2026 : Airbus, ISAE-SUPAERO, budget et logement',
+    description: 'Toulouse, capitale aérospatiale : Airbus, Thales, ISAE-SUPAERO recrutent sur place. Budget mensuel et loyers vérifiés. Paul Sabatier, UT1 Capitole. Stages garantis. Guide complet 2026.',
     ogDescription: 'Toulouse, capitale mondiale de l\'aéronautique — guide pratique pour étudier à Toulouse quand on vient du Maroc, d\'Algérie ou du Sénégal.',
   },
   'etudier-a-montpellier': {
@@ -57,11 +61,11 @@ const CITY_SEO: Record<string, { title: string; description: string; ogDescripti
   'etudier-a-lille': {
     title: 'Étudier à Lille : guide complet étudiant étranger 2026',
     description: 'Guide complet pour étudier à Lille : budget serré, EDHEC, IESEG, Université de Lille, quartier Wazemmes, logement et connexions Paris/Bruxelles/Londres. 2026.',
-    ogDescription: 'Lille, la moins chère des grandes villes françaises — guide pratique pour étudier à Lille avec un budget maîtrisé quand on vient du Maghreb ou d\'Afrique.',
+    ogDescription: 'Lille — guide pratique pour étudier à Lille avec un budget maîtrisé quand on vient du Maghreb ou d\'Afrique.',
   },
   'etudier-a-marseille': {
-    title: 'Étudier à Marseille 2026 : budget 650€/mois, CROUS 185€, guide étudiant étranger',
-    description: 'Marseille : ville étudiante la moins chère de France. Budget 650-900€/mois, CROUS dès 185€, 3 campus AMU, 80 000 étudiants dont 20 000 maghrébins. Logement, jobs, quartiers. Guide 2026.',
+    title: 'Étudier à Marseille 2026 : budget, logement et guide étudiant étranger',
+    description: 'Étudier à Marseille : budget mensuel et loyers vérifiés, 3 campus AMU, 80 000 étudiants dont 20 000 maghrébins. Logement, jobs, quartiers. Guide 2026.',
     ogDescription: 'Marseille, porte de la Méditerranée — guide pratique : budget réel, meilleurs quartiers, communauté maghrébine et opportunités étudiantes à AMU.',
   },
   'etudier-a-nice': {
@@ -82,7 +86,7 @@ const CITY_SEO: Record<string, { title: string; description: string; ogDescripti
   'etudier-a-clermont-ferrand': {
     title: 'Étudier à Clermont-Ferrand : guide complet étudiant étranger 2026',
     description: "Guide complet pour étudier à Clermont-Ferrand : Université Clermont Auvergne, Michelin, budget le plus bas de France, logement CROUS et volcans d'Auvergne. Mis à jour 2026.",
-    ogDescription: "Clermont-Ferrand, la ville universitaire la moins chère de France — guide pratique pour étudier avec un budget serré et des entreprises mondiales sur le campus.",
+    ogDescription: "Clermont-Ferrand, des loyers parmi les plus bas des villes étudiantes — guide pratique pour étudier avec un budget serré et des entreprises mondiales sur le campus.",
   },
   'etudier-a-dijon': {
     title: 'Étudier à Dijon : guide complet étudiant étranger 2026',
@@ -120,17 +124,29 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 }
 
 function SectionLabel({ children, id }: { children: React.ReactNode; id?: string }) {
-  return (
-    <h2 id={id} style={{ display: 'inline-flex', margin: '0 0 12px', padding: '4px 14px', border: '1px solid rgba(239,179,112,0.22)', borderRadius: 100, background: 'rgba(239,179,112,0.05)', scrollMarginTop: 100 }}>
-      <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(239,179,112,0.92)' }}>{children}</span>
-    </h2>
-  );
+  return <h2 id={id} className="page-h2">{children}</h2>;
+}
+
+/** Ancres posées par la page elle-même : un intertitre « Logement » du guide ne doit pas doubler #logement. */
+const PAGE_ANCHORS = new Set(['cout-de-la-vie', 'universites', 'logement', 'quartiers', 'avantages-inconvenients', 'avis-dalili', 'liens-officiels']);
+
+interface HtmlNode { properties?: Record<string, unknown>; children?: HtmlNode[] }
+
+function uniqueAnchors() {
+  const walk = (node: HtmlNode) => {
+    const id = node.properties?.id;
+    if (node.properties && typeof id === 'string' && PAGE_ANCHORS.has(id)) node.properties.id = `guide-${id}`;
+    node.children?.forEach(walk);
+  };
+  return walk;
 }
 
 export default async function VillePage({ params }: { params: { slug: string } }) {
   const city = getCity(params.slug);
   if (!city) notFound();
   const cover = existingPublicAsset(city.thumbnail);
+  const rent = getOfficialRent(city.name);
+  const compteBloque = getTierAt(REGULATORY_FIGURES.compteBloqueMensuel);
 
   // Load MDX long-form content if it exists
   const mdxPath = path.join(process.cwd(), 'content', 'villes', `${params.slug}.mdx`);
@@ -147,7 +163,8 @@ export default async function VillePage({ params }: { params: { slug: string } }
       options: {
         mdxOptions: {
           remarkPlugins: [remarkGfm],
-          rehypePlugins: [rehypeSlug],
+          // Mêmes ancres qu'avant la refonte (Google y renvoie) ; seules celles déjà prises par la page sont préfixées.
+          rehypePlugins: [rehypeSlug, uniqueAnchors],
         },
       },
     });
@@ -204,61 +221,21 @@ export default async function VillePage({ params }: { params: { slug: string } }
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />}
 
-      <main style={{ paddingTop: 100, paddingBottom: 120, minHeight: '100vh' }}>
-        <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 clamp(16px,2vw,32px)' }}>
-
-          {/* Breadcrumb */}
-          <nav style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 40, flexWrap: 'wrap' }}>
-            {[{ label: 'Accueil', href: '/' }, { label: 'Villes', href: '/villes' }, { label: `Étudier à ${city.name}`, href: null }].map((item, i, arr) => (
-              <span key={i} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                {item.href
-                  ? <Link href={item.href} style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(239,179,112,0.92)', textDecoration: 'none' }}>{item.label}</Link>
-                  : <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.9)' }}>{item.label}</span>
-                }
-                {i < arr.length - 1 && <span style={{ color: 'rgba(255,255,255,0.92)', fontSize: '0.6875rem' }}>›</span>}
-              </span>
-            ))}
-          </nav>
-
-          {/* Header */}
-          <div style={{ marginBottom: 56 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 12 }}>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#EFB370', padding: '4px 12px', border: '1px solid rgba(239,179,112,0.3)', borderRadius: 100, background: 'rgba(239,179,112,0.08)' }}>{city.region}</span>
-              <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.875rem', color: 'rgba(255,255,255,0.88)' }}>{city.students.toLocaleString('fr-FR')} étudiants</span>
-            </div>
-
-            <h1 style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(3.5rem,9vw,7rem)', lineHeight: 0.88, letterSpacing: '0.03em', color: '#fff', margin: '0 0 14px' }}>
-              Étudier à<br />{city.name}
-            </h1>
-
-            <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: '1.05rem', color: 'rgba(255,255,255,0.92)', lineHeight: 1.75, margin: '0 0 32px' }}>{city.tagline}</p>
-
-            {/* Cover thumbnail (masquée si la photo de la ville n'existe pas encore) */}
-            {cover && (
-            <div style={{ position: 'relative', width: '100%', aspectRatio: '16/9', borderRadius: 16, overflow: 'hidden', border: '1px solid rgba(239,179,112,0.18)', boxShadow: '0 24px 80px rgba(0,0,0,0.55)' }}>
-              <Image
-                src={city.thumbnail}
-                alt={`Étudier à ${city.name}`}
-                fill
-                sizes="(max-width:900px) 100vw, 860px"
-                style={{ objectFit: 'cover' }}
-                // No blur entry yet for a newly added city → plain placeholder
-                // instead of next/image's missing-blurDataURL error.
-                placeholder={BLUR_DATA[city.thumbnail] ? 'blur' : 'empty'}
-                blurDataURL={BLUR_DATA[city.thumbnail]}
-                priority
-              />
-              <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, transparent 60%, rgba(1,4,16,0.4) 100%)' }} />
-            </div>
-            )}
-          </div>
+      <ReadingFlight />
+      <main className="page">
+        <PageTop
+          crumbs={[{ label: 'Villes', href: '/villes' }, { label: city.name }]}
+          title={<>Étudier à {city.name}</>}
+          lead={city.tagline.replace(/'/g, '’')}
+          note={city.region}
+          photo={cover ? photoName(cover) : undefined}
+        />
+        <div className="day">
+        {rent && <BudgetScene required={compteBloque.value} city={city.name} />}
+        <div className="day-inner">
 
           {/* ── Sur cette page ── */}
-          <nav aria-label="Sur cette page" style={{ marginBottom: 56, padding: '18px 22px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 16 }}>
-            <div style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.72)', marginBottom: 12 }}>
-              Sur cette page
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 20px' }}>
+          <nav aria-label="Sur cette page" className="jump"><div>
               {[
                 { href: '#cout-de-la-vie', label: 'Coût de la vie' },
                 { href: '#universites', label: 'Universités' },
@@ -268,54 +245,32 @@ export default async function VillePage({ params }: { params: { slug: string } }
                 { href: '#avis-dalili', label: 'Avis Dalili' },
                 { href: '#liens-officiels', label: 'Liens officiels' },
               ].map(link => (
-                <a key={link.href} href={link.href} style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.82rem', fontWeight: 500, color: 'rgba(239,179,112,0.92)', textDecoration: 'none' }}>
+                <a key={link.href} href={link.href}>
                   {link.label}
                 </a>
               ))}
             </div>
           </nav>
 
-          {/* ── Coût de la vie ── */}
+          {/* ── Coût de la vie : les prix se lisent chez ceux qui les fixent ── */}
           <section style={{ marginBottom: 56 }}>
-            <SectionLabel id="cout-de-la-vie">Coût de la vie à {city.name}</SectionLabel>
-            <ScrollRegion label={`Coût de la vie à ${city.name}`} style={{ marginTop: 8 }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: 'var(--font-dm-sans)', minWidth: 480 }}>
-                <thead>
-                  <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-                    {['Chambre CROUS', 'Studio privé', 'Colocation', 'Transport', 'Budget mensuel moyen'].map(h => (
-                      <th key={h} style={{ padding: '10px 8px', textAlign: 'left', fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.88)' }}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    {[city.costCrous, city.costStudio, city.costColoc, city.costTransport, `${city.monthlyBudgetMin}–${city.monthlyBudgetMax}€`].map((val, i) => (
-                      <td key={i} style={{ padding: '14px 8px', fontWeight: 600, fontSize: '0.82rem', color: '#fff', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>{val}</td>
-                    ))}
-                  </tr>
-                </tbody>
-              </table>
-            </ScrollRegion>
+            <SectionLabel id="cout-de-la-vie">Les prix à jour à {city.name}</SectionLabel>
+            <p className="page-text">Les tarifs des résidences et des transports changent chaque année. Vérifie-les ici avant de faire ton budget.</p>
+            <SourceStub url={city.crousUrl} site={`Crous, à ${city.name}`} date="Prix des chambres et des repas" />
+            <SourceStub url={city.transportUrl} site={city.transportName} date="Abonnement étudiant ou jeune" />
           </section>
 
           {/* ── Universités ── */}
           <section style={{ marginBottom: 56 }}>
             <SectionLabel id="universites">Universités à {city.name}</SectionLabel>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 12 }}>
+            <div className="lines-block">
               {city.universities.map(uni => {
-                const cardStyle = {
-                  display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                  padding: '14px 18px',
-                  background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)',
-                  borderRadius: 12,
-                } as const;
-                const label = <span style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 500, fontSize: '0.9rem', color: 'rgba(255,255,255,0.8)' }}>{uni.name}</span>;
+                const label = <span>{uni.name}</span>;
 
                 if (uni.slug) {
                   return (
-                    <Link key={uni.name} href={`/universites/${uni.slug}`} style={{ ...cardStyle, textDecoration: 'none', transition: 'border-color 0.2s, background 0.2s' }}>
+                    <Link key={uni.name} href={`/universites/${uni.slug}`}>
                       {label}
-                      <span style={{ color: '#EFB370', fontSize: '0.8rem' }}>→</span>
                     </Link>
                   );
                 }
@@ -323,16 +278,15 @@ export default async function VillePage({ params }: { params: { slug: string } }
                 if (uni.url) {
                   // No dedicated université page on the site — external link to the school's official site.
                   return (
-                    <a key={uni.name} href={uni.url} target="_blank" rel="noopener noreferrer" style={{ ...cardStyle, textDecoration: 'none', transition: 'border-color 0.2s, background 0.2s' }}>
+                    <a key={uni.name} href={uni.url} target="_blank" rel="noopener noreferrer">
                       {label}
-                      <span style={{ color: '#EFB370', fontSize: '0.8rem' }}>↗</span>
                     </a>
                   );
                 }
 
                 // No dedicated page and no known official site — plain text, no dead link.
                 return (
-                  <div key={uni.name} style={cardStyle}>
+                  <div key={uni.name}>
                     {label}
                   </div>
                 );
@@ -343,7 +297,7 @@ export default async function VillePage({ params }: { params: { slug: string } }
           {/* ── Trouver un logement ── */}
           <section style={{ marginBottom: 56 }}>
             <SectionLabel id="logement">Trouver un logement à {city.name}</SectionLabel>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 12 }}>
+            <div className="lines-block">
               {[
                 { label: `CROUS de ${city.name} — résidences universitaires`, url: city.crousUrl },
                 { label: 'Studapart — logements étudiants vérifiés', url: 'https://www.studapart.com' },
@@ -351,16 +305,8 @@ export default async function VillePage({ params }: { params: { slug: string } }
                 { label: 'VISALE — garantie locative gratuite', url: 'https://www.visale.fr' },
                 { label: 'DossierFacile — dossier certifié gouvernement', url: 'https://www.dossierfacile.logement.gouv.fr' },
               ].map(link => (
-                <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" style={{
-                  display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12,
-                  padding: '14px 18px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)',
-                  borderRadius: 12, fontFamily: 'var(--font-dm-sans)', fontSize: '0.875rem', fontWeight: 500,
-                  color: 'rgba(255,255,255,0.92)', textDecoration: 'none',
-                  transition: 'border-color 0.2s, color 0.2s',
-                }}
-                >
+                <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">
                   <span>{link.label}</span>
-                  <span style={{ color: '#EFB370', flexShrink: 0 }}>↗</span>
                 </a>
               ))}
             </div>
@@ -369,11 +315,9 @@ export default async function VillePage({ params }: { params: { slug: string } }
           {/* ── Quartiers étudiants ── */}
           <section style={{ marginBottom: 56 }}>
             <SectionLabel id="quartiers">Quartiers étudiants à {city.name}</SectionLabel>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 12 }}>
+            <div className="pairs">
               {city.neighborhoods.map((n, i) => (
-                <div key={i} style={{ padding: 24, background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 16 }}>
-                  <h3 style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.82rem', color: '#fff', margin: '0 0 10px' }}>{n.name}</h3>
-                  <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: '0.875rem', color: 'rgba(255,255,255,0.92)', lineHeight: 1.72, margin: 0 }}>{n.description}</p>
+                <div key={i}><h3>{n.name}</h3><p>{n.description}</p>
                 </div>
               ))}
             </div>
@@ -381,26 +325,20 @@ export default async function VillePage({ params }: { params: { slug: string } }
 
           {/* ── Avantages / Inconvénients ── */}
           <section style={{ marginBottom: 56 }}>
-            <SectionLabel id="avantages-inconvenients">Avantages et inconvénients d&apos;étudier à {city.name}</SectionLabel>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px,100%), 1fr))', gap: 16, marginTop: 12 }}>
-              <div style={{ padding: 24, background: 'rgba(16,185,129,0.04)', border: '1px solid rgba(16,185,129,0.14)', borderRadius: 16 }}>
-                <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#10B981', margin: '0 0 14px' }}>✅ Avantages</p>
-                <ul style={{ margin: 0, paddingLeft: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <SectionLabel id="avantages-inconvenients">Étudier à {city.name}, le pour et le contre</SectionLabel>
+            <div className="proscons">
+              <div className="pros"><h3>Ce qui est bien</h3>
+                <ul>
                   {city.pros.map((pro, i) => (
-                    <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
-                      <span style={{ color: '#10B981', flexShrink: 0 }}>+</span>
-                      <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.875rem', color: 'rgba(255,255,255,0.92)', lineHeight: 1.6 }}>{pro}</span>
+                    <li key={i}>{pro}
                     </li>
                   ))}
                 </ul>
               </div>
-              <div style={{ padding: 24, background: 'rgba(244,63,94,0.04)', border: '1px solid rgba(244,63,94,0.14)', borderRadius: 16 }}>
-                <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#F43F5E', margin: '0 0 14px' }}>❌ Inconvénients</p>
-                <ul style={{ margin: 0, paddingLeft: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div className="cons"><h3>Ce qui l’est moins</h3>
+                <ul>
                   {city.cons.map((con, i) => (
-                    <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
-                      <span style={{ color: '#F43F5E', flexShrink: 0 }}>–</span>
-                      <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.875rem', color: 'rgba(255,255,255,0.92)', lineHeight: 1.6 }}>{con}</span>
+                    <li key={i}>{con}
                     </li>
                   ))}
                 </ul>
@@ -410,16 +348,14 @@ export default async function VillePage({ params }: { params: { slug: string } }
 
           {/* ── Avis Dalili (from lib/cities.ts data) ── */}
           <section style={{ marginBottom: 56 }}>
-            <div style={{ padding: 'clamp(24px,3vw,36px)', background: 'rgba(239,179,112,0.05)', border: '1px solid rgba(239,179,112,0.2)', borderRadius: 20 }}>
-              <h2 id="avis-dalili" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#EFB370', margin: '0 0 16px', scrollMarginTop: 100 }}>★ Avis Dalili sur {city.name}</h2>
-              <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: '1rem', color: 'rgba(255,255,255,0.78)', lineHeight: 1.75, margin: 0 }}>{city.avis}</p>
+            <div className="opinion"><h2 id="avis-dalili" className="page-h2">Avis Dalili sur {city.name}</h2><p>{city.avis}</p>
             </div>
           </section>
 
           {/* ── Long-form MDX content ── */}
           {mdxContent && (
             <section style={{ marginBottom: 56 }}>
-              <div className="city-mdx-body">
+              <div className="prose">
                 {mdxContent}
               </div>
             </section>
@@ -428,7 +364,7 @@ export default async function VillePage({ params }: { params: { slug: string } }
           {/* ── Liens officiels ── */}
           <section style={{ marginBottom: 56 }}>
             <SectionLabel id="liens-officiels">Liens officiels — {city.name}</SectionLabel>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 12 }}>
+            <div className="lines-block">
               {[
                 { label: `${city.transportName} — abonnements et plans`, url: city.transportUrl },
                 { label: `Préfecture — titre de séjour et démarches`, url: city.prefectureUrl },
@@ -436,64 +372,26 @@ export default async function VillePage({ params }: { params: { slug: string } }
                 { label: 'CROUS national — demande DSE', url: 'https://www.messervices.etudiant.gouv.fr' },
                 { label: 'Service-Public.fr — toutes les démarches', url: 'https://www.service-public.fr' },
               ].map(link => (
-                <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" style={{
-                  display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12,
-                  padding: '14px 18px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)',
-                  borderRadius: 12, fontFamily: 'var(--font-dm-sans)', fontSize: '0.875rem', fontWeight: 500,
-                  color: 'rgba(255,255,255,0.92)', textDecoration: 'none',
-                  transition: 'border-color 0.2s, color 0.2s',
-                }}
-                >
+                <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">
                   <span>{link.label}</span>
-                  <span style={{ color: '#EFB370', flexShrink: 0 }}>↗</span>
                 </a>
               ))}
             </div>
           </section>
 
-          {/* Simulator CTA */}
-          <div style={{
-            margin: '40px 0',
-            padding: 'clamp(20px,3vw,32px)',
-            background: 'rgba(1,77,248,0.07)',
-            border: '1px solid rgba(77,143,255,0.18)',
-            borderRadius: 20,
-            display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20, flexWrap: 'wrap',
-          }}>
-            <div>
-              <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff', margin: '0 0 8px' }}>
-                Outil gratuit
-              </p>
-              <h3 style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(1.2rem,2.5vw,1.6rem)', letterSpacing: '0.04em', color: '#fff', margin: '0 0 6px' }}>
-                Calcule ton budget à {city.name}
-              </h3>
-              <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.82rem', color: 'rgba(255,255,255,0.92)', margin: 0 }}>
-                Loyer, nourriture, transport, CAF — estimation personnalisée en 5 questions.
-              </p>
-            </div>
-            <Link href={`/simulateur`} data-cta="simulateur" data-cta-location="ville" style={{
-              display: 'inline-block', flexShrink: 0,
-              padding: '13px 26px', borderRadius: 12,
-              background: 'linear-gradient(135deg,#014DF8,#4d8fff)',
-              fontFamily: 'var(--font-montserrat)', fontWeight: 700,
-              fontSize: '0.7rem', letterSpacing: '0.1em', textTransform: 'uppercase',
-              color: '#fff', textDecoration: 'none',
-              boxShadow: '0 4px 16px rgba(1,77,248,0.3)',
-              whiteSpace: 'nowrap',
-            }}>
-              Calculer mon budget →
-            </Link>
-          </div>
+          <aside className="tool-cta" aria-label="Outil gratuit Dalili">
+            <p className="tool-cta-title">Ton budget à {city.name}, poste par poste</p>
+            <p>Loyer, nourriture, transport, aides&nbsp;: quelques questions, une estimation à ton cas.</p>
+            <div><Link className="tool-cta-main" href="/simulateur" data-cta="simulateur" data-cta-location="ville">Faire mon budget</Link></div>
+          </aside>
 
           {/* Related articles */}
           {city.relatedArticles.length > 0 && <RelatedArticles articles={city.relatedArticles} />}
 
           {/* Back */}
-          <div style={{ marginTop: 40 }}>
-            <Link href="/villes" style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 600, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(239,179,112,0.92)', textDecoration: 'none' }}>
-              ← Toutes les villes
-            </Link>
+          <div className="back"><Link href="/villes" className="scene-link">Toutes les villes</Link>
           </div>
+        </div>
         </div>
       </main>
     </>

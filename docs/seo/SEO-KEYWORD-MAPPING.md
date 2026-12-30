@@ -54,3 +54,4 @@ Règle : avant de créer une page, vérifier ici qu'aucune URL ne porte déjà l
 | `/blog/communaute-senegalaise-france-villes` | Informationnelle | nombre de Sénégalais en France | diaspora sénégalaise en France ; communauté sénégalaise France villes | 43 | 2876 | 5.3 | Enrichir |
 | `/blog/logement-crous-etudiant-etranger-demande` | Informationnelle | logement CROUS étudiant étranger | crous logement étudiant étranger 2026 ; DSE ; trouverunlogement | 37 | 2786 | 7.0 | Optimiser |
 | `/blog/etudier-medecine-france-depuis-maroc` | Informationnelle | etudier medecine france depuis maroc | nan | 27 | 2676 | 6.7 | Optimiser |
+| `/mentorat` | Informationnelle | mentorat étudiant étranger France | parler à un étudiant en France ; parrainage étudiant international (hypothèses à valider dans GSC) | – | – | – | Nouvelle page (29/12/2026) |

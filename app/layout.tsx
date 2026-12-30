@@ -3,8 +3,11 @@ import { fontVariables } from "./fonts";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
-import StarCanvas from "@/components/StarCanvas";
 import AssistantWidget from "@/components/AssistantWidget";
+import AppSignup from '@/components/AppSignup';
+import TripDock from "@/components/TripDock";
+import PageTransitions from "@/components/PageTransitions";
+import { getHomeDeadlines } from "@/lib/home-deadlines";
 import PublicOnly from "@/components/PublicOnly";
 import SiteFooter from "@/components/SiteFooter";
 import AnalyticsListener from "@/components/AnalyticsListener";
@@ -12,7 +15,7 @@ import ConsentManager from "@/components/ConsentManager";
 import { SITE_URL, DEFAULT_OPEN_GRAPH, organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 
 export const viewport: Viewport = {
-  themeColor: "#014DF8",
+  themeColor: "#071534",
   width: "device-width",
   initialScale: 1,
 };
@@ -78,7 +81,6 @@ export default function RootLayout({
       <head>
         <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
         <link rel="preload" href="/images/logo-dalili.svg" as="image" type="image/svg+xml" />
-        <link rel="preload" href="/plane-parts/fichier1.webp" as="image" type="image/webp" media="(min-width: 768px)" />
         {/* Critical CSS inline — prevents FOUC before globals.css loads */}
         <style dangerouslySetInnerHTML={{ __html: `*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:auto!important}body{background:#010510;color:#fff;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}` }} />
       </head>
@@ -100,8 +102,6 @@ export default function RootLayout({
             et seulement en production Vercel (VERCEL_ENV, lu au build) : les aperçus de PR et les tests locaux
             affichent le bandeau mais n'envoient rien à la propriété (03/12/2026). */}
         <ConsentManager gaId={process.env.VERCEL_ENV === 'production' ? 'G-95T08PB2MV' : undefined} />
-        {/* Fixed background — mounted once, shared across all pages, zero re-init cost */}
-        <StarCanvas />
         <PublicOnly>
           <Navbar />
         </PublicOnly>
@@ -110,8 +110,11 @@ export default function RootLayout({
           {children}
         </div>
         <PublicOnly>
+          <AppSignup />
           <SiteFooter />
+          <TripDock deadlines={getHomeDeadlines()} />
           <AssistantWidget />
+          <PageTransitions />
         </PublicOnly>
         <AnalyticsListener />
         <SpeedInsights />

@@ -17,6 +17,7 @@ type Phase = 'closed' | 'open' | 'closing';
 export default function AssistantWidget() {
   const [phase, setPhase] = useState<Phase>('closed');
   const [openings, setOpenings] = useState(0);
+  const [draft, setDraft] = useState('');
   const fabRef = useRef<HTMLButtonElement>(null);
   const open = phase === 'open';
 
@@ -39,8 +40,12 @@ export default function AssistantWidget() {
   // Lets other pages (e.g. /assistant) open this same widget instance via a
   // plain window event instead of duplicating the chat UI/logic elsewhere.
   useEffect(() => {
-    window.addEventListener(OPEN_ASSISTANT_EVENT, show);
-    return () => window.removeEventListener(OPEN_ASSISTANT_EVENT, show);
+    const onOpen = (event: Event) => {
+      setDraft((event as CustomEvent<{ draft?: string } | null>).detail?.draft ?? '');
+      show();
+    };
+    window.addEventListener(OPEN_ASSISTANT_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_ASSISTANT_EVENT, onOpen);
   }, [show]);
 
   const preload = () => void loadPanel();
@@ -51,7 +56,11 @@ export default function AssistantWidget() {
         ref={fabRef}
         type="button"
         data-assistant-fab
-        onClick={() => (open ? close() : show())}
+        onClick={() => {
+          if (open) return close();
+          setDraft('');
+          show();
+        }}
         onPointerEnter={preload}
         onFocus={preload}
         onTouchStart={preload}
@@ -64,7 +73,7 @@ export default function AssistantWidget() {
         <X className="assistant-fab__icon assistant-fab__icon--close" size={22} color="#fff" strokeWidth={2.25} aria-hidden />
       </button>
       {phase !== 'closed' ? (
-        <AssistantPanel closing={phase === 'closing'} onClose={close} onClosed={closed} originRef={fabRef} />
+        <AssistantPanel draft={draft} closing={phase === 'closing'} onClose={close} onClosed={closed} originRef={fabRef} />
       ) : null}
     </>
   );

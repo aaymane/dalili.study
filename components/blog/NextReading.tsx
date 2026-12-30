@@ -11,15 +11,14 @@ export default function NextReading({ articles }: Props) {
   return (
     <div style={{ margin: 'clamp(48px,7vw,72px) 0 0' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 28 }}>
-        <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.06)' }} />
+        <div style={{ flex: 1, height: 1, background: 'var(--panel)' }} />
         <span style={{
-          fontFamily: 'var(--font-montserrat)',
-          fontSize: '0.6875rem', fontWeight: 700,
-          letterSpacing: '0.12em', textTransform: 'uppercase',
-          color: 'rgba(255,255,255,0.72)',
+          fontFamily: 'var(--font-dm-sans)',
+          fontSize: '0.9375rem', fontWeight: 700,
+          color: 'var(--ink-soft)',
           whiteSpace: 'nowrap',
         }}>À lire ensuite</span>
-        <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.06)' }} />
+        <div style={{ flex: 1, height: 1, background: 'var(--panel)' }} />
       </div>
 
       <div style={{
@@ -37,7 +36,7 @@ export default function NextReading({ articles }: Props) {
             >
               <div style={{
                 padding: 'clamp(18px,2.5vw,26px)',
-                background: `linear-gradient(145deg, rgba(${cat.accentRgb},0.06) 0%, rgba(1,4,16,0.98) 100%)`,
+                background: 'var(--tint)',
                 border: `1px solid rgba(${cat.accentRgb},0.15)`,
                 borderRadius: 16,
                 position: 'relative', overflow: 'hidden',
@@ -55,23 +54,19 @@ export default function NextReading({ articles }: Props) {
                     background: cat.accent, flexShrink: 0,
                   }} />
                   <span style={{
-                    fontFamily: 'var(--font-montserrat)',
-                    fontSize: '0.6875rem', fontWeight: 700,
-                    letterSpacing: '0.12em', textTransform: 'uppercase',
+                    fontFamily: 'var(--font-dm-sans)',
+                    fontSize: '0.9375rem', fontWeight: 700,
                     color: cat.accent,
                   }}>{post.category}</span>
                 </div>
                 <p style={{
-                  fontFamily: 'var(--font-bebas)',
-                  fontWeight: 400,
-                  fontSize: 'clamp(1.1rem,1.8vw,1.4rem)',
-                  lineHeight: 1.05, letterSpacing: '0.02em',
-                  color: '#fff', margin: '0 0 8px',
+                  fontFamily: 'var(--font-dm-sans)', fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1.15,
+                  fontSize: 'clamp(0.73rem,1.19vw,0.92rem)',
+                  color: 'var(--ink)', margin: '0 0 8px',
                 }}>{post.title}</p>
                 <span style={{
-                  fontFamily: 'var(--font-montserrat)',
-                  fontSize: '0.6875rem', fontWeight: 700,
-                  letterSpacing: '0.12em', textTransform: 'uppercase',
+                  fontFamily: 'var(--font-dm-sans)',
+                  fontSize: '0.9375rem', fontWeight: 700,
                   color: cat.accent,
                 }}>Lire →</span>
               </div>

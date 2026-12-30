@@ -1,3 +1,4 @@
+import { officialMonth, rangeLabel } from '@/lib/data/cost-of-living';
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { recordWaitlistSignup } from '@/lib/waitlist';
@@ -6,15 +7,15 @@ import { TEAM_INBOX } from '@/lib/email-addresses';
 import { CITIES } from '@/lib/cities';
 import { getScores, recommander } from '@/lib/comparer-scores';
 import { generateComparateurPDF } from '@/lib/comparer-pdf';
-import { renderComparateurEmail } from '@/emails/ComparateurEmail';
+import { renderAdminEmail } from '@/emails/AdminEmail';
+import { comparateurSubject, comparateurText, renderComparateurEmail } from '@/emails/ComparateurEmail';
+import { cityPhoto } from '@/lib/official-rent';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const FROM     = 'Dalili <bonjour@dalili.study>';
 const ADMIN    = TEAM_INBOX;
 
-const VILLE_COLORS = ['#014DF8', '#22C55E', '#a855f7'];
-
-function buildRecommandation(slugs: string[], recoSlug: string): string {
+function buildRecommandation(recoSlug: string): string {
   const recoCity  = CITIES[recoSlug];
   const recoScore = getScores(recoSlug);
   if (!recoCity) return '';
@@ -25,22 +26,16 @@ function buildRecommandation(slugs: string[], recoSlug: string): string {
   const commuOk    = recoScore.communaute >= 4;
 
   const reasons: string[] = [];
-  if (budgetOk)  reasons.push('son excellent rapport qualité/coût pour les étudiants');
-  if (emploiOk)  reasons.push('ses nombreuses opportunités de stages et d\'emploi');
-  if (meteoOk)   reasons.push('son cadre de vie exceptionnel et son climat');
-  if (commuOk)   reasons.push('l\'intégration naturelle facilitée par une grande communauté');
+  if (budgetOk)  reasons.push('son bon rapport entre qualité et coût');
+  if (emploiOk)  reasons.push('ses opportunités de stage et d’emploi');
+  if (meteoOk)   reasons.push('son cadre de vie et son climat');
+  if (commuOk)   reasons.push('sa grande communauté d’étudiants internationaux');
 
   const reasonStr = reasons.length > 0
     ? reasons.slice(0, 2).join(' et ')
     : 'son équilibre entre budget, qualité académique et qualité de vie';
 
-  const others = slugs
-    .filter(s => s !== recoSlug)
-    .map(s => CITIES[s]?.name)
-    .filter(Boolean)
-    .join(' et ');
-
-  return `Parmi ${others ? `${others} et ` : ''}${recoCity.name}, notre analyse recommande **${recoCity.name}** pour ${reasonStr}. Budget mensuel estimé : ${recoCity.monthlyBudgetMin} – ${recoCity.monthlyBudgetMax} €/mois. ${recoCity.avis.slice(0, 200)}`;
+  return `Entre les villes choisies, nous te conseillons ${recoCity.name} pour ${reasonStr}. Compte ${rangeLabel(officialMonth(recoCity.name, 'crous').total)} par mois en chambre Crous, ${rangeLabel(officialMonth(recoCity.name, 'seul').total)} seul en appartement, sans aide.`;
 }
 
 export async function POST(request: NextRequest) {
@@ -68,7 +63,7 @@ export async function POST(request: NextRequest) {
 
     const recoSlug      = recommander(slugs);
     const recoCity      = CITIES[recoSlug];
-    const recommandation = buildRecommandation(slugs, recoSlug);
+    const recommandation = buildRecommandation(recoSlug);
 
     // ── Liste d'attente : seulement sur consentement explicite (case à cocher, CRO-004) ──
     // Sans consentement, l'email sert uniquement à envoyer le PDF : il n'est pas enregistré.
@@ -104,15 +99,15 @@ export async function POST(request: NextRequest) {
       };
     });
 
+    const result = { villes: villesEmailData, recommandation, recoVilleNom: recoCity.name, photo: `${cityPhoto(recoCity.name)}.jpg` };
     const titreVilles = villesEmailData.map(v => v.nom).join(' vs ');
 
     // ── ÉTAPE 1 : Génération PDF ─────────────────────────────────────────
     let pdfBuffer: Buffer;
     try {
-      const villesPDFData = slugs.map((slug, idx) => ({
+      const villesPDFData = slugs.map((slug) => ({
         city:     CITIES[slug]!,
         scores:   getScores(slug),
-        color:    VILLE_COLORS[idx] ?? VILLE_COLORS[0],
         recoBest: slug === recoSlug,
       }));
       pdfBuffer = await generateComparateurPDF(villesPDFData, recommandation);
@@ -132,39 +127,26 @@ export async function POST(request: NextRequest) {
           from:    FROM,
           to:      ADMIN,
           subject: `[Comparateur] ${joinWaitlist ? email : 'PDF seul'} · ${titreVilles}`,
-          html: `
-            <div style="font-family:sans-serif;max-width:480px;background:#010510;color:#fff;border-radius:12px;border:1px solid rgba(1,77,248,0.3);overflow:hidden">
-              <div style="background:linear-gradient(135deg,#014df8,#0a1628);padding:20px 24px">
-                <span style="font-size:16px;font-weight:900;letter-spacing:0.18em;color:#fff">DALILI</span>
-                <p style="margin:4px 0 0;font-size:11px;color:rgba(255,255,255,0.55)">Comparateur utilisé</p>
-              </div>
-              <div style="padding:24px">
-                <table style="width:100%;border-collapse:collapse">
-                  <tr><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.4);font-size:12px;width:100px">Email</td><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:#4d8fff;font-size:13px;font-weight:600">${joinWaitlist ? `${email} (liste d’attente)` : 'non conservé (PDF seul)'}</td></tr>
-                  <tr><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.4);font-size:12px">Villes</td><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.8);font-size:13px">${titreVilles}</td></tr>
-                  <tr><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.4);font-size:12px">Recommandée</td><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:#f59e0b;font-size:13px">${recoCity?.name ?? '-'}</td></tr>
-                  <tr><td style="padding:8px 0;color:rgba(255,255,255,0.4);font-size:12px">Date</td><td style="padding:8px 0;color:rgba(255,255,255,0.6);font-size:12px">${timestamp}</td></tr>
-                </table>
-              </div>
-            </div>
-          `,
+          html: renderAdminEmail({
+            title: 'Comparateur utilisé',
+            rows: [
+              ['Email', joinWaitlist ? `${email} (liste d’attente)` : 'non conservé (PDF seul)'],
+              ['Villes', titreVilles], ['Recommandée', recoCity.name], ['Date', timestamp],
+            ],
+          }),
         }),
 
         // ── User email with PDF attachment ───────────────────────────────
         resend.emails.send({
           from:    FROM,
           to:      email,
-          subject: `Comparatif ${titreVilles} — Dalili`,
+          subject: comparateurSubject(result),
           headers: {
             'X-Entity-Ref-ID':  `dalili-comparer-${Date.now()}`,
             'List-Unsubscribe': '<mailto:unsubscribe@dalili.study?subject=unsubscribe>',
           },
-          text: `Dalili — Comparatif de villes\n\n${titreVilles}\n\nNotre recommandation : ${recoCity?.name ?? ''}\n\nLe PDF complet est joint a cet email.\n\nRetrouve le comparateur en ligne : dalili.study/comparer\n\n— L'equipe Dalili`,
-          html:    renderComparateurEmail({
-            villes:         villesEmailData,
-            recommandation,
-            recoVilleNom:   recoCity?.name ?? '',
-          }),
+          text:    comparateurText(result),
+          html:    renderComparateurEmail(result),
           attachments: [
             {
               filename:    `comparatif-villes-${slugs.map(s => CITIES[s]?.name.toLowerCase()).join('-')}.pdf`,

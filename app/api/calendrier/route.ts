@@ -5,11 +5,26 @@ import { logError } from '@/lib/log';
 import { TEAM_INBOX } from '@/lib/email-addresses';
 import { genererCalendrier, PAYS_INFO, RENTREES } from '@/lib/calendrier-data';
 import { generateCalendrierPDF } from '@/lib/calendrier-pdf';
-import { renderCalendrierEmail } from '@/emails/CalendrierEmail';
+import { renderAdminEmail } from '@/emails/AdminEmail';
+import { calendrierSubject, calendrierText, renderCalendrierEmail } from '@/emails/CalendrierEmail';
+import { getHomeDeadlines } from '@/lib/home-deadlines';
+import { formatDateFr } from '@/lib/data/format-date';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const FROM     = 'Dalili <bonjour@dalili.study>';
 const ADMIN    = TEAM_INBOX;
+
+/** La prochaine date limite officielle du pays, pour la rentrée 2027 (la seule publiée). */
+function nextDeadline(pays: string, rentree: string) {
+  const country = rentree === 'septembre-2027' ? getHomeDeadlines().find(c => c.key === pays) : undefined;
+  if (!country) return undefined;
+  const today = new Date().toISOString().slice(0, 10);
+  const [next] = [{ name: 'Licence 1', date: country.licence1 }, { name: 'Master et autres niveaux', date: country.others }]
+    .filter((level): level is { name: string; date: string } => level.date !== undefined && level.date >= today)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  if (!next) return undefined;
+  return { label: country.licence1 === country.others ? 'Date limite de ton dossier' : `Date limite, ${next.name}`, value: formatDateFr(next.date) };
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -30,6 +45,7 @@ export async function POST(request: NextRequest) {
     }
 
     const etapes = genererCalendrier(pays, rentree);
+    const result = { paysLabel: paysInfo.label, rentreeLabel: rentreeInfo.label, etapes, deadline: nextDeadline(pays, rentree) };
 
     // ── Liste d'attente : seulement sur consentement explicite (case à cocher, CRO-003) ──
     // Sans consentement, l'email sert uniquement à envoyer le PDF : il n'est pas enregistré.
@@ -51,12 +67,7 @@ export async function POST(request: NextRequest) {
     // ── ÉTAPE 1 : Génération PDF ─────────────────────────────────────────
     let pdfBuffer: Buffer;
     try {
-      pdfBuffer = await generateCalendrierPDF(
-        paysInfo.label,
-        paysInfo.emoji,
-        rentreeInfo.label,
-        etapes,
-      );
+      pdfBuffer = await generateCalendrierPDF(result);
     } catch (pdfErr: unknown) {
       const msg = pdfErr instanceof Error ? pdfErr.message : JSON.stringify(pdfErr);
       logError('calendrier pdf failed', msg);
@@ -73,40 +84,26 @@ export async function POST(request: NextRequest) {
           from:    FROM,
           to:      ADMIN,
           subject: `[Calendrier] ${joinWaitlist ? email : 'PDF seul'} · ${paysInfo.label} → ${rentreeInfo.label}`,
-          html: `
-            <div style="font-family:sans-serif;max-width:480px;background:#010510;color:#fff;border-radius:12px;border:1px solid rgba(1,77,248,0.3);overflow:hidden">
-              <div style="background:linear-gradient(135deg,#014df8,#0a1628);padding:20px 24px">
-                <span style="font-size:16px;font-weight:900;letter-spacing:0.18em;color:#fff">DALILI</span>
-                <p style="margin:4px 0 0;font-size:11px;color:rgba(255,255,255,0.55)">Calendrier généré</p>
-              </div>
-              <div style="padding:24px">
-                <table style="width:100%;border-collapse:collapse">
-                  <tr><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.4);font-size:12px;width:100px">Email</td><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:#4d8fff;font-size:13px;font-weight:600">${joinWaitlist ? `${email} (liste d’attente)` : 'non conservé (PDF seul)'}</td></tr>
-                  <tr><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.4);font-size:12px">Pays</td><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.8);font-size:13px">${paysInfo.emoji} ${paysInfo.label}</td></tr>
-                  <tr><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.4);font-size:12px">Rentrée</td><td style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.8);font-size:13px">${rentreeInfo.label}</td></tr>
-                  <tr><td style="padding:8px 0;color:rgba(255,255,255,0.4);font-size:12px">Date</td><td style="padding:8px 0;color:rgba(255,255,255,0.6);font-size:12px">${timestamp}</td></tr>
-                </table>
-              </div>
-            </div>
-          `,
+          html: renderAdminEmail({
+            title: 'Calendrier demandé',
+            rows: [
+              ['Email', joinWaitlist ? `${email} (liste d’attente)` : 'non conservé (PDF seul)'],
+              ['Pays', paysInfo.label], ['Rentrée', rentreeInfo.label], ['Date', timestamp],
+            ],
+          }),
         }),
 
         // ── User email with PDF attachment ─────────────────────────────
         resend.emails.send({
           from:    FROM,
           to:      email,
-          subject: `Calendrier Campus France ${paysInfo.label} — ${rentreeInfo.label}`,
+          subject: calendrierSubject(result),
           headers: {
             'X-Entity-Ref-ID':  `dalili-calendrier-${Date.now()}`,
             'List-Unsubscribe': '<mailto:unsubscribe@dalili.study?subject=unsubscribe>',
           },
-          text: `Dalili — Calendrier Campus France\n\n${paysInfo.label} - ${rentreeInfo.label}\n\nTon planning personnalise en ${etapes.length} etapes est joint en PDF a cet email.\n\nRetrouve ton calendrier en ligne : dalili.study/calendrier\n\n— L'equipe Dalili`,
-          html:    renderCalendrierEmail({
-            paysLabel:    paysInfo.label,
-            paysEmoji:    paysInfo.emoji,
-            rentreeLabel: rentreeInfo.label,
-            etapes,
-          }),
+          text:    calendrierText(result),
+          html:    renderCalendrierEmail(result),
           attachments: [
             {
               filename:    `calendrier-campus-france-${pays}-${rentree}.pdf`,

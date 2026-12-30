@@ -1,47 +1,37 @@
-import { emailBase, divider, sectionLabel, card, ctaButton, bulletPoint, FONT, SITE, BLUE } from './components/EmailBase';
+import { SITE, button, email, linkRows, question, section, ticket } from './components/EmailBase';
 
-export function renderWaitlistEmail(): string {
-  const content = `
-    ${card(`
-      <h1 style="margin:0 0 16px;font-family:${FONT};font-size:22px;font-weight:700;color:#0a0a0a;line-height:1.25">
-        Bienvenue dans la communaute DALILI
-      </h1>
-      <p style="margin:0 0 14px;font-family:${FONT};font-size:16px;color:#374151;line-height:1.7">Salam,</p>
-      <p style="margin:0 0 14px;font-family:${FONT};font-size:16px;color:#374151;line-height:1.7">
-        Tu viens de rejoindre <strong style="color:#0a0a0a">DALILI</strong> — la plateforme gratuite pour les etudiants
-        internationaux qui veulent etudier en France.
-      </p>
-      <p style="margin:0;font-family:${FONT};font-size:16px;color:#374151;line-height:1.7">
-        Tu seras parmi les premiers a acceder a nos nouvelles fonctionnalites.
-      </p>
-    `)}
+export const WAITLIST_SUBJECT = 'C’est noté : on te prévient quand l’appli sort';
 
-    ${divider()}
+/** Ce que l'étudiant peut déjà faire sur le site, en attendant l'application. */
+const NOW = [
+  { href: '/calendrier', title: 'Trouve ta date limite', text: 'Les dates Campus France de ton pays.' },
+  { href: '/simulateur', title: 'Calcule ton budget', text: 'Loyer, repas et transport, selon ta ville.' },
+  { href: '/checklist', title: 'Prépare ton arrivée', text: '32 démarches, dans l’ordre.' },
+];
 
-    ${sectionLabel("Ce qui t'attend")}
+/** Version texte, lue par les messageries sans image et les lecteurs d'écran simples. */
+export const waitlistText = () => `C’est noté.
 
-    ${bulletPoint('Guides visa, logement, CAF — verifies sur sources officielles')}
-    ${bulletPoint('Simulateur de budget personnalise par ville')}
-    ${bulletPoint('Calendrier personnalise Campus France')}
-    ${bulletPoint('Comparateur de villes interactif')}
+On t’écrit dès que l’application Dalili est prête : tes étapes, ton budget, tes papiers et tes questions, au même endroit.
 
-    ${divider()}
+En attendant, avance déjà sur le site :
+${NOW.map((item) => `- ${item.title} : ${SITE}${item.href}`).join('\n')}
 
-    ${ctaButton(SITE, 'Explorer dalili.study')}
+Une question ? Réponds à cet email.
 
-    <p style="text-align:center;margin:14px 0 0;font-family:${FONT};font-size:12px;color:#9ca3af">
-      Gratuit - Toujours
-    </p>
+L’équipe Dalili
 
-    <div style="margin-top:24px;padding:16px;background:#eff6ff;border-left:3px solid ${BLUE};border-radius:0 6px 6px 0">
-      <p style="margin:0;font-family:${FONT};font-size:13px;color:#374151;line-height:1.6">
-        <strong style="color:#0a0a0a">En attendant</strong>, tu peux deja utiliser nos outils gratuits :
-        <a href="${SITE}/simulateur" style="color:${BLUE};text-decoration:none;font-weight:600">simulateur de budget</a>,
-        <a href="${SITE}/calendrier" style="color:${BLUE};text-decoration:none;font-weight:600">calendrier Campus France</a>
-        et <a href="${SITE}/comparer" style="color:${BLUE};text-decoration:none;font-weight:600">comparateur de villes</a>.
-      </p>
-    </div>
-  `;
+Tu reçois cet email car tu as laissé ton adresse sur dalili.study.
+Pour ne plus en recevoir, réponds « stop ».`;
 
-  return emailBase(content, 'Bienvenue chez Dalili — tu es sur la liste');
-}
+/** Email de bienvenue : le billet du site, avec les vrais écrans de l'application. */
+export const renderWaitlistEmail = () => email({
+  subject: WAITLIST_SUBJECT,
+  preview: 'En attendant, trouve ta date limite et calcule ton budget.',
+  title: 'C’est noté.<br>On&nbsp;t’écrit à&nbsp;la&nbsp;sortie.',
+  lead: 'Bientôt, Dalili sera dans ta poche&nbsp;: tes étapes, ton budget, tes papiers et tes questions, au même endroit.',
+  image: { file: 'appli.jpg', alt: 'Deux écrans de l’application Dalili : tes étapes et tes papiers' },
+  body: ticket(['Départ', 'Chez toi'], ['Arrivée', 'France'], { label: 'Appli Dalili', value: 'bientôt. Tu&nbsp;es&nbsp;inscrit·e.' })
+    + section('En attendant, avance déjà', linkRows(NOW.map((item) => ({ ...item, href: SITE + item.href }))) + button(`${SITE}/calendrier`, 'Voir ma date limite') + question, true),
+  reason: 'Tu reçois cet email car tu as laissé ton adresse sur',
+});

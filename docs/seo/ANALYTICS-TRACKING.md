@@ -37,7 +37,7 @@ Les événements clés sont à **déclarer dans GA4 Admin** (action manuelle à 
 ## Fichiers à instrumenter (sprint 1)
 | Événement | Fichier |
 |---|---|
-| `waitlist_signup` | `components/EmailCapture.jsx`, `components/blog/WaitlistCTA.tsx`, `components/AboutJoinForm.tsx` |
+| `waitlist_signup` | `components/AppSignup.tsx`, `components/blog/WaitlistCTA.tsx`, `components/AboutJoinForm.tsx` |
 | `simulator_*` | `components/SimulateurBudget.tsx`, `components/CalendrierOutil.tsx`, `components/ComparateurVilles.tsx` |
 | `checklist_download` | `components/checklist/DownloadBtn.tsx` |
 | `partner_form_submit` | `components/PartnerForm.tsx` |

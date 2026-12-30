@@ -289,43 +289,43 @@ export function useToolPdfForm({ tool, endpoint, payload }: ToolPdfOptions) {
 export const PDF_FORM_CSS = `
   .cal-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
   @keyframes toolPdfIn { from { opacity: 0; } to { opacity: 1; } }
-  .cal-pdf { border-radius: 16px; border: 1px solid rgba(1,77,248,0.22); background: rgba(1,77,248,0.07); animation: toolPdfIn 0.4s ease; }
+  .cal-pdf { border-radius: 16px; border: 1px solid var(--line); background: var(--tint); animation: toolPdfIn 0.4s ease; }
   .cal-pdf--inline { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px 28px; align-items: center; padding: 20px 24px; margin-bottom: 28px; }
   .cal-pdf--full { margin-top: 40px; padding: clamp(24px,4vw,40px); text-align: center; }
   .cal-pdf--full .cal-pdf__form { max-width: 460px; margin: 0 auto; }
   .cal-pdf--sent { display: flex; flex-direction: column; gap: 16px; text-align: left; }
   .cal-pdf__sent-head { display: flex; align-items: center; gap: 14px; }
   .cal-pdf--full .cal-pdf__sent-head { justify-content: center; }
-  .cal-pdf__after { padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08); }
+  .cal-pdf__after { padding-top: 14px; border-top: 1px solid var(--line); }
   .cal-pdf--full .cal-pdf__after { width: 100%; max-width: 460px; margin: 0 auto; text-align: center; }
-  .cal-pdf__after-text { margin: 0 0 10px; font-family: var(--font-dm-sans); font-size: 0.85rem; line-height: 1.55; color: rgba(255,255,255,0.82); }
-  .cal-pdf__after-button { min-height: 44px; padding: 0 18px; background: transparent; border: 1px solid #4d8fff; border-radius: 8px; cursor: pointer; font-family: var(--font-montserrat); font-weight: 700; font-size: 0.78rem; color: #fff; transition: background 0.2s ease; }
-  .cal-pdf__after-button:hover:not(:disabled) { background: rgba(1,77,248,0.2); }
-  .cal-pdf__after-button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .cal-pdf__after-text { margin: 0 0 10px; font-family: var(--font-dm-sans); font-size: 0.92rem; line-height: 1.55; color: var(--ink); }
+  .cal-pdf__after-button { min-height: 44px; padding: 0 18px; background: transparent; border: 1px solid var(--accent); border-radius: 8px; cursor: pointer; font-family: var(--font-dm-sans); font-weight: 700; font-size: 0.92rem; color: var(--ink); transition: background 0.2s ease; }
+  .cal-pdf__after-button:hover:not(:disabled) { background: var(--tint); }
+  .cal-pdf__after-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   .cal-pdf__after-button:disabled { opacity: 0.7; cursor: not-allowed; }
-  .cal-pdf__title { margin: 0 0 6px; font-family: var(--font-bebas); font-weight: 400; letter-spacing: 0.04em; color: #fff; font-size: clamp(1.15rem,2.2vw,1.5rem); line-height: 1.1; }
+  .cal-pdf__title { margin: 0 0 6px; font-family: var(--font-dm-sans); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); font-size: clamp(1.15rem,2.2vw,1.5rem); line-height: 1.1; }
   .cal-pdf--full .cal-pdf__title { font-size: clamp(1.2rem,2.5vw,1.7rem); }
-  .cal-pdf__text { margin: 0; font-family: var(--font-dm-sans); font-size: 0.85rem; line-height: 1.55; color: rgba(255,255,255,0.72); }
+  .cal-pdf__text { margin: 0; font-family: var(--font-dm-sans); font-size: 0.92rem; line-height: 1.55; color: var(--ink-soft); }
   .cal-pdf--full .cal-pdf__intro { margin-bottom: 22px; }
   .cal-pdf__row { display: flex; gap: 10px; }
-  .cal-pdf__input { flex: 1; min-width: 0; padding: 13px 16px; min-height: 46px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; color: #fff; font-family: var(--font-dm-sans); font-size: 16px; }
-  .cal-pdf__input::placeholder { color: rgba(255,255,255,0.72); }
-  .cal-pdf__input:focus-visible { outline: 2px solid #4d8fff; outline-offset: 2px; border-color: transparent; }
+  .cal-pdf__input { flex: 1; min-width: 0; padding: 13px 16px; min-height: 46px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font-family: var(--font-dm-sans); font-size: 16px; }
+  .cal-pdf__input::placeholder { color: var(--ink-soft); }
+  .cal-pdf__input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-color: transparent; }
   .cal-pdf__input[aria-invalid=true] { border-color: ${ERROR}; }
-  .cal-pdf__button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; background: ${BLUE}; border: none; border-radius: 8px; cursor: pointer; font-family: var(--font-montserrat); font-weight: 700; font-size: 0.78rem; color: #fff; white-space: nowrap; transition: background 0.2s ease, transform 0.15s ease; }
+  .cal-pdf__button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; background: ${BLUE}; border: none; border-radius: 8px; cursor: pointer; font-family: var(--font-dm-sans); font-weight: 700; font-size: 0.92rem; color: #fff; white-space: nowrap; transition: background 0.2s ease, transform 0.15s ease; }
   .cal-pdf__button:hover:not(:disabled) { background: #1a5dff; }
   .cal-pdf__button:active:not(:disabled) { transform: scale(0.98); }
-  .cal-pdf__button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .cal-pdf__button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   .cal-pdf__button:disabled { opacity: 0.7; cursor: not-allowed; }
-  .cal-pdf__consent { display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; padding: 12px 14px; border: 1px solid rgba(77,143,255,0.35); border-radius: 10px; background: rgba(1,77,248,0.08); cursor: pointer; text-align: left; font-family: var(--font-dm-sans); font-size: 0.78rem; line-height: 1.5; color: rgba(255,255,255,0.72); transition: border-color 0.2s ease, background 0.2s ease; }
-  .cal-pdf__consent strong { display: block; margin-bottom: 2px; font-size: 0.86rem; font-weight: 600; color: #fff; }
-  .cal-pdf__consent:has(input:checked) { border-color: #4d8fff; background: rgba(1,77,248,0.16); }
-  .cal-pdf__consent:has(input:focus-visible) { outline: 2px solid #4d8fff; outline-offset: 2px; }
+  .cal-pdf__consent { display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--tint); cursor: pointer; text-align: left; font-family: var(--font-dm-sans); font-size: 0.92rem; line-height: 1.5; color: var(--ink-soft); transition: border-color 0.2s ease, background 0.2s ease; }
+  .cal-pdf__consent strong { display: block; margin-bottom: 2px; font-size: 1rem; font-weight: 600; color: var(--ink); }
+  .cal-pdf__consent:has(input:checked) { border-color: var(--accent); background: var(--tint); }
+  .cal-pdf__consent:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
   .cal-pdf__consent input { width: 18px; height: 18px; margin: 1px 0 0; flex-shrink: 0; accent-color: ${BLUE}; cursor: pointer; }
-  .cal-pdf__error { margin: 8px 0 0; min-height: 0; font-family: var(--font-dm-sans); font-size: 0.82rem; line-height: 1.45; color: ${ERROR}; text-align: left; }
+  .cal-pdf__error { margin: 8px 0 0; min-height: 0; font-family: var(--font-dm-sans); font-size: 0.92rem; line-height: 1.45; color: ${ERROR}; text-align: left; }
   .cal-pdf__error:empty { display: none; }
-  .cal-pdf__legal { margin: 12px 0 0; font-family: var(--font-dm-sans); font-size: 0.72rem; line-height: 1.5; color: rgba(255,255,255,0.72); }
-  .cal-pdf__legal a { color: rgba(255,255,255,0.72); text-decoration: underline; }
+  .cal-pdf__legal { margin: 12px 0 0; font-family: var(--font-dm-sans); font-size: 0.92rem; line-height: 1.5; color: var(--ink-soft); }
+  .cal-pdf__legal a { color: var(--ink-soft); text-decoration: underline; }
   @media (max-width: 720px) {
     .cal-pdf--inline { grid-template-columns: 1fr; padding: 18px; gap: 14px; }
   }

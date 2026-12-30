@@ -26,9 +26,9 @@ const subscribe = () => () => {};
 
 export default function DeadlineStatus({ date }: { date: string }) {
   const days = useSyncExternalStore<number | null>(subscribe, () => daysLeft(date, new Date()), () => null);
-  const color = days === null || days < 0 ? 'rgba(255,255,255,0.66)' : days <= 7 ? '#ff9d8a' : '#8fd6a8';
+  const color = days === null || days < 0 ? 'var(--ink-soft)' : days <= 7 ? 'var(--bad)' : 'var(--good)';
   return (
-    <span style={{ display: 'block', minHeight: '1.35em', fontSize: '0.8rem', fontWeight: 600, lineHeight: 1.35, color, marginTop: 2 }}>
+    <span style={{ display: 'block', minHeight: '1.35em', fontSize: '0.95rem', fontWeight: 700, lineHeight: 1.35, color, marginTop: 2 }}>
       {days === null ? '' : deadlineLabel(days)}
     </span>
   );

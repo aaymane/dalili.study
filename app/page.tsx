@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import ClientHomePage from '@/components/ClientHomePage';
 import { FAQ_ITEMS } from '@/lib/faq-data';
-import { getAllPosts } from '@/lib/blog';
 import { getSiteStats } from '@/lib/data/site-stats';
+import { getHomeDeadlines } from '@/lib/home-deadlines';
+import { getHomeJourney } from '@/lib/home-journey';
+import { REGULATORY_FIGURES, getTierAt } from '@/lib/data/regulatory-figures';
 import { DEFAULT_OPEN_GRAPH } from '@/lib/seo';
 import { CAMPAIGN_2027 } from '@/lib/data/campus-france-calendar';
 
@@ -21,10 +23,10 @@ export const metadata: Metadata = {
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: FAQ_ITEMS.map(({ q, a }) => ({
+  mainEntity: FAQ_ITEMS.map(({ q, short, a }) => ({
     '@type': 'Question',
     name: q,
-    acceptedAnswer: { '@type': 'Answer', text: a },
+    acceptedAnswer: { '@type': 'Answer', text: `${short} ${a}` },
   })),
 };
 
@@ -33,12 +35,8 @@ const faqSchema = {
 // la « sitelinks search box » en 2024) : supprimée.
 
 export default function Home() {
-  const { guidesCount, universitesCount, villesCount } = getSiteStats();
-  // getAllPosts() is sorted newest-first (see lib/blog.ts) — posts[0] is the latest update.
-  const latestPost = getAllPosts()[0];
-  const guidesUpdatedLabel = latestPost
-    ? new Date(latestPost.updatedDate ?? latestPost.date).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })
-    : undefined;
+  const { guidesCount } = getSiteStats();
+  const deadlines = getHomeDeadlines();
 
   return (
     <>
@@ -48,11 +46,11 @@ export default function Home() {
       />
       <ClientHomePage
         guidesCount={guidesCount}
-        universitesCount={universitesCount}
-        villesCount={villesCount}
-        guidesUpdatedLabel={guidesUpdatedLabel}
-        calendarCountries={CAMPAIGN_2027.countries.filter((country) => country.published).length}
         calendarVerifiedAt={CAMPAIGN_2027.verifiedAt}
+        deadlines={deadlines}
+        steps={getHomeJourney(deadlines.map((country) => country.key))}
+        requiredMonthly={getTierAt(REGULATORY_FIGURES.compteBloqueMensuel).value}
+        rentreeLabel={CAMPAIGN_2027.rentreeLabel}
       />
     </>
   );

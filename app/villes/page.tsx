@@ -1,7 +1,10 @@
+import CityStage from '@/components/villes/CityStage';
+import { photoName } from '@/lib/photo';
+import '../voyage.css';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CITIES } from '@/lib/cities';
-import SearchableVillesGrid from '@/components/villes/SearchableVillesGrid';
+import CityList from '@/components/villes/CityList';
 import { existingPublicAsset } from '@/lib/public-assets';
 import { DEFAULT_OG_IMAGE } from '@/lib/seo';
 
@@ -29,7 +32,6 @@ const jsonLd = {
   ],
 };
 
-const ACCENT = { rgb: '239,179,112', hex: '#EFB370' };
 
 export default function VillesPage() {
   // Vignette vidée si la photo n'existe pas dans /public (la carte affiche alors un fond neutre).
@@ -39,40 +41,22 @@ export default function VillesPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <main style={{ paddingTop: 100, paddingBottom: 120, minHeight: '100vh' }}>
-        <div style={{ maxWidth: 1440, margin: '0 auto', padding: '0 clamp(16px,2vw,32px)' }}>
+      <main className="page">
+        <CityStage
+          title={<>Où étudier en France&nbsp;?</>}
+          lead={<>Touche une ville&nbsp;: tu la vois, avec son loyer.</>}
+          cities={cities.map(({ slug, name, tagline, thumbnail }) => ({ slug, name, tagline, photo: thumbnail ? photoName(thumbnail) : undefined }))}
+        />
+        <div className="day">
+        <div className="day-inner">
 
-          {/* Header */}
-          <div style={{ marginBottom: 'clamp(48px,8vw,80px)' }}>
-            <Link href="/" style={{
-              display: 'flex', width: 'fit-content', alignItems: 'center', gap: 6,
-              fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700,
-              letterSpacing: '0.12em', textTransform: 'uppercase',
-              color: `rgba(${ACCENT.rgb},0.92)`, textDecoration: 'none', marginBottom: 28,
-            }}>← Retour à l&apos;accueil</Link>
 
-            <div style={{ display: 'inline-flex', marginBottom: 20, padding: '5px 16px', border: `1px solid rgba(${ACCENT.rgb},0.3)`, borderRadius: 100, background: `rgba(${ACCENT.rgb},0.06)` }}>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: `rgba(${ACCENT.rgb},0.92)` }}>
-                {cities.length} villes couvertes
-              </span>
-            </div>
+          <CityList cities={cities.map(({ slug, name, tagline }) => ({ slug, name, tagline }))} />
 
-            <h1 style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(3.5rem,8vw,9rem)', lineHeight: 0.9, letterSpacing: '0.04em', color: '#fff', margin: '0 0 clamp(16px,2vw,24px)' }}>
-              OÙ<br />
-              <span style={{ color: 'rgba(255,255,255,0.88)' }}>ÉTUDIER ?</span>
-            </h1>
-
-            <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: 'clamp(0.88rem,1.3vw,1.05rem)', color: 'rgba(255,255,255,0.92)', maxWidth: 'min(520px,88vw)', lineHeight: 1.75, margin: 0 }}>
-              Budget, logement, ambiance, transport : tout ce qu&apos;il faut savoir
-              pour choisir votre ville avant de partir.
-            </p>
-          </div>
-
-          <SearchableVillesGrid cities={cities} />
-
-          <p style={{ marginTop: 48, textAlign: 'center', fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: '0.875rem', color: 'rgba(255,255,255,0.9)' }}>
-            Pour aller plus loin : <Link href="/blog" style={{ color: '#EFB370', textDecoration: 'underline', textUnderlineOffset: 3 }}>consulter tous les guides</Link>
+          <p style={{ marginTop: 48, textAlign: 'center', fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: '0.9375rem', color: 'var(--ink)' }}>
+            Pour aller plus loin : <Link href="/blog" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: 3 }}>consulter tous les guides</Link>
           </p>
+        </div>
         </div>
       </main>
     </>

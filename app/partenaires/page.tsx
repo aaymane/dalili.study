@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import PageTop from '@/components/PageTop';
 import PartnerForm from '@/components/PartnerForm';
-import JourneyVisual from '@/components/partners/JourneyVisual';
 import PartnerKinds from '@/components/partners/PartnerKinds';
 import { getSiteStats } from '@/lib/data/site-stats';
 
-import styles from './partenaires.module.css';
 import { DEFAULT_OG_IMAGE } from '@/lib/seo';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dalili.study';
@@ -38,20 +37,15 @@ export const metadata: Metadata = {
   },
 };
 
-// Les chiffres du site (calculés) et ceux de l'enquête Dalili auprès d'étudiants internationaux.
-const stats = [
+const reach = [
   { value: `${guidesCount}`, label: 'guides et démarches vérifiés' },
   { value: `${villesCount}`, label: 'villes françaises documentées' },
   { value: `${paysNommesCount}`, label: 'pays d’origine couverts' },
-  { value: '82 %', label: 'jugent la préparation difficile' },
-  { value: '15 %', label: 'font confiance aux infos trouvées en ligne' },
-  { value: '74 %', label: 'redoutent l’isolement en arrivant' },
 ];
-
-const values = [
-  { title: 'Le bon moment', text: 'Votre offre apparaît à l’étape exacte où l’étudiant en a besoin : le visa, le logement, le compte, la mutuelle. Pas avant, pas au hasard.' },
-  { title: 'La confiance', text: 'Les étudiants viennent chercher une information vérifiée. Être recommandé par Dalili, c’est être choisi dans un cadre qu’ils croient.' },
-  { title: 'Des demandes choisies', text: 'Un étudiant vous contacte parce qu’il l’a décidé. Ses coordonnées ne sont jamais transmises sans son accord explicite.' },
+const survey = [
+  { value: '82 %', label: 'jugent la préparation difficile' },
+  { value: '74 %', label: 'redoutent l’isolement en arrivant' },
+  { value: '15 %', label: 'font confiance aux infos trouvées en ligne' },
 ];
 
 const rules = [
@@ -90,6 +84,8 @@ const faq = [
   },
 ];
 
+const typo = (text: string) => text.replace(/ ([?!:;%€])/g, '\u00a0$1');
+
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -106,241 +102,84 @@ const jsonLd = [
   },
 ];
 
-const Check = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="m5 12 5 5 9-10" />
-  </svg>
-);
-const Arrow = () => (
-  <svg className={styles.btnArrow} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-    <path d="M5 12h14m-6-6 6 6-6 6" />
-  </svg>
-);
-
-/** Devenir partenaire : la vitrine de Dalili pour les banques, écoles, assurances, logement, mobilité et associations. */
+/** Devenir partenaire : la ligne du trajet de l'étudiant, les règles, puis la demande. */
 export default function PartenairesPage() {
   return (
-    <main className={styles.root}>
+    <main className="page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-
-      {/* ── Héros : la promesse, et le parcours de l'étudiant où chaque partenaire a sa place ── */}
-      <header className={styles.hero}>
-        <div className={styles.heroGrid} aria-hidden="true" />
-        <div className={styles.heroGlow} aria-hidden="true" />
-        <div className={styles.watermark} aria-hidden="true" lang="ar">
-          شركاء
+      <PageTop
+        photo="villes/bordeaux"
+        crumbs={[{ label: 'Partenaires' }]}
+        title={<>Soyez là au bon moment du&nbsp;voyage</>}
+        lead={<>Les étudiants du Maghreb et d’Afrique francophone préparent leur arrivée en France avec Dalili. À chaque étape, ils cherchent une solution fiable&nbsp;: devenez la leur.</>}
+      >
+        <div className="top-actions">
+          <a href="#demande" className="top-button">Proposer un partenariat</a>
+          <a href="mailto:bonjour@dalili.study?subject=Partenariat%20Dalili" className="top-link">bonjour@dalili.study</a>
         </div>
-        <div className={`${styles.wrap} ${styles.heroLayout}`}>
-          <div className={styles.heroCopy}>
-            <ol className={styles.crumbs} aria-label="Fil d’Ariane">
-              <li>
-                <Link href="/">Accueil</Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li aria-current="page">Partenaires</li>
-            </ol>
-            <span className={styles.eyebrow}>
-              <span className={styles.eyebrowDot} /> Partenariats
-            </span>
-            <h1 className={styles.h1}>
-              Soyez là
-              <span className={styles.h1Accent}>au bon moment</span>
-            </h1>
-            <p className={styles.lead}>
-              Les étudiants du Maghreb et d’Afrique francophone préparent leur arrivée en France avec Dalili. Banque, logement, assurance, école : à chaque étape, ils
-              cherchent une solution fiable. Devenez cette solution.
-            </p>
-            <div className={styles.ctaRow}>
-              <a href="#demande" className={`${styles.btn} ${styles.btnPrimary}`}>
-                Proposer un partenariat <Arrow />
-              </a>
-              <a href="mailto:bonjour@dalili.study?subject=Partenariat%20Dalili" className={`${styles.btn} ${styles.btnGhost}`}>
-                Écrire à l’équipe
-              </a>
-            </div>
-            <div className={styles.trust}>
-              <span>
-                <Check /> Partenariats toujours signalés
-              </span>
-              <span>
-                <Check /> Données jamais revendues
-              </span>
-              <span>
-                <Check /> Réponse sous 48 h
-              </span>
-            </div>
-          </div>
-          <JourneyVisual />
-        </div>
-      </header>
+      </PageTop>
 
-      {/* ── Chiffres réels ── */}
-      <section className={styles.proof} aria-label="Dalili en chiffres">
-        <div className={styles.wrap}>
-          <div className={styles.proofGrid}>
-            {stats.map(s => (
-              <div key={s.label} className={styles.stat}>
-                <div className={styles.statValue}>{s.value}</div>
-                <div className={styles.statLabel}>{s.label}</div>
-              </div>
-            ))}
-          </div>
-          <p className={styles.proofNote}>Trois derniers chiffres : enquête Dalili auprès d’étudiants internationaux.</p>
-        </div>
-      </section>
-
-      {/* ── Ce que vous y gagnez ── */}
-      <section className={styles.section} aria-labelledby="pt-values">
-        <div className={styles.wrap}>
-          <div className={styles.sectionHead}>
-            <span className={styles.eyebrow}>Pourquoi Dalili</span>
-            <h2 id="pt-values" className={styles.h2}>
-              Une place dans leur parcours, pas une publicité
-            </h2>
-          </div>
-          <div className={styles.values}>
-            {values.map((v, i) => (
-              <article key={v.title} className={styles.value}>
-                <div className={styles.valueNum}>0{i + 1}</div>
-                <h3 className={styles.valueTitle}>{v.title}</h3>
-                <p className={styles.body}>{v.text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Pour qui ── */}
-      <section className={styles.section} aria-labelledby="pt-kinds" style={{ paddingTop: 0 }}>
-        <div className={styles.wrap}>
-          <div className={styles.sectionHead}>
-            <span className={styles.eyebrow}>Pour qui</span>
-            <h2 id="pt-kinds" className={styles.h2}>
-              Chaque étape a son partenaire
-            </h2>
-            <p className={styles.lead}>Choisissez la vôtre : le formulaire s’ouvre avec votre type d’organisation.</p>
+      <div className="day">
+        <section className="split" aria-labelledby="pt-kinds">
+          <div className="split-head">
+            <h2 id="pt-kinds" className="scene-title">À quelle étape êtes-vous utile&nbsp;?</h2>
+            <p>Voici le trajet d’un étudiant, du projet aux premiers mois. Touchez votre arrêt&nbsp;: la demande s’ouvre avec votre métier.</p>
           </div>
           <PartnerKinds />
-        </div>
-      </section>
+        </section>
 
-      {/* ── Règles du jeu ── */}
-      <section className={styles.section} aria-labelledby="pt-rules" style={{ paddingTop: 0 }}>
-        <div className={`${styles.wrap} ${styles.rules}`}>
+        <section className="split" aria-labelledby="pt-values">
+          <div className="split-head">
+            <h2 id="pt-values" className="scene-title">Une place dans leur parcours, pas une publicité</h2>
+          </div>
           <div>
-            <span className={styles.eyebrow}>Nos règles</span>
-            <h2 id="pt-rules" className={styles.h2}>
-              La confiance des étudiants ne s’achète pas
-            </h2>
-            <p className={styles.lead}>C’est elle qui fait la valeur d’un partenariat avec Dalili. Ces règles la protègent, pour eux comme pour vous.</p>
+            <dl className="promises">
+              <div><dt>Le bon moment</dt><dd>Votre offre apparaît à l’étape où l’étudiant en a besoin&nbsp;: le visa, le logement, le compte, la mutuelle. Pas avant, pas au hasard.</dd></div>
+              <div><dt>La confiance</dt><dd>Les étudiants viennent chercher une information vérifiée. Vous êtes présent dans un cadre qu’ils croient.</dd></div>
+              <div><dt>Des demandes choisies</dt><dd>Un étudiant vous contacte parce qu’il l’a décidé. Ses coordonnées ne sont jamais transmises sans son accord explicite.</dd></div>
+            </dl>
+            <h3 className="split-sub">Ce que Dalili couvre aujourd’hui</h3>
+            <dl className="figures">{reach.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>
+            <h3 className="split-sub">Ce que vivent les étudiants</h3>
+            <dl className="figures">{survey.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>
+            <p className="split-note">Enquête menée par Dalili auprès d’étudiants internationaux.</p>
           </div>
-          <ul className={styles.ruleList}>
-            {rules.map(r => (
-              <li key={r.title} className={styles.rule}>
-                <span className={styles.ruleIcon}>
-                  <Check />
-                </span>
-                <div>
-                  <h3 className={styles.ruleTitle}>{r.title}</h3>
-                  <p className={styles.body} style={{ margin: 0 }}>
-                    {r.text}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+        </section>
 
-      {/* ── Comment ça marche ── */}
-      <section className={styles.section} aria-labelledby="pt-steps" style={{ paddingTop: 0 }}>
-        <div className={styles.wrap}>
-          <div className={styles.sectionHead}>
-            <span className={styles.eyebrow}>Comment ça marche</span>
-            <h2 id="pt-steps" className={styles.h2}>
-              Trois étapes, et c’est parti
-            </h2>
+        <section className="pact" aria-labelledby="pt-rules">
+          <div className="pact-inner">
+            <div>
+              <h2 id="pt-rules" className="scene-title">La confiance des étudiants ne s’achète&nbsp;pas</h2>
+              <p>C’est elle qui fait la valeur d’un partenariat. Ces règles la protègent, pour eux comme pour vous.</p>
+            </div>
+            <dl>{rules.map((rule) => <div key={rule.title}><dt>{rule.title}</dt><dd>{rule.text}</dd></div>)}</dl>
           </div>
-          <ol className={styles.steps}>
-            {steps.map((s, i) => (
-              <li key={s.title} className={styles.step}>
-                <span className={styles.stepNum}>{i + 1}</span>
-                <h3 className={styles.stepTitle}>{s.title}</h3>
-                <div className={styles.stepTime}>{s.time}</div>
-                <p className={styles.body} style={{ margin: '10px 0 0' }}>
-                  {s.text}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+        </section>
 
-      {/* ── Formulaire ── */}
-      <section id="demande" className={styles.formSection} aria-labelledby="pt-form">
-        <div className={`${styles.wrap} ${styles.formLayout}`}>
-          <div className={styles.aside}>
-            <span className={styles.eyebrow}>Parlons-en</span>
-            <h2 id="pt-form" className={styles.h2}>
-              Proposez votre partenariat
-            </h2>
-            <p className={styles.lead}>Quelques lignes suffisent. L’équipe lit chaque demande et vous répond personnellement.</p>
-            <ol className={styles.next}>
-              <li>
-                <span>1</span>
-                <span>Vous recevez une réponse de l’équipe, en général sous 48 h.</span>
-              </li>
-              <li>
-                <span>2</span>
-                <span>On s’appelle pour comprendre votre offre et vos objectifs.</span>
-              </li>
-              <li>
-                <span>3</span>
-                <span>On vous propose le format le plus utile aux étudiants.</span>
-              </li>
-            </ol>
-            <a className={styles.mail} href="mailto:bonjour@dalili.study?subject=Partenariat%20Dalili">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <rect width="20" height="16" x="2" y="4" rx="2" />
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-              </svg>
-              bonjour@dalili.study
-            </a>
+        <section id="demande" className="split split--form" aria-labelledby="pt-form">
+          <div className="split-head">
+            <h2 id="pt-form" className="scene-title">Proposez votre partenariat</h2>
+            <p>Quelques lignes suffisent. L’équipe lit chaque demande et vous répond personnellement.</p>
+            <ol className="then">{steps.map((step) => <li key={step.title}><b>{step.title}</b><small>{step.time}</small><span>{step.text}</span></li>)}</ol>
           </div>
-          <div className={styles.card}>
-            <PartnerForm />
-          </div>
-        </div>
-      </section>
+          <div className="pt-sheet"><PartnerForm /></div>
+        </section>
 
-      {/* ── Questions fréquentes ── */}
-      <section className={styles.section} aria-labelledby="pt-faq">
-        <div className={styles.wrap}>
-          <div className={styles.sectionHead}>
-            <span className={styles.eyebrow}>Questions</span>
-            <h2 id="pt-faq" className={styles.h2}>
-              Ce qu’on nous demande souvent
-            </h2>
+        <section className="faq" aria-labelledby="pt-faq">
+          <div className="faq-head">
+            <h2 id="pt-faq" className="scene-title">Vos questions</h2>
+            <p>Vous êtes étudiant ou étudiante&nbsp;? Les réponses sont dans les <Link href="/blog">guides</Link>, et l’équipe vous lit sur la page <Link href="/contact">contact</Link>.</p>
           </div>
-          <div className={styles.faq}>
-            {faq.map(f => (
-              <details key={f.q} className={styles.faqItem}>
-                <summary>
-                  {f.q}
-                  <span className={styles.faqPlus} aria-hidden="true">
-                    +
-                  </span>
-                </summary>
-                <p className={styles.body}>{f.a}</p>
+          <div>
+            {faq.map((item) => (
+              <details key={item.q}>
+                <summary><h3>{typo(item.q)}</h3></summary>
+                <div className="faq-answer"><p>{typo(item.a)}</p></div>
               </details>
             ))}
           </div>
-          <p className={styles.body} style={{ marginTop: 28 }}>
-            Vous êtes étudiant ou étudiante ? Les guides pratiques sont sur le <Link href="/blog">blog</Link>, et l’équipe reste joignable sur la page{' '}
-            <Link href="/contact">contact</Link>.
-          </p>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
   );
 }

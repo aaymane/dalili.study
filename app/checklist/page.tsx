@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Plane, Home, ClipboardList, CreditCard, Banknote, BookOpen, MapPin } from 'lucide-react';
+import PageTop from '@/components/PageTop';
+import QaList from '@/components/QaList';
+import ChecklistBoard from '@/components/checklist/ChecklistBoard';
 import DownloadBtn from '@/components/checklist/DownloadBtn';
 import { CHECKLIST_COUNT, CHECKLIST_PHASES, CHECKLIST_VERIFIED_AT } from '@/lib/data/arrival-checklist';
 import { formatDateFr } from '@/lib/data/campus-france-calendar';
@@ -153,263 +156,38 @@ export default function ChecklistPage() {
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
 
-      <style>{`
-        .ck-hero { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,auto); gap: clamp(40px,5vw,80px); align-items: start; margin-bottom: clamp(72px,8vw,110px); }
-        .ck-pdf  { width: clamp(200px,26vw,300px); flex-shrink: 0; }
-        .ck-phase-divider { flex: 1; height: 1px; margin-left: 8px; }
-        .ck-download-btn  { display: inline-flex; align-items: center; gap: 12px; }
-        .ck-mid-cta-btn   { display: inline-flex; align-items: center; gap: 12px; }
-        @media (max-width: 680px) {
-          .ck-hero { grid-template-columns: 1fr; gap: 0; }
-          .ck-pdf  { display: none; }
-          .ck-phase-divider { display: none; }
-          .ck-download-btn  { width: 100%; justify-content: center; }
-          .ck-mid-cta-btn   { width: 100%; justify-content: center; }
-        }
-      `}</style>
+      <main className="page">
+        <PageTop
+          crumbs={[{ label: 'Checklist' }]}
+          title={<>Ton arrivée en France, sans rien oublier</>}
+          lead={<>{CHECKLIST_COUNT} démarches dans l’ordre, du départ au troisième mois. Coche au fur et à mesure, ou garde le PDF.</>}
+          note={<>Vérifié le {formatDateFr(CHECKLIST_VERIFIED_AT)}. Tes cases restent sur cet appareil.</>}
+        >
+          <div className="top-action"><DownloadBtn label="Télécharger le PDF" location="checklist_hero" /><span>3 pages A4, gratuit</span></div>
+        </PageTop>
+        <div className="day">
+          <div className="day-inner">
+            <ChecklistBoard phases={PHASES.map(({ title, subtitle, items }) => ({ title, subtitle, items }))} />
 
-      {/* Ambient glow */}
-      <div aria-hidden="true" style={{ position: 'fixed', inset: 0, pointerEvents: 'none', overflow: 'hidden', zIndex: 0 }}>
-        <div style={{ position: 'absolute', top: '-20vh', left: '50%', transform: 'translateX(-50%)', width: '80vw', height: '60vh', background: 'radial-gradient(ellipse at center, rgba(1,77,248,0.12) 0%, transparent 70%)', borderRadius: '50%' }} />
-        <div style={{ position: 'absolute', top: '35vh', right: '-10vw', width: '45vw', height: '45vh', background: 'radial-gradient(ellipse at center, rgba(77,143,255,0.06) 0%, transparent 70%)', borderRadius: '50%' }} />
-      </div>
+            <aside className="tool-cta" aria-label="Checklist en PDF">
+              <p className="tool-cta-title">Partage-la à ceux qui partent aussi</p>
+              <p>Le PDF s’envoie facilement dans un groupe WhatsApp, Facebook ou Discord.</p>
+              <div><DownloadBtn label="Télécharger gratuitement" location="checklist_bottom" /></div>
+            </aside>
 
-      <main style={{ position: 'relative', zIndex: 1, paddingTop: 96, paddingBottom: 120, minHeight: '100vh' }}>
-        <div style={{ maxWidth: 1120, margin: '0 auto', padding: '0 clamp(16px,4vw,40px)' }}>
+            <section aria-labelledby="faq-heading" className="page-section">
+              <h2 id="faq-heading" className="page-h2">Questions fréquentes</h2>
+              <QaList items={FAQ_ITEMS} level="h3" />
+            </section>
 
-          {/* Breadcrumb */}
-          <nav aria-label="Fil d'Ariane" style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 'clamp(28px,4vw,52px)', flexWrap: 'wrap' }}>
-            {[{ label: 'Accueil', href: '/' }, { label: 'Checklist', href: null }].map((item, i, arr) => (
-              <span key={i} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                {item.href
-                  ? <Link href={item.href} style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.92)', textDecoration: 'none' }}>{item.label}</Link>
-                  : <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)' }}>{item.label}</span>
-                }
-                {i < arr.length - 1 && <span style={{ color: 'rgba(255,255,255,0.92)', fontSize: '0.6875rem' }}>›</span>}
-              </span>
-            ))}
-          </nav>
-
-          {/* ── HERO ── */}
-          <div className="ck-hero">
-            <div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, marginBottom: 24, padding: '6px 18px', border: '1px solid rgba(1,77,248,0.35)', borderRadius: 100, background: 'rgba(1,77,248,0.08)' }}>
-                <span style={{ width: 6, height: 6, borderRadius: 3, background: '#4d8fff', display: 'inline-block', flexShrink: 0 }} />
-                <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(77,143,255,0.9)' }}>
-                  PDF gratuit, vérifié le {formatDateFr(CHECKLIST_VERIFIED_AT)}
-                </span>
-              </div>
-
-              <h1 style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(3.2rem,8.5vw,7.5rem)', lineHeight: 0.88, letterSpacing: '0.02em', margin: '0 0 clamp(20px,2.5vw,32px)' }}>
-                <span style={{ color: '#fff', display: 'block' }}>CHECKLIST</span>
-                <span style={{ color: 'rgba(255,255,255,0.92)', display: 'block' }}>ARRIVÉE EN</span>
-                <span style={{ color: '#014DF8', display: 'block' }}>FRANCE 2026</span>
-              </h1>
-
-              <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: 'clamp(0.88rem,1.2vw,1.02rem)', color: 'rgba(255,255,255,0.92)', maxWidth: 540, lineHeight: 1.8, margin: '0 0 clamp(28px,4vw,44px)' }}>
-                Les {CHECKLIST_COUNT} démarches essentielles pour ton arrivée en France, organisées en 3 phases. Visa VLS-TS, ANEF, CAF, Assurance Maladie, banque. Imprime, coche, avance.
-              </p>
-
-              {/* Stats */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 'clamp(28px,4vw,44px)' }}>
-                {[
-                  { v: String(CHECKLIST_COUNT), l: 'démarches' },
-                  { v: '3', l: 'phases' },
-                  { v: '100%', l: 'gratuit' },
-                ].map(s => (
-                  <div key={s.v} style={{ display: 'flex', alignItems: 'baseline', gap: 5, padding: '8px 18px', background: 'rgba(255,255,255,0.035)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 100 }}>
-                    <span style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.1rem', color: '#fff', letterSpacing: '0.04em', lineHeight: 1 }}>{s.v}</span>
-                    <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.7rem', color: 'rgba(255,255,255,0.88)' }}>{s.l}</span>
-                  </div>
-                ))}
-              </div>
-
-              {/* CTA */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'center' }}>
-                <DownloadBtn location="checklist_hero" />
-                <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.7rem', color: 'rgba(255,255,255,0.92)' }}>
-                  PDF · 3 pages A4 · Partage libre
-                </span>
-              </div>
-            </div>
-
-            {/* PDF Preview card */}
-            <div className="ck-pdf">
-              <div style={{
-                background: '#0a0f1e',
-                border: '1px solid rgba(1,77,248,0.28)',
-                borderRadius: 16, overflow: 'hidden',
-                boxShadow: '0 0 60px rgba(1,77,248,0.18), 0 32px 80px rgba(0,0,0,0.7)',
-                position: 'relative',
-              }}>
-                <div style={{ height: 3, background: 'linear-gradient(90deg, #014DF8, #4d8fff, #014DF8)' }} />
-                <div style={{ padding: '13px 15px 10px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-                    <div style={{ width: 5, height: 5, borderRadius: 3, background: '#014DF8' }} />
-                    <span style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 900, fontSize: '0.6875rem', color: '#fff', letterSpacing: '0.12em' }}>DALILI</span>
-                    <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', color: 'rgba(77,143,255,0.92)', marginLeft: 3 }}>dalili.study</span>
-                  </div>
-                  <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 600, color: 'rgba(77,143,255,0.92)' }}>1 / 3</span>
-                </div>
-                <div style={{ padding: '13px 15px 16px' }}>
-                  <div style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', color: 'rgba(77,143,255,0.92)', marginBottom: 3, textTransform: 'uppercase' }}>Phase 1 sur 3</div>
-                  <div style={{ fontFamily: 'var(--font-bebas)', fontSize: '1.3rem', color: '#fff', letterSpacing: '0.04em', lineHeight: 1.1, marginBottom: 11 }}>{PHASES[0].title}</div>
-                  {['Dossier Campus France', 'Visa étudiant obtenu', 'Passeport valable', 'Logement réservé', 'Budget de 3 mois prêt'].map((item, i) => (
-                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '5px 7px', marginBottom: 3, background: '#0d1527', borderRadius: 3, border: '1px solid #1a2540' }}>
-                      <div style={{ width: 8, height: 8, borderRadius: 2, border: '1.5px solid #014DF8', background: '#0a1535', flexShrink: 0 }} />
-                      <div style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.6875rem', color: 'rgba(153,168,204,0.8)' }}>{item}</div>
-                    </div>
-                  ))}
-                  <div style={{ marginTop: 9, textAlign: 'center', fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', color: 'rgba(77,143,255,0.92)', textTransform: 'uppercase' }}>+ {CHECKLIST_COUNT - 5} autres démarches</div>
-                </div>
-                <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(255,255,255,0.025) 0%, transparent 50%)', pointerEvents: 'none' }} />
-              </div>
-              <div style={{ textAlign: 'center', marginTop: 12 }}>
-                <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.6875rem', color: 'rgba(255,255,255,0.92)' }}>Format A4 · Imprimable · Partageable</span>
-              </div>
-            </div>
+            <nav className="next-list" aria-label="Pour continuer">
+              <p className="next-list-title">Pour continuer</p>
+              <ul>
+                <li><Link href="/simulateur" data-cta="simulateur" data-cta-location="checklist">Combien ça coûte selon ta ville&nbsp;? Fais ton budget</Link></li>
+                {RELATED.map(link => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}
+              </ul>
+            </nav>
           </div>
-
-          {/* ── CHECKLIST PHASES ── */}
-          <section aria-label="Contenu de la checklist" style={{ marginBottom: 'clamp(72px,8vw,110px)' }}>
-            <div style={{ marginBottom: 'clamp(32px,4vw,52px)' }}>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)' }}>Contenu du PDF</span>
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(40px,5vw,60px)' }}>
-              {PHASES.map(phase => (
-                <div key={phase.num}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 22 }}>
-                    <div style={{ width: 44, height: 44, borderRadius: 12, background: `rgba(${phase.accent},0.1)`, border: `1px solid rgba(${phase.accent},0.22)`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                      <phase.Icon size={20} color={`rgb(${phase.accent})`} strokeWidth={1.5} />
-                    </div>
-                    <div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 3 }}>
-                        <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', color: 'rgba(255,255,255,0.82)', textTransform: 'uppercase' }}>Phase {phase.num}</span>
-                        <span style={{ width: 1, height: 10, background: `rgba(${phase.accent},0.2)`, display: 'inline-block' }} />
-                        <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.6875rem', color: 'rgba(255,255,255,0.92)' }}>{phase.subtitle}</span>
-                      </div>
-                      <h2 style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(1.4rem,2.8vw,2.2rem)', letterSpacing: '0.04em', color: '#fff', margin: 0, lineHeight: 1 }}>
-                        {phase.title}
-                      </h2>
-                    </div>
-                    <div className="ck-phase-divider" style={{ background: `linear-gradient(90deg, rgba(${phase.accent},0.25), transparent)` }} />
-                  </div>
-
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%,480px),1fr))', gap: '6px 10px' }}>
-                    {phase.items.map((item, i) => (
-                      <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 12, padding: '12px 14px', background: item.urgent ? 'rgba(239,68,68,0.04)' : 'rgba(255,255,255,0.02)', border: `1px solid ${item.urgent ? 'rgba(239,68,68,0.18)' : 'rgba(255,255,255,0.06)'}`, borderRadius: 10 }}>
-                        <div style={{ width: 16, height: 16, borderRadius: 4, flexShrink: 0, marginTop: 2, border: `1.5px solid ${item.urgent ? 'rgba(239,68,68,0.65)' : `rgba(${phase.accent},0.45)`}`, background: item.urgent ? 'rgba(239,68,68,0.05)' : `rgba(${phase.accent},0.05)` }} />
-                        <div style={{ flex: 1, minWidth: 0 }}>
-                          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8, flexWrap: 'wrap' }}>
-                            <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.83rem', fontWeight: 500, color: 'rgba(255,255,255,0.92)', lineHeight: 1.45, flex: 1 }}>{item.text}</span>
-                            {item.urgent && (
-                              <span style={{ flexShrink: 0, padding: '2px 7px', background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.28)', borderRadius: 4, fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', color: '#ef4444', textTransform: 'uppercase', alignSelf: 'flex-start', marginTop: 1 }}>
-                                Urgent
-                              </span>
-                            )}
-                          </div>
-                          {item.note && <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.72rem', color: 'rgba(255,255,255,0.90)', margin: '4px 0 0', lineHeight: 1.55 }}>{item.note}</p>}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* ── MID-PAGE CTA ── */}
-          <div style={{ marginBottom: 'clamp(72px,8vw,110px)', padding: 'clamp(32px,5vw,56px)', background: 'linear-gradient(135deg, rgba(1,77,248,0.1) 0%, rgba(1,4,16,0.6) 60%)', border: '1px solid rgba(1,77,248,0.2)', borderRadius: 24, position: 'relative', overflow: 'hidden', textAlign: 'center' }}>
-            <div aria-hidden="true" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 1, background: 'linear-gradient(90deg, transparent, rgba(1,77,248,0.7), transparent)' }} />
-            <p style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(1.8rem,4vw,3.2rem)', letterSpacing: '0.04em', color: '#fff', margin: '0 0 8px', lineHeight: 1.1 }}>
-              Télécharge la checklist complète
-            </p>
-            <p style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(1.3rem,2.8vw,2rem)', letterSpacing: '0.04em', color: '#014DF8', margin: '0 0 24px', lineHeight: 1 }}>
-              3 pages · {CHECKLIST_COUNT} démarches · gratuit
-            </p>
-            <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: '0.86rem', color: 'rgba(255,255,255,0.90)', margin: '0 0 30px', maxWidth: 460, marginLeft: 'auto', marginRight: 'auto' }}>
-              Partage ce PDF dans tes groupes WhatsApp, Facebook et Discord — aide les autres étudiants à ne rien oublier.
-            </p>
-            <DownloadBtn label="Télécharger gratuitement" size="large" location="checklist_bottom" />
-          </div>
-
-          {/* ── FAQ ── */}
-          <section aria-labelledby="faq-heading" style={{ marginBottom: 'clamp(72px,8vw,110px)' }}>
-            <div style={{ marginBottom: 'clamp(28px,4vw,44px)' }}>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)', display: 'block', marginBottom: 8 }}>Réponses</span>
-              <h2 id="faq-heading" style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(1.8rem,4vw,3rem)', letterSpacing: '0.04em', color: '#fff', margin: 0, lineHeight: 1 }}>
-                Questions fréquentes
-              </h2>
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {FAQ_ITEMS.map((item, i) => (
-                <div key={i} style={{ padding: 'clamp(16px,2vw,22px)', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 14 }}>
-                  <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 600, fontSize: 'clamp(0.83rem,1.1vw,0.93rem)', color: 'rgba(255,255,255,0.92)', margin: '0 0 10px', lineHeight: 1.45 }}>{item.q}</p>
-                  <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 400, fontSize: '0.82rem', color: 'rgba(255,255,255,0.88)', margin: 0, lineHeight: 1.72 }}>{item.a}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* ── SIMULATOR CTA ── */}
-          <section style={{ marginBottom: 36 }}>
-            <div style={{
-              padding: 'clamp(20px,3vw,28px)',
-              background: 'rgba(1,77,248,0.07)',
-              border: '1px solid rgba(77,143,255,0.18)',
-              borderRadius: 16,
-              display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap',
-            }}>
-              <div>
-                <p style={{ fontFamily: 'var(--font-montserrat)', fontWeight: 700, fontSize: '0.6875rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4d8fff', margin: '0 0 6px' }}>
-                  Outil gratuit
-                </p>
-                <p style={{ fontFamily: 'var(--font-dm-sans)', fontWeight: 600, fontSize: '0.95rem', color: '#fff', margin: '0 0 4px' }}>
-                  Simulateur budget — combien ça coûte selon ta ville ?
-                </p>
-                <p style={{ fontFamily: 'var(--font-dm-sans)', fontSize: '0.78rem', color: 'rgba(255,255,255,0.78)', margin: 0 }}>
-                  Loyer, CAF, nourriture, frais de scolarité — estimation en 5 questions.
-                </p>
-              </div>
-              <Link href="/simulateur" data-cta="simulateur" data-cta-location="checklist" style={{
-                display: 'inline-block', flexShrink: 0,
-                padding: '11px 22px', borderRadius: 10,
-                background: 'linear-gradient(135deg,#014DF8,#4d8fff)',
-                fontFamily: 'var(--font-montserrat)', fontWeight: 700,
-                fontSize: '0.6875rem', letterSpacing: '0.1em', textTransform: 'uppercase',
-                color: '#fff', textDecoration: 'none',
-                boxShadow: '0 3px 12px rgba(1,77,248,0.28)',
-                whiteSpace: 'nowrap',
-              }}>
-                Calculer →
-              </Link>
-            </div>
-          </section>
-
-          {/* ── RELATED GUIDES ── */}
-          <section aria-labelledby="related-heading">
-            <div style={{ marginBottom: 22 }}>
-              <span style={{ fontFamily: 'var(--font-montserrat)', fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.92)', display: 'block', marginBottom: 6 }}>Guides complémentaires</span>
-              <h2 id="related-heading" style={{ fontFamily: 'var(--font-bebas)', fontWeight: 400, fontSize: 'clamp(1.4rem,2.5vw,2rem)', letterSpacing: '0.04em', color: '#fff', margin: 0, lineHeight: 1 }}>
-                Approfondir tes démarches
-              </h2>
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              {RELATED.map(link => (
-                <Link key={link.href} href={link.href} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: 'clamp(13px,2vw,17px) clamp(16px,2.5vw,22px)', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: 13, textDecoration: 'none' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                    <link.Icon size={16} color="rgba(77,143,255,0.6)" strokeWidth={1.5} style={{ flexShrink: 0 }} />
-                    <span style={{ fontFamily: 'var(--font-dm-sans)', fontSize: 'clamp(0.78rem,1.1vw,0.88rem)', fontWeight: 500, color: 'rgba(255,255,255,0.92)', lineHeight: 1.4 }}>{link.label}</span>
-                  </div>
-                  <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true" style={{ flexShrink: 0 }}>
-                    <path d="M1.5 6.5h10M8 3l3.5 3.5L8 10" stroke="#4d8fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </Link>
-              ))}
-            </div>
-          </section>
-
         </div>
       </main>
     </>

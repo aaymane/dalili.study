@@ -1,0 +1,106 @@
+{
+  "label": "Carte des loyers 2025, appartements de 1 ou 2 pièces",
+  "credit": "Estimations ANIL, à partir des données du Groupe SeLoger et de leboncoin",
+  "source": "https://www.data.gouv.fr/datasets/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2025",
+  "period": "3e trimestre 2025",
+  "referenceSurface": 37,
+  "verifiedAt": "2026-12-28",
+  "cities": [
+    {
+      "insee": "33063",
+      "name": "Bordeaux",
+      "low": 18.54,
+      "high": 18.54
+    },
+    {
+      "insee": "14118",
+      "name": "Caen",
+      "low": 15.96,
+      "high": 15.96
+    },
+    {
+      "insee": "63113",
+      "name": "Clermont-Ferrand",
+      "low": 14.49,
+      "high": 14.49
+    },
+    {
+      "insee": "21231",
+      "name": "Dijon",
+      "low": 15.34,
+      "high": 15.34
+    },
+    {
+      "insee": "38185",
+      "name": "Grenoble",
+      "low": 15.67,
+      "high": 15.67
+    },
+    {
+      "insee": "59350",
+      "name": "Lille",
+      "low": 18.09,
+      "high": 18.09
+    },
+    {
+      "insee": "69389-69382",
+      "name": "Lyon",
+      "low": 18.43,
+      "high": 20.31,
+      "lowArea": "9e arrondissement",
+      "highArea": "2e arrondissement"
+    },
+    {
+      "insee": "13215-13207",
+      "name": "Marseille",
+      "low": 16.16,
+      "high": 20.64,
+      "lowArea": "15e arrondissement",
+      "highArea": "7e arrondissement"
+    },
+    {
+      "insee": "34172",
+      "name": "Montpellier",
+      "low": 17.93,
+      "high": 17.93
+    },
+    {
+      "insee": "44109",
+      "name": "Nantes",
+      "low": 16.57,
+      "high": 16.57
+    },
+    {
+      "insee": "06088",
+      "name": "Nice",
+      "low": 22.74,
+      "high": 22.74
+    },
+    {
+      "insee": "75119-75104",
+      "name": "Paris",
+      "low": 30.02,
+      "high": 40.43,
+      "lowArea": "19e arrondissement",
+      "highArea": "4e arrondissement"
+    },
+    {
+      "insee": "35238",
+      "name": "Rennes",
+      "low": 17.19,
+      "high": 17.19
+    },
+    {
+      "insee": "67482",
+      "name": "Strasbourg",
+      "low": 18.18,
+      "high": 18.18
+    },
+    {
+      "insee": "31555",
+      "name": "Toulouse",
+      "low": 16.33,
+      "high": 16.33
+    }
+  ]
+}
