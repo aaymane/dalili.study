@@ -227,6 +227,7 @@ body {
 .pass-city--to { text-align: right; }
 .pass-track { position: relative; height: 24px; margin-bottom: 1px; background: radial-gradient(circle, rgba(7,21,52,0.34) 1.1px, transparent 1.5px) center / 7px 3px repeat-x; }
 .pass-track::before { content: ''; position: absolute; left: 0; top: 11px; width: 100%; height: 2.5px; border-radius: 2px; background: #014df8; transform: scaleX(var(--flown)); transform-origin: 0 50%; transition: transform 1.7s cubic-bezier(.5,0,.15,1); }
+.pass-track[data-dated="false"]::before { opacity: 0; }
 .pass-plane { position: absolute; top: 0; left: calc(var(--flown) * (100% - 24px)); width: 24px; height: 24px; color: #014df8; transition: left 1.7s cubic-bezier(.5,0,.15,1); }
 .pass-count { margin: 14px 0 16px; }
 .pass-count strong { display: block; font-weight: 700; font-size: clamp(3.4rem, 6vw, 4.6rem); line-height: 1; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; color: #014df8; white-space: nowrap; }

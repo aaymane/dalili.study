@@ -3,6 +3,10 @@
 Chaque entrée : date · ID backlog · fichiers · URL concernées · état avant (title/meta/H1/position si page à trafic) · tests réalisés · date de relecture.
 
 
+## 2026-12-30 (4) — Avion depuis un pays sans dates publiées
+
+- Côte d'Ivoire : faute de dates officielles, l'avion restait posé sur Abidjan, à moitié caché par le billet. Il vole maintenant à mi-route, sans trait parcouru ; le billet dit toujours que les dates ne sont pas publiées. Vaut pour tout pays dans ce cas.
+
 ## 2026-12-30 (3) — Terre plus rapide, mot « DALILI » dessiné, assistant sur Haiku 5.5
 
 - Accueil : les images de la Terre et de l'avion sont préchargées avec la page (elles attendaient la fin du JavaScript), le globe n'est plus dans un fichier à part, et l'animation d'arrivée est plus courte. Le vol garde son rythme quand on change de pays.
