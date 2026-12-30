@@ -71,7 +71,7 @@ async function streamAssistantResponse(
   const res = await fetch('/api/assistant', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ question, history }),
+    body: JSON.stringify({ question, history, stream: true }),
   });
 
   if (res.status === 429) {
@@ -335,7 +335,7 @@ export default function AssistantPanel({ draft = '', closing, onClose, onClosed,
             sources: (evt.suggestions as SourceRef[]) ?? [],
           };
         } else if (evt.type === 'text') {
-          next[next.length - 1] = { ...last, pending: false, content: String(evt.delta ?? '') };
+          next[next.length - 1] = { ...last, pending: false, content: last.content + String(evt.delta ?? '') };
         } else if (evt.type === 'sources') {
           next[next.length - 1] = { ...last, sources: (evt.sources as SourceRef[]) ?? [] };
         } else if (evt.type === 'error') {

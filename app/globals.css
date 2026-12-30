@@ -477,7 +477,7 @@ body:has(.join-sheet[open]) { overflow: hidden; }
 .nav[data-tone='day']:not([data-open='true']) { background: #fff; color: #071534; box-shadow: 0 1px 0 rgba(7,21,52,0.12); }
 .nav a { color: inherit; text-decoration: none; }
 .nav-logo { display: inline-flex; align-items: center; justify-self: start; gap: 10px; min-height: 44px; }
-.nav-logo span, .foot-brand span { font-weight: 800; font-size: 1rem; letter-spacing: 0.14em; }
+.wordmark { flex: none; }
 .nav-links { display: none; gap: 30px; }
 .nav-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; font-size: 0.98rem; text-underline-offset: 7px; text-decoration-thickness: 2px; }
 .nav-links a:hover, .nav-links a[aria-current] { text-decoration: underline; }

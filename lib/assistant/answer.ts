@@ -32,7 +32,7 @@ import type { CountryCode } from '@/lib/content/guides';
 import { embedQueries } from '@/lib/assistant/voyage';
 import { buildSystemPrompt, extractAndValidateSources, type RetrievedChunk } from '@/lib/assistant/system-prompt';
 import { detectLanguage, translateToFrench, type DetectedLanguage } from '@/lib/assistant/language';
-import { condenseQuestion, isSelfContainedDefinition, type HistoryMessage } from '@/lib/assistant/conversation';
+import { condenseQuestion, understandQuestion, isSelfContainedDefinition, type HistoryMessage } from '@/lib/assistant/conversation';
 import { redactPersonalData } from '@/lib/assistant/redact';
 import { expandForRetrieval, expandForStep, rankForCountry, rankForStep, stepFromQuestion, stepGuides } from '@/lib/assistant/retrieval-hints';
 import { classifyFallback, fallbackReply, truncationNotice, unavailableReply } from '@/lib/assistant/clarify';
@@ -61,6 +61,8 @@ function relevanceThreshold(raw: string | undefined): number {
   return Number.isFinite(v) && v >= 0.5 && v <= 0.75 ? v : DEFAULT_RELEVANCE_THRESHOLD;
 }
 export const RELEVANCE_THRESHOLD = relevanceThreshold(process.env.ASSISTANT_RELEVANCE_THRESHOLD);
+// Under this similarity, the message is rewritten before a second search (about 0.0001 $ and half a second).
+const UNDERSTAND_BELOW = 0.75;
 const MATCH_COUNT = 6;
 // Wider net when a country filter will drop other countries' guides.
 const MATCH_COUNT_WITH_COUNTRY = 12;
@@ -72,7 +74,15 @@ const MAX_ANSWER_TOKENS = 1000;
 
 // Configurable without touching code if quality needs a quick swap.
 // On Vercel, changing it still requires a redeploy (env vars aren't hot-reloaded).
-const MODEL = process.env.ASSISTANT_MODEL || 'claude-haiku-4-5';
+// Haiku 4.5 → Haiku 5.5 (30/12/2026): newer model, ten times cheaper per token.
+const MODEL = process.env.ASSISTANT_MODEL || 'claude-haiku-5-5';
+// No thinking on Haiku 5.5: the answer starts at once and costs half as much, with the same facts (measured on
+// 30/12/2026: 2.3-3.3 s instead of 4-10 s). Other newer models always think: low effort, with room for the text.
+const MODEL_PARAMS = MODEL.startsWith('claude-haiku-4-5')
+  ? { max_tokens: MAX_ANSWER_TOKENS }
+  : MODEL.startsWith('claude-haiku-5-5')
+    ? { max_tokens: MAX_ANSWER_TOKENS + 400, thinking: { type: 'disabled' as const } }
+    : { max_tokens: MAX_ANSWER_TOKENS * 2, output_config: { effort: 'low' as const } };
 // assistant_queries.model when Claude could not be reached: `where model = 'unavailable'` measures an outage.
 const UNAVAILABLE_MODEL = 'unavailable';
 const GENERATION_ERROR = 'Erreur pendant la génération de la réponse.';
@@ -255,12 +265,26 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
   const searchQuery = expandForRetrieval(retrievalQuery);
 
   const embedTexts = history.length > 0 && retrievalQuery !== question ? [searchQuery, expandForRetrieval(question)] : [searchQuery];
-  const embeddings = await embedQueries(embedTexts);
   // More candidates when they will be filtered (country) or reordered (step guides).
   const matchCount = country || stepQuery ? MATCH_COUNT_WITH_COUNTRY : MATCH_COUNT;
-  const results = await Promise.all(
-    embeddings.map(query_embedding => supabaseAdmin.rpc('match_content_chunks', { query_embedding, match_count: matchCount }))
-  );
+  const search = async (texts: string[]) =>
+    Promise.all(
+      (await embedQueries(texts)).map(query_embedding => supabaseAdmin.rpc('match_content_chunks', { query_embedding, match_count: matchCount }))
+    );
+  let results = await search(embedTexts);
+  let understoodQuery: string | null = null;
+  // Weak match: typos, SMS spelling, darija in Latin letters… Understand the message, then search again.
+  // Never lowers the gate below: the rewritten question must still find a close enough guide.
+  const best = Math.max(0, ...results.flatMap(r => ((r.data ?? []) as MatchedChunk[]).map(c => c.similarity)));
+  const untouched = retrievalQuery === question && !stepQuery && !isSelfContainedDefinition(question);
+  if (untouched && best < UNDERSTAND_BELOW && !['vague', 'scope'].includes(classifyFallback(question))) {
+    try {
+      understoodQuery = await understandQuestion(question, track);
+      if (understoodQuery) results = [...(await search([expandForRetrieval(understoodQuery)])), ...results];
+    } catch (err) {
+      logError('Question understanding failed, keeping the first search', err);
+    }
+  }
   const matchError = results.find(r => r.error)?.error;
   if (matchError) {
     logError('match_content_chunks failed', matchError);
@@ -278,7 +302,7 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
   const baseLog = {
     id: queryId,
     question: redactPersonalData(question),
-    retrieval_query: redactPersonalData(searchQuery),
+    retrieval_query: redactPersonalData(understoodQuery ?? searchQuery),
     retrieved_chunk_ids: chunks.map(c => c.id),
     top_similarity: topSimilarity,
     channel,
@@ -325,7 +349,7 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
         const hold = createTailHolder();
         const anthropicStream = client.messages.stream({
           model: MODEL,
-          max_tokens: MAX_ANSWER_TOKENS,
+          ...MODEL_PARAMS,
           system: systemPrompt,
           messages: [...history, { role: 'user', content: question }],
         });
@@ -338,6 +362,8 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
         });
         const final = await anthropicStream.finalMessage();
         usage = addUsage(usage, usageOf(MODEL, final.usage));
+        // Declined by the model's safety layer: propose the guides instead of an empty answer.
+        if (final.stop_reason === 'refusal' && !fullText.trim()) throw new Error('Model declined the request');
 
         const { answer, sources } = extractAndValidateSources(fullText, chunks);
         const flags: AssistantFlag[] = parseModelFlags(fullText);
@@ -349,7 +375,9 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
         const notice = truncated ? truncationNotice(lang) : '';
         if (!input.stream) send({ type: 'text', delta: answer + notice });
         else if (notice) send({ type: 'text', delta: notice });
-        const cited = truncated && sources.length === 0 ? nearestGuides(chunks, 2) : nearestGuides(sources as MatchedChunk[], sources.length);
+        // Same when the model forgot that line (an explicit empty list, i.e. a refusal, stays empty).
+        const unsourced = truncated || !/SOURCES_USED:/.test(fullText);
+        const cited = unsourced && sources.length === 0 ? nearestGuides(chunks, 2) : nearestGuides(sources as MatchedChunk[], sources.length);
         send({ type: 'sources', sources: cited });
         // Deterministic actions: the cited guides → the journey steps that point to them.
         // Sent on both channels (the app in demo mode uses the public route); the site panel ignores it.

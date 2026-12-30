@@ -1,5 +1,6 @@
 import path from 'path';
 import React from 'react';
+import { WORDMARK } from '@/lib/wordmark';
 import { Circle, Document, Defs, Font, Image, Link, Page, Path, RadialGradient, Stop, StyleSheet, Svg, Text, View, renderToBuffer } from '@react-pdf/renderer';
 
 /**
@@ -35,7 +36,6 @@ const S = StyleSheet.create({
   page: { paddingTop: M, paddingBottom: 58, paddingHorizontal: M, fontFamily: 'DM Sans', fontSize: 10.5, color: NIGHT, backgroundColor: '#fff' },
   cover: { marginTop: -M, marginHorizontal: -M, paddingTop: 22, paddingBottom: 18, paddingHorizontal: M, backgroundColor: NIGHT, color: '#fff' },
   brand: { flexDirection: 'row', alignItems: 'center' },
-  brandText: { marginLeft: 8, fontWeight: 700, fontSize: 12, letterSpacing: 1.5 },
   title: { marginTop: 18, maxWidth: 330, fontWeight: 700, fontSize: 30, lineHeight: 1.08, letterSpacing: -1 },
   lead: { marginTop: 8, maxWidth: 310, fontSize: 11.5, lineHeight: 1.4, color: '#dbe4fa' },
   ticket: { flexDirection: 'row', alignItems: 'center', paddingVertical: 18, borderBottomWidth: 1.5, borderBottomColor: '#cdd8ee', borderBottomStyle: 'dashed' },
@@ -90,7 +90,7 @@ export function Cover({ title, lead }: { title: string; lead: string }) {
       <Image src={PLANE} style={{ position: 'absolute', right: 46, top: 26, width: 118 }} />
       <View style={S.brand}>
         <Svg viewBox="0 108 67.5 61" width={22} height={20}>{MARK.map((d) => <Path key={d} d={d} fill="#2f7bff" />)}</Svg>
-        <Text style={S.brandText}>DALILI</Text>
+        <Svg viewBox={`0 0 ${WORDMARK.width} ${WORDMARK.height}`} width={(11 * WORDMARK.width) / WORDMARK.height} height={11} style={{ marginLeft: 8 }}><Path d={WORDMARK.path} fill="#fff" fillRule="evenodd" /></Svg>
       </View>
       <Text style={S.title}>{t(title)}</Text>
       <Text style={S.lead}>{t(lead)}</Text>

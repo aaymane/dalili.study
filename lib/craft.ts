@@ -1,5 +1,7 @@
 /** L'avion Dalili, de trois quarts : une image par sens de vol, pour que le nom se lise toujours à l'endroit. */
 export const CRAFT = { droite: '/images/accueil/avion-droite.webp', gauche: '/images/accueil/avion-gauche.webp' };
+/** Les deux textures de la Terre : jour, puis nuit, nuages et mers. Version légère sous 900 px. */
+export const EARTH = (small: boolean) => ['jour', 'nuit'].map((name) => `/images/accueil/terre-${name}${small ? '-m' : ''}.webp`);
 /** Dans l'image, le nez pointe déjà vers le bas. */
 const LEAN = 0.56;
 

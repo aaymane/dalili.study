@@ -3,6 +3,22 @@
 Chaque entrée : date · ID backlog · fichiers · URL concernées · état avant (title/meta/H1/position si page à trafic) · tests réalisés · date de relecture.
 
 
+## 2026-12-30 (3) — Terre plus rapide, mot « DALILI » dessiné, assistant sur Haiku 5.5
+
+- Accueil : les images de la Terre et de l'avion sont préchargées avec la page (elles attendaient la fin du JavaScript), le globe n'est plus dans un fichier à part, et l'animation d'arrivée est plus courte. Le vol garde son rythme quand on change de pays.
+- Logo : « DALILI » était du texte espacé ; il est maintenant dessiné avec les angles coupés du symbole (`lib/wordmark.ts`, `components/Wordmark.tsx`) : menu, pied de page et PDF.
+- Assistant (site et app) : `claude-haiku-4-5` remplacé par `claude-haiku-5-5`, dix fois moins cher par jeton. Sur le site, la réponse s'écrit maintenant au fur et à mesure (option `stream` ; sans elle, réponse inchangée). Compréhension : quand la recherche trouve mal (fautes, langage SMS, darija en lettres latines, inquiétude), le message est d'abord reformulé, puis cherché de nouveau (`understandQuestion`) ; 12 messages mal écrits sur 12 obtiennent une réponse, contre 6 avant. Consignes ajoutées : réponse d'abord, 120 mots, calculs montrés, situation de l'étudiant prise en compte, une seule question de précision, aucun classement sans source. Les règles « uniquement les extraits » et « aucun chiffre inventé », le seuil et le contrôle des sources ne changent pas. Contrat de l'API inchangé.
+- GEO : `/llms.txt` ajouté, généré depuis les données du site (outils, chiffres officiels avec leur source, guides par thème, pays, villes, universités). Effet non démontré à ce jour : complément peu coûteux, pas un levier principal. Accès vérifié pour 15 robots (OpenAI, Anthropic, Perplexity, Google, Bing, Mistral, Apple, Meta, DuckDuckGo) : tous reçoivent la page.
+
+## 2026-12-30 (2) — Coût de la vie à Lille et à Rennes : phrases alignées sur le classement UNEF 2026
+
+- Repéré en contrôlant l'assistant après la mise en ligne : il présentait Lille comme la ville « la moins chère de France », d'après nos propres textes.
+- `etudier-a-lille` : « loyers les plus abordables des grandes métropoles » et « moins chère que toutes les grandes métropoles » remplacés par la comparaison vérifiée (moins chère que Paris, Nice, Lyon et Bordeaux, à égalité avec Toulouse). Colocation : elle n'est plus annoncée moins chère qu'une chambre CROUS.
+- `universite-de-lille` : colocation alignée sur la page ville (310 à 460 €, estimation Dalili, au lieu de 280 à 420 €).
+- `universite-rennes-1` : « l'une des plus abordables de France » (deux fois) remplacé par sa vraie place, au milieu du classement.
+- Même correction pour `universite-de-lille` (verdict), `etudier-a-dijon`, `etudier-a-clermont-ferrand` (texte et meta description) et `universite-de-nantes` : plus de « le plus bas de France » sans source.
+- Source : classement UNEF 2026, déjà cité dans `villes-etudiantes-moins-cheres-france-2026`. Aucun titre, URL ni question de FAQ modifié.
+
 ## 2026-12-30 — « Ton vol » sur l'accueil, miniatures des guides, invitation à l'application
 
 - Accueil : le grand avion décoratif est remplacé par la Terre de l'application (images NASA, domaine public ; `components/FlightGlobe.tsx`). Choisir un pays la fait tourner et trace la route jusqu'à Paris. La place de l'avion est calculée : part du temps écoulé entre l'ouverture des dossiers et la prochaine date limite officielle (`lib/deadline.ts › flown`, dates de `campus-france-calendar.json`). Même repère sur le billet, donc aussi sur les pages pays. Au défilement, plongée vers Paris. Sans WebGL : ciel étoilé. Mouvement réduit : image fixe.
