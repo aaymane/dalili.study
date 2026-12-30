@@ -3,6 +3,10 @@
 Chaque entrée : date · ID backlog · fichiers · URL concernées · état avant (title/meta/H1/position si page à trafic) · tests réalisés · date de relecture.
 
 
+## 2026-12-30 (5) — Assistant : plusieurs questions dans un message
+
+- « Lille ou Toulouse ? Et en France ? » était cherché en un bloc, et la seconde question restait sans guide. Chaque question est maintenant cherchée séparément (3 au plus), avec 9 extraits au lieu de 6. L'assistant n'écrit plus qu'une ville « n'apparaît pas » dans un classement qu'il n'a lu qu'en partie.
+
 ## 2026-12-30 (4) — Avion depuis un pays sans dates publiées
 
 - Côte d'Ivoire : faute de dates officielles, l'avion restait posé sur Abidjan, à moitié caché par le billet. Il vole maintenant à mi-route, sans trait parcouru ; le billet dit toujours que les dates ne sont pas publiées. Vaut pour tout pays dans ce cas.

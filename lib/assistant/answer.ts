@@ -32,7 +32,7 @@ import type { CountryCode } from '@/lib/content/guides';
 import { embedQueries } from '@/lib/assistant/voyage';
 import { buildSystemPrompt, extractAndValidateSources, type RetrievedChunk } from '@/lib/assistant/system-prompt';
 import { detectLanguage, translateToFrench, type DetectedLanguage } from '@/lib/assistant/language';
-import { condenseQuestion, understandQuestion, isSelfContainedDefinition, type HistoryMessage } from '@/lib/assistant/conversation';
+import { asksSeveralThings, condenseQuestion, understandQuestion, isSelfContainedDefinition, type HistoryMessage } from '@/lib/assistant/conversation';
 import { redactPersonalData } from '@/lib/assistant/redact';
 import { expandForRetrieval, expandForStep, rankForCountry, rankForStep, stepFromQuestion, stepGuides } from '@/lib/assistant/retrieval-hints';
 import { classifyFallback, fallbackReply, truncationNotice, unavailableReply } from '@/lib/assistant/clarify';
@@ -64,6 +64,8 @@ export const RELEVANCE_THRESHOLD = relevanceThreshold(process.env.ASSISTANT_RELE
 // Under this similarity, the message is rewritten before a second search (about 0.0001 $ and half a second).
 const UNDERSTAND_BELOW = 0.75;
 const MATCH_COUNT = 6;
+/** Several questions in one message: enough excerpts for each of them. */
+const MATCH_COUNT_SEVERAL = 9;
 // Wider net when a country filter will drop other countries' guides.
 const MATCH_COUNT_WITH_COUNTRY = 12;
 export const MAX_QUESTION_LENGTH = 300;
@@ -272,15 +274,15 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
       (await embedQueries(texts)).map(query_embedding => supabaseAdmin.rpc('match_content_chunks', { query_embedding, match_count: matchCount }))
     );
   let results = await search(embedTexts);
-  let understoodQuery: string | null = null;
-  // Weak match: typos, SMS spelling, darija in Latin letters… Understand the message, then search again.
+  let understood: string[] = [];
+  // Several questions in one message, or a weak match: typos, SMS spelling, darija in Latin letters… Understand the message, then search again.
   // Never lowers the gate below: the rewritten question must still find a close enough guide.
   const best = Math.max(0, ...results.flatMap(r => ((r.data ?? []) as MatchedChunk[]).map(c => c.similarity)));
   const untouched = retrievalQuery === question && !stepQuery && !isSelfContainedDefinition(question);
-  if (untouched && best < UNDERSTAND_BELOW && !['vague', 'scope'].includes(classifyFallback(question))) {
+  if (untouched && (best < UNDERSTAND_BELOW || asksSeveralThings(question)) && !['vague', 'scope'].includes(classifyFallback(question))) {
     try {
-      understoodQuery = await understandQuestion(question, track);
-      if (understoodQuery) results = [...(await search([expandForRetrieval(understoodQuery)])), ...results];
+      understood = await understandQuestion(question, track);
+      if (understood.length > 0) results = [...(await search(understood.map(expandForRetrieval))), ...results];
     } catch (err) {
       logError('Question understanding failed, keeping the first search', err);
     }
@@ -294,7 +296,7 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
   const ranked = interleaveMatches(
     results.map(r => rankForCountry([...((r.data ?? []) as MatchedChunk[])].sort((a, b) => b.similarity - a.similarity), country))
   );
-  const chunks = (step ? rankForStep(ranked, stepGuides(step, country)) : ranked).slice(0, MATCH_COUNT);
+  const chunks = (step ? rankForStep(ranked, stepGuides(step, country)) : ranked).slice(0, understood.length > 1 ? MATCH_COUNT_SEVERAL : MATCH_COUNT);
   // Best similarity, not the first chunk's: rankForStep may put a curated guide first.
   const topSimilarity = chunks.reduce((max, c) => Math.max(max, c.similarity), 0);
   const distress = detectDistress(question);
@@ -302,7 +304,7 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
   const baseLog = {
     id: queryId,
     question: redactPersonalData(question),
-    retrieval_query: redactPersonalData(understoodQuery ?? searchQuery),
+    retrieval_query: redactPersonalData(understood.join(' ') || searchQuery),
     retrieved_chunk_ids: chunks.map(c => c.id),
     top_similarity: topSimilarity,
     channel,
