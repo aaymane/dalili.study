@@ -44,7 +44,7 @@ export function Pass({ country, rentreeLabel, verifiedAt, onGuide = false }: Pas
             <span className="pass-sr">{country.label}</span>
             <Flap text={country.label} />
           </span>
-          <span className="pass-track" style={{ '--flown': info.flown } as CSSProperties} aria-hidden="true" key={country.key}>
+          <span className="pass-track" data-dated={info.dated} style={{ '--flown': info.flown } as CSSProperties} aria-hidden="true" key={country.key}>
             <svg className="pass-plane" viewBox="0 0 24 24">
             <path fill="currentColor" d="M22 12c0-.8-.7-1.5-1.5-1.5H15L10 2H8l2.5 8.5H5L3.5 8.5H2L3 12l-1 3.5h1.5L5 13.5h5.5L8 22h2l5-8.5h5.5c.8 0 1.5-.7 1.5-1.5Z" />
             </svg>

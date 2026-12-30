@@ -27,8 +27,8 @@ const phase = (p: number, from: number, to: number) => {
 export default function CrossingScene({ country, deadline, children }: { country: string | null; deadline: HomeDeadline; children: ReactNode }) {
   const globe = useRef<GlobeHandle | null>(null);
   // La place de l'avion dépend du jour du visiteur : calculée après l'affichage.
-  const [flown, setFlown] = useState<number | null>(null);
-  useEffect(() => setFlown(summary(deadline).flown), [deadline]);
+  const [flown, setFlown] = useState<{ flown: number; dated: boolean } | null>(null);
+  useEffect(() => { const { flown, dated } = summary(deadline); setFlown({ flown, dated }); }, [deadline]);
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -106,7 +106,7 @@ export default function CrossingScene({ country, deadline, children }: { country
           <div className="crossing-fill crossing-sky" />
           <div data-layer="dawn" className="crossing-fill crossing-dawn" />
           <div data-layer="stars" className="crossing-fill crossing-stars" />
-          {flown !== null && <FlightGlobe flight={{ key: deadline.key, flown }} handle={globe} />}
+          {flown && <FlightGlobe flight={{ key: deadline.key, ...flown }} handle={globe} />}
           <div data-layer="far" className="crossing-far">{image('nuages-loin', 1200, 300, '(max-width: 767px) 200vw, 120vw', [1200, 2400, 3840])}</div>
           <div data-layer="mid" className="crossing-mid">{image('nuages-milieu', 1200, 420, '(max-width: 767px) 200vw, 130vw', [1200, 2400, 3840])}</div>
           <div data-layer="city" className="crossing-fill crossing-city">

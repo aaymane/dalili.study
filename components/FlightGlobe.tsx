@@ -9,6 +9,8 @@ export interface Flight {
   key: string;
   /** Part du temps écoulé entre l'ouverture des dossiers et la date limite (0 à 1). */
   flown: number;
+  /** false : dates non publiées. L'avion vole, mais la route n'est pas marquée comme parcourue. */
+  dated: boolean;
 }
 
 type Vec = [number, number, number];
@@ -178,9 +180,11 @@ export default function FlightGlobe({ flight, handle }: { flight: Flight; handle
       const line = (points: { x: number; y: number }[]) => { pen.beginPath(); points.forEach((s, n) => (n ? pen.lineTo(s.x, s.y) : pen.moveTo(s.x, s.y))); pen.stroke(); };
       pen.lineCap = pen.lineJoin = 'round';
       pen.strokeStyle = 'rgba(255,255,255,0.75)'; pen.lineWidth = 2; pen.setLineDash([1, 7]); line(spots); pen.setLineDash([]);
-      const past = [...spots.slice(0, i + 1), nose];
-      pen.strokeStyle = 'rgba(255,196,77,0.28)'; pen.lineWidth = 9; line(past);
-      pen.strokeStyle = '#ffc44d'; pen.lineWidth = 3; line(past);
+      if (now.dated) {
+        const past = [...spots.slice(0, i + 1), nose];
+        pen.strokeStyle = 'rgba(255,196,77,0.28)'; pen.lineWidth = 9; line(past);
+        pen.strokeStyle = '#ffc44d'; pen.lineWidth = 3; line(past);
+      }
 
       const ends = [{ ...spots[0], name: (CITIES[now.key] ?? CITIES.maroc).name }, { ...spots[STEPS], name: PARIS.name }];
       pen.font = `700 ${width < 600 ? 14 : 16}px ${font}`;
@@ -277,8 +281,8 @@ export default function FlightGlobe({ flight, handle }: { flight: Flight; handle
     };
   }, [handle]);
 
-  const { key, flown } = flight;
-  useEffect(() => { first.current = { key, flown }; fly.current?.({ key, flown }); }, [key, flown]);
+  const { key, flown, dated } = flight;
+  useEffect(() => { first.current = { key, flown, dated }; fly.current?.({ key, flown, dated }); }, [key, flown, dated]);
 
   return (
     <div className="globe">
