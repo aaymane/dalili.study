@@ -72,9 +72,9 @@ export const UNIVERSITIES: Record<string, University> = {
     cons: [
       'Marché locatif de plus en plus tendu — loyers en forte hausse depuis 2020',
       'Campus Victoire et Carreire éloignés du campus Pessac central',
-      'Délais CROUS pour obtenir une chambre parmi les plus longs de France',
+      'Chambres CROUS très demandées',
     ],
-    avis: "Bordeaux est l'une des meilleures villes universitaires françaises pour les étudiants maghrébins. La ville est jeune (40% de la population a moins de 35 ans), bien connectée et moins chère que Paris. Pour le logement, commencez la demande CROUS en janvier — les places partent vite. Si vous êtes en droit ou en gestion, l'Université de Bordeaux est un choix solide avec une vraie reconnaissance internationale.",
+    avis: "Bordeaux est l'une des meilleures villes universitaires françaises pour les étudiants maghrébins. La ville est jeune (40% de la population a moins de 35 ans), bien connectée et moins chère que Paris. Pour le logement, cherchez dès votre admission, et demandez une chambre CROUS dès l'ouverture à tous (en juillet). Si vous êtes en droit ou en gestion, l'Université de Bordeaux est un choix solide avec une vraie reconnaissance internationale.",
     websiteUrl: 'https://www.u-bordeaux.fr',
     crousUrl: 'https://www.crous-bordeaux.fr',
     campusFranceUrl: 'https://www.campusfrance.org',

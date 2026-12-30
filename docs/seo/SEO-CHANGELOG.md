@@ -3,6 +3,15 @@
 Chaque entrée : date · ID backlog · fichiers · URL concernées · état avant (title/meta/H1/position si page à trafic) · tests réalisés · date de relecture.
 
 
+## 2026-12-30 (9) — Logement Crous : la bonne démarche pour un étudiant international, vraies résidences, vraies bourses
+- **Erreur corrigée sur tout le site** : nous disions de déposer un dossier social étudiant (DSE) « dès janvier ». Un étudiant international n'y passe en général pas : il demande sur trouverunlogement.lescrous.fr pendant la phase complémentaire (7 juillet en 2026). Sources lues le 30/12/2026 : etudiant.gouv.fr (« Comment demander un logement en résidence Crous »), service-public.gouv.fr (A18327, F31912), trouverunlogement.lescrous.fr. Touche le guide Crous (réécrit, même URL), 6 autres articles, 13 villes, 14 universités, la FAQ logement, le calendrier et les avis.
+- Retirés du guide Crous car faux ou invérifiables : « points » pour l'éloignement d'un étudiant étranger, champ « situation particulière », délai de réponse de 1 à 4 mois. Ajoutés : qui fait un DSE ou non, les deux phases, les étapes, le garant.
+- Garant : le Crous en demande un (Visale accepté). `visale-refuse-proprietaire-que-faire` disait « aucun garant ».
+- Résidences Crous : la plupart des noms cités n'existaient pas dans la liste officielle. Remplacés par celle-ci (`node scripts/fetch-crous.mjs`, `lib/data/crous-residences.json`), affichée en entier sur les pages villes. Nombres de logements et taux d'attribution retirés, faute de source.
+- Bourses des 14 universités relues à la source : montants inventés (« 1 000 à 5 000 € par an ») remplacés par les vrais dispositifs et leur page officielle. Eiffel : les frais de scolarité ne sont pas pris en charge, contrairement à ce que disaient 7 fiches. Retirés faute de source : bourses régionales, maisons de négoce, Aerospace Valley, Pôle Cyber, accès privilégié aux stages du Parlement européen, AMCI, CMEP et CNOUS comme financeurs.
+- Loyers des résidences privées et de la colocation retirés des fiches universités (sans source) ; le tableau ANIL et Campus France reste la référence.
+- Reste à vérifier : associations, partenaires, admissions, FAQ des universités ; textes des 15 villes.
+
 ## 2026-12-30 (8) — Universités : chiffres officiels, fin des chiffres sans preuve
 - Source unique `lib/data/universities-official.json`, générée par `node scripts/fetch-universities.mjs` (données ouvertes du ministère) : inscrits 2024-2025, étudiants venus de l'étranger, emploi salarié en France 18 mois après un master (InserSup).
 - Retirés des 14 fiches et du comparatif, faute de source : classements QS, THE, Shanghai et leurs rangs français, « X % des masters trouvent un emploi », notes Dalili sur 5. Remplacés par les trois chiffres ci-dessus.

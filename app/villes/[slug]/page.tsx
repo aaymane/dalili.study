@@ -4,6 +4,7 @@ import { photoName } from '@/lib/photo';
 import ReadingFlight from '@/components/ReadingFlight';
 import BudgetScene from '@/components/BudgetScene';
 import SourceStub from '@/components/SourceStub';
+import CROUS from '@/lib/data/crous-residences.json';
 import { getOfficialRent } from '@/lib/official-rent';
 import { REGULATORY_FIGURES, getTierAt } from '@/lib/data/regulatory-figures';
 import Link from 'next/link';
@@ -150,6 +151,7 @@ export default async function VillePage({ params }: { params: { slug: string } }
 
   // Load MDX long-form content if it exists
   const mdxPath = path.join(process.cwd(), 'content', 'villes', `${params.slug}.mdx`);
+  const residences = (CROUS.cities as Record<string, { name: string; address: string }[]>)[city.name] ?? [];
   let mdxContent: React.ReactElement | null = null;
   let faqItems: { question: string; answer: string }[] = [];
 
@@ -310,6 +312,17 @@ export default async function VillePage({ params }: { params: { slug: string } }
                 </a>
               ))}
             </div>
+            {residences.length > 0 && (
+              <>
+                <details className="finder-more">
+                  <summary>Voir les {residences.length} résidences Crous à {city.name} et autour</summary>
+                  <ul className="residences">
+                    {residences.map(r => <li key={r.name}><b>{r.name}</b><span>{r.address}</span></li>)}
+                  </ul>
+                </details>
+                <SourceStub url={CROUS.source} site="Liste officielle des résidences Crous" date={`Relevée le ${CROUS.readOn.split('-').reverse().join('/')}. Les chambres libres sont sur trouverunlogement.lescrous.fr.`} />
+              </>
+            )}
           </section>
 
           {/* ── Quartiers étudiants ── */}
@@ -369,7 +382,7 @@ export default async function VillePage({ params }: { params: { slug: string } }
                 { label: `${city.transportName} — abonnements et plans`, url: city.transportUrl },
                 { label: `Préfecture — titre de séjour et démarches`, url: city.prefectureUrl },
                 { label: `CAF locale — aide au logement`, url: city.cafUrl },
-                { label: 'CROUS national — demande DSE', url: 'https://www.messervices.etudiant.gouv.fr' },
+                { label: 'CROUS — trouver un logement', url: 'https://trouverunlogement.lescrous.fr' },
                 { label: 'Service-Public.fr — toutes les démarches', url: 'https://www.service-public.fr' },
               ].map(link => (
                 <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">
