@@ -35,21 +35,24 @@ const jsonLd = {
 
 const monthly = (city: string) => { const { monthlyBudgetMin, monthlyBudgetMax } = costFields(city); return rangeLabel([monthlyBudgetMin, monthlyBudgetMax]); };
 
+const count = (n: number) => n.toLocaleString('fr-FR');
+const percent = (master: { employed18: number } | null) => (master ? `${Math.round(master.employed18)}\u00a0%` : 'Non publié');
+
 const COMPARISON = [
-  { slug: 'universite-de-bordeaux',   name: 'Bordeaux',    spec: 'Droit · Sciences · Médecine', budget: monthly('Bordeaux'), classement: '251–300', note: '4,5/5' },
-  { slug: 'sorbonne-universite',      name: 'Sorbonne',    spec: 'Lettres · Sciences · Médecine', budget: monthly('Paris'), classement: 'Top 100', note: '4/5' },
-  { slug: 'universite-de-nantes',     name: 'Nantes',      spec: 'Droit · Santé · Ingénierie', budget: monthly('Nantes'), classement: '601–650', note: '4/5' },
-  { slug: 'universite-de-lille',      name: 'Lille',       spec: 'Médecine · Sciences · Droit', budget: monthly('Lille'), classement: '601–650', note: '4/5' },
-  { slug: 'universite-lyon-1',        name: 'Lyon 1',      spec: 'Santé · Biotech · Informatique', budget: monthly('Lyon'), classement: '381–400', note: '4,5/5' },
-  { slug: 'universite-toulouse-3',    name: 'Toulouse 3',  spec: 'Ingénierie · Aéro · Sciences', budget: monthly('Toulouse'), classement: '451–500', note: '4/5' },
-  { slug: 'universite-de-montpellier',name: 'Montpellier', spec: 'Médecine · Pharmacie · Droit', budget: monthly('Montpellier'), classement: '601–650', note: '4,5/5' },
-  { slug: 'universite-de-strasbourg', name: 'Strasbourg',  spec: 'Droit EU · Sciences Po · Chimie', budget: monthly('Strasbourg'), classement: '301–350', note: '4/5' },
-  { slug: 'aix-marseille-universite', name: 'Aix-Marseille', spec: 'Médecine · Droit · Sciences', budget: monthly('Marseille'), classement: '401–450', note: '4/5' },
-  { slug: 'universite-cote-azur',      name: 'Nice (UCA)',   spec: 'IA · Maths · Droit international', budget: monthly('Nice'), classement: '601–800', note: '4/5' },
-  { slug: 'universite-rennes-1',       name: 'Rennes',       spec: 'Cybersécurité · Droit · Médecine', budget: monthly('Rennes'), classement: '801–1000', note: '4/5' },
-  { slug: 'universite-grenoble-alpes', name: 'Grenoble',     spec: 'Physique · Énergie · Ingénierie', budget: monthly('Grenoble'), classement: '601–800', note: '4,5/5' },
-  { slug: 'universite-clermont-auvergne', name: 'Clermont',  spec: 'Chimie · Médecine · Michelin', budget: monthly('Clermont-Ferrand'), classement: 'Non classée', note: '3,5/5' },
-  { slug: 'universite-bourgogne',      name: 'Dijon',        spec: 'Droit du vin · Agronomie · Droit', budget: monthly('Dijon'), classement: 'Non classée', note: '3,5/5' },
+  { slug: 'universite-de-bordeaux',   name: 'Bordeaux',    spec: 'Droit · Sciences · Médecine', budget: monthly('Bordeaux') },
+  { slug: 'sorbonne-universite',      name: 'Sorbonne',    spec: 'Lettres · Sciences · Médecine', budget: monthly('Paris') },
+  { slug: 'universite-de-nantes',     name: 'Nantes',      spec: 'Droit · Santé · Ingénierie', budget: monthly('Nantes') },
+  { slug: 'universite-de-lille',      name: 'Lille',       spec: 'Médecine · Sciences · Droit', budget: monthly('Lille') },
+  { slug: 'universite-lyon-1',        name: 'Lyon 1',      spec: 'Santé · Biotech · Informatique', budget: monthly('Lyon') },
+  { slug: 'universite-toulouse-3',    name: 'Toulouse 3',  spec: 'Ingénierie · Aéro · Sciences', budget: monthly('Toulouse') },
+  { slug: 'universite-de-montpellier',name: 'Montpellier', spec: 'Médecine · Pharmacie · Droit', budget: monthly('Montpellier') },
+  { slug: 'universite-de-strasbourg', name: 'Strasbourg',  spec: 'Droit EU · Sciences Po · Chimie', budget: monthly('Strasbourg') },
+  { slug: 'aix-marseille-universite', name: 'Aix-Marseille', spec: 'Médecine · Droit · Sciences', budget: monthly('Marseille') },
+  { slug: 'universite-cote-azur',      name: 'Nice (UCA)',   spec: 'IA · Maths · Droit international', budget: monthly('Nice') },
+  { slug: 'universite-rennes-1',       name: 'Rennes',       spec: 'Cybersécurité · Droit · Médecine', budget: monthly('Rennes') },
+  { slug: 'universite-grenoble-alpes', name: 'Grenoble',     spec: 'Physique · Énergie · Ingénierie', budget: monthly('Grenoble') },
+  { slug: 'universite-clermont-auvergne', name: 'Clermont',  spec: 'Chimie · Médecine · Michelin', budget: monthly('Clermont-Ferrand') },
+  { slug: 'universite-bourgogne',      name: 'Dijon',        spec: 'Droit du vin · Agronomie · Droit', budget: monthly('Dijon') },
 ];
 
 export default function UniversitesPage() {
@@ -61,16 +64,16 @@ export default function UniversitesPage() {
 
       <main className="page">
         <UniversityList
-          unis={unis.map(({ slug, name, city, region, thumbnail, popularPrograms }) => {
+          unis={unis.map(({ slug, name, city, region, thumbnail, popularPrograms, students, master }) => {
             const row = COMPARISON.find((item) => item.slug === slug);
-            return { slug, name, city, region, photo: photoName(thumbnail), programs: popularPrograms, spec: row?.spec, budget: row?.budget, qs: row?.classement };
+            return { slug, name, city, region, photo: photoName(thumbnail), programs: popularPrograms, spec: row?.spec, budget: row?.budget, students: count(students), jobs: percent(master) };
           })}
           table={
             <ScrollRegion label="Comparatif des universités">
               <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: 'var(--font-dm-sans)', minWidth: 700 }}>
                 <thead>
                   <tr>
-                    {['Université', 'Point fort', 'Budget / mois', 'QS 2026', 'Avis Dalili'].map(h => (
+                    {['Université', 'Point fort', 'Budget / mois', 'Étudiants', 'En emploi après un master'].map(h => (
                       <th key={h} style={{
                         textAlign: 'left', padding: '12px 16px',
                         fontFamily: 'var(--font-dm-sans)', fontSize: '0.9375rem', fontWeight: 700,
@@ -90,8 +93,8 @@ export default function UniversitesPage() {
                       </td>
                       <td style={{ padding: '14px 16px', borderBottom: '1px solid var(--line)', color: 'var(--ink)', fontSize: '0.9375rem' }}>{u.spec}</td>
                       <td style={{ padding: '14px 16px', borderBottom: '1px solid var(--line)', color: 'var(--ink)', fontSize: '0.9375rem', whiteSpace: 'nowrap' }}>{u.budget}</td>
-                      <td style={{ padding: '14px 16px', borderBottom: '1px solid var(--line)', color: 'var(--ink)', fontSize: '0.9375rem' }}>{u.classement}</td>
-                      <td style={{ padding: '14px 16px', borderBottom: '1px solid var(--line)', color: 'var(--accent)', fontSize: '0.9375rem', fontWeight: 600 }}>{u.note}</td>
+                      <td style={{ padding: '14px 16px', borderBottom: '1px solid var(--line)', color: 'var(--ink)', fontSize: '0.9375rem' }}>{count(UNIVERSITIES[u.slug].students)}</td>
+                      <td style={{ padding: '14px 16px', borderBottom: '1px solid var(--line)', color: 'var(--accent)', fontSize: '0.9375rem', fontWeight: 600 }}>{percent(UNIVERSITIES[u.slug].master)}</td>
                     </tr>
                   ))}
                 </tbody>

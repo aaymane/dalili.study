@@ -3,6 +3,12 @@
 Chaque entrée : date · ID backlog · fichiers · URL concernées · état avant (title/meta/H1/position si page à trafic) · tests réalisés · date de relecture.
 
 
+## 2026-12-30 (8) — Universités : chiffres officiels, fin des chiffres sans preuve
+- Source unique `lib/data/universities-official.json`, générée par `node scripts/fetch-universities.mjs` (données ouvertes du ministère) : inscrits 2024-2025, étudiants venus de l'étranger, emploi salarié en France 18 mois après un master (InserSup).
+- Retirés des 14 fiches et du comparatif, faute de source : classements QS, THE, Shanghai et leurs rangs français, « X % des masters trouvent un emploi », notes Dalili sur 5. Remplacés par les trois chiffres ci-dessus.
+- Corrigés : AMU n'est pas « la plus grande université francophone » (2e de France derrière Lille) ; Clermont est I-SITE, pas IdEx ; labels IDEX de Lyon, Toulouse et Lille retirés ; noms actuels Université de Toulouse et Université Bourgogne Europe ; effectifs des 14 pages villes concernées.
+- Reste à vérifier fiche par fiche : nombre de logements CROUS, bourses propres, dates, loyers des résidences privées, partenaires, associations.
+
 ## 2026-12-30 (7) — Nouveau chat « la conversation est un vol »
 - Fenêtre redessinée : la Terre et l'avion à l'ouverture, une page blanche pour lire, un avion qui part avec la question et se pose avec la réponse, les guides cités en billets. Son style n'est chargé qu'à l'ouverture (`components/assistant/assistant.css`).
 - Un lien de guide ferme le chat ; la conversation est gardée jusqu'au rechargement (`lib/assistant-chat.ts`). Arrêter, réessayer, copier, écouter, agrandir, nouvelle conversation. Carte 3114 en cas de détresse.

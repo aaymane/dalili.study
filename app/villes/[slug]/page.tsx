@@ -65,7 +65,7 @@ const CITY_SEO: Record<string, { title: string; description: string; ogDescripti
   },
   'etudier-a-marseille': {
     title: 'Étudier à Marseille 2026 : budget, logement et guide étudiant étranger',
-    description: 'Étudier à Marseille : budget mensuel et loyers vérifiés, 3 campus AMU, 80 000 étudiants dont 20 000 maghrébins. Logement, jobs, quartiers. Guide 2026.',
+    description: 'Étudier à Marseille : budget mensuel et loyers vérifiés, 3 campus AMU, environ 67 000 étudiants. Logement, jobs, quartiers. Guide 2026.',
     ogDescription: 'Marseille, porte de la Méditerranée — guide pratique : budget réel, meilleurs quartiers, communauté maghrébine et opportunités étudiantes à AMU.',
   },
   'etudier-a-nice': {

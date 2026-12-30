@@ -16,6 +16,7 @@ import { extractFaqItems } from '@/lib/blog';
 import RelatedArticles from '@/components/blog/RelatedArticles';
 import mdxComponents from '@/components/blog/MdxComponents';
 import { organizationRef } from '@/lib/seo';
+import OFFICIAL from '@/lib/data/universities-official.json';
 import { CITIES } from '@/lib/cities';
 import ScrollRegion from '@/components/ScrollRegion';
 
@@ -30,12 +31,12 @@ const UNI_SEO: Record<string, { title: string; description: string; ogDescriptio
   'sorbonne-universite': {
     title: 'Sorbonne Université : guide complet étudiant étranger 2026',
     description: 'Guide complet pour étudier à Sorbonne Université : admission, frais, logement à Paris, bourses, vie étudiante et débouchés. Le guide le plus complet pour étudiants maghrébins.',
-    ogDescription: 'Sorbonne Université, top 100 mondial — guide pratique et honnête pour les étudiants marocains, algériens et tunisiens qui veulent intégrer la plus ancienne université de France.',
+    ogDescription: 'Sorbonne Université — guide pratique et honnête pour les étudiants marocains, algériens et tunisiens qui veulent intégrer la plus ancienne université de France.',
   },
   'universite-de-nantes': {
     title: 'Nantes Université : guide complet étudiant étranger 2026',
     description: 'Guide complet pour étudier à Nantes Université : admission, frais, logement, CHU, Airbus, stages et vie étudiante nantaise. Guide dédié aux étudiants maghrébins.',
-    ogDescription: 'Nantes Université, meilleure ville de France pour la qualité de vie — guide pratique complet pour intégrer l\'université et réussir à Nantes.',
+    ogDescription: 'Nantes Université — guide pratique complet pour intégrer l\'université et réussir à Nantes.',
   },
   'universite-de-lille': {
     title: 'Université de Lille : guide complet étudiant étranger 2026',
@@ -44,11 +45,11 @@ const UNI_SEO: Record<string, { title: string; description: string; ogDescriptio
   },
   'universite-lyon-1': {
     title: 'Université Lyon 1 2026 : médecine, frais 2 902 €, logement CROUS',
-    description: 'Lyon 1 Claude Bernard : médecine et sciences, 45 000 étudiants. Frais hors UE 2 902€/an, campus La Doua. Stages Sanofi, bioMérieux, Boehringer. Guide 2026.',
-    ogDescription: 'Lyon 1, top université française en sciences de la santé — guide pratique complet : admission, frais, budget mensuel, stages pharmaceutiques et vie étudiante à Lyon.',
+    description: 'Lyon 1 Claude Bernard : médecine et sciences, 42 000 étudiants. Frais hors UE 2 902€/an, campus La Doua. Stages Sanofi, bioMérieux, Boehringer. Guide 2026.',
+    ogDescription: 'Lyon 1, sciences et santé — guide pratique complet : admission, frais, budget mensuel, stages pharmaceutiques et vie étudiante à Lyon.',
   },
   'universite-toulouse-3': {
-    title: 'Université Toulouse III Paul Sabatier : guide étudiant étranger 2026',
+    title: 'Université de Toulouse (ex-Toulouse III Paul Sabatier) : guide 2026',
     description: 'Guide complet pour étudier à l\'Université Toulouse 3 Paul Sabatier : ingénierie, aéronautique, Airbus, Thales, logement, budget mensuel. Le guide dédié aux étudiants marocains et africains.',
     ogDescription: 'Paul Sabatier, l\'université à côté d\'Airbus — guide complet pour étudier à Toulouse : sciences, aéronautique, budget maîtrisé et opportunités industrielles uniques en France.',
   },
@@ -63,9 +64,9 @@ const UNI_SEO: Record<string, { title: string; description: string; ogDescriptio
     ogDescription: 'Université de Strasbourg, siège du Parlement Européen — guide pratique : droit international, stages EU, double culture franco-allemande et budget mensuel.',
   },
   'aix-marseille-universite': {
-    title: 'Aix-Marseille Université 2026 : 1ère université francophone, frais 2 902€, CROUS',
-    description: 'AMU : 1ère université francophone mondiale, 80 000 étudiants. Médecine, droit, sciences. Frais hors UE 2 902€/an, 3 campus. Forte communauté maghrébine. Guide 2026.',
-    ogDescription: 'Aix-Marseille Université, plus grande université francophone — guide pratique pour les étudiants marocains et africains : intégration, budget, campus dispersés et vie méditerranéenne.',
+    title: 'Aix-Marseille Université 2026 : frais 2 902 €, budget et logement',
+    description: 'AMU : deuxième université publique de France, 67 000 étudiants. Médecine, droit, sciences. Frais hors UE 2 902€/an, 3 campus. Forte communauté maghrébine. Guide 2026.',
+    ogDescription: 'Aix-Marseille Université — guide pratique pour les étudiants marocains et africains : intégration, budget, campus dispersés et vie méditerranéenne.',
   },
   'universite-cote-azur': {
     title: "Université Côte d'Azur : guide étudiant étranger 2026",
@@ -79,16 +80,16 @@ const UNI_SEO: Record<string, { title: string; description: string; ogDescriptio
   },
   'universite-grenoble-alpes': {
     title: 'Université Grenoble Alpes 2026 : label IdEx, physique et nanosciences',
-    description: 'UGA : label IdEx, accès unique aux labos CEA/ILL/ESRF. Top 1 physique et nanosciences en France. Budget et loyers vérifiés. Schneider, STMicro. Alpes à 30 min. Guide 2026.',
+    description: 'UGA : label IdEx, accès unique aux labos CEA/ILL/ESRF. Budget et loyers vérifiés. Schneider, STMicro. Alpes à 30 min. Guide 2026.',
     ogDescription: "UGA Grenoble, le campus scientifique le plus équipé d'Europe (ILL, ESRF, CEA) — guide pratique pour les étudiants en physique, ingénierie et IA qui veulent étudier en France.",
   },
   'universite-clermont-auvergne': {
     title: 'Université Clermont Auvergne : guide étudiant étranger 2026',
-    description: "Guide complet pour étudier à l'Université Clermont Auvergne : label IdEx, Michelin siège mondial, loyers bas, budget mensuel vérifié et logement CROUS. Guide pour étudiants marocains et algériens.",
-    ogDescription: "UCA Clermont — label IdEx, Michelin sur le campus. Guide pratique pour les étudiants maghrébins avec un budget serré.",
+    description: "Guide complet pour étudier à l'Université Clermont Auvergne : label I-SITE, Michelin siège mondial, loyers bas, budget mensuel vérifié et logement CROUS. Guide pour étudiants marocains et algériens.",
+    ogDescription: "UCA Clermont — label I-SITE, Michelin sur le campus. Guide pratique pour les étudiants maghrébins avec un budget serré.",
   },
   'universite-bourgogne': {
-    title: 'Université de Bourgogne Dijon : guide étudiant étranger 2026',
+    title: 'Université Bourgogne Europe à Dijon : guide étudiant étranger 2026',
     description: "Guide complet pour étudier à l'Université de Bourgogne à Dijon : droit viti-vinicole unique au monde, AgroSup Dijon, budget mensuel, patrimoine UNESCO. Guide pour étudiants maghrébins.",
     ogDescription: "Université de Bourgogne, droit viti-vinicole unique en France — guide pratique : AgroSup Dijon, budget parmi les plus bas, Dijon UNESCO et 1h35 de Paris en TGV.",
   },
@@ -127,6 +128,7 @@ function SectionLabel({ children, id }: { children: React.ReactNode; id?: string
 export default async function UniversityPage({ params }: { params: { slug: string } }) {
   const uni = getUniversity(params.slug);
   if (!uni) notFound();
+  const { master } = uni;
   // Guide de la ville de l'université (maillage université → ville, rendu côté serveur).
   const cityGuide = Object.values(CITIES).find(c => c.name === uni.city) ?? null;
 
@@ -249,7 +251,8 @@ export default async function UniversityPage({ params }: { params: { slug: strin
                     { label: 'Ville', value: `${uni.city}, ${uni.region}` },
                     { label: 'Type', value: uni.type },
                     { label: 'Étudiants', value: `${uni.students.toLocaleString('fr-FR')}` },
-                    { label: 'Étudiants internationaux', value: `~${uni.internationalStudents.toLocaleString('fr-FR')}` },
+                    { label: 'Venus étudier depuis l’étranger', value: `${uni.internationalStudents.toLocaleString('fr-FR')}, soit ${Math.round((uni.internationalStudents / uni.students) * 100)} %` },
+                    ...(master ? [{ label: `En emploi salarié en France 18 mois après un master (diplômés ${master.cohort})`, value: `${Math.round(master.employed18)} %` }] : []),
                     { label: 'Frais inscription Licence (hors exemption)', value: `${uni.tuitionLicence.toLocaleString('fr-FR')} €/an` },
                     { label: 'Frais inscription Master (hors exemption)', value: `${uni.tuitionMaster.toLocaleString('fr-FR')} €/an` },
                   ].map((row, i) => (
@@ -261,6 +264,7 @@ export default async function UniversityPage({ params }: { params: { slug: strin
                 </tbody>
               </table>
             </ScrollRegion>
+            <SourceStub url={OFFICIAL.enrolmentSource} site="Données ouvertes du ministère de l’Enseignement supérieur" date={`Inscrits ${OFFICIAL.year}, relevés le ${OFFICIAL.readOn.split('-').reverse().join('/')}. L’emploi ne compte ni l’étranger ni les indépendants.`} />
           </section>
 
           {/* ── Formations populaires ── */}

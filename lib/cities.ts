@@ -482,7 +482,7 @@ export const CITIES: Record<string, City> = {
       },
     ],
     pros: [
-      'Aix-Marseille Université : la plus grande université francophone du monde (80 000 étudiants)',
+      'Aix-Marseille Université : deuxième université publique de France par la taille (environ 67 000 étudiants)',
       'Mer Méditerranée et calanques classées UNESCO à 15 minutes',
       'La plus grande communauté maghrébine de France — intégration la plus naturelle',
       '300 jours de soleil par an — cadre de vie méditerranéen exceptionnel',
@@ -697,7 +697,7 @@ export const CITIES: Record<string, City> = {
     ],
     pros: [
       "Loyers parmi les plus bas des villes présentées sur Dalili (Carte des loyers 2025, ANIL)",
-      "Université Clermont Auvergne : label d'excellence IdEx, reconnue en chimie, matériaux et sciences",
+      "Université Clermont Auvergne : label d'excellence I-SITE, reconnue en chimie, matériaux et sciences",
       "Michelin, Limagrain — entreprises mondiales qui recrutent directement sur le campus",
       "Puy-de-Dôme et volcans classés Géoparc UNESCO à 15 min",
       "Ville très sûre et à taille humaine — intégration facilitée",
@@ -708,7 +708,7 @@ export const CITIES: Record<string, City> = {
       "Réseau de transport moins dense que les grandes métropoles",
       "Moins d'offres dans les secteurs Finance / Luxe / Marketing international",
     ],
-    avis: "Clermont-Ferrand convient bien aux budgets serrés : les loyers y sont parmi les plus bas des villes présentées sur Dalili. Michelin est un employeur mondial qui recrute massivement sur le campus. L'UCA a le label IdEx — ce n'est pas une université de second rang. Si tu es en mécanique, chimie, matériaux ou informatique industrielle, c'est une pépite méconnue.",
+    avis: "Clermont-Ferrand convient bien aux budgets serrés : les loyers y sont parmi les plus bas des villes présentées sur Dalili. Michelin est un employeur mondial qui recrute massivement sur le campus. L'UCA a le label I-SITE — ce n'est pas une université de second rang. Si tu es en mécanique, chimie, matériaux ou informatique industrielle, c'est une pépite méconnue.",
     crousUrl: 'https://www.crous-clermont.fr',
     prefectureUrl: 'https://www.puy-de-dome.gouv.fr',
     transportUrl: 'https://www.t2c.fr',
