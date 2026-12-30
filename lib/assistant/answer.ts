@@ -32,9 +32,9 @@ import type { CountryCode } from '@/lib/content/guides';
 import { embedQueries } from '@/lib/assistant/voyage';
 import { buildSystemPrompt, extractAndValidateSources, type RetrievedChunk } from '@/lib/assistant/system-prompt';
 import { detectLanguage, translateToFrench, type DetectedLanguage } from '@/lib/assistant/language';
-import { asksSeveralThings, condenseQuestion, understandQuestion, isSelfContainedDefinition, type HistoryMessage } from '@/lib/assistant/conversation';
+import { asksSeveralThings, looksInformal, condenseQuestion, understandQuestion, isSelfContainedDefinition, type HistoryMessage } from '@/lib/assistant/conversation';
 import { redactPersonalData } from '@/lib/assistant/redact';
-import { expandForRetrieval, expandForStep, rankForCountry, rankForStep, stepFromQuestion, stepGuides } from '@/lib/assistant/retrieval-hints';
+import { expandForRetrieval, expandForStep, rankForCountry, rankForPlaces, rankForStep, stepFromQuestion, stepGuides } from '@/lib/assistant/retrieval-hints';
 import { classifyFallback, fallbackReply, truncationNotice, unavailableReply } from '@/lib/assistant/clarify';
 import { detectDistress, parseModelFlags, type AssistantFlag } from '@/lib/assistant/flags';
 import { ZERO_USAGE, addUsage, usageOf, type Usage } from '@/lib/assistant/cost';
@@ -61,13 +61,15 @@ function relevanceThreshold(raw: string | undefined): number {
   return Number.isFinite(v) && v >= 0.5 && v <= 0.75 ? v : DEFAULT_RELEVANCE_THRESHOLD;
 }
 export const RELEVANCE_THRESHOLD = relevanceThreshold(process.env.ASSISTANT_RELEVANCE_THRESHOLD);
-// Under this similarity, the message is rewritten before a second search (about 0.0001 $ and half a second).
-const UNDERSTAND_BELOW = 0.75;
-const MATCH_COUNT = 6;
+// Under this similarity, the message is rewritten before a second search (about 0.0001 $). A badly typed one is
+// rewritten while the first search runs, so it can be stricter; a clean one would wait almost a second for it.
+const UNDERSTAND_BELOW = 0.65;
+const UNDERSTAND_INFORMAL_BELOW = 0.75;
+const MATCH_COUNT = 8;
 /** Several questions in one message: enough excerpts for each of them. */
-const MATCH_COUNT_SEVERAL = 9;
-// Wider net when a country filter will drop other countries' guides.
-const MATCH_COUNT_WITH_COUNTRY = 12;
+const MATCH_COUNT_SEVERAL = 10;
+// Wider net: other countries' guides are dropped, local guides are moved back, step guides are moved up.
+const MATCH_CANDIDATES = 16;
 export const MAX_QUESTION_LENGTH = 300;
 // 800 until 07/12/2026: 3 of 88 real answers and 2 of 9 replayed answers hit it, were cut mid-sentence
 // and lost their SOURCES_USED line (median answer: 316 tokens). 1 000 keeps the cost of a long answer
@@ -267,24 +269,29 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
   const searchQuery = expandForRetrieval(retrievalQuery);
 
   const embedTexts = history.length > 0 && retrievalQuery !== question ? [searchQuery, expandForRetrieval(question)] : [searchQuery];
-  // More candidates when they will be filtered (country) or reordered (step guides).
-  const matchCount = country || stepQuery ? MATCH_COUNT_WITH_COUNTRY : MATCH_COUNT;
   const search = async (texts: string[]) =>
     Promise.all(
-      (await embedQueries(texts)).map(query_embedding => supabaseAdmin.rpc('match_content_chunks', { query_embedding, match_count: matchCount }))
+      (await embedQueries(texts)).map(query_embedding => supabaseAdmin.rpc('match_content_chunks', { query_embedding, match_count: MATCH_CANDIDATES }))
     );
+  const untouched = retrievalQuery === question && !stepQuery && !isSelfContainedDefinition(question) && !['vague', 'scope'].includes(classifyFallback(question));
+  const understand = () =>
+    understandQuestion(question, track).catch(err => {
+      logError('Question understanding failed, keeping the first search', err);
+      return [] as string[];
+    });
+  const several = asksSeveralThings(question);
+  const early = untouched && (several || looksInformal(question)) ? understand() : null;
   let results = await search(embedTexts);
   let understood: string[] = [];
   // Several questions in one message, or a weak match: typos, SMS spelling, darija in Latin letters… Understand the message, then search again.
   // Never lowers the gate below: the rewritten question must still find a close enough guide.
   const best = Math.max(0, ...results.flatMap(r => ((r.data ?? []) as MatchedChunk[]).map(c => c.similarity)));
-  const untouched = retrievalQuery === question && !stepQuery && !isSelfContainedDefinition(question);
-  if (untouched && (best < UNDERSTAND_BELOW || asksSeveralThings(question)) && !['vague', 'scope'].includes(classifyFallback(question))) {
+  if (untouched && (several || best < (early ? UNDERSTAND_INFORMAL_BELOW : UNDERSTAND_BELOW))) {
     try {
-      understood = await understandQuestion(question, track);
+      understood = await (early ?? understand());
       if (understood.length > 0) results = [...(await search(understood.map(expandForRetrieval))), ...results];
     } catch (err) {
-      logError('Question understanding failed, keeping the first search', err);
+      logError('Second search failed, keeping the first one', err);
     }
   }
   const matchError = results.find(r => r.error)?.error;
@@ -293,12 +300,13 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
     return new Response(JSON.stringify({ error: 'Erreur serveur, réessaie dans un instant.' }), { status: 500 });
   }
 
+  const asked = [question, retrievalQuery, ...understood].join(' ');
   const ranked = interleaveMatches(
-    results.map(r => rankForCountry([...((r.data ?? []) as MatchedChunk[])].sort((a, b) => b.similarity - a.similarity), country))
+    results.map(r => rankForPlaces(rankForCountry((r.data ?? []) as MatchedChunk[], country), asked, country))
   );
   const chunks = (step ? rankForStep(ranked, stepGuides(step, country)) : ranked).slice(0, understood.length > 1 ? MATCH_COUNT_SEVERAL : MATCH_COUNT);
-  // Best similarity, not the first chunk's: rankForStep may put a curated guide first.
-  const topSimilarity = chunks.reduce((max, c) => Math.max(max, c.similarity), 0);
+  // Best similarity found, not the first chunk's: the ranking may put another guide first.
+  const topSimilarity = ranked.reduce((max, c) => Math.max(max, c.similarity), 0);
   const distress = detectDistress(question);
 
   const baseLog = {
@@ -346,6 +354,11 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
         controller.enqueue(encoder.encode(line(obj)));
       };
       send({ type: 'meta', queryId, lang });
+      // Follow-up ("et en Tunisie ?"): the standalone version keeps the model on this question only. Without it, it
+      // went back to its previous answer and doubted a correct figure absent from the new excerpts.
+      const fullQuestion = history.length > 0 && !stepQuery && lang === 'fr' && retrievalQuery !== question
+        ? `${question}\n\n(Ma question complète, la seule à traiter : ${retrievalQuery})`
+        : question;
       let fullText = '';
       try {
         const hold = createTailHolder();
@@ -353,7 +366,7 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
           model: MODEL,
           ...MODEL_PARAMS,
           system: systemPrompt,
-          messages: [...history, { role: 'user', content: question }],
+          messages: [...history, { role: 'user', content: fullQuestion }],
         });
         anthropicStream.on('text', delta => {
           fullText += delta;
@@ -418,6 +431,18 @@ export async function answerQuestion(input: AnswerInput): Promise<Response> {
   });
 
   return new Response(stream, { headers: NDJSON_HEADERS });
+}
+
+let warmedAt = 0;
+/**
+ * Called when the panel opens, while the student types: starts the function, its database connection and the
+ * search index, so the first question doesn't pay for them (up to 2 s). No paid API; once a minute per instance.
+ */
+export async function warmUp(): Promise<void> {
+  if (Date.now() - warmedAt < 60_000) return;
+  warmedAt = Date.now();
+  const query_embedding = Array.from({ length: 1024 }, (_, i) => (i === 0 ? 1 : 0));
+  await supabaseAdmin.rpc('match_content_chunks', { query_embedding, match_count: 1 });
 }
 
 export const __test = { createTailHolder, generationFailure, interleaveMatches };

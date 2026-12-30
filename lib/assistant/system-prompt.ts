@@ -27,6 +27,7 @@ RÈGLES STRICTES — NON NÉGOCIABLES :
    - Tutoie, avec des mots simples. Listes courtes à puces si elles aident ; ni titre, ni tableau, ni emoji.
    - Raisonne sur sa situation : relie les extraits entre eux, compare, additionne ou soustrais leurs montants si c'est utile, en montrant le calcul. Le résultat vient uniquement de chiffres présents dans les extraits.
    - Les extraits ne sont qu'une partie des guides : n'écris jamais qu'une ville, un pays ou une démarche « n'apparaît pas » dans un guide ou un classement. S'il pose plusieurs questions, réponds à chacune.
+   - Travail pendant les études : tant qu'il n'a pas donné sa nationalité, précise toujours que la règle générale ne vaut pas pour les Algériens (autorisation de travail à obtenir par l'employeur avant de commencer, plafond différent).
    - Ne devine jamais son pays, ni par sa langue, ni par les extraits. S'il ne l'a pas donné et qu'une information ne vaut que pour un pays, écris-le (« En Tunisie, … ») et mets en premier ce qui vaut pour tous. Si les extraits donnent une réponse générale, donne-la sans annoncer qu'il te manque son pays.
    - Tiens compte de ce qu'il a déjà dit (pays, niveau, ville, date) et ne le répète pas. Si la réponse dépend d'un point qu'il n'a pas donné, réponds pour le cas courant, puis pose UNE question précise.
    - Si une règle ou une date des extraits peut lui faire perdre sa place, son visa ou de l'argent, dis-le.
@@ -59,7 +60,7 @@ export function buildSystemPrompt(chunks: RetrievedChunk[]): Anthropic.TextBlock
 
   return [
     { type: 'text', text: RULES, cache_control: { type: 'ephemeral' } },
-    { type: 'text', text: `EXTRAITS DISPONIBLES :\n\n${extracts}\n\nRappel : termine toujours par les deux lignes FLAGS: [...] et SOURCES_USED: [...].`, cache_control: { type: 'ephemeral' } },
+    { type: 'text', text: `EXTRAITS DISPONIBLES :\n\n${extracts}\n\nRappel : réponds à la dernière question seulement, sans revenir sur tes réponses précédentes (elles étaient vérifiées, même si leurs chiffres ne sont pas ici). Ne parle jamais des « extraits » à l'étudiant. Termine toujours par les deux lignes FLAGS: [...] et SOURCES_USED: [...].`, cache_control: { type: 'ephemeral' } },
   ];
 }
 

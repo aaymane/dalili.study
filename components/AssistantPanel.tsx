@@ -282,6 +282,11 @@ export default function AssistantPanel({ draft = '', closing, onClose, onClosed,
     };
   }, []);
 
+  // The server gets ready while the student types.
+  useEffect(() => {
+    fetch('/api/assistant').catch(() => {});
+  }, []);
+
   // Desktop: ready to type straight away. Not on touch screens, where it would throw the keyboard over the suggestions.
   useEffect(() => {
     if (window.matchMedia('(pointer: fine)').matches) inputRef.current?.focus({ preventScroll: true });

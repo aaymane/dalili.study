@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { detectLanguage } from '../lib/assistant/language';
 import { detectSmallTalk } from '../lib/assistant/small-talk';
-import { countryOfSlug, expandForRetrieval, expandForStep, expandWithGlossary, expandWithPlaces, isCountryCode, mentionsPlace, rankForCountry, rankForStep, stepFromQuestion, stepGuides } from '../lib/assistant/retrieval-hints';
+import { countryOfSlug, expandForRetrieval, expandForStep, expandWithGlossary, expandWithPlaces, isCountryCode, mentionsPlace, rankForCountry, rankForPlaces, rankForStep, stepFromQuestion, stepGuides } from '../lib/assistant/retrieval-hints';
 import { classifyFallback, fallbackReply, truncationNotice, unavailableReply } from '../lib/assistant/clarify';
 import { isSelfContainedDefinition } from '../lib/assistant/conversation';
 import { detectDistress, parseModelFlags, stripFlagsLine } from '../lib/assistant/flags';
@@ -29,6 +29,15 @@ const ranked = rankForCountry(
 );
 assert.deepEqual(ranked.map(c => c.slug), ['visa-etudiant-france-maroc-2026', 'compte-bloque-visa-etudiant-france-guide']);
 assert.equal(rankForCountry([{ slug: 'visa-etudiant-france-tunisie-2026', similarity: 0.7 }], null).length, 1);
+// Question sans ville : le guide général passe devant les fiches locales ; ville ou pays cité : la fiche reste devant.
+const local = [{ slug: 'universite-rennes-1', similarity: 0.68 }, { slug: 'visa-etudiant-france-tunisie-2026', similarity: 0.67 }, { slug: 'travailler-en-france-etudiant-etranger', similarity: 0.66 }];
+assert.equal(rankForPlaces(local, 'Je peux travailler pendant mes études ?')[0].slug, 'travailler-en-france-etudiant-etranger');
+assert.equal(rankForPlaces(local, 'Je peux travailler à Rennes ?')[0].slug, 'universite-rennes-1');
+assert.equal(rankForPlaces(local, 'Depuis la Tunisie ?')[0].slug, 'visa-etudiant-france-tunisie-2026');
+assert.equal(rankForPlaces(local, 'Et le visa ?', 'TN')[0].slug, 'visa-etudiant-france-tunisie-2026');
+assert.equal(rankForPlaces([{ slug: 'travailler', similarity: 0.62 }, { slug: 'visa-etudiant-france-cote-ivoire', similarity: 0.65 }], 'visa depuis la Côte d’Ivoire')[0].similarity, 0.65);
+assert.equal(rankForPlaces([{ slug: 'x', similarity: 0.62 }, { slug: 'universite-bourgogne', similarity: 0.65 }], 'fac à Dijon')[0].slug, 'universite-bourgogne');
+
 
 // Lexique
 assert.match(expandWithGlossary('c quoi CEF ?'), /Centre pour les études en France/);
